@@ -84,9 +84,9 @@ test('échelle EPCI : panneau de sélection = fiche de l\'EPCI ; histogramme et 
   assert.equal(app.ev('document.getElementById("datavis-top10-col").textContent'), 'Commune');
 });
 
-test('échelle EPCI : les analyses communales (LISA, CAH, Entreprises, Corrélation) ont un bandeau et ne s\'initialisent pas', async () => {
+test('échelle EPCI : les analyses communales (LISA, CAH, Entreprises, Corrélation, ELECTRE TRI) ont un bandeau et ne s\'initialisent pas', async () => {
   const { EPCI_ONGLETS_NON_DISPONIBLES } = require('../../stage_ambroise/Code/WEB/epci.js');
-  assert.deepEqual(Object.keys(EPCI_ONGLETS_NON_DISPONIBLES).sort(), ['cahtab', 'correlationtab', 'entreprisestab', 'lisatab']);
+  assert.deepEqual(Object.keys(EPCI_ONGLETS_NON_DISPONIBLES).sort(), ['cahtab', 'correlationtab', 'electretab', 'entreprisestab', 'lisatab']);
   const app = await chargerApp();
   await app.ev("changerEchelle('epci-pop')");
   // l'appel direct d'initialisation de ces onglets ne doit pas être déclenché par les clics à l'échelle EPCI (garde dans le gestionnaire d'onglets de script.js)

@@ -45,7 +45,7 @@ test('Échelle EPCI : cartes, top 10, sélection, bandeaux ; deux méthodes ; re
     assert.equal(await page.locator('#top10-tbody tr').count(), 10);
 
     // bandeau sur les analyses communales, pas de contenu
-    for (const t of ['lisatab', 'cahtab', 'entreprisestab', 'correlationtab']) {
+    for (const t of ['lisatab', 'cahtab', 'entreprisestab', 'correlationtab', 'electretab']) {
       await page.click(`.tab-button[data-tab="${t}"]`);
       assert.ok(await page.locator(`#${t} .epci-indisponible`).isVisible(), `bandeau ${t}`);
     }

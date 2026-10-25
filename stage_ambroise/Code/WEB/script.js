@@ -3279,6 +3279,7 @@ function recalculerCarteOppChoVec() {
 
     majAffichagePk(pkValues);
     if (typeof rafraichirEPCI === 'function') rafraichirEPCI();   // onglet EPCI (suit le mode p_k et les indicateurs courants)
+    if (typeof electreRafraichir === 'function') electreRafraichir();   // onglet ELECTRE TRI (suit les indicateurs courants, curseurs compris)
 
     // Mettre à jour le tableau top 10 et l'histogramme
     genererDataVisualisations(indiceAffiche);

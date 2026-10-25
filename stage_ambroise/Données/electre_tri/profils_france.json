@@ -1,0 +1,78 @@
+{
+ "description": "Profils des classes d'ELECTRE TRI : quartiles (Q1, médiane, Q3) de chaque indicateur sur les communes de France métropolitaine, non pondérées par la population.",
+ "calcule_le": "2026-10-21",
+ "population_de_reference": "communes de France métropolitaine (codes hors 97x et 98x) ; les effectifs diffèrent légèrement d'un indicateur à l'autre (géographies de millésimes différents, moins de 1 %)",
+ "scripts": "Code/Python/construire_electre_tri.py lit ce fichier ; les quartiles ont été calculés hors dépôt (fichiers nationaux INSEE, ARCEP, DGFiP, BPE : C:/These/Données2/medianes_france)",
+ "profils": {
+  "Opp1": {
+   "n": 34740,
+   "q1": 3.2825016523814887,
+   "mediane": 3.5311646033421376,
+   "q3": 3.8040250987312874,
+   "provenance": "INSEE, recensement 2023, base communale « Diplômes - Formation » (niveau moyen des 18 ans et plus non scolarisés, 7 niveaux)"
+  },
+  "Opp2": {
+   "n": 34746,
+   "q1": 0.2490869341459143,
+   "mediane": 0.3212234529300272,
+   "q3": 0.427172357572643,
+   "provenance": "INSEE, recensement 2023, base « Évolution et structure de la population » (Theil des 8 catégories socioprofessionnelles, 15 ans et plus)"
+  },
+  "Opp3": {
+   "n": 34740,
+   "q1": 184.84396244949238,
+   "mediane": 193.7223189808784,
+   "q3": 196.2025316455696,
+   "provenance": "INSEE, recensement 2023 (ménages avec voiture + 100 si des actifs vont travailler en transports en commun) ; le +100 « réseau de bus urbain » n'est pas compté hors Corse"
+  },
+  "Opp4": {
+   "n": 34770,
+   "q1": 92.74732937912854,
+   "mediane": 96.82056741143705,
+   "q3": 98.63945578231294,
+   "provenance": "(4G au moins un opérateur + débit >= 30 Mbit/s + fibre) / 3 : ARCEP T4 2024, couvertures théoriques x grille INSEE Filosofi 2021 (200 m) ; ARCEP « Ma connexion internet » T4 2024"
+  },
+  "Cho1": {
+   "n": 34746,
+   "q1": 0.0,
+   "mediane": 0.0,
+   "q3": 0.0,
+   "provenance": "INSEE, population communale en quartier prioritaire 2024 (-log du nombre de personnes ; 0 sans quartier) : Q1 = médiane = Q3 = 0"
+  },
+  "Cho2": {
+   "n": 34740,
+   "q1": 97.21770134589511,
+   "mediane": 99.12473480217271,
+   "q3": 100.0,
+   "provenance": "INSEE, recensement 2023, tables NAT1 et POP1 (part de Français parmi les 18 ans et plus)"
+  },
+  "Vec1": {
+   "n": 35025,
+   "q1": 26590.244680851065,
+   "mediane": 30522.67127071823,
+   "q3": 35627.58921161826,
+   "provenance": "DGFiP, IRCOM revenus 2024 (revenu fiscal moyen par foyer fiscal ; secret statistique : moyenne du département)"
+  },
+  "Vec2": {
+   "n": 34740,
+   "q1": 0.7561682213974958,
+   "mediane": 0.79157485154649,
+   "q3": 0.8088852872955639,
+   "provenance": "INSEE, recensement 2023, base « Logement » ((exp(-personnes par pièce) + part de maisons) / 2)"
+  },
+  "Vec3": {
+   "n": 34739,
+   "q1": 0.8380283668414492,
+   "mediane": 0.8698577819798038,
+   "q3": 0.8950657965778233,
+   "provenance": "INSEE, recensement 2023, bases « Caractéristiques de l'emploi » et « Emploi - population active » (stabilité de l'emploi, 3 catégories)"
+  },
+  "Vec4": {
+   "n": 34746,
+   "q1": 586.0,
+   "mediane": 1102.0,
+   "q3": 2276.0,
+   "provenance": "INSEE, base permanente des équipements 2025 (la 2024 n'est plus en ligne) : équipements géolocalisés à 20 minutes ou moins en voiture du centre de la commune (OSRM, réseau OpenStreetMap d'octobre 2026) ; même méthode que l'appli (validée à l'identique sur la Corse)"
+  }
+ }
+}
