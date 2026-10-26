@@ -33,6 +33,14 @@ DIMENSIONS = {"Opp": ["Opp1", "Opp2", "Opp3", "Opp4"], "Cho": ["Cho1", "Cho2"], 
 # poids de l'indice : 0,25 par indicateur de Opp et de Vec, 0,5 par indicateur de Cho, puis dimensions à poids égaux (1/3)
 POIDS = np.array([1 / 12] * 4 + [1 / 6] * 2 + [1 / 12] * 4)
 Q_FRAC, P_FRAC, V_FRAC = 0.10, 0.30, 3.0
+# Noms en mots simples (fiche d'une commune) et formulation de la capacité visée (infobulle)
+NOMS = {
+    "Opp1": ("Éducation", "Avoir une bonne éducation"), "Opp2": ("Diversité sociale", "Être inséré dans un environnement social diversifié"),
+    "Opp3": ("Mobilité", "Avoir les moyens de la mobilité minimale"), "Opp4": ("Connectivité", "Avoir accès aux technologies de l'information (4G, débit, fibre)"),
+    "Cho1": ("Quartiers prioritaires", "Ne pas être discriminé (population vivant en quartier prioritaire)"), "Cho2": ("Droit de vote", "Avoir les moyens d'influencer les décisions politiques (part de Français parmi les 18 ans et plus)"),
+    "Vec1": ("Revenu", "Avoir un revenu décent"), "Vec2": ("Logement", "Avoir un logement décent"),
+    "Vec3": ("Emploi stable", "Avoir un emploi stable"), "Vec4": ("Services", "Être proche des services de la vie courante (20 minutes en voiture)"),
+}
 IQR_CHO1 = 1.0                  # Cho1 : Q1 = médiane = Q3 = 0 ; on prend 1 point de log-population comme écart de référence
 LAMBDA = {"defaut": 0.70, "min": 0.55, "max": 0.85, "pas": 0.01}
 ROBUSTESSE = {"tirages": 400, "graine": 42, "concentration_poids": 40, "lambda": [0.6, 0.8], "q_frac": [0.05, 0.20], "p_sur_q": [2.0, 4.0]}
@@ -137,7 +145,7 @@ def main():
     criteres = []
     for i, k in enumerate(INDICATEURS):
         criteres.append({
-            "cle": k, "indicateur": "Indicateur_" + k, "dimension": dimension_de[k], "poids": poids_dim[k], "sens": 1,
+            "cle": k, "indicateur": "Indicateur_" + k, "nom": NOMS[k][0], "capacite": NOMS[k][1], "dimension": dimension_de[k], "poids": poids_dim[k], "sens": 1,
             "profils": [profils_france[k]["q1"], profils_france[k]["mediane"], profils_france[k]["q3"]], "iqr": float(iqr[i]),
             "provenance": profils_france[k]["provenance"],
         })

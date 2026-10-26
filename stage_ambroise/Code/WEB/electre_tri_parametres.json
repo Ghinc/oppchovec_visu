@@ -6,6 +6,8 @@
   {
    "cle": "Opp1",
    "indicateur": "Indicateur_Opp1",
+   "nom": "Éducation",
+   "capacite": "Avoir une bonne éducation",
    "dimension": "Opp",
    "poids": 0.08333333333333333,
    "sens": 1,
@@ -20,6 +22,8 @@
   {
    "cle": "Opp2",
    "indicateur": "Indicateur_Opp2",
+   "nom": "Diversité sociale",
+   "capacite": "Être inséré dans un environnement social diversifié",
    "dimension": "Opp",
    "poids": 0.08333333333333333,
    "sens": 1,
@@ -34,6 +38,8 @@
   {
    "cle": "Opp3",
    "indicateur": "Indicateur_Opp3",
+   "nom": "Mobilité",
+   "capacite": "Avoir les moyens de la mobilité minimale",
    "dimension": "Opp",
    "poids": 0.08333333333333333,
    "sens": 1,
@@ -48,6 +54,8 @@
   {
    "cle": "Opp4",
    "indicateur": "Indicateur_Opp4",
+   "nom": "Connectivité",
+   "capacite": "Avoir accès aux technologies de l'information (4G, débit, fibre)",
    "dimension": "Opp",
    "poids": 0.08333333333333333,
    "sens": 1,
@@ -62,6 +70,8 @@
   {
    "cle": "Cho1",
    "indicateur": "Indicateur_Cho1",
+   "nom": "Quartiers prioritaires",
+   "capacite": "Ne pas être discriminé (population vivant en quartier prioritaire)",
    "dimension": "Cho",
    "poids": 0.16666666666666666,
    "sens": 1,
@@ -76,6 +86,8 @@
   {
    "cle": "Cho2",
    "indicateur": "Indicateur_Cho2",
+   "nom": "Droit de vote",
+   "capacite": "Avoir les moyens d'influencer les décisions politiques (part de Français parmi les 18 ans et plus)",
    "dimension": "Cho",
    "poids": 0.16666666666666666,
    "sens": 1,
@@ -90,6 +102,8 @@
   {
    "cle": "Vec1",
    "indicateur": "Indicateur_Vec1",
+   "nom": "Revenu",
+   "capacite": "Avoir un revenu décent",
    "dimension": "Vec",
    "poids": 0.08333333333333333,
    "sens": 1,
@@ -104,6 +118,8 @@
   {
    "cle": "Vec2",
    "indicateur": "Indicateur_Vec2",
+   "nom": "Logement",
+   "capacite": "Avoir un logement décent",
    "dimension": "Vec",
    "poids": 0.08333333333333333,
    "sens": 1,
@@ -118,6 +134,8 @@
   {
    "cle": "Vec3",
    "indicateur": "Indicateur_Vec3",
+   "nom": "Emploi stable",
+   "capacite": "Avoir un emploi stable",
    "dimension": "Vec",
    "poids": 0.08333333333333333,
    "sens": 1,
@@ -132,6 +150,8 @@
   {
    "cle": "Vec4",
    "indicateur": "Indicateur_Vec4",
+   "nom": "Services",
+   "capacite": "Être proche des services de la vie courante (20 minutes en voiture)",
    "dimension": "Vec",
    "poids": 0.08333333333333333,
    "sens": 1,

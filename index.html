@@ -408,28 +408,36 @@
         <!-- Onglet ELECTRE TRI : classement par rapport au niveau national (lecture complémentaire de l'indice) -->
         <div class="tab-content" id="electretab">
           <div class="electre-entete">
-            <strong class="electre-titre">ELECTRE TRI · classement par rapport au niveau national</strong>
-            <span class="electre-info" tabindex="0" role="button" aria-label="Comment lire cette carte">ⓘ
+            <strong class="electre-titre">ELECTRE TRI · Où en sont les communes par rapport au niveau national ?</strong>
+            <span class="electre-info" tabindex="0" role="button" aria-label="En bref">ⓘ
               <span class="electre-info-texte" role="tooltip">
-                Chaque commune est rangée dans l'une de 4 classes en la comparant à trois <strong>profils</strong> : le premier quartile, la médiane et le troisième quartile des communes de <strong>France métropolitaine</strong>, indicateur par indicateur. On mesure donc l'écart au niveau national, pas la position parmi les communes corses.
-                Méthode <em>non compensatoire</em> : une commune passe un profil si une majorité pondérée d'indicateurs le passe (niveau de coupe λ, poids de l'indice) ; un veto, optionnel, empêche un indicateur très mauvais d'être compensé.
-                Deux règles d'affectation : <strong>pessimiste</strong> (la commune prend la classe du plus haut profil qu'elle surclasse) et <strong>optimiste</strong>. Quand elles diffèrent, la commune est forte sur certains indicateurs et faible sur d'autres.
-                Ne remplace pas l'indice OppChoVec : lecture complémentaire. Elle se recalcule quand on modifie une commune avec les curseurs. Opp3 reste quasi binaire (drapeau transports) et Cho1 ne distingue que les communes avec ou sans quartier prioritaire.
+                <strong>En bref</strong>
+                <ul>
+                  <li>Chaque commune est comparée, indicateur par indicateur, aux communes de France.</li>
+                  <li>Elle reçoit une classe, de « Bien en deçà » à « Quart supérieur » du niveau national.</li>
+                  <li><strong>Vue prudente</strong> : la classe qu'on peut affirmer. <strong>Vue favorable</strong> : la meilleure classe plausible. Si elles diffèrent, la commune a un profil contrasté.</li>
+                  <li>Un point faible n'est pas entièrement compensé par un point fort.</li>
+                </ul>
               </span>
             </span>
             <label class="electre-choix">Carte :
               <select id="electre-carte">
-                <option value="pessimiste">Classe, règle pessimiste</option>
-                <option value="optimiste">Classe, règle optimiste</option>
-                <option value="incomparable">Écart entre les deux règles</option>
-                <option value="stabilite">Stabilité de la classe</option>
+                <option value="pessimiste">Situation, vue prudente</option>
+                <option value="optimiste">Situation, vue favorable</option>
+                <option value="incomparable">Profil contrasté ?</option>
+                <option value="stabilite">Fiabilité du classement</option>
               </select>
             </label>
-            <label class="electre-choix" title="Niveau de coupe : part (pondérée) d'indicateurs qu'une commune doit passer pour surclasser un profil. Entre 0,65 et 0,70, la répartition des communes de France métropolitaine est équilibrée ; au-delà de 0,80, la plupart des communes deviennent incomparables.">λ
-              <input type="range" id="electre-lambda" min="0.55" max="0.85" step="0.01" value="0.70"> <output id="electre-lambda-val">0,70</output>
-            </label>
-            <label class="electre-option" title="Un indicateur à plus de 3 écarts interquartiles sous le profil bloque le passage, quel que soit le reste"><input type="checkbox" id="electre-veto"> Veto (3 écarts interquartiles)</label>
-            <label class="electre-option" title="Opp2 est un indice de Theil (inégalité de répartition des catégories socioprofessionnelles) que l'indice principal compte « plus haut = mieux » : sens à confirmer"><input type="checkbox" id="electre-opp2"> Opp2 : moins = mieux</label>
+            <details class="electre-reglages">
+              <summary>Réglages</summary>
+              <div class="electre-reglages-corps">
+                <label class="electre-choix" title="Niveau de coupe : part (pondérée) d'indicateurs qu'une commune doit passer pour dépasser un seuil. Entre 0,65 et 0,70, la répartition des communes de France métropolitaine est équilibrée ; au-delà de 0,80, la plupart des communes deviennent incomparables.">Exigence (λ)
+                  <input type="range" id="electre-lambda" min="0.55" max="0.85" step="0.01" value="0.70"> <output id="electre-lambda-val">0,70</output>
+                </label>
+                <label class="electre-option" title="Un indicateur à plus de 3 écarts interquartiles sous le seuil bloque le passage, quel que soit le reste"><input type="checkbox" id="electre-veto"> Veto : un point très faible bloque</label>
+                <label class="electre-option" title="Opp2 est un indice de Theil (inégalité de répartition des catégories socioprofessionnelles) que l'indice principal compte « plus haut = mieux » : sens à confirmer"><input type="checkbox" id="electre-opp2"> Opp2 : moins = mieux</label>
+              </div>
+            </details>
           </div>
           <div class="electre-layout">
             <div class="electre-carte-col">

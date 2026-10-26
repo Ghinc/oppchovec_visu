@@ -2640,3 +2640,48 @@ body.mode-echelle-epci #electretab > :not(.epci-indisponible) { display: none !i
 .electre-ok { color: #1a7f37; font-weight: 600; }
 .electre-croise td, .electre-croise th { text-align: center; }
 .electre-croise td:first-child, .electre-croise th:first-child { text-align: left; }
+
+/* ELECTRE TRI : lecture simple pour un décideur (barres Corse / France, échelle des classes, points forts et faibles, jauges) */
+.electre-info-texte ul { margin: 4px 0 0 0; padding-left: 18px; }
+.electre-info-texte li { margin: 3px 0; }
+.electre-reglages { position: relative; }
+.electre-reglages > summary { cursor: pointer; padding: 3px 10px; border: 1px solid #aaa; border-radius: 4px; background: #fff; list-style: none; font-size: 12.5px; }
+.electre-reglages > summary::-webkit-details-marker { display: none; }
+.electre-reglages[open] > summary { background: #e8f1fb; border-color: #4a90d9; }
+.electre-reglages-corps { position: absolute; top: 30px; left: 0; z-index: 2000; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: #fff; border: 1px solid #aaa; border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); white-space: nowrap; }
+.electre-barres { margin: 6px 0 8px 0; }
+.electre-barre-ligne { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.electre-barre-nom { flex: 0 0 48px; font-weight: 600; font-size: 12px; }
+.electre-barre { flex: 1 1 auto; display: flex; height: 26px; border: 1px solid #888; border-radius: 4px; overflow: hidden; background: #eee; }
+.electre-segment { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 600; text-shadow: 0 0 2px rgba(0, 0, 0, 0.55); min-width: 0; overflow: hidden; }
+.electre-lead { margin: 6px 0 4px 0; padding-left: 18px; font-size: 12.5px; line-height: 1.45; }
+.electre-lead li { margin: 3px 0; }
+.electre-plus > summary, .electre-calcul > summary { cursor: pointer; color: #1a5fb4; font-size: 12px; margin: 8px 0 2px 0; }
+.electre-plus h5 { margin: 8px 0 2px 0; }
+.electre-echelle { display: flex; gap: 3px; margin: 8px 0 4px 0; }
+.electre-marche { flex: 1 1 0; min-width: 0; padding: 7px 2px 5px 2px; text-align: center; border-radius: 4px; background: var(--c); opacity: 0.22; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.electre-marche.dedans { opacity: 1; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35); }
+.electre-marche-nom { font-size: 11.5px; font-weight: 700; text-shadow: 0 0 2px rgba(0, 0, 0, 0.6); }
+.electre-marche-note { font-size: 10px; min-height: 12px; text-shadow: 0 0 2px rgba(0, 0, 0, 0.6); }
+.electre-verdict { font-size: 13px; margin: 6px 0 2px 0; }
+.electre-fiabilite { margin: 2px 0 6px 0; font-size: 12px; }
+.electre-fiab { display: inline-block; padding: 1px 8px; border-radius: 10px; font-weight: 600; font-size: 11.5px; }
+.electre-fiab-0 { background: #fde0dd; color: #8b1a10; }
+.electre-fiab-1 { background: #fff1c2; color: #6b4e00; }
+.electre-fiab-2 { background: #d9f0d3; color: #1b5e20; }
+.electre-fiab-3 { background: #b7e2b1; color: #0f4a14; }
+.electre-forces { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 8px 0; }
+.electre-forces-titre { display: inline-block; min-width: 108px; font-weight: 700; font-size: 12px; }
+.electre-fort { color: #2166ac; }
+.electre-faible { color: #b2182b; }
+.electre-pt { display: inline-block; margin: 1px 4px 1px 0; padding: 1px 9px; border-radius: 10px; font-size: 11.5px; border: 1px solid; }
+.electre-pt.fort { color: #2166ac; border-color: #2166ac; background: #e7f1fb; }
+.electre-pt.faible { color: #b2182b; border-color: #b2182b; background: #fbebeb; }
+.electre-jauges { margin: 8px 0 4px 0; }
+.electre-ligne-jauge { display: flex; align-items: center; gap: 8px; padding: 1px 0; border-bottom: 1px solid #eee; }
+.electre-ind { flex: 0 0 150px; font-size: 12px; }
+.electre-jauge { flex: 0 0 auto; display: inline-flex; gap: 2px; }
+.electre-case { width: 16px; height: 10px; border-radius: 2px; background: #ddd; display: inline-block; }
+.electre-case.pleine { background: var(--c); }
+.electre-val { margin-left: auto; font-size: 11.5px; color: #444; white-space: nowrap; }
+.electre-invite { padding: 14px 10px; background: #eef4fb; border: 1px dashed #4a90d9; border-radius: 6px; font-size: 13px; text-align: center; }

@@ -1,5 +1,6 @@
 'use strict';
-// Onglet ELECTRE TRI dans un vrai navigateur : carte colorée par classe (= référence Python), curseur λ, veto, sens d'Opp2, fiche d'une commune, recalcul quand on modifie une commune.
+// Onglet ELECTRE TRI dans un vrai navigateur : carte colorée par classe (= référence Python), message simple Corse / France, réglages repliés (λ, veto, sens d'Opp2),
+// fiche d'une commune lisible d'un coup d'œil (échelle avec fourchette, points forts et faibles, jauges), recalcul quand on modifie une commune.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -21,36 +22,45 @@ const comparer = (r, g, msg) => {
   assert.deepEqual(ecarts, [], `${msg} : ${ecarts.length} communes différentes`);
 };
 
-test('ELECTRE TRI : l\'onglet s\'ouvre, la carte colore chaque commune selon sa classe (= référence Python), le panneau latéral est masqué', { skip: sauter }, async () => {
+test('ELECTRE TRI : l\'onglet s\'ouvre, la carte colore chaque commune selon sa classe (= référence Python), le message Corse / France est clair, le panneau latéral est masqué', { skip: sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     assert.ok(await page.locator('aside').isVisible());
     await ouvrir(page);
     assert.ok(!(await page.locator('aside').isVisible()), 'panneau latéral masqué dans l\'onglet');
     const g = reference.grille[cle(0.70, false, false)];
     comparer(await classesPage(page), g, 'classes par défaut (λ = 0,70)');
-    // couleur de chaque polygone = couleur de la classe pessimiste
+    // couleur de chaque polygone = couleur de la classe de la vue prudente
     const couleurs = await page.evaluate(() => { const o = {}; electreCouche.eachLayer((l) => { o[l._electreNom] = l.options.fillColor; }); return o; });
     assert.equal(Object.keys(couleurs).length, 360);
     communes.forEach((c, i) => assert.equal(couleurs[c], params.classes[g.pessimiste[i]].couleur, c));
-    // résumé : effectifs par classe et incomparables = référence
-    const texte = (await page.locator('#electre-resume').textContent()).replace(/\s+/g, ' ');
+    // barres : Corse (effectifs de la vue prudente) puis France ; 4 segments chacune
+    const barres = page.locator('#electre-resume .electre-barre-ligne');
+    assert.equal(await barres.count(), 2, 'une barre pour la Corse, une pour la France');
     const effectifs = [0, 1, 2, 3].map((h) => g.pessimiste.filter((x) => x === h).length);
+    const nCorse = await barres.nth(0).locator('.electre-segment').evaluateAll((s) => s.map((x) => Number(x.dataset.n)));
+    assert.deepEqual(nCorse, effectifs, 'effectifs de la barre Corse = référence Python');
+    assert.equal(await barres.nth(1).locator('.electre-segment').count(), 4);
+    const largeurs = await barres.nth(1).locator('.electre-segment').evaluateAll((s) => s.map((x) => parseFloat(x.style.width)));
+    assert.ok(Math.abs(largeurs.reduce((a, b) => a + b, 0) - 100) < 0.5, `la barre de la France somme à 100 % : ${largeurs}`);
+    // trois phrases en tête : classe la plus basse, niveau national, profil contrasté
+    const lead = (await page.locator('#electre-resume .electre-lead').textContent()).replace(/\s+/g, ' ');
     const incomp = g.pessimiste.filter((x, i) => x !== g.optimiste[i]).length;
-    assert.ok(texte.includes(`${incomp}`) && texte.includes('incomparables'), texte.slice(0, 300));
-    const optimiste = [0, 1, 2, 3].map((h) => g.optimiste.filter((x) => x === h).length);
-    for (const [h, n] of effectifs.entries()) {
-      const cellules = await page.locator('#electre-resume .electre-table').first().locator('tr').nth(h + 1).locator('td').allTextContents();       // par rang : « En deçà » est contenu dans « Bien en deçà »
-      assert.deepEqual(cellules.slice(0, 3).map((x) => x.trim()), [params.classes[h].libelle, String(n), String(optimiste[h])], `ligne ${h}`);
-    }
-    // légende : 4 classes
+    assert.ok(lead.includes(`${incomp} communes ont un profil contrasté`), lead);
+    assert.ok(lead.includes('contre 16 % des communes françaises'), lead);
+    assert.equal(await page.locator('#electre-resume .electre-lead li').count(), 3);
+    // explications techniques repliées
+    assert.ok(!(await page.locator('#electre-resume .electre-plus > div').first().isVisible()), 'le détail est replié');
     assert.equal(await page.locator('#electre-legende .electre-classe').count(), 4);
     assert.deepEqual(nouvellesErreurs(), []);
   });
 });
 
-test('ELECTRE TRI : le curseur λ, le veto et le sens d\'Opp2 redonnent les classes de la référence Python', { skip: sauter }, async () => {
+test('ELECTRE TRI : les réglages (λ, veto, sens d\'Opp2) sont repliés et redonnent les classes de la référence Python', { skip: sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await ouvrir(page);
+    assert.ok(!(await page.locator('#electre-lambda').isVisible()), 'réglages repliés par défaut');
+    await page.click('.electre-reglages > summary');
+    assert.ok(await page.locator('#electre-lambda').isVisible(), 'réglages dépliés');
     const reglerLambda = (lam) => page.$eval('#electre-lambda', (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, lam);
     await reglerLambda(0.6);
     comparer(await classesPage(page), reference.grille[cle(0.60, false, false)], 'λ = 0,60');
@@ -69,24 +79,38 @@ test('ELECTRE TRI : le curseur λ, le veto et le sens d\'Opp2 redonnent les clas
   });
 });
 
-test('ELECTRE TRI : fiche d\'une commune (classes, crédibilité face à chaque profil, 10 indicateurs) et cartes de l\'écart et de la stabilité', { skip: sauter }, async () => {
+test('ELECTRE TRI : fiche d\'une commune (échelle avec fourchette, points forts et faibles, 10 jauges, calcul replié) et cartes « profil contrasté » et « fiabilité »', { skip: sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await ouvrir(page);
+    const g = reference.grille[cle(0.70, false, false)];
     await page.evaluate(() => electreSelectionner('Ajaccio'));
     const fiche = page.locator('#electre-fiche');
     const texte = (await fiche.textContent()).replace(/\s+/g, ' ');
-    for (const mot of ['Ajaccio', 'Règle pessimiste', 'règle optimiste', 'Q1', 'Médiane', 'Q3', 'Opp1', 'Vec4', 'Indice actuel']) assert.ok(texte.includes(mot), `« ${mot} » absent : ${texte.slice(0, 200)}`);
-    assert.equal(await fiche.locator('table').first().locator('tr').count(), 4, '3 profils + en-tête');
-    assert.equal(await fiche.locator('table').nth(1).locator('tr').count(), 11, '10 indicateurs + en-tête');
-    // la classe affichée est celle du calcul
-    const i = communes.indexOf('Ajaccio'), g = reference.grille[cle(0.70, false, false)];
-    assert.ok(texte.includes(params.classes[g.pessimiste[i]].court), 'classe pessimiste affichée');
+    for (const mot of ['Ajaccio', 'vue prudente', 'vue favorable', 'Points forts', 'Points faibles', 'Fiabilité', 'Voir le calcul']) assert.ok(texte.includes(mot), `« ${mot} » absent : ${texte.slice(0, 200)}`);
+    // échelle : la fourchette va de la vue prudente à la vue favorable de la référence
+    const i = communes.indexOf('Ajaccio');
+    const dedans = await fiche.locator('.electre-marche.dedans .electre-marche-nom').allTextContents();
+    assert.deepEqual(dedans, params.classes.slice(g.pessimiste[i], g.optimiste[i] + 1).map((c) => c.court));
+    assert.ok(g.pessimiste[i] !== g.optimiste[i], 'Ajaccio est une commune à profil contrasté');
+    assert.ok((await fiche.locator('.electre-verdict').textContent()).includes('profil contrasté'));
+    // 10 jauges (une par indicateur) et des points forts / faibles en mots simples
+    assert.equal(await fiche.locator('.electre-ligne-jauge').count(), 10);
+    for (const nom of ['Éducation', 'Revenu', 'Services', 'Logement']) assert.ok(texte.includes(nom), nom);
+    assert.ok(!texte.includes('Indicateur_'), 'pas de code interne');
+    const forts = await fiche.locator('.electre-pt.fort').allTextContents(), faibles = await fiche.locator('.electre-pt.faible').allTextContents();
+    assert.ok(forts.length >= 1 && faibles.length >= 1, `forts : ${forts} ; faibles : ${faibles}`);
+    // le calcul est replié ; une fois déplié : 3 profils + 10 indicateurs
+    assert.ok(!(await fiche.locator('.electre-calcul table').first().isVisible()), 'calcul replié');
+    await fiche.locator('.electre-calcul > summary').click();
+    assert.equal(await fiche.locator('.electre-calcul table').first().locator('tr').count(), 4, '3 profils + en-tête');
+    assert.equal(await fiche.locator('.electre-calcul table').nth(1).locator('tr').count(), 11, '10 indicateurs + en-tête');
     // la commune sélectionnée est entourée en rouge
     assert.equal(await page.evaluate(() => { let c; electreCouche.eachLayer((l) => { if (l._electreNom === 'Ajaccio') c = l.options.color; }); return c; }), '#d00000');
-    // stabilité : calculée en arrière-plan (400 tirages), affichée dans la fiche
+    // fiabilité : calculée en arrière-plan (400 tirages), affichée en mots
     await page.waitForFunction(() => electreEtat.stab && electreEtat.stab.length === 360, null, { timeout: 20000 });
-    assert.ok((await fiche.textContent()).includes('Stabilité de la classe'));
-    // cartes « écart entre les deux règles » et « stabilité » : couleurs cohérentes avec les calculs
+    assert.ok(/Fiabilité du classement : (très bonne|bonne|moyenne|fragile)/.test((await fiche.textContent()).replace(/\s+/g, ' ')));
+    assert.ok(await fiche.locator('.electre-calcul').evaluate((d) => d.open), 'le bloc déplié reste ouvert quand la fiche est redessinée');
+    // cartes « profil contrasté » et « fiabilité » : couleurs cohérentes avec les calculs
     await page.selectOption('#electre-carte', 'incomparable');
     const coul = await page.evaluate(() => { const o = {}; electreCouche.eachLayer((l) => { o[l._electreNom] = l.options.fillColor; }); return o; });
     communes.forEach((c, k) => {
@@ -96,7 +120,23 @@ test('ELECTRE TRI : fiche d\'une commune (classes, crédibilité face à chaque 
     await page.selectOption('#electre-carte', 'stabilite');
     assert.equal(await page.locator('#electre-legende .electre-classe').count(), 4);
     const nbCouleurs = await page.evaluate(() => { const s = new Set(); electreCouche.eachLayer((l) => s.add(l.options.fillColor)); return s.size; });
-    assert.ok(nbCouleurs >= 2, 'plusieurs niveaux de stabilité');
+    assert.ok(nbCouleurs >= 2, 'plusieurs niveaux de fiabilité');
+    assert.deepEqual(nouvellesErreurs(), []);
+  });
+});
+
+test('ELECTRE TRI : une commune sans ambiguïté affiche « classe sûre » ; avant tout clic, une invitation à cliquer', { skip: sauter }, async () => {
+  await avecAppli(async ({ page, nouvellesErreurs }) => {
+    await ouvrir(page);
+    assert.ok((await page.locator('#electre-fiche .electre-invite').textContent()).includes('Cliquez sur une commune'));
+    const g = reference.grille[cle(0.70, false, false)];
+    const k = communes.findIndex((c, i) => g.pessimiste[i] === g.optimiste[i] && g.pessimiste[i] >= 1);
+    assert.ok(k >= 0, 'il existe une commune sans ambiguïté en classe 2 ou plus');
+    await page.evaluate((nom) => electreSelectionner(nom), communes[k]);
+    const verdict = (await page.locator('#electre-fiche .electre-verdict').textContent()).trim();
+    assert.ok(verdict.startsWith('Classe sûre'), verdict);
+    assert.ok(verdict.includes(params.classes[g.pessimiste[k]].libelle), verdict);
+    assert.equal(await page.locator('#electre-fiche .electre-marche.dedans').count(), 1, 'une seule marche pleine');
     assert.deepEqual(nouvellesErreurs(), []);
   });
 });
