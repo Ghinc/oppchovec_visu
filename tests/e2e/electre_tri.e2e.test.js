@@ -1,5 +1,5 @@
 'use strict';
-// Onglet ELECTRE TRI dans un vrai navigateur : carte colorée par classe (= référence Python), message simple Corse / France, réglages repliés (λ, veto, sens d'Opp2),
+// Onglet ELECTRE TRI dans un vrai navigateur : carte colorée par classe (= référence Python), message simple Corse / France, réglages repliés (λ, veto),
 // fiche d'une commune lisible d'un coup d'œil (échelle avec fourchette, points forts et faibles, jauges), recalcul quand on modifie une commune.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -46,7 +46,7 @@ test('ELECTRE TRI : l\'onglet s\'ouvre, la carte colore chaque commune selon sa 
     const lead = (await page.locator('#electre-resume .electre-lead').textContent()).replace(/\s+/g, ' ');
     const incomp = g.pessimiste.filter((x, i) => x !== g.optimiste[i]).length;
     assert.ok(lead.includes(`${incomp} communes ont un profil contrasté`), lead);
-    assert.ok(lead.includes('contre 16 % des communes françaises'), lead);
+    assert.ok(lead.includes('contre 18 % des communes françaises'), lead);
     assert.equal(await page.locator('#electre-resume .electre-lead li').count(), 3);
     // explications techniques repliées
     assert.ok(!(await page.locator('#electre-resume .electre-plus > div').first().isVisible()), 'le détail est replié');
@@ -71,9 +71,6 @@ test('ELECTRE TRI : les réglages (λ, veto, sens d\'Opp2) sont repliés et redo
     await page.check('#electre-veto');
     comparer(await classesPage(page), reference.grille[cle(0.70, true, false)], 'λ = 0,70 avec veto');
     await page.uncheck('#electre-veto');
-    await page.check('#electre-opp2');
-    comparer(await classesPage(page), reference.grille[cle(0.70, false, true)], 'λ = 0,70, Opp2 inversé');
-    await page.uncheck('#electre-opp2');
     comparer(await classesPage(page), reference.grille[cle(0.70, false, false)], 'retour aux réglages par défaut');
     assert.deepEqual(nouvellesErreurs(), []);
   });

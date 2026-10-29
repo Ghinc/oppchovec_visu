@@ -365,7 +365,7 @@ function electreCommuneHtml(nom) {
         `<details class="electre-calcul"><summary>Voir le calcul</summary>` +
         `<table class="electre-table"><tr><th>Profil</th><th title="Crédibilité que la commune soit au moins aussi bonne que le profil">Commune ≥ profil</th><th title="Crédibilité que le profil soit au moins aussi bon que la commune">Profil ≥ commune</th><th>Résultat (λ = ${electreFmt(electreEtat.lambda)})</th></tr>${lignesProfils}</table>${retient}` +
         `<table class="electre-table"><tr><th>Indicateur</th><th>Valeur</th><th title="Premier quartile national">Q1</th><th title="Médiane nationale">Médiane</th><th title="Troisième quartile national">Q3</th><th>Poids</th></tr>${lignesInd}</table>` +
-        `<div class="electre-petit">${indice}${electreEtat.opp2Inverse ? ' Opp2 est ici compté « moins = mieux » : ses seuils sont lus à l\'envers.' : ''} Q1, médiane et Q3 : quartiles des communes de France métropolitaine (mêmes unités que la valeur).</div></details>`;
+        `<div class="electre-petit">${indice} Q1, médiane et Q3 : quartiles des communes de France métropolitaine (mêmes unités que la valeur).</div></details>`;
 }
 
 function electreRedessiner(recalculer = true) {
@@ -432,7 +432,6 @@ async function initialiserOngletElectre() {
     curseur.addEventListener('input', () => { electreMajLambda(Number(curseur.value)); electreRedessiner(true); });
     document.getElementById('electre-carte').addEventListener('change', function () { electreEtat.carte = this.value; electreRedessiner(false); });
     document.getElementById('electre-veto').addEventListener('change', function () { electreEtat.veto = this.checked; electreRedessiner(true); });
-    document.getElementById('electre-opp2').addEventListener('change', function () { electreEtat.opp2Inverse = this.checked; electreRedessiner(true); });
     electreRedessiner(false);
     electreCalculerStabilite();
     setTimeout(() => { electreCarte.invalidateSize(); electreCarte.fitBounds(electreCouche.getBounds(), { padding: [8, 8], animate: false }); }, 150);
