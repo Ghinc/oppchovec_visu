@@ -1,17 +1,31 @@
 """
 ELECTRE TRI-B (onglet « ELECTRE TRI » de l'appli) : paramètres de l'application et référence Python des tests.
 
-Principe : chaque commune est rangée dans l'une de 4 classes ordonnées en la comparant à 3 profils (limites de classes) qui sont les quartiles Q1, médiane et Q3 de la FRANCE
-métropolitaine (Données/electre_tri/profils_france.json) : on mesure la distance au niveau national, pas à la distribution corse. Méthode non compensatoire :
+Principe : chaque commune est rangée dans l'une de 4 classes ordonnées en la comparant à 3 profils (limites de classes) tirés de la FRANCE métropolitaine
+(Données/electre_tri/profils_france.json) : on mesure la distance au niveau national, pas à la distribution corse. Méthode non compensatoire :
 une commune passe un profil si une majorité pondérée d'indicateurs (niveau de coupe lambda) le passe, sans qu'un indicateur très mauvais puisse être totalement compensé (veto optionnel).
-Poids = ceux de l'indice (1/12 par indicateur de Opp et Vec, 1/6 par indicateur de Cho). Seuils d'indifférence q = 0,10 et de préférence p = 0,30 fois l'écart interquartile national.
+Poids = ceux de l'indice (1/12 par indicateur de Opp et Vec, 1/6 par indicateur de Cho).
 Deux règles d'affectation : pessimiste (la classe est celle du plus haut profil que la commune surclasse) et optimiste ; quand elles diffèrent, la commune est « incomparable » à un profil.
+
+Trois configurations (CONFIGURATIONS), la première est celle de l'appli par défaut :
+  v2               profils = quartiles nationaux, sauf Cho1 (terciles des communes qui ont un quartier prioritaire, puis 0) ; seuils q et p propres à chaque profil
+  quartiles_bruts  la version précédente : 3 quartiles nationaux pour tous les indicateurs (Cho1 : 0, 0, 0), q et p constants (0,10 et 0,30 fois l'écart interquartile)
+  cho1_haut_seul   comme v2, mais Cho1 ne compte qu'au profil du haut (0) : aux deux autres, le profil de Cho1 est la pire valeur de France, que toutes les communes passent
+
+Seuils propres à chaque profil (guide de Mousseau et al., section 2.2.4 : la condition de séparation g(b_h+1) - p(b_h+1) >= g(b_h) + p(b_h) doit tenir) :
+  p_j(b_h) = min(0,30 x écart interquartile_j ; la moitié du plus petit écart entre g_j(b_h) et les profils voisins), q_j(b_h) = p_j(b_h) / 3, veto v_j = 3 x écart interquartile_j.
+Cho1 n'a pas d'écart interquartile (Q1 = Q3 = 0) : son écart de référence est fixé à 1 par convention.
 
 Écrit :
   Code/WEB/electre_tri_parametres.json            paramètres lus par l'appli (Code/WEB/electre_tri.js)
   tests/fixtures/electre_tri_reference.json       classes des 360 communes pour une grille de paramètres, calculées ICI (implémentation numpy indépendante du JavaScript)
 
-Cette implémentation a été validée à 360 communes sur 360 contre la bibliothèque py-mcda (classe ElectreTri, règles pessimiste et optimiste, avec et sans veto) le 2026-10-21.
+Lit : Données/electre_tri/profils_france.json (quartiles, terciles de Cho1) et calibrage_france.json (lambda par défaut de chaque configuration, répartition de la France),
+produits par calibrer_electre_tri_france.py (qui a besoin des indicateurs nationaux, hors dépôt).
+
+L'implémentation numpy a été validée à 360 communes sur 360 contre la bibliothèque py-mcda (classe ElectreTri, règles pessimiste et optimiste, avec et sans veto) le 2026-10-21
+pour la configuration quartiles_bruts ; py-mcda n'accepte qu'un seuil par critère (pas par profil) : les seuils propres à chaque profil sont validés autrement, voir
+Données/electre_tri/rapport_profils_v2.md.
 
 Usage (depuis stage_ambroise/Code/Python/) :
     python construire_electre_tri.py
@@ -29,6 +43,7 @@ DONNEES = RACINE / "Données" / "electre_tri"
 FIXTURES = RACINE.parent / "tests" / "fixtures"
 
 INDICATEURS = ["Opp1", "Opp2", "Opp3", "Opp4", "Cho1", "Cho2", "Vec1", "Vec2", "Vec3", "Vec4"]
+I_CHO1 = INDICATEURS.index("Cho1")
 DIMENSIONS = {"Opp": ["Opp1", "Opp2", "Opp3", "Opp4"], "Cho": ["Cho1", "Cho2"], "Vec": ["Vec1", "Vec2", "Vec3", "Vec4"]}
 # poids de l'indice : 0,25 par indicateur de Opp et de Vec, 0,5 par indicateur de Cho, puis dimensions à poids égaux (1/3)
 POIDS = np.array([1 / 12] * 4 + [1 / 6] * 2 + [1 / 12] * 4)
@@ -42,8 +57,31 @@ NOMS = {
     "Vec3": ("Emploi stable", "Avoir un emploi stable"), "Vec4": ("Services", "Être proche des services de la vie courante (20 minutes en voiture)"),
 }
 IQR_CHO1 = 1.0                  # Cho1 : Q1 = médiane = Q3 = 0 ; on prend 1 point de log-population comme écart de référence
-LAMBDA = {"defaut": 0.70, "min": 0.55, "max": 0.85, "pas": 0.01}
+LAMBDA_BORNES = {"min": 0.50, "max": 0.85, "pas": 0.01}
+LAMBDAS_CALIBRAGE = [round(0.50 + 0.05 * k, 2) for k in range(8)]          # 0,50 à 0,85 par pas de 0,05
+LAMBDA_QUARTILES_BRUTS = 0.70                                                 # valeur de la version précédente, conservée
+DEMI_LARGEUR_LAMBDA = 0.10                                                    # robustesse : lambda tiré dans [défaut - 0,10 ; défaut + 0,10]
 ROBUSTESSE = {"tirages": 400, "graine": 42, "concentration_poids": 40, "lambda": [0.6, 0.8], "q_frac": [0.05, 0.20], "p_sur_q": [2.0, 4.0]}
+TOLERANCE = 1e-12
+
+CONFIGURATIONS = {
+    "v2": {
+        "libelle": "Profils v2 (par défaut)", "seuils_par_profil": True, "cho1": "terciles",
+        "description": "Quartiles nationaux pour tous les indicateurs, sauf Cho1 : terciles des communes de France qui ont un quartier prioritaire, puis 0 (pas de quartier). "
+                       "Seuils d'indifférence et de préférence propres à chaque profil, de sorte que les profils restent bien séparés.",
+    },
+    "quartiles_bruts": {
+        "libelle": "Quartiers bruts (version précédente)", "seuils_par_profil": False, "cho1": "quartiles",
+        "description": "Les trois quartiles nationaux pour tous les indicateurs (Cho1 : 0, 0, 0) et des seuils constants (0,10 et 0,30 fois l'écart interquartile). "
+                       "Version précédente, gardée pour comparer : certains profils y sont trop rapprochés (Cho1 agit comme un veto caché).",
+    },
+    "cho1_haut_seul": {
+        "libelle": "Cho1 seulement au profil du haut", "seuils_par_profil": True, "cho1": "haut_seul",
+        "description": "Comme v2, mais Cho1 ne compte qu'au profil du haut (0, pas de quartier prioritaire) : aux deux profils du bas, le profil de Cho1 est la pire valeur de France, "
+                       "que toutes les communes passent. Variante de sensibilité.",
+    },
+}
+CONFIG_DEFAUT = "v2"
 CLASSES = [
     {"cle": "tres_en_retrait", "libelle": "Bien en deçà du niveau national", "court": "Bien en deçà", "couleur": "#b2182b", "description": "sous le premier quartile national sur la majorité des indicateurs"},
     {"cle": "en_retrait", "libelle": "En deçà du niveau national", "court": "En deçà", "couleur": "#ef8a62", "description": "entre le premier quartile et la médiane nationale"},
@@ -54,7 +92,7 @@ CLASSES = [
 
 # ------------------------------------------------------------------ ELECTRE TRI-B (numpy)
 def concordance_partielle(ga, gb, q, p):
-    """c_j(a, b) : « a est au moins aussi bon que b » (a : N x m, b : m)."""
+    """c_j(a, b) : « a est au moins aussi bon que b » (a : N x m, b : m ; q et p : m, seuils du profil)."""
     d = ga - gb
     with np.errstate(divide="ignore", invalid="ignore"):
         lin = (d + p) / (p - q)
@@ -78,10 +116,12 @@ def credibilite(c, d, w):
 
 
 def electre_tri(g, profils, w, q, p, v, lam):
-    """Classes pessimiste et optimiste, de 0 (la plus basse) à H (la plus haute). g : N x m ; profils : H x m croissants."""
+    """Classes pessimiste et optimiste, de 0 (la plus basse) à H (la plus haute). g : N x m ; profils : H x m croissants ;
+    q et p : H x m (seuils propres à chaque profil ; un vecteur de longueur m vaut pour tous les profils)."""
     N, H = g.shape[0], profils.shape[0]
-    a_surclasse = np.stack([credibilite(concordance_partielle(g, profils[h], q, p), discordance(g, profils[h], p, v), w) >= lam for h in range(H)], axis=1)
-    b_surclasse = np.stack([credibilite(concordance_partielle(profils[h][None, :], g, q, p), discordance(profils[h][None, :], g, p, v), w) >= lam for h in range(H)], axis=1)
+    q, p = np.broadcast_to(q, profils.shape), np.broadcast_to(p, profils.shape)
+    a_surclasse = np.stack([credibilite(concordance_partielle(g, profils[h], q[h], p[h]), discordance(g, profils[h], p[h], v), w) >= lam for h in range(H)], axis=1)
+    b_surclasse = np.stack([credibilite(concordance_partielle(profils[h][None, :], g, q[h], p[h]), discordance(profils[h][None, :], g, p[h], v), w) >= lam for h in range(H)], axis=1)
     pess = np.zeros(N, dtype=int)
     for h in range(H - 1, -1, -1):
         pess = np.where((pess == 0) & a_surclasse[:, h], h + 1, pess)
@@ -94,20 +134,69 @@ def electre_tri(g, profils, w, q, p, v, lam):
     return pess, opt
 
 
-def parametres_numeriques(profils_france, q_frac=Q_FRAC, p_frac=P_FRAC, v_frac=None, inverser=()):
-    """Profils (3 x 10), seuils q, p, v et sens, comme dans l'application."""
+def seuils_par_profil(prof, iqr, p_frac, q_sur_p):
+    """p_j(b_h) = min(p_frac x iqr_j ; moitié du plus petit écart avec les profils voisins) et q_j(b_h) = q_sur_p x p_j(b_h). prof : H x m croissants."""
+    demi = np.full(prof.shape, np.inf)
+    ecart = np.diff(prof, axis=0) / 2
+    demi[:-1] = np.minimum(demi[:-1], ecart)
+    demi[1:] = np.minimum(demi[1:], ecart)
+    p = np.minimum(p_frac * iqr, demi)
+    return p * q_sur_p, p
+
+
+def profils_cho1(profils_json, mode):
+    """Les trois profils de Cho1 selon la configuration : quartiles (0, 0, 0), terciles puis 0, ou pire valeur de France (deux fois) puis 0."""
+    if mode == "quartiles":
+        f = profils_json["profils"]["Cho1"]
+        return [f["q1"], f["mediane"], f["q3"]]
+    c = profils_json["cho1_v2"]
+    if mode == "terciles":
+        return [c["tercile_bas"], c["tercile_haut"], 0.0]
+    if mode == "haut_seul":
+        return [c["pire_valeur_france"], c["pire_valeur_france"], 0.0]
+    raise ValueError(mode)
+
+
+def options_configuration(cle, profils_json):
+    """Arguments de parametres_numeriques / classer pour une configuration."""
+    cfg = CONFIGURATIONS[cle]
+    return {"par_profil": cfg["seuils_par_profil"], "cho1": profils_cho1(profils_json, cfg["cho1"])}
+
+
+def parametres_numeriques(profils_france, q_frac=Q_FRAC, p_frac=P_FRAC, v_frac=None, inverser=(), par_profil=False, cho1=None):
+    """Profils (3 x 10), seuils q et p (3 x 10, propres à chaque profil), veto v (10) et sens, comme dans l'application.
+    profils_france : dict des quartiles de profils_france.json ; cho1 : les 3 profils de Cho1 s'ils ne sont pas les quartiles."""
     prof = np.array([[profils_france[k]["q1"], profils_france[k]["mediane"], profils_france[k]["q3"]] for k in INDICATEURS]).T
     iqr = np.array([profils_france[k]["q3"] - profils_france[k]["q1"] for k in INDICATEURS])
-    iqr[INDICATEURS.index("Cho1")] = IQR_CHO1
-    q = q_frac * iqr
-    p = np.maximum(p_frac * iqr, q + 1e-9)
-    v = np.full(len(INDICATEURS), np.inf) if v_frac is None else np.maximum(v_frac * iqr, p + 1e-9)
+    iqr[I_CHO1] = IQR_CHO1
+    if cho1 is not None:
+        prof[:, I_CHO1] = cho1
     sens = np.ones(len(INDICATEURS))
     for k in inverser:                                  # critère à minimiser : on passe à l'opposé, profils renversés pour rester croissants
         i = INDICATEURS.index(k)
         sens[i] = -1
         prof[:, i] = -prof[::-1, i]
+    H = prof.shape[0]
+    if par_profil:
+        q, p = seuils_par_profil(prof, iqr, p_frac, q_frac / p_frac)
+        v = np.full(len(INDICATEURS), np.inf) if v_frac is None else v_frac * iqr
+    else:
+        q1 = q_frac * iqr
+        p1 = np.maximum(p_frac * iqr, q1 + 1e-9)
+        q, p = np.tile(q1, (H, 1)), np.tile(p1, (H, 1))
+        v = np.full(len(INDICATEURS), np.inf) if v_frac is None else np.maximum(v_frac * iqr, p1 + 1e-9)
     return prof, q, p, v, sens, iqr
+
+
+def verifier_conditions(prof, q, p, v, noms=INDICATEURS):
+    """Conditions d'ordre (b1 <= b2 <= b3), de séparation (g(b_h+1) - p(b_h+1) >= g(b_h) + p(b_h)), 0 <= q <= p < v. Lève AssertionError sinon."""
+    for j, k in enumerate(noms):
+        for h in range(prof.shape[0] - 1):
+            assert prof[h, j] <= prof[h + 1, j], f"{k} : profils non croissants ({prof[h, j]} > {prof[h + 1, j]})"
+            assert prof[h + 1, j] - p[h + 1, j] >= prof[h, j] + p[h, j] - TOLERANCE, \
+                f"{k} : condition de séparation violée entre les profils {h + 1} et {h + 2} ({prof[h + 1, j]} - {p[h + 1, j]} < {prof[h, j]} + {p[h, j]})"
+        assert (q[:, j] >= 0).all() and (q[:, j] <= p[:, j] + TOLERANCE).all(), f"{k} : q doit être entre 0 et p"
+        assert (v[j] > p[:, j]).all(), f"{k} : le veto doit dépasser p ({v[j]} <= {p[:, j].max()})"
 
 
 def classer(g, profils_france, lam, w=POIDS, **kw):
@@ -115,7 +204,7 @@ def classer(g, profils_france, lam, w=POIDS, **kw):
     return electre_tri(g * sens, prof, w, q, p, v, lam)
 
 
-def stabilite(g, profils_france, config=ROBUSTESSE):
+def stabilite(g, profils_france, config=ROBUSTESSE, **kw):
     """Part des tirages (poids, lambda, seuils) qui donnent à la commune sa classe pessimiste la plus fréquente."""
     rng = np.random.default_rng(config["graine"])
     cpt = np.zeros((g.shape[0], 4))
@@ -123,64 +212,134 @@ def stabilite(g, profils_france, config=ROBUSTESSE):
         w = rng.dirichlet(POIDS * config["concentration_poids"])
         qf = rng.uniform(*config["q_frac"])
         pf = qf * rng.uniform(*config["p_sur_q"])
-        ps, _ = classer(g, profils_france, rng.uniform(*config["lambda"]), w=w, q_frac=qf, p_frac=pf)
+        ps, _ = classer(g, profils_france, rng.uniform(*config["lambda"]), w=w, q_frac=qf, p_frac=pf, **kw)
         cpt[np.arange(g.shape[0]), ps] += 1
     return cpt.max(axis=1) / config["tirages"], cpt.argmax(axis=1)
 
 
 # ------------------------------------------------------------------ fichiers
-def main():
-    profils_json = json.loads((DONNEES / "profils_france.json").read_text(encoding="utf-8"))
-    profils_france = profils_json["profils"]
-    calibrage = json.loads((DONNEES / "calibrage_france.json").read_text(encoding="utf-8"))
+def lambda_defaut(cle, calibrage):
+    """Lambda par défaut d'une configuration : celui de la version précédente pour quartiles_bruts, sinon celui de la règle de choix (calibrage_france.json)."""
+    if cle == "quartiles_bruts":
+        return LAMBDA_QUARTILES_BRUTS
+    return calibrage["configurations"][cle]["lambda_defaut"]
+
+
+def robustesse_de(cle, lam):
+    if cle == "quartiles_bruts":
+        return dict(ROBUSTESSE)
+    return {**ROBUSTESSE, "lambda": [round(lam - DEMI_LARGEUR_LAMBDA, 2), round(lam + DEMI_LARGEUR_LAMBDA, 2)]}
+
+
+def charger_communes():
     data = json.loads((WEB / "data_scores_0_10.json").read_text(encoding="utf-8"))
     if isinstance(data, dict) and "Zone" in next(iter(data.values())):
         data = {v["Zone"]: v for v in data.values()}
     communes = sorted(data)
     g = np.array([[float(data[c][k]) for k in INDICATEURS] for c in communes])
+    return communes, g
 
-    prof, q, p, v, sens, iqr = parametres_numeriques(profils_france, v_frac=V_FRAC)
-    poids_dim = {k: float(POIDS[i]) for i, k in enumerate(INDICATEURS)}
-    dimension_de = {k: d for d, ks in DIMENSIONS.items() for k in ks}
-    criteres = []
-    for i, k in enumerate(INDICATEURS):
-        criteres.append({
-            "cle": k, "indicateur": "Indicateur_" + k, "nom": NOMS[k][0], "capacite": NOMS[k][1], "dimension": dimension_de[k], "poids": poids_dim[k], "sens": 1,
-            "profils": [profils_france[k]["q1"], profils_france[k]["mediane"], profils_france[k]["q3"]], "iqr": float(iqr[i]),
-            "provenance": profils_france[k]["provenance"],
-        })
-    parametres = {
-        "version": 1,
-        "description": "Paramètres de l'onglet ELECTRE TRI : profils = quartiles de la France métropolitaine, poids de l'indice, seuils proportionnels à l'écart interquartile national. Généré par Code/Python/construire_electre_tri.py.",
-        "genere_a_partir_de": "Données/electre_tri/profils_france.json et calibrage_france.json",
-        "criteres": criteres,
+
+def configuration_json(cle, profils_json, calibrage):
+    """Bloc « configurations[cle] » de electre_tri_parametres.json ; vérifie les conditions de la méthode pour les configurations à seuils par profil."""
+    cfg = CONFIGURATIONS[cle]
+    kw = options_configuration(cle, profils_json)
+    prof, q, p, v, sens, iqr = parametres_numeriques(profils_json["profils"], v_frac=V_FRAC, **kw)
+    if cfg["seuils_par_profil"]:
+        verifier_conditions(prof, q, p, v)
+    lam = lambda_defaut(cle, calibrage)
+    cal = calibrage["configurations"][cle]
+    return {
+        "libelle": cfg["libelle"], "description": cfg["description"], "seuils_par_profil": cfg["seuils_par_profil"],
         "seuils": {"q_frac": Q_FRAC, "p_frac": P_FRAC, "v_frac": V_FRAC, "iqr_cho1": IQR_CHO1},
-        "lambda": LAMBDA, "classes": CLASSES, "robustesse": ROBUSTESSE, "calibrage_france": calibrage,
+        "profils": {k: [float(x) for x in prof[:, i]] for i, k in enumerate(INDICATEURS)},
+        "iqr": {k: float(iqr[i]) for i, k in enumerate(INDICATEURS)},
+        "q": {k: [float(x) for x in q[:, i]] for i, k in enumerate(INDICATEURS)},
+        "p": {k: [float(x) for x in p[:, i]] for i, k in enumerate(INDICATEURS)},
+        "v": {k: float(v[i]) for i, k in enumerate(INDICATEURS)},
+        "lambda": {"defaut": lam, **LAMBDA_BORNES},
+        "robustesse": robustesse_de(cle, lam),
+        "calibrage_france": {"communes": calibrage["communes"], "resultats": cal["sans_veto"], "resultats_veto": cal["avec_veto"]},
+    }
+
+
+def cle_grille(lam, veto, inverse, config=None, qp=None):
+    base = f"lambda={lam:.2f};veto={'aucun' if veto is None else veto};opp2={'inverse' if inverse else 'normal'}"
+    if config:
+        base = f"config={config};" + base
+    return base + (f";q={qp[0]};p={qp[1]}" if qp else "")
+
+
+def grille_reference(g, profils_json, calibrage):
+    """Classes des 360 communes pour la grille de paramètres : les 17 jeux de la version précédente (clés inchangées) puis ceux des configurations v2 et cho1_haut_seul."""
+    grille = {}
+    kw0 = options_configuration("quartiles_bruts", profils_json)
+    pq = profils_json["profils"]
+    for lam in (0.55, 0.60, 0.70, 0.80):
+        for veto in (None, V_FRAC):
+            for inv in ((), ("Opp2",)):
+                ps, op = classer(g, pq, lam, v_frac=veto, inverser=inv, **kw0)
+                grille[cle_grille(lam, veto, inv)] = {"lambda": lam, "veto": veto, "opp2_inverse": bool(inv), "pessimiste": ps.tolist(), "optimiste": op.tolist()}
+    ps, op = classer(g, pq, 0.70, q_frac=0.05, p_frac=0.15, **kw0)
+    grille[cle_grille(0.70, None, (), qp=(0.05, 0.15))] = {"lambda": 0.70, "veto": None, "opp2_inverse": False, "q_frac": 0.05, "p_frac": 0.15, "pessimiste": ps.tolist(), "optimiste": op.tolist()}
+    for cle in ("v2", "cho1_haut_seul"):
+        kw = options_configuration(cle, profils_json)
+        defaut = lambda_defaut(cle, calibrage)
+        for lam in sorted({0.55, 0.60, 0.65, 0.70, 0.80, defaut}):
+            for veto in (None, V_FRAC):
+                ps, op = classer(g, pq, lam, v_frac=veto, **kw)
+                grille[cle_grille(lam, veto, (), config=cle)] = {"config": cle, "lambda": lam, "veto": veto, "opp2_inverse": False, "pessimiste": ps.tolist(), "optimiste": op.tolist()}
+        ps, op = classer(g, pq, defaut, inverser=("Opp2",), **kw)
+        grille[cle_grille(defaut, None, ("Opp2",), config=cle)] = {"config": cle, "lambda": defaut, "veto": None, "opp2_inverse": True, "pessimiste": ps.tolist(), "optimiste": op.tolist()}
+        ps, op = classer(g, pq, defaut, q_frac=0.05, p_frac=0.15, **kw)
+        grille[cle_grille(defaut, None, (), config=cle, qp=(0.05, 0.15))] = {"config": cle, "lambda": defaut, "veto": None, "opp2_inverse": False, "q_frac": 0.05, "p_frac": 0.15, "pessimiste": ps.tolist(), "optimiste": op.tolist()}
+    return grille
+
+
+def main():
+    profils_json = json.loads((DONNEES / "profils_france.json").read_text(encoding="utf-8"))
+    calibrage = json.loads((DONNEES / "calibrage_france.json").read_text(encoding="utf-8"))
+    communes, g = charger_communes()
+
+    dimension_de = {k: d for d, ks in DIMENSIONS.items() for k in ks}
+    criteres = [{
+        "cle": k, "indicateur": "Indicateur_" + k, "nom": NOMS[k][0], "capacite": NOMS[k][1], "dimension": dimension_de[k], "poids": float(POIDS[i]), "sens": 1,
+        "provenance": profils_json["profils"][k]["provenance"],
+    } for i, k in enumerate(INDICATEURS)]
+    configurations = {cle: configuration_json(cle, profils_json, calibrage) for cle in CONFIGURATIONS}
+    parametres = {
+        "version": 2,
+        "description": "Paramètres de l'onglet ELECTRE TRI : profils = quartiles de la France métropolitaine (Cho1 : terciles des communes avec quartier prioritaire, puis 0), poids de l'indice, "
+                       "seuils propres à chaque profil. Trois configurations dont la configuration par défaut. Généré par Code/Python/construire_electre_tri.py.",
+        "genere_a_partir_de": "Données/electre_tri/profils_france.json et calibrage_france.json",
+        "configuration_defaut": CONFIG_DEFAUT, "configurations": configurations,
+        "criteres": criteres, "classes": CLASSES,
         "profils_calcules_le": profils_json["calcule_le"], "population_de_reference": profils_json["population_de_reference"],
     }
     (WEB / "electre_tri_parametres.json").write_text(json.dumps(parametres, indent=1, ensure_ascii=False), encoding="utf-8")
 
     # référence Python pour les tests du JavaScript : grille de paramètres sur les 360 communes
-    grille = {}
-    for lam in (0.55, 0.60, 0.70, 0.80):
-        for veto in (None, V_FRAC):
-            for inv in ((), ("Opp2",)):
-                ps, op = classer(g, profils_france, lam, v_frac=veto, inverser=inv)
-                cle = f"lambda={lam:.2f};veto={'aucun' if veto is None else veto};opp2={'inverse' if inv else 'normal'}"
-                grille[cle] = {"lambda": lam, "veto": veto, "opp2_inverse": bool(inv), "pessimiste": ps.tolist(), "optimiste": op.tolist()}
-    ps, op = classer(g, profils_france, 0.70, q_frac=0.05, p_frac=0.15)
-    grille["lambda=0.70;veto=aucun;opp2=normal;q=0.05;p=0.15"] = {"lambda": 0.70, "veto": None, "opp2_inverse": False, "q_frac": 0.05, "p_frac": 0.15, "pessimiste": ps.tolist(), "optimiste": op.tolist()}
-    stab, modale = stabilite(g, profils_france)
+    grille = grille_reference(g, profils_json, calibrage)
+    pq = profils_json["profils"]
+    stab, modale = stabilite(g, pq, **options_configuration("quartiles_bruts", profils_json))
+    stab_config = {}
+    for cle in CONFIGURATIONS:
+        s, m = stabilite(g, pq, config=configurations[cle]["robustesse"], **options_configuration(cle, profils_json))
+        stab_config[cle] = {"config": configurations[cle]["robustesse"], "mediane": float(np.median(s)), "part_au_moins_80_pct": float((s >= 0.8).mean()), "classe_modale": m.tolist()}
     reference = {
-        "description": "Classes ELECTRE TRI des 360 communes (ordre alphabétique des noms) calculées par construire_electre_tri.py (numpy), pour une grille de lambda, de veto et de sens d'Opp2. Sert à vérifier l'implémentation JavaScript.",
+        "description": "Classes ELECTRE TRI des 360 communes (ordre alphabétique des noms) calculées par construire_electre_tri.py (numpy), pour une grille de lambda, de veto et de sens d'Opp2 et pour trois configurations "
+                       "(les jeux sans champ « config » sont ceux de la version précédente, quartiles_bruts). Sert à vérifier l'implémentation JavaScript.",
         "communes": communes, "grille": grille,
         "stabilite": {"config": ROBUSTESSE, "mediane": float(np.median(stab)), "part_au_moins_80_pct": float((stab >= 0.8).mean()), "classe_modale": modale.tolist()},
+        "stabilite_configurations": stab_config,
     }
     FIXTURES.mkdir(parents=True, exist_ok=True)
     (FIXTURES / "electre_tri_reference.json").write_text(json.dumps(reference, ensure_ascii=False), encoding="utf-8")
-    ps, op = classer(g, profils_france, LAMBDA["defaut"])
-    print(f"{len(communes)} communes ; lambda = {LAMBDA['defaut']} : pessimiste {np.bincount(ps, minlength=4).tolist()}, optimiste {np.bincount(op, minlength=4).tolist()}, "
-          f"incomparables {int((ps != op).sum())} ; stabilité médiane {np.median(stab):.2f}")
+    for cle in CONFIGURATIONS:
+        lam = configurations[cle]["lambda"]["defaut"]
+        ps, op = classer(g, pq, lam, **options_configuration(cle, profils_json))
+        print(f"{cle:<16} lambda = {lam:.2f} : pessimiste {np.bincount(ps, minlength=4).tolist()}, optimiste {np.bincount(op, minlength=4).tolist()}, "
+              f"incomparables {int((ps != op).sum())} ; stabilité médiane {stab_config[cle]['mediane']:.2f}")
     print("écrit :", WEB / "electre_tri_parametres.json", "et", FIXTURES / "electre_tri_reference.json")
 
 

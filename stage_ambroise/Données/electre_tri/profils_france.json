@@ -74,5 +74,22 @@
    "q3": 2276.0,
    "provenance": "INSEE, base permanente des équipements 2025 (la 2024 n'est plus en ligne) : équipements géolocalisés à 20 minutes ou moins en voiture du centre de la commune (OSRM, réseau OpenStreetMap d'octobre 2026) ; même méthode que l'appli (validée à l'identique sur la Corse)"
   }
+ },
+ "cho1_v2": {
+  "calcule_le": "2026-10-30",
+  "provenance": "INSEE, population communale en quartier prioritaire 2024 (pop_reference_communales_QPV24, référence 1er janvier 2020), indicateur Cho1 = -ln(nombre de personnes), même formule que pour la Corse ; communes de France métropolitaine (hors 97x et 98x) qui ont au moins un quartier prioritaire (Cho1 < 0)",
+  "population_de_reference": "34746 communes de France métropolitaine avec une valeur de Cho1, dont 768 avec au moins un quartier prioritaire",
+  "communes_avec_qpv": 768,
+  "communes_total": 34746,
+  "tercile_bas": -8.49125976726608,
+  "tercile_haut": -7.521678339749625,
+  "pire_valeur_france": -11.359039750036672,
+  "meilleure_valeur_avec_qpv": -2.772588722239781,
+  "methode_terciles": "numpy.quantile aux probabilités 1/3 et 2/3, interpolation linéaire ; b1 = tercile bas (le plus négatif), b2 = tercile haut, b3 = 0 (pas de quartier prioritaire)",
+  "verification_corse": {
+   "Ajaccio": -8.661813,
+   "Bastia": -9.308102,
+   "Porto-Vecchio": -7.027315
+  }
  }
 }

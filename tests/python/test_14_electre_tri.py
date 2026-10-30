@@ -1,9 +1,11 @@
-"""14. ELECTRE TRI (onglet « ELECTRE TRI ») : paramètres, profils de la France, et classes recalculées par une implémentation indépendante.
+"""14. ELECTRE TRI (onglet « ELECTRE TRI ») : paramètres, profils de la France, seuils propres à chaque profil, et classes recalculées par une implémentation indépendante.
 
-* Code/WEB/electre_tri_parametres.json : poids = ceux de l'indice, profils = quartiles de la France de Données/electre_tri/profils_france.json, 4 classes, calibrage de lambda cohérent ;
+* Code/WEB/electre_tri_parametres.json : poids = ceux de l'indice, trois configurations (v2 par défaut, quartiles_bruts = version précédente, cho1_haut_seul), profils = quartiles de la France
+  de Données/electre_tri/profils_france.json (Cho1 : terciles des communes avec quartier prioritaire, puis 0), 4 classes, calibrage de lambda cohérent ;
+* conditions de la méthode (guide de Mousseau et al., section 2.2.4) : profils croissants, condition de séparation g(b_h+1) - p(b_h+1) >= g(b_h) + p(b_h), q <= p < veto ; seuils = règle documentée ;
 * tests/fixtures/electre_tri_reference.json (construire_electre_tri.py, numpy) : les classes des 360 communes sont retrouvées par une 3e implémentation, en boucles simples et sans numpy
-  (la 1re est celle de py-mcda, la 2e celle du JavaScript, testée dans tests/js/electre_tri.test.js) ;
-* propriétés de la méthode : la classe pessimiste ne dépasse jamais l'optimiste, et elle ne baisse pas quand lambda baisse.
+  (la 1re est celle de py-mcda pour la version précédente, la 2e celle du JavaScript, testée dans tests/js/electre_tri.test.js) ;
+* propriétés de la méthode : la classe pessimiste ne dépasse jamais l'optimiste, elle ne baisse pas quand lambda baisse, le veto ne la relève jamais.
 """
 import math
 import sys
@@ -12,28 +14,56 @@ import unittest
 from common import FIXTURES, INDICATEURS, DIMENSIONS, PYDIR, STAGE, WEB, charger_json, exige_libs
 
 Q_FRAC, P_FRAC, V_FRAC, IQR_CHO1 = 0.10, 0.30, 3.0, 1.0
+CONFIGS = ("v2", "quartiles_bruts", "cho1_haut_seul")
+TOL = 1e-12
 
 
-def electre_tri_scalaire(valeurs, crit, lam, veto, inverser_opp2):
-    """ELECTRE TRI-B en Python pur : classes pessimiste et optimiste d'une commune (liste de 10 valeurs)."""
+def profils_orientes(cfg, crit, sens):
+    """Profils (H listes de m valeurs) orientés : critère à minimiser = opposé, profils renversés pour rester croissants."""
+    H = 3
+    return [[(cfg["profils"][c["cle"]][h] if sens[j] == 1 else -cfg["profils"][c["cle"]][H - 1 - h]) for j, c in enumerate(crit)] for h in range(H)]
+
+
+def seuils_scalaires(cfg, crit, prof, q_frac, p_frac, veto):
+    """q, p (H x m) et v (m) d'une configuration, par la règle écrite en toutes lettres (sans numpy) : à seuils par profil p = min(p_frac x iqr ; moitié du plus petit écart avec les profils voisins),
+    q = p x q_frac / p_frac ; sinon q et p constants. Le veto vaut v_frac x iqr."""
+    H, m = len(prof), len(crit)
+    iqr = [cfg["iqr"][c["cle"]] for c in crit]
+    if cfg["seuils_par_profil"]:
+        p = []
+        for h in range(H):
+            ligne = []
+            for j in range(m):
+                voisins = [abs(prof[k][j] - prof[h][j]) / 2 for k in (h - 1, h + 1) if 0 <= k < H]
+                ligne.append(min(p_frac * iqr[j], min(voisins)))
+            p.append(ligne)
+        q = [[x * (q_frac / p_frac) for x in ligne] for ligne in p]
+        v = [V_FRAC * iqr[j] if veto else math.inf for j in range(m)]
+    else:
+        q1 = [q_frac * iqr[j] for j in range(m)]
+        p1 = [max(p_frac * iqr[j], q1[j] + 1e-9) for j in range(m)]
+        q, p = [q1] * H, [p1] * H
+        v = [max(V_FRAC * iqr[j], p1[j] + 1e-9) if veto else math.inf for j in range(m)]
+    return q, p, v
+
+
+def electre_tri_scalaire(valeurs, crit, cfg, lam, veto, inverser_opp2, q_frac=Q_FRAC, p_frac=P_FRAC):
+    """ELECTRE TRI-B en Python pur : classes pessimiste et optimiste d'une commune (liste de 10 valeurs), seuils propres à chaque profil."""
     H, m = 3, len(crit)
     sens = [-1 if (inverser_opp2 and c["cle"] == "Opp2") else 1 for c in crit]
     a = [valeurs[j] * sens[j] for j in range(m)]
-    prof = [[(c["profils"][h] if sens[j] == 1 else -c["profils"][H - 1 - h]) for j, c in enumerate(crit)] for h in range(H)]
-    q = [Q_FRAC * c["iqr"] for c in crit]
-    p = [max(P_FRAC * c["iqr"], q[j] + 1e-9) for j, c in enumerate(crit)]
-    v = [max(V_FRAC * c["iqr"], p[j] + 1e-9) if veto else math.inf for j, c in enumerate(crit)]
+    prof = profils_orientes(cfg, crit, sens)
+    q, p, v = seuils_scalaires(cfg, crit, prof, q_frac, p_frac, veto)
     w = [c["poids"] for c in crit]
 
-    def sigma(x, y):          # crédibilité de « x est au moins aussi bon que y »
-        C, cs, ds = 0.0, [], []
+    def sigma(x, y, h):          # crédibilité de « x est au moins aussi bon que y », avec les seuils du profil h
+        C, ds = 0.0, []
         for j in range(m):
             d = x[j] - y[j]
-            c = 1.0 if d >= -q[j] else 0.0 if d <= -p[j] else (d + p[j]) / (p[j] - q[j])
+            c = 1.0 if d >= -q[h][j] else 0.0 if d <= -p[h][j] else (d + p[h][j]) / (p[h][j] - q[h][j])
             e = y[j] - x[j]
-            dj = 0.0 if (math.isinf(v[j]) or e <= p[j]) else 1.0 if e >= v[j] else (e - p[j]) / (v[j] - p[j])
+            dj = 0.0 if (math.isinf(v[j]) or e <= p[h][j]) else 1.0 if e >= v[j] else (e - p[h][j]) / (v[j] - p[h][j])
             C += w[j] * c
-            cs.append(c)
             ds.append(dj)
         f = 1.0
         for dj in ds:
@@ -41,8 +71,8 @@ def electre_tri_scalaire(valeurs, crit, lam, veto, inverser_opp2):
                 f *= (1 - dj) / max(1 - C, 1e-12)
         return C * f
 
-    ab = [sigma(a, prof[h]) >= lam for h in range(H)]
-    ba = [sigma(prof[h], a) >= lam for h in range(H)]
+    ab = [sigma(a, prof[h], h) >= lam for h in range(H)]
+    ba = [sigma(prof[h], a, h) >= lam for h in range(H)]
     pess = next((h + 1 for h in range(H - 1, -1, -1) if ab[h]), 0)
     opt = next((h for h in range(H) if ba[h] and not ab[h]), H)
     return pess, opt
@@ -53,6 +83,7 @@ class ParametresElectreTri(unittest.TestCase):
     def setUpClass(cls):
         cls.params = charger_json(WEB / "electre_tri_parametres.json")
         cls.profils = charger_json(STAGE / "Données" / "electre_tri" / "profils_france.json")
+        cls.calibrage = charger_json(STAGE / "Données" / "electre_tri" / "calibrage_france.json")
 
     def test_criteres_poids_de_l_indice_et_profils_de_la_france(self):
         crit = self.params["criteres"]
@@ -63,37 +94,122 @@ class ParametresElectreTri(unittest.TestCase):
             # poids de l'indice : chaque dimension pèse 1/3, ses indicateurs pèsent autant les uns que les autres
             self.assertAlmostEqual(c["poids"], 1 / 3 / len(DIMENSIONS[c["dimension"]]), places=12, msg=c["cle"])
             f = self.profils["profils"][c["cle"]]
-            self.assertEqual(c["profils"], [f["q1"], f["mediane"], f["q3"]], c["cle"])
-            self.assertLessEqual(c["profils"][0], c["profils"][1])
-            self.assertLessEqual(c["profils"][1], c["profils"][2])
-            self.assertGreater(c["iqr"], 0)
             self.assertTrue(f["provenance"] and c["provenance"] == f["provenance"], c["cle"])
             self.assertGreater(f["n"], 30000, f"{c['cle']} : quartiles calculés sur toutes les communes métropolitaines")
         self.assertAlmostEqual(sum(c["poids"] for c in crit), 1, places=12)
-        # l'écart interquartile de référence est celui des quartiles, sauf Cho1 (Q1 = Q3 = 0)
-        for c in crit:
-            attendu = IQR_CHO1 if c["cle"] == "Cho1" else c["profils"][2] - c["profils"][0]
-            self.assertAlmostEqual(c["iqr"], attendu, places=9, msg=c["cle"])
+        self.assertEqual(list(self.params["configurations"]), list(CONFIGS))
+        self.assertEqual(self.params["configuration_defaut"], "v2")
+        for cle, cfg in self.params["configurations"].items():
+            for c in crit:
+                f = self.profils["profils"][c["cle"]]
+                b = cfg["profils"][c["cle"]]
+                if c["cle"] != "Cho1":
+                    self.assertEqual(b, [f["q1"], f["mediane"], f["q3"]], f"{cle} {c['cle']} : profils = quartiles de profils_france.json")
+                self.assertLessEqual(b[0], b[1], f"{cle} {c['cle']}")
+                self.assertLessEqual(b[1], b[2], f"{cle} {c['cle']}")
+                # l'écart interquartile de référence est celui des quartiles, sauf Cho1 (Q1 = Q3 = 0)
+                attendu = IQR_CHO1 if c["cle"] == "Cho1" else f["q3"] - f["q1"]
+                self.assertAlmostEqual(cfg["iqr"][c["cle"]], attendu, places=9, msg=f"{cle} {c['cle']}")
+                self.assertGreater(cfg["iqr"][c["cle"]], 0)
 
-    def test_classes_seuils_lambda_et_calibrage(self):
+    def test_profils_de_cho1(self):
+        """Cho1 : quartiles nuls (version précédente), terciles des communes avec quartier prioritaire puis 0 (v2), pire valeur de France puis 0 (variante)."""
+        c = self.profils["cho1_v2"]
+        self.assertGreater(c["communes_avec_qpv"], 700)
+        self.assertLess(c["communes_avec_qpv"], c["communes_total"] / 10)
+        self.assertLess(c["pire_valeur_france"], c["tercile_bas"])
+        self.assertLess(c["tercile_bas"], c["tercile_haut"])
+        self.assertLess(c["tercile_haut"], 0)
+        self.assertTrue(c["provenance"] and "quartier prioritaire" in c["provenance"] and c["methode_terciles"])
+        cfgs = self.params["configurations"]
+        self.assertEqual(cfgs["quartiles_bruts"]["profils"]["Cho1"], [0.0, 0.0, 0.0])
+        self.assertEqual(cfgs["v2"]["profils"]["Cho1"], [c["tercile_bas"], c["tercile_haut"], 0.0])
+        self.assertEqual(cfgs["cho1_haut_seul"]["profils"]["Cho1"], [c["pire_valeur_france"], c["pire_valeur_france"], 0.0])
+        # les trois communes corses avec quartier prioritaire retrouvent la valeur de l'appli (même formule que la France)
+        for nom, val in c["verification_corse"].items():
+            self.assertLess(val, 0, nom)
+
+    def test_ordre_separation_et_veto(self):
+        """Conditions du guide (section 2.2.4) pour toutes les configurations à seuils par profil ; la version précédente les viole (c'est pourquoi elle est remplacée)."""
+        crit = [c["cle"] for c in self.params["criteres"]]
+        viols = {}
+        for cle, cfg in self.params["configurations"].items():
+            viols[cle] = []
+            for k in crit:
+                b, q, p = cfg["profils"][k], cfg["q"][k], cfg["p"][k]
+                self.assertTrue(b[0] <= b[1] <= b[2], f"{cle} {k} : ordre")
+                for h in range(2):
+                    if b[h + 1] - p[h + 1] < b[h] + p[h] - TOL:
+                        viols[cle].append(k)
+                for h in range(3):
+                    self.assertGreaterEqual(q[h], 0, f"{cle} {k}")
+                    self.assertLessEqual(q[h], p[h] + TOL, f"{cle} {k} : q <= p")
+                    self.assertGreater(cfg["v"][k], p[h], f"{cle} {k} : veto > p")
+        self.assertEqual(viols["v2"], [], "v2 : condition de séparation")
+        self.assertEqual(viols["cho1_haut_seul"], [], "cho1_haut_seul : condition de séparation")
+        self.assertIn("Cho1", viols["quartiles_bruts"])
+        self.assertIn("Opp3", viols["quartiles_bruts"])
+
+    def test_seuils_selon_la_regle(self):
+        """p = min(0,30 x iqr ; moitié du plus petit écart avec les profils voisins), q = p / 3, veto = 3 x iqr ; la version précédente garde q = 0,10 iqr et p = 0,30 iqr pour tous les profils."""
+        crit = self.params["criteres"]
+        for cle, cfg in self.params["configurations"].items():
+            prof = profils_orientes(cfg, crit, [1] * len(crit))
+            q, p, v = seuils_scalaires(cfg, crit, prof, Q_FRAC, P_FRAC, True)
+            for j, c in enumerate(crit):
+                k = c["cle"]
+                for h in range(3):
+                    self.assertAlmostEqual(cfg["p"][k][h], p[h][j], places=12, msg=f"{cle} p {k} b{h + 1}")
+                    self.assertAlmostEqual(cfg["q"][k][h], q[h][j], places=12, msg=f"{cle} q {k} b{h + 1}")
+                self.assertAlmostEqual(cfg["v"][k], v[j], places=9, msg=f"{cle} v {k}")
+                if cfg["seuils_par_profil"]:
+                    for h in range(3):
+                        self.assertAlmostEqual(cfg["q"][k][h], cfg["p"][k][h] / 3, places=12, msg=f"{cle} q = p / 3 {k}")
+                        self.assertLessEqual(cfg["p"][k][h], P_FRAC * cfg["iqr"][k] + TOL)
+                else:
+                    self.assertEqual(cfg["q"][k], [Q_FRAC * cfg["iqr"][k]] * 3)
+                    self.assertEqual(cfg["p"][k], [P_FRAC * cfg["iqr"][k]] * 3)
+
+    def test_classes_lambda_et_calibrage(self):
         p = self.params
         self.assertEqual(len(p["classes"]), 4)
         self.assertEqual(len({c["couleur"] for c in p["classes"]}), 4)
-        self.assertEqual(p["seuils"], {"q_frac": Q_FRAC, "p_frac": P_FRAC, "v_frac": V_FRAC, "iqr_cho1": IQR_CHO1})
-        self.assertTrue(p["lambda"]["min"] <= p["lambda"]["defaut"] <= p["lambda"]["max"])
-        cal = p["calibrage_france"]
-        self.assertGreater(cal["communes"], 34000)
-        for ligne in cal["resultats"]:
-            for k in ("pessimiste", "optimiste"):
-                self.assertAlmostEqual(sum(ligne[k]), 100, delta=0.5, msg=f"{k} lambda={ligne['lambda']}")
-        # plus lambda est grand, plus il y a de communes incomparables (et la classe la plus basse grossit)
-        inc = [r["incomparables"] for r in cal["resultats"]]
-        self.assertEqual(inc, sorted(inc))
-        bas = [r["pessimiste"][0] for r in cal["resultats"]]
-        self.assertEqual(bas, sorted(bas))
-        # le lambda par défaut est celui où la répartition nationale est équilibrée (aucune classe vide, la plus haute entre 8 % et 20 %)
-        d = next(r for r in cal["resultats"] if abs(r["lambda"] - p["lambda"]["defaut"]) < 1e-9)
-        self.assertTrue(all(x > 5 for x in d["pessimiste"]), d["pessimiste"])
+        self.assertGreater(self.calibrage["communes"], 34000)
+        for cle, cfg in p["configurations"].items():
+            self.assertEqual(cfg["seuils"], {"q_frac": Q_FRAC, "p_frac": P_FRAC, "v_frac": V_FRAC, "iqr_cho1": IQR_CHO1})
+            lam = cfg["lambda"]
+            self.assertTrue(lam["min"] <= lam["defaut"] <= lam["max"], cle)
+            # robustesse : lambda tiré autour du lambda par défaut (demi-largeur 0,10), sauf pour la version précédente (0,6 à 0,8)
+            if cle == "quartiles_bruts":
+                self.assertEqual(cfg["robustesse"]["lambda"], [0.6, 0.8])
+            else:
+                self.assertAlmostEqual(cfg["robustesse"]["lambda"][0], lam["defaut"] - 0.10, places=9)
+                self.assertAlmostEqual(cfg["robustesse"]["lambda"][1], lam["defaut"] + 0.10, places=9)
+            self.assertEqual((cfg["robustesse"]["tirages"], cfg["robustesse"]["graine"]), (400, 42))
+            cal = cfg["calibrage_france"]
+            self.assertEqual(cal["communes"], self.calibrage["communes"])
+            for lignes in (cal["resultats"], cal["resultats_veto"]):
+                self.assertEqual([r["lambda"] for r in lignes], [0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85])
+                for ligne in lignes:
+                    for k in ("pessimiste", "optimiste"):
+                        self.assertAlmostEqual(sum(ligne[k]), 100, delta=0.5, msg=f"{cle} {k} lambda={ligne['lambda']}")
+                    # pessimiste <= optimiste : la classe pessimiste moyenne ne dépasse pas l'optimiste
+                    moy = lambda r: sum(h * x for h, x in enumerate(r))
+                    self.assertLessEqual(moy(ligne["pessimiste"]), moy(ligne["optimiste"]) + 1e-9)
+            # plus lambda est grand, plus la classe la plus basse grossit (sans veto)
+            bas = [r["pessimiste"][0] for r in cal["resultats"]]
+            self.assertEqual(bas, sorted(bas), cle)
+
+    def test_lambda_par_defaut_selon_la_regle(self):
+        """Le plus élevé des lambda pour lequel aucune classe pessimiste n'est sous 5 % et moins de 5 % des communes sont incomparables ; 0,70 pour la version précédente (conservé)."""
+        for cle, cfg in self.params["configurations"].items():
+            lignes = cfg["calibrage_france"]["resultats"]
+            n = cfg["calibrage_france"]["communes"]
+            ok = [l["lambda"] for l in lignes if min(l["effectifs_pessimiste"]) / n >= 0.05 and l["n_incomparables"] / n < 0.05]
+            self.assertTrue(ok, cle)
+            self.assertEqual(self.calibrage["configurations"][cle]["lambda_regle"], max(ok), cle)
+            attendu = 0.70 if cle == "quartiles_bruts" else max(ok)
+            self.assertEqual(cfg["lambda"]["defaut"], attendu, cle)
 
 
 class ClassesElectreTri(unittest.TestCase):
@@ -108,40 +224,69 @@ class ClassesElectreTri(unittest.TestCase):
 
     def test_implementation_independante_en_boucles_simples(self):
         crit = self.params["criteres"]
+        self.assertGreaterEqual(len(self.ref["grille"]), 41, "les 17 jeux de la version précédente + ceux des deux nouvelles configurations")
         for cle, g in self.ref["grille"].items():
-            if "q_frac" in g:
-                continue                                         # jeu avec d'autres seuils : couvert par le test du JavaScript
+            cfg = self.params["configurations"][g.get("config", "quartiles_bruts")]
             ps, os_ = [], []
             for v in self.valeurs:
-                p, o = electre_tri_scalaire(v, crit, g["lambda"], g["veto"] is not None, g["opp2_inverse"])
+                p, o = electre_tri_scalaire(v, crit, cfg, g["lambda"], g["veto"] is not None, g["opp2_inverse"], g.get("q_frac", Q_FRAC), g.get("p_frac", P_FRAC))
                 ps.append(p)
                 os_.append(o)
             ecarts = [self.ref["communes"][i] for i in range(360) if ps[i] != g["pessimiste"][i] or os_[i] != g["optimiste"][i]]
             self.assertEqual(ecarts, [], f"{cle} : {len(ecarts)} communes différentes ({ecarts[:3]})")
 
+    def test_les_jeux_de_la_version_precedente_sont_conserves(self):
+        """La référence de la version précédente (17 jeux, clés inchangées) est toujours là, sous la configuration quartiles_bruts."""
+        anciens = [k for k, g in self.ref["grille"].items() if "config" not in g]
+        self.assertEqual(len(anciens), 17)
+        self.assertIn("lambda=0.70;veto=aucun;opp2=normal", anciens)
+        self.assertIn("lambda=0.70;veto=aucun;opp2=normal;q=0.05;p=0.15", anciens)
+        for cle in ("v2", "cho1_haut_seul"):
+            self.assertTrue(any(g.get("config") == cle for g in self.ref["grille"].values()), cle)
+
     def test_proprietes_de_la_methode(self):
         for cle, g in self.ref["grille"].items():
             for p, o in zip(g["pessimiste"], g["optimiste"]):
                 self.assertLessEqual(p, o, cle)
-        # la classe pessimiste ne baisse pas quand lambda baisse (sans veto, sens normal)
-        par_lambda = {g["lambda"]: g["pessimiste"] for k, g in self.ref["grille"].items() if g["veto"] is None and not g["opp2_inverse"] and "q_frac" not in g}
-        lams = sorted(par_lambda)
-        for bas, haut in zip(lams, lams[1:]):
-            for a, b in zip(par_lambda[bas], par_lambda[haut]):
-                self.assertGreaterEqual(a, b, f"lambda {bas} -> {haut}")
-        # le veto ne relève jamais une classe pessimiste
-        for lam in lams:
-            sans = self.ref["grille"][f"lambda={lam:.2f};veto=aucun;opp2=normal"]["pessimiste"]
-            avec = self.ref["grille"][f"lambda={lam:.2f};veto={V_FRAC};opp2=normal"]["pessimiste"]
-            for a, b in zip(sans, avec):
-                self.assertGreaterEqual(a, b, f"veto, lambda {lam}")
+        for config in CONFIGS:
+            def jeux(**filtre):
+                return {g["lambda"]: g for k, g in self.ref["grille"].items()
+                        if g.get("config", "quartiles_bruts") == config and "q_frac" not in g and all(g[a] == b for a, b in filtre.items())}
+            sans = jeux(veto=None, opp2_inverse=False)
+            lams = sorted(sans)
+            self.assertGreaterEqual(len(lams), 4, config)
+            # la classe pessimiste ne baisse pas quand lambda baisse (sans veto)
+            for bas, haut in zip(lams, lams[1:]):
+                for a, b in zip(sans[bas]["pessimiste"], sans[haut]["pessimiste"]):
+                    self.assertGreaterEqual(a, b, f"{config} : lambda {bas} -> {haut}")
+            # le veto ne relève jamais une classe pessimiste
+            avec = jeux(veto=V_FRAC, opp2_inverse=False)
+            for lam in avec:
+                for a, b in zip(sans[lam]["pessimiste"], avec[lam]["pessimiste"]):
+                    self.assertGreaterEqual(a, b, f"{config} : veto, lambda {lam}")
 
     def test_resultats_attendus_au_lambda_par_defaut(self):
+        # version précédente : résultat de la référence numpy (py-mcda, prototype validé le 2026-10-21), recalculé le 2026-10-29 avec le nouvel Opp2
         g = self.ref["grille"]["lambda=0.70;veto=aucun;opp2=normal"]
         effectifs = [g["pessimiste"].count(h) for h in range(4)]
-        self.assertEqual(sum(effectifs), 360)
-        self.assertEqual(effectifs, [237, 112, 9, 2])           # résultat de la référence numpy (py-mcda, prototype validé le 2026-10-21), recalculé le 2026-10-29 avec le nouvel Opp2
+        self.assertEqual(effectifs, [237, 112, 9, 2])
         self.assertEqual(sum(1 for p, o in zip(g["pessimiste"], g["optimiste"]) if p != o), 119)
+        # v2 et sa variante (lambda de la règle de choix, 0,55)
+        for cle in ("v2", "cho1_haut_seul"):
+            lam = self.params["configurations"][cle]["lambda"]["defaut"]
+            g = self.ref["grille"][f"config={cle};lambda={lam:.2f};veto=aucun;opp2=normal"]
+            self.assertEqual([g["pessimiste"].count(h) for h in range(4)], [115, 170, 60, 15], cle)
+            self.assertEqual([g["optimiste"].count(h) for h in range(4)], [98, 168, 79, 15], cle)
+            self.assertEqual(sum(1 for p, o in zip(g["pessimiste"], g["optimiste"]) if p != o), 33, cle)
+
+    def test_cho1_ne_bloque_plus_a_lui_seul(self):
+        """Avec les quartiles nuls, une commune avec quartier prioritaire ne passe aucun profil sur Cho1 (veto caché) ; avec les terciles (v2), Ajaccio peut sortir de la classe la plus basse."""
+        i = self.ref["communes"].index("Ajaccio")
+        ancien = self.ref["grille"]["lambda=0.70;veto=aucun;opp2=normal"]
+        self.assertEqual(ancien["pessimiste"][i], 0)
+        lam = self.params["configurations"]["v2"]["lambda"]["defaut"]
+        nouveau = self.ref["grille"][f"config=v2;lambda={lam:.2f};veto=aucun;opp2=normal"]
+        self.assertGreaterEqual(nouveau["pessimiste"][i], 1)
 
     @exige_libs("numpy")
     def test_la_reference_est_reproductible(self):
@@ -152,17 +297,22 @@ class ClassesElectreTri(unittest.TestCase):
             import construire_electre_tri as c
         finally:
             sys.path.pop(0)
-        profils = charger_json(STAGE / "Données" / "electre_tri" / "profils_france.json")["profils"]
+        pj = charger_json(STAGE / "Données" / "electre_tri" / "profils_france.json")
+        profils = pj["profils"]
         g = np.array(self.valeurs)
         for cle, ref in self.ref["grille"].items():
-            kw = {"v_frac": ref["veto"], "inverser": ("Opp2",) if ref["opp2_inverse"] else ()}
+            kw = {"v_frac": ref["veto"], "inverser": ("Opp2",) if ref["opp2_inverse"] else (), **c.options_configuration(ref.get("config", "quartiles_bruts"), pj)}
             if "q_frac" in ref:
                 kw.update(q_frac=ref["q_frac"], p_frac=ref["p_frac"])
             ps, op = c.classer(g, profils, ref["lambda"], **kw)
             self.assertEqual(ps.tolist(), ref["pessimiste"], cle)
             self.assertEqual(op.tolist(), ref["optimiste"], cle)
-        stab, modale = c.stabilite(g, profils)
+        stab, modale = c.stabilite(g, profils, **c.options_configuration("quartiles_bruts", pj))
         self.assertAlmostEqual(float(np.median(stab)), self.ref["stabilite"]["mediane"], places=12)
+        for cle, s in self.ref["stabilite_configurations"].items():
+            st, md = c.stabilite(g, profils, config=self.params["configurations"][cle]["robustesse"], **c.options_configuration(cle, pj))
+            self.assertAlmostEqual(float(np.median(st)), s["mediane"], places=12, msg=cle)
+            self.assertEqual(md.tolist(), s["classe_modale"], cle)
 
 
 if __name__ == "__main__":

@@ -15,6 +15,8 @@ const INDICATEURS = params.criteres.map((c) => c.cle);
 const communes = reference.communes;
 const valeurs = communes.map((c) => INDICATEURS.map((k) => Number(data[c][k])));
 
+const CONFIGS = ['v2', 'quartiles_bruts', 'cho1_haut_seul'];
+
 function classes(lam, options) {
   const prm = E.electrePreparer(params, options);
   const r = valeurs.map((v) => E.electreClasser(E.electreOrienter(v, prm), prm, lam));
@@ -38,32 +40,66 @@ test('formules : concordance partielle, discordance et crédibilité sur des cas
   assert.ok(Math.abs(E.electreCredibilite([1, 1, 0], [0, 0, 0.5], [0.5, 0.3, 0.2]) - 0.8) < 1e-12, 'd <= C : pas de réduction');
 });
 
-test('paramètres : poids qui somment à 1, 3 profils croissants, 4 classes, fichier cohérent avec les quartiles de la France', () => {
+test('paramètres : poids qui somment à 1, 3 profils croissants par configuration, 4 classes, fichier cohérent avec les quartiles de la France et les terciles de Cho1', () => {
   assert.equal(params.criteres.length, 10);
   assert.ok(Math.abs(params.criteres.reduce((s, c) => s + c.poids, 0) - 1) < 1e-12);
   assert.equal(params.classes.length, 4);
-  for (const c of params.criteres) {
-    assert.equal(c.profils.length, 3, c.cle);
-    assert.ok(c.profils[0] <= c.profils[1] && c.profils[1] <= c.profils[2], `${c.cle} croissants`);
-    assert.ok(c.iqr > 0, `${c.cle} : écart interquartile positif`);
-    const f = profilsFrance.profils[c.cle];
-    assert.deepEqual(c.profils, [f.q1, f.mediane, f.q3], `${c.cle} : profils = quartiles de profils_france.json`);
-    assert.ok(c.provenance && c.provenance.length > 20, `${c.cle} : provenance`);
+  assert.deepEqual(Object.keys(params.configurations), CONFIGS);
+  assert.equal(params.configuration_defaut, 'v2');
+  for (const c of params.criteres) assert.ok(c.provenance && c.provenance.length > 20, `${c.cle} : provenance`);
+  const cho1 = profilsFrance.cho1_v2;
+  for (const [cle, cfg] of Object.entries(params.configurations)) {
+    for (const c of params.criteres) {
+      const b = cfg.profils[c.cle];
+      assert.equal(b.length, 3, `${cle} ${c.cle}`);
+      assert.ok(b[0] <= b[1] && b[1] <= b[2], `${cle} ${c.cle} croissants`);
+      assert.ok(cfg.iqr[c.cle] > 0, `${cle} ${c.cle} : écart interquartile positif`);
+      const f = profilsFrance.profils[c.cle];
+      if (c.cle !== 'Cho1') assert.deepEqual(b, [f.q1, f.mediane, f.q3], `${cle} ${c.cle} : profils = quartiles de profils_france.json`);
+    }
+    // calibrage de la France : chaque ligne somme à 100 %
+    for (const lignes of [cfg.calibrage_france.resultats, cfg.calibrage_france.resultats_veto]) for (const r of lignes) for (const k of ['pessimiste', 'optimiste']) assert.ok(Math.abs(r[k].reduce((s, x) => s + x, 0) - 100) < 0.5, `${cle} ${k} λ=${r.lambda}`);
+    assert.ok(cfg.lambda.min <= cfg.lambda.defaut && cfg.lambda.defaut <= cfg.lambda.max, cle);
   }
+  assert.deepEqual(params.configurations.quartiles_bruts.profils.Cho1, [0, 0, 0]);
+  assert.deepEqual(params.configurations.v2.profils.Cho1, [cho1.tercile_bas, cho1.tercile_haut, 0]);
+  assert.deepEqual(params.configurations.cho1_haut_seul.profils.Cho1, [cho1.pire_valeur_france, cho1.pire_valeur_france, 0]);
   // poids de l'indice : 1/12 par indicateur de Opp et de Vec, 1/6 par indicateur de Cho
   for (const c of params.criteres) assert.ok(Math.abs(c.poids - (c.dimension === 'Cho' ? 1 / 6 : 1 / 12)) < 1e-12, c.cle);
-  assert.ok(params.lambda.min <= params.lambda.defaut && params.lambda.defaut <= params.lambda.max);
-  // calibrage de la France : chaque ligne somme à 100 %
-  for (const r of params.calibrage_france.resultats) for (const k of ['pessimiste', 'optimiste']) assert.ok(Math.abs(r[k].reduce((s, x) => s + x, 0) - 100) < 0.5, `${k} λ=${r.lambda}`);
+});
+
+test('seuils propres à chaque profil : q et p recalculés par le JavaScript = ceux du fichier ; condition de séparation, ordre et veto respectés (v2 et variante)', () => {
+  for (const cle of CONFIGS) {
+    const cfg = params.configurations[cle], prm = E.electrePreparer(params, { configuration: cle, vetoActif: true });
+    params.criteres.forEach((c, j) => {
+      for (let h = 0; h < 3; h++) {
+        assert.ok(Math.abs(prm.q[h][j] - cfg.q[c.cle][h]) < 1e-12, `${cle} q ${c.cle} b${h + 1}`);
+        assert.ok(Math.abs(prm.p[h][j] - cfg.p[c.cle][h]) < 1e-12, `${cle} p ${c.cle} b${h + 1}`);
+        assert.ok(prm.v[j] > prm.p[h][j], `${cle} ${c.cle} : veto > p`);
+        assert.ok(prm.q[h][j] <= prm.p[h][j] + 1e-12, `${cle} ${c.cle} : q <= p`);
+        if (cfg.seuils_par_profil) {
+          assert.ok(Math.abs(prm.q[h][j] - prm.p[h][j] / 3) < 1e-12, `${cle} ${c.cle} : q = p / 3`);
+          assert.ok(prm.p[h][j] <= 0.3 * cfg.iqr[c.cle] + 1e-12, `${cle} ${c.cle} : p <= 0,30 iqr`);
+        }
+      }
+      if (cfg.seuils_par_profil) for (let h = 0; h < 2; h++) assert.ok(prm.profils[h + 1][j] - prm.p[h + 1][j] >= prm.profils[h][j] + prm.p[h][j] - 1e-12, `${cle} ${c.cle} : séparation b${h + 1}/b${h + 2}`);
+    });
+  }
+  // la version précédente garde des seuils constants (q = 0,10 iqr, p = 0,30 iqr)
+  const ancien = E.electrePreparer(params, { configuration: 'quartiles_bruts' });
+  params.criteres.forEach((c, j) => { for (let h = 0; h < 3; h++) assert.ok(Math.abs(ancien.q[h][j] - 0.1 * params.configurations.quartiles_bruts.iqr[c.cle]) < 1e-12); });
+  // configuration par défaut = v2 quand rien n'est précisé
+  assert.deepEqual(E.electrePreparer(params, {}).p, E.electrePreparer(params, { configuration: 'v2' }).p);
 });
 
 test('le JavaScript redonne exactement les classes de la référence Python, sur les 360 communes et toute la grille de paramètres', () => {
   assert.equal(communes.length, 360);
   const cles = Object.keys(reference.grille);
-  assert.ok(cles.length >= 17, `${cles.length} jeux de paramètres`);
+  assert.ok(cles.length >= 41, `${cles.length} jeux de paramètres (17 de la version précédente + ceux des deux nouvelles configurations)`);
+  assert.equal(cles.filter((k) => !reference.grille[k].config).length, 17, 'les 17 jeux de la version précédente sont conservés');
   for (const cle of cles) {
     const g = reference.grille[cle];
-    const opt = { vetoActif: g.veto !== null, opp2Inverse: g.opp2_inverse };
+    const opt = { configuration: g.config ?? 'quartiles_bruts', vetoActif: g.veto !== null, opp2Inverse: g.opp2_inverse };
     if (g.veto !== null) opt.vFrac = g.veto;
     if (g.q_frac !== undefined) { opt.qFrac = g.q_frac; opt.pFrac = g.p_frac; }
     const r = classes(g.lambda, opt);
@@ -73,21 +109,25 @@ test('le JavaScript redonne exactement les classes de la référence Python, sur
 });
 
 test('propriétés : la classe pessimiste ne dépasse jamais l\'optimiste, et monte quand lambda baisse ; le veto ne peut que baisser la classe pessimiste', () => {
-  let prec = null;
-  for (const lam of [0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55]) {
-    const r = classes(lam, {});
-    r.pess.forEach((p, i) => assert.ok(p <= r.opt[i], `λ=${lam} ${communes[i]}`));
-    if (prec) r.pess.forEach((p, i) => assert.ok(p >= prec[i], `pessimiste monotone en λ : ${communes[i]}`));
-    prec = r.pess;
+  for (const configuration of CONFIGS) {
+    let prec = null;
+    for (const lam of [0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5]) {
+      const r = classes(lam, { configuration });
+      r.pess.forEach((p, i) => assert.ok(p <= r.opt[i], `${configuration} λ=${lam} ${communes[i]}`));
+      if (prec) r.pess.forEach((p, i) => assert.ok(p >= prec[i], `${configuration} pessimiste monotone en λ : ${communes[i]}`));
+      prec = r.pess;
+    }
+    for (const lam of [0.55, 0.7]) {
+      const sans = classes(lam, { configuration }), avec = classes(lam, { configuration, vetoActif: true });
+      sans.pess.forEach((p, i) => assert.ok(avec.pess[i] <= p, `${configuration} : le veto ne relève jamais une classe : ${communes[i]}`));
+    }
   }
-  const sans = classes(0.7, {}), avec = classes(0.7, { vetoActif: true });
-  sans.pess.forEach((p, i) => assert.ok(avec.pess[i] <= p, `le veto ne relève jamais une classe : ${communes[i]}`));
 });
 
 test('sens inversé d\'Opp2 : profils renversés et opposés, croissants ; deux inversions successives = rien', () => {
   const normal = E.electrePreparer(params, {}), inverse = E.electrePreparer(params, { opp2Inverse: true });
-  const j = INDICATEURS.indexOf('Opp2');
-  assert.deepEqual(inverse.profils.map((b) => b[j]), [-params.criteres[j].profils[2], -params.criteres[j].profils[1], -params.criteres[j].profils[0]]);
+  const j = INDICATEURS.indexOf('Opp2'), profOpp2 = params.configurations.v2.profils.Opp2;
+  assert.deepEqual(inverse.profils.map((b) => b[j]), [-profOpp2[2], -profOpp2[1], -profOpp2[0]]);
   for (let h = 1; h < 3; h++) assert.ok(inverse.profils[h][j] >= inverse.profils[h - 1][j]);
   assert.equal(inverse.sens[j], -1);
   for (let k = 0; k < INDICATEURS.length; k++) if (k !== j) { assert.deepEqual(inverse.profils.map((b) => b[k]), normal.profils.map((b) => b[k])); assert.equal(inverse.sens[k], 1); }
@@ -96,9 +136,10 @@ test('sens inversé d\'Opp2 : profils renversés et opposés, croissants ; deux 
 });
 
 test('détail d\'une commune : crédibilités cohérentes avec les classes', () => {
+  const lam = params.configurations.v2.lambda.defaut;
   const i = communes.indexOf('Ajaccio'), prm = E.electrePreparer(params, {});
-  const d = E.electreDetail(valeurs[i], params, {}, 0.7);
-  const r = E.electreClasser(E.electreOrienter(valeurs[i], prm), prm, 0.7);
+  const d = E.electreDetail(valeurs[i], params, {}, lam);
+  const r = E.electreClasser(E.electreOrienter(valeurs[i], prm), prm, lam);
   assert.equal(d.pess, r.pess);
   assert.equal(d.opt, r.opt);
   assert.equal(d.parProfil.length, 3);
@@ -108,25 +149,29 @@ test('détail d\'une commune : crédibilités cohérentes avec les classes', () 
     assert.ok(Math.abs(ab.concordance - ab.c.reduce((s, x, j) => s + x * prm.w[j], 0)) < 1e-12);
   }
   // classe pessimiste = nombre de profils surclassés en partant du haut jusqu'au premier surclassé
-  const surcl = d.parProfil.map((p) => p.ab.sigma >= 0.7);
+  const surcl = d.parProfil.map((p) => p.ab.sigma >= lam);
   const attendu = surcl.lastIndexOf(true) + 1;
   assert.equal(d.pess, attendu);
   assert.equal(d.position.length, 10);
   d.position.forEach((x) => assert.ok(x >= 0 && x <= 3));
 });
 
-test('robustesse : tirages déterministes, stabilité dans ]0, 1], médiane proche de la référence Python', () => {
-  const a = E.electreStabilite(valeurs, params), b = E.electreStabilite(valeurs, params);
-  assert.deepEqual(a.stabilite, b.stabilite, 'même graine -> mêmes résultats');
-  assert.equal(a.stabilite.length, 360);
-  a.stabilite.forEach((s, i) => assert.ok(s > 0 && s <= 1, communes[i]));
-  const triee = [...a.stabilite].sort((x, y) => x - y), mediane = triee[180];
-  assert.ok(Math.abs(mediane - reference.stabilite.mediane) < 0.06, `médiane JS ${mediane} contre Python ${reference.stabilite.mediane}`);
-  const part80 = a.stabilite.filter((s) => s >= 0.8).length / 360;
-  assert.ok(Math.abs(part80 - reference.stabilite.part_au_moins_80_pct) < 0.1, `part >= 80 % : JS ${part80} contre Python ${reference.stabilite.part_au_moins_80_pct}`);
-  // les classes les plus fréquentes sont celles de la référence pour la grande majorité des communes
-  const accord = a.modale.filter((m, i) => m === reference.stabilite.classe_modale[i]).length / 360;
-  assert.ok(accord > 0.9, `classe modale en accord avec Python : ${accord}`);
+test('robustesse : tirages déterministes, stabilité dans ]0, 1], médiane proche de la référence Python, pour chaque configuration', () => {
+  for (const configuration of CONFIGS) {
+    const ref = configuration === 'quartiles_bruts' ? reference.stabilite : reference.stabilite_configurations[configuration];
+    const options = { configuration };
+    const a = E.electreStabilite(valeurs, params, options), b = E.electreStabilite(valeurs, params, options);
+    assert.deepEqual(a.stabilite, b.stabilite, 'même graine -> mêmes résultats');
+    assert.equal(a.stabilite.length, 360);
+    a.stabilite.forEach((s, i) => assert.ok(s > 0 && s <= 1, `${configuration} ${communes[i]}`));
+    const triee = [...a.stabilite].sort((x, y) => x - y), mediane = triee[180];
+    assert.ok(Math.abs(mediane - ref.mediane) < 0.06, `${configuration} : médiane JS ${mediane} contre Python ${ref.mediane}`);
+    const part80 = a.stabilite.filter((s) => s >= 0.8).length / 360;
+    assert.ok(Math.abs(part80 - ref.part_au_moins_80_pct) < 0.1, `${configuration} : part >= 80 % : JS ${part80} contre Python ${ref.part_au_moins_80_pct}`);
+    // les classes les plus fréquentes sont celles de la référence pour la grande majorité des communes
+    const accord = a.modale.filter((m, i) => m === ref.classe_modale[i]).length / 360;
+    assert.ok(accord > 0.9, `${configuration} : classe modale en accord avec Python : ${accord}`);
+  }
 });
 
 test('tirages : Dirichlet de somme 1 et de moyenne alpha / somme(alpha) ; gamma de moyenne alpha', () => {

@@ -9,7 +9,10 @@ const { test, avecAppli, sauter, lireJson, RACINE } = require('./helpers/context
 const params = lireJson('electre_tri_parametres.json');
 const reference = JSON.parse(fs.readFileSync(path.join(RACINE, 'tests', 'fixtures', 'electre_tri_reference.json'), 'utf8'));
 const communes = reference.communes;
-const cle = (lam, veto, opp2) => `lambda=${lam.toFixed(2)};veto=${veto ? '3.0' : 'aucun'};opp2=${opp2 ? 'inverse' : 'normal'}`;
+const DEFAUT = params.configuration_defaut, LAM = params.configurations[DEFAUT].lambda.defaut;
+// clé du jeu de la référence : les jeux de la version précédente (quartiles_bruts) n'ont pas de préfixe « config= »
+const cle = (lam, veto, opp2, config = DEFAUT) => `${config === 'quartiles_bruts' ? '' : `config=${config};`}lambda=${lam.toFixed(2)};veto=${veto ? '3.0' : 'aucun'};opp2=${opp2 ? 'inverse' : 'normal'}`;
+const lam2 = (x) => x.toFixed(2).replace('.', ',');
 
 const ouvrir = async (page) => {
   await page.click('.tab-button[data-tab="electretab"]');
@@ -27,8 +30,8 @@ test('ELECTRE TRI : l\'onglet s\'ouvre, la carte colore chaque commune selon sa 
     assert.ok(await page.locator('aside').isVisible());
     await ouvrir(page);
     assert.ok(!(await page.locator('aside').isVisible()), 'panneau latéral masqué dans l\'onglet');
-    const g = reference.grille[cle(0.70, false, false)];
-    comparer(await classesPage(page), g, 'classes par défaut (λ = 0,70)');
+    const g = reference.grille[cle(LAM, false, false)];
+    comparer(await classesPage(page), g, `classes par défaut (configuration ${DEFAUT}, λ = ${lam2(LAM)})`);
     // couleur de chaque polygone = couleur de la classe de la vue prudente
     const couleurs = await page.evaluate(() => { const o = {}; electreCouche.eachLayer((l) => { o[l._electreNom] = l.options.fillColor; }); return o; });
     assert.equal(Object.keys(couleurs).length, 360);
@@ -46,7 +49,8 @@ test('ELECTRE TRI : l\'onglet s\'ouvre, la carte colore chaque commune selon sa 
     const lead = (await page.locator('#electre-resume .electre-lead').textContent()).replace(/\s+/g, ' ');
     const incomp = g.pessimiste.filter((x, i) => x !== g.optimiste[i]).length;
     assert.ok(lead.includes(`${incomp} communes ont un profil contrasté`), lead);
-    assert.ok(lead.includes('contre 18 % des communes françaises'), lead);
+    const partFrance = Math.round(params.configurations[DEFAUT].calibrage_france.resultats.find((r) => r.lambda === LAM).pessimiste[0]);
+    assert.ok(lead.includes(`contre ${partFrance} % des communes françaises`), lead);
     assert.equal(await page.locator('#electre-resume .electre-lead li').count(), 3);
     // explications techniques repliées
     assert.ok(!(await page.locator('#electre-resume .electre-plus > div').first().isVisible()), 'le détail est replié');
@@ -55,23 +59,52 @@ test('ELECTRE TRI : l\'onglet s\'ouvre, la carte colore chaque commune selon sa 
   });
 });
 
-test('ELECTRE TRI : les réglages (λ, veto, sens d\'Opp2) sont repliés et redonnent les classes de la référence Python', { skip: sauter }, async () => {
+test('ELECTRE TRI : les réglages (λ, veto) sont repliés et redonnent les classes de la référence Python', { skip: sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await ouvrir(page);
     assert.ok(!(await page.locator('#electre-lambda').isVisible()), 'réglages repliés par défaut');
     await page.click('.electre-reglages > summary');
     assert.ok(await page.locator('#electre-lambda').isVisible(), 'réglages dépliés');
+    assert.equal((await page.locator('#electre-lambda-val').textContent()).trim(), lam2(LAM), 'λ par défaut de la configuration');
     const reglerLambda = (lam) => page.$eval('#electre-lambda', (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, lam);
     await reglerLambda(0.6);
     comparer(await classesPage(page), reference.grille[cle(0.60, false, false)], 'λ = 0,60');
     assert.equal((await page.locator('#electre-lambda-val').textContent()).trim(), '0,60');
     await reglerLambda(0.8);
     comparer(await classesPage(page), reference.grille[cle(0.80, false, false)], 'λ = 0,80');
-    await reglerLambda(0.7);
+    await reglerLambda(LAM);
     await page.check('#electre-veto');
-    comparer(await classesPage(page), reference.grille[cle(0.70, true, false)], 'λ = 0,70 avec veto');
+    comparer(await classesPage(page), reference.grille[cle(LAM, true, false)], `λ = ${lam2(LAM)} avec veto`);
     await page.uncheck('#electre-veto');
-    comparer(await classesPage(page), reference.grille[cle(0.70, false, false)], 'retour aux réglages par défaut');
+    comparer(await classesPage(page), reference.grille[cle(LAM, false, false)], 'retour aux réglages par défaut');
+    assert.deepEqual(nouvellesErreurs(), []);
+  });
+});
+
+test('ELECTRE TRI : le choix des profils (v2 par défaut, quartiles bruts = version précédente, Cho1 seulement au profil du haut) redonne les classes de la référence Python', { skip: sauter }, async () => {
+  await avecAppli(async ({ page, nouvellesErreurs }) => {
+    await ouvrir(page);
+    await page.click('.electre-reglages > summary');
+    assert.deepEqual(await page.locator('#electre-config option').evaluateAll((o) => o.map((x) => x.value)), ['v2', 'quartiles_bruts', 'cho1_haut_seul']);
+    assert.equal(await page.locator('#electre-config').inputValue(), DEFAUT, 'la configuration par défaut est v2');
+    for (const config of ['quartiles_bruts', 'cho1_haut_seul', 'v2']) {
+      await page.selectOption('#electre-config', config);
+      const lam = params.configurations[config].lambda.defaut;
+      assert.equal((await page.locator('#electre-lambda-val').textContent()).trim(), lam2(lam), `${config} : λ par défaut`);
+      assert.equal(Number(await page.locator('#electre-lambda').inputValue()), lam);
+      comparer(await classesPage(page), reference.grille[cle(lam, false, false, config)], `${config} au λ par défaut`);
+      // et avec un autre λ et le veto
+      await page.$eval('#electre-lambda', (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, 0.6);
+      comparer(await classesPage(page), reference.grille[cle(0.60, false, false, config)], `${config}, λ = 0,60`);
+      await page.check('#electre-veto');
+      comparer(await classesPage(page), reference.grille[cle(0.60, true, false, config)], `${config}, λ = 0,60 avec veto`);
+      await page.uncheck('#electre-veto');
+    }
+    // version précédente : on retrouve ses effectifs de la Corse
+    await page.selectOption('#electre-config', 'quartiles_bruts');
+    const g = reference.grille['lambda=0.70;veto=aucun;opp2=normal'];
+    const nCorse = await page.locator('#electre-resume .electre-barre-ligne').nth(0).locator('.electre-segment').evaluateAll((s) => s.map((x) => Number(x.dataset.n)));
+    assert.deepEqual(nCorse, [0, 1, 2, 3].map((h) => g.pessimiste.filter((x) => x === h).length));
     assert.deepEqual(nouvellesErreurs(), []);
   });
 });
@@ -79,16 +112,17 @@ test('ELECTRE TRI : les réglages (λ, veto, sens d\'Opp2) sont repliés et redo
 test('ELECTRE TRI : fiche d\'une commune (échelle avec fourchette, points forts et faibles, 10 jauges, calcul replié) et cartes « profil contrasté » et « fiabilité »', { skip: sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await ouvrir(page);
-    const g = reference.grille[cle(0.70, false, false)];
-    await page.evaluate(() => electreSelectionner('Ajaccio'));
+    const g = reference.grille[cle(LAM, false, false)];
+    const k0 = communes.findIndex((c, i) => g.pessimiste[i] !== g.optimiste[i]), nom = communes[k0];
+    assert.ok(k0 >= 0, 'il existe une commune à profil contrasté');
+    await page.evaluate((n) => electreSelectionner(n), nom);
     const fiche = page.locator('#electre-fiche');
     const texte = (await fiche.textContent()).replace(/\s+/g, ' ');
-    for (const mot of ['Ajaccio', 'vue prudente', 'vue favorable', 'Points forts', 'Points faibles', 'Fiabilité', 'Voir le calcul']) assert.ok(texte.includes(mot), `« ${mot} » absent : ${texte.slice(0, 200)}`);
+    for (const mot of [nom, 'vue prudente', 'vue favorable', 'Points forts', 'Points faibles', 'Fiabilité', 'Voir le calcul']) assert.ok(texte.includes(mot), `« ${mot} » absent : ${texte.slice(0, 200)}`);
     // échelle : la fourchette va de la vue prudente à la vue favorable de la référence
-    const i = communes.indexOf('Ajaccio');
+    const i = k0;
     const dedans = await fiche.locator('.electre-marche.dedans .electre-marche-nom').allTextContents();
     assert.deepEqual(dedans, params.classes.slice(g.pessimiste[i], g.optimiste[i] + 1).map((c) => c.court));
-    assert.ok(g.pessimiste[i] !== g.optimiste[i], 'Ajaccio est une commune à profil contrasté');
     assert.ok((await fiche.locator('.electre-verdict').textContent()).includes('profil contrasté'));
     // 10 jauges (une par indicateur) et des points forts / faibles en mots simples
     assert.equal(await fiche.locator('.electre-ligne-jauge').count(), 10);
@@ -101,8 +135,10 @@ test('ELECTRE TRI : fiche d\'une commune (échelle avec fourchette, points forts
     await fiche.locator('.electre-calcul > summary').click();
     assert.equal(await fiche.locator('.electre-calcul table').first().locator('tr').count(), 4, '3 profils + en-tête');
     assert.equal(await fiche.locator('.electre-calcul table').nth(1).locator('tr').count(), 11, '10 indicateurs + en-tête');
+    assert.equal(await fiche.locator('.electre-calcul table.electre-seuils').locator('tr').count(), 11, 'seuils q / p de chaque profil : 10 indicateurs + en-tête');
+    assert.ok((await fiche.locator('.electre-calcul table.electre-seuils').textContent()).includes('Quartiers prioritaires'));
     // la commune sélectionnée est entourée en rouge
-    assert.equal(await page.evaluate(() => { let c; electreCouche.eachLayer((l) => { if (l._electreNom === 'Ajaccio') c = l.options.color; }); return c; }), '#d00000');
+    assert.equal(await page.evaluate((n) => { let c; electreCouche.eachLayer((l) => { if (l._electreNom === n) c = l.options.color; }); return c; }, nom), '#d00000');
     // fiabilité : calculée en arrière-plan (400 tirages), affichée en mots
     await page.waitForFunction(() => electreEtat.stab && electreEtat.stab.length === 360, null, { timeout: 20000 });
     assert.ok(/Fiabilité du classement : (très bonne|bonne|moyenne|fragile)/.test((await fiche.textContent()).replace(/\s+/g, ' ')));
@@ -126,7 +162,7 @@ test('ELECTRE TRI : une commune sans ambiguïté affiche « classe sûre » ; av
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await ouvrir(page);
     assert.ok((await page.locator('#electre-fiche .electre-invite').textContent()).includes('Cliquez sur une commune'));
-    const g = reference.grille[cle(0.70, false, false)];
+    const g = reference.grille[cle(LAM, false, false)];
     const k = communes.findIndex((c, i) => g.pessimiste[i] === g.optimiste[i] && g.pessimiste[i] >= 1);
     assert.ok(k >= 0, 'il existe une commune sans ambiguïté en classe 2 ou plus');
     await page.evaluate((nom) => electreSelectionner(nom), communes[k]);

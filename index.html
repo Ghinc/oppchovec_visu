@@ -431,8 +431,11 @@
             <details class="electre-reglages">
               <summary>Réglages</summary>
               <div class="electre-reglages-corps">
-                <label class="electre-choix" title="Niveau de coupe : part (pondérée) d'indicateurs qu'une commune doit passer pour dépasser un seuil. Entre 0,65 et 0,70, la répartition des communes de France métropolitaine est équilibrée ; au-delà de 0,80, la plupart des communes deviennent incomparables.">Exigence (λ)
-                  <input type="range" id="electre-lambda" min="0.55" max="0.85" step="0.01" value="0.70"> <output id="electre-lambda-val">0,70</output>
+                <label class="electre-choix" title="Niveau de coupe : part (pondérée) d'indicateurs qu'une commune doit passer pour dépasser un seuil. Plus il est élevé, plus les communes sont rangées bas (vue prudente) ou deviennent incomparables ; la valeur par défaut est calibrée sur toute la France (voir « Pour aller plus loin »).">Exigence (λ)
+                  <input type="range" id="electre-lambda" min="0.50" max="0.85" step="0.01" value="0.55"> <output id="electre-lambda-val">0,55</output>
+                </label>
+                <label class="electre-choix" title="Profils de référence et seuils : la configuration par défaut (v2) sépare mieux les profils ; « Quartiles bruts » est la version précédente, gardée pour comparer.">Profils
+                  <select id="electre-config"></select>
                 </label>
                 <label class="electre-option" title="Un indicateur à plus de 3 écarts interquartiles sous le seuil bloque le passage, quel que soit le reste"><input type="checkbox" id="electre-veto"> Veto : un point très faible bloque</label>
               </div>
@@ -499,7 +502,7 @@
   <script src="stage_ambroise/Code/WEB/cah_data.js?v=20261017a"></script>
   <script src="stage_ambroise/Code/WEB/evolution.js?v=20261023a"></script>
   <script src="stage_ambroise/Code/WEB/epci.js?v=20261023a"></script>
-  <script src="stage_ambroise/Code/WEB/electre_tri.js?v=20261025a"></script>
+  <script src="stage_ambroise/Code/WEB/electre_tri.js?v=20261030a"></script>
   <script src="stage_ambroise/Code/WEB/script.js?v=20261017a"></script>
 </body>
 </html>
