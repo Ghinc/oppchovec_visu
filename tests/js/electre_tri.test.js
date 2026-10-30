@@ -15,7 +15,8 @@ const INDICATEURS = params.criteres.map((c) => c.cle);
 const communes = reference.communes;
 const valeurs = communes.map((c) => INDICATEURS.map((k) => Number(data[c][k])));
 
-const CONFIGS = ['v2', 'quartiles_bruts', 'cho1_haut_seul'];
+const CONFIGS = ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride'];
+const PCT = { p20_50_80: [20, 80], p10_50_90: [10, 90], p20_50_80_hybride: [20, 80], p10_50_90_hybride: [10, 90] };
 
 function classes(lam, options) {
   const prm = E.electrePreparer(params, options);
@@ -55,14 +56,15 @@ test('paramètres : poids qui somment à 1, 3 profils croissants par configurati
       assert.ok(b[0] <= b[1] && b[1] <= b[2], `${cle} ${c.cle} croissants`);
       assert.ok(cfg.iqr[c.cle] > 0, `${cle} ${c.cle} : écart interquartile positif`);
       const f = profilsFrance.profils[c.cle];
-      if (c.cle !== 'Cho1') assert.deepEqual(b, [f.q1, f.mediane, f.q3], `${cle} ${c.cle} : profils = quartiles de profils_france.json`);
+      const attendu = PCT[cle] ? [profilsFrance.percentiles[`p${PCT[cle][0]}`][c.cle], f.mediane, profilsFrance.percentiles[`p${PCT[cle][1]}`][c.cle]] : [f.q1, f.mediane, f.q3];
+      if (c.cle !== 'Cho1') assert.deepEqual(b, attendu, `${cle} ${c.cle} : profils = quartiles (ou percentiles) de profils_france.json`);
     }
     // calibrage de la France : chaque ligne somme à 100 %
     for (const lignes of [cfg.calibrage_france.resultats, cfg.calibrage_france.resultats_veto]) for (const r of lignes) for (const k of ['pessimiste', 'optimiste']) assert.ok(Math.abs(r[k].reduce((s, x) => s + x, 0) - 100) < 0.5, `${cle} ${k} λ=${r.lambda}`);
     assert.ok(cfg.lambda.min <= cfg.lambda.defaut && cfg.lambda.defaut <= cfg.lambda.max, cle);
   }
   assert.deepEqual(params.configurations.quartiles_bruts.profils.Cho1, [0, 0, 0]);
-  assert.deepEqual(params.configurations.v2.profils.Cho1, [cho1.tercile_bas, cho1.tercile_haut, 0]);
+  for (const cle of ['v2', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride']) assert.deepEqual(params.configurations[cle].profils.Cho1, [cho1.tercile_bas, cho1.tercile_haut, 0], cle);
   assert.deepEqual(params.configurations.cho1_haut_seul.profils.Cho1, [cho1.pire_valeur_france, cho1.pire_valeur_france, 0]);
   // poids de l'indice : 1/12 par indicateur de Opp et de Vec, 1/6 par indicateur de Cho
   for (const c of params.criteres) assert.ok(Math.abs(c.poids - (c.dimension === 'Cho' ? 1 / 6 : 1 / 12)) < 1e-12, c.cle);
@@ -77,12 +79,12 @@ test('seuils propres à chaque profil : q et p recalculés par le JavaScript = c
         assert.ok(Math.abs(prm.p[h][j] - cfg.p[c.cle][h]) < 1e-12, `${cle} p ${c.cle} b${h + 1}`);
         assert.ok(prm.v[j] > prm.p[h][j], `${cle} ${c.cle} : veto > p`);
         assert.ok(prm.q[h][j] <= prm.p[h][j] + 1e-12, `${cle} ${c.cle} : q <= p`);
-        if (cfg.seuils_par_profil) {
+        if (cfg.seuils_mode === 'par_profil') {
           assert.ok(Math.abs(prm.q[h][j] - prm.p[h][j] / 3) < 1e-12, `${cle} ${c.cle} : q = p / 3`);
           assert.ok(prm.p[h][j] <= 0.3 * cfg.iqr[c.cle] + 1e-12, `${cle} ${c.cle} : p <= 0,30 iqr`);
         }
       }
-      if (cfg.seuils_par_profil) for (let h = 0; h < 2; h++) assert.ok(prm.profils[h + 1][j] - prm.p[h + 1][j] >= prm.profils[h][j] + prm.p[h][j] - 1e-12, `${cle} ${c.cle} : séparation b${h + 1}/b${h + 2}`);
+      if (cfg.seuils_mode === 'par_profil' || cfg.seuils_mode === 'hybride') for (let h = 0; h < 2; h++) assert.ok(prm.profils[h + 1][j] - prm.p[h + 1][j] >= prm.profils[h][j] + prm.p[h][j] - 1e-12, `${cle} ${c.cle} : séparation b${h + 1}/b${h + 2}`);
     });
   }
   // la version précédente garde des seuils constants (q = 0,10 iqr, p = 0,30 iqr)
@@ -92,10 +94,17 @@ test('seuils propres à chaque profil : q et p recalculés par le JavaScript = c
   assert.deepEqual(E.electrePreparer(params, {}).p, E.electrePreparer(params, { configuration: 'v2' }).p);
 });
 
+test('les jeux de la référence : 17 d\'origine, 24 de la v2, ceux des cinq configurations de la v3', () => {
+  const g = Object.values(reference.grille);
+  assert.equal(g.filter((x) => !x.config).length, 17);
+  assert.equal(g.filter((x) => x.config === 'v2' || x.config === 'cho1_haut_seul').length, 24);
+  for (const cle of ['cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride']) assert.ok(g.filter((x) => x.config === cle).length >= 12, cle);
+});
+
 test('le JavaScript redonne exactement les classes de la référence Python, sur les 360 communes et toute la grille de paramètres', () => {
   assert.equal(communes.length, 360);
   const cles = Object.keys(reference.grille);
-  assert.ok(cles.length >= 41, `${cles.length} jeux de paramètres (17 de la version précédente + ceux des deux nouvelles configurations)`);
+  assert.ok(cles.length >= 103, `${cles.length} jeux de paramètres`);
   assert.equal(cles.filter((k) => !reference.grille[k].config).length, 17, 'les 17 jeux de la version précédente sont conservés');
   for (const cle of cles) {
     const g = reference.grille[cle];

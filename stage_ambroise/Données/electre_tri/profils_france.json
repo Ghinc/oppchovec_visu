@@ -91,5 +91,65 @@
    "Bastia": -9.308102,
    "Porto-Vecchio": -7.027315
   }
+ },
+ "percentiles": {
+  "calcule_le": "2026-10-30",
+  "methode": "numpy.quantile (interpolation linéaire, type 7), sur les mêmes séries nationales que les quartiles de « profils » (communes de France métropolitaine, non pondérées, effectif n de chaque indicateur) ; le script retrouve d'abord ces quartiles à l'identique",
+  "provenance": "mêmes données nationales que les quartiles (INSEE, ARCEP, DGFiP, BPE : voir la provenance de chaque indicateur dans « profils ») ; Cho1 n'a pas de percentiles : ses profils sont les terciles du bloc « cho1_v2 »",
+  "p10": {
+   "Opp1": 3.0689430411346277,
+   "Opp2": 0.5309226045909803,
+   "Opp3": 94.73685175084806,
+   "Opp4": 78.83552271483306,
+   "Cho2": 93.95337243276852,
+   "Vec1": 23462.638589434166,
+   "Vec2": 0.6844153680347724,
+   "Vec3": 0.8009246401541246,
+   "Vec4": 327.0
+  },
+  "p20": {
+   "Opp1": 3.2217634081029165,
+   "Opp2": 0.6100146160572042,
+   "Opp3": 100.0,
+   "Opp4": 90.83333333333333,
+   "Cho2": 96.51366872643895,
+   "Vec1": 25677.845641646487,
+   "Vec2": 0.7416935612826725,
+   "Vec3": 0.828825646096533,
+   "Vec4": 502.0
+  },
+  "p80": {
+   "Opp1": 3.878055698179234,
+   "Opp2": 0.816351016787083,
+   "Opp3": 196.6442953020134,
+   "Opp4": 98.92086330935251,
+   "Cho2": 100.0,
+   "Vec1": 37146.24135772335,
+   "Vec2": 0.8124403985478666,
+   "Vec3": 0.9005473851842566,
+   "Vec4": 2804.0
+  },
+  "p90": {
+   "Opp1": 4.081176090985345,
+   "Opp2": 0.8459710569168668,
+   "Opp3": 197.58441392465326,
+   "Opp4": 99.48717948717949,
+   "Cho2": 100.0,
+   "Vec1": 41970.11636687119,
+   "Vec2": 0.8213584735958234,
+   "Vec3": 0.9146341058337576,
+   "Vec4": 4866.0
+  },
+  "profils_egaux_ou_presque": [],
+  "plafonds": [
+   {
+    "cle": "Cho2",
+    "valeur": 100.0,
+    "percentiles": [
+     80,
+     90
+    ]
+   }
+  ]
  }
 }

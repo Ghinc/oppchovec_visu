@@ -9,6 +9,9 @@
 
 // ---------- Calcul (fonctions pures) ----------
 
+const mode0 = cfg => cfg.seuils_mode ?? (cfg.seuils_par_profil ? 'par_profil' : 'constants');
+const profilNom0 = cfg => cfg.noms_profils || ['Q1 national', 'Médiane nationale', 'Q3 national'];
+
 // Configuration choisie (options.configuration, sinon celle par défaut du fichier)
 const electreConfig = (params, options = {}) => params.configurations[options.configuration ?? params.configuration_defaut];
 
@@ -21,16 +24,28 @@ function electrePreparer(params, options = {}) {
     const sens = crit.map(c => (options.opp2Inverse && c.cle === 'Opp2' ? -1 : c.sens));
     const profils = Array.from({ length: H }, (_, h) => crit.map((c, j) => (sens[j] === 1 ? cfg.profils[c.cle][h] : -cfg.profils[c.cle][H - 1 - h])));      // critère à minimiser : opposé, profils renversés pour rester croissants
     const iqr = crit.map(c => cfg.iqr[c.cle]);
+    const mode = cfg.seuils_mode ?? (cfg.seuils_par_profil ? 'par_profil' : 'constants');          // constants : q et p identiques pour tous les profils ; par_profil ; hybride
+    const demiEcart = (h, j) => {          // moitié du plus petit écart entre le profil h et ses voisins, pour le critère j
+        let demi = Infinity;
+        if (h > 0) demi = Math.min(demi, (profils[h][j] - profils[h - 1][j]) / 2);
+        if (h < H - 1) demi = Math.min(demi, (profils[h + 1][j] - profils[h][j]) / 2);
+        return demi;
+    };
     let q, p, v;
-    if (cfg.seuils_par_profil) {
+    if (mode === 'par_profil') {
         // p_j(b_h) = min(pFrac x iqr ; moitié du plus petit écart avec les profils voisins) ; q_j(b_h) = p_j(b_h) x (qFrac / pFrac)
-        p = profils.map((b, h) => crit.map((c, j) => {
-            let demi = Infinity;
-            if (h > 0) demi = Math.min(demi, (b[j] - profils[h - 1][j]) / 2);
-            if (h < H - 1) demi = Math.min(demi, (profils[h + 1][j] - b[j]) / 2);
-            return Math.min(pFrac * iqr[j], demi);
-        }));
+        p = profils.map((b, h) => crit.map((c, j) => Math.min(pFrac * iqr[j], demiEcart(h, j))));
         q = p.map(ligne => ligne.map(x => x * (qFrac / pFrac)));
+        v = crit.map((c, j) => (options.vetoActif ? vFrac * iqr[j] : Infinity));
+    } else if (mode === 'hybride') {
+        // seuils constants, sauf pour les deux profils d'un couple qui viole la condition de séparation avec les seuils de base (p = s.p_frac x iqr) : ceux-là ont les seuils réduits comme en par_profil
+        const reduits = profils.map(() => crit.map(() => false));
+        for (let h = 0; h < H - 1; h++) crit.forEach((c, j) => {
+            const p0 = s.p_frac * iqr[j];
+            if (profils[h + 1][j] - p0 < profils[h][j] + p0 - 1e-12) { reduits[h][j] = true; reduits[h + 1][j] = true; }
+        });
+        p = profils.map((b, h) => crit.map((c, j) => (reduits[h][j] ? Math.min(pFrac * iqr[j], demiEcart(h, j)) : Math.max(pFrac * iqr[j], qFrac * iqr[j] + 1e-9))));
+        q = profils.map((b, h) => crit.map((c, j) => (reduits[h][j] ? p[h][j] * (qFrac / pFrac) : qFrac * iqr[j])));
         v = crit.map((c, j) => (options.vetoActif ? vFrac * iqr[j] : Infinity));
     } else {
         const q1 = crit.map((c, j) => qFrac * iqr[j]);
@@ -346,7 +361,7 @@ function electreJaugeHtml(position, valeurTexte, titre) {
 function electreCommuneHtml(nom) {
     const i = electreIndex(nom), val = electreValeurs(nom);
     if (i < 0 || !val) return `<span class="electre-petit">Données introuvables pour ${electreEch(nom)}.</span>`;
-    const d = electreDetail(val, electreParams, electreOptions(), electreEtat.lambda), crit = electreParams.criteres, prm = d.prm, cfg = electreCfg(), profilCourt = ['Q1', 'médiane', 'Q3'];
+    const d = electreDetail(val, electreParams, electreOptions(), electreEtat.lambda), crit = electreParams.criteres, prm = d.prm, cfg = electreCfg(), profilCourt = cfg.noms_profils_courts || ['Q1', 'médiane', 'Q3'];
     const meta = typeof META_INDICATEURS !== 'undefined' ? META_INDICATEURS : {};
     const fmtVal = (c, x) => (typeof formaterValeur === 'function' && meta[c.indicateur] ? formaterValeur(meta[c.indicateur], x) : electreFmt(x, 2));
     const fmtNum = (c, x) => electreFmt(x * ((meta[c.indicateur] && meta[c.indicateur].facteur) || 1), meta[c.indicateur] ? meta[c.indicateur].decimales : 2);          // sans unité : elle est donnée avec la valeur
@@ -366,7 +381,7 @@ function electreCommuneHtml(nom) {
         `${electreJaugeHtml(d.position[j], fmtVal(c, val[j]), `${c.nom} : ${fmtVal(c, val[j])} (France : ${cfg.profils[c.cle].map((x, h) => `${profilCourt[h]} ${fmtNum(c, x)}`).join(', ')})`)}` +
         `<span class="electre-val">${fmtVal(c, val[j])}</span></div>`).join('');
     // détail du calcul (replié)
-    const profilNom = ['Q1 national', 'Médiane nationale', 'Q3 national'];
+    const profilNom = cfg.noms_profils || ['Q1 national', 'Médiane nationale', 'Q3 national'];
     const lignesProfils = d.parProfil.map(({ h, ab, ba }) => {
         const ok = ab.sigma >= electreEtat.lambda;
         return `<tr><td>${profilNom[h] || 'Profil ' + (h + 1)}</td><td>${electreFmt(ab.sigma)}</td><td>${electreFmt(ba.sigma)}</td><td>${ok ? '<span class="electre-ok">surclasse ✓</span>' : 'ne surclasse pas'}</td></tr>`;
@@ -388,13 +403,16 @@ function electreCommuneHtml(nom) {
         `<div class="electre-verdict">${verdict}</div><div class="electre-fiabilite">${fiab}</div>` +
         `<div class="electre-forces"><div><span class="electre-forces-titre electre-fort">▲ Points forts</span> ${puces(forts, 'fort')}</div>` +
         `<div><span class="electre-forces-titre electre-faible">▼ Points faibles</span> ${puces(faibles, 'faible')}</div></div>` +
-        `<div class="electre-jauges"><div class="electre-petit">Chaque indicateur face à la France : de 1 case (sous le premier quartile) à 4 cases (au-dessus du troisième).</div>${jauges}</div>` +
+        `<div class="electre-jauges"><div class="electre-petit">Chaque indicateur face à la France : de 1 case (sous le premier profil : ${electreEch(profilNom0(cfg)[0])}) à 4 cases (au-dessus du dernier : ${electreEch(profilNom0(cfg)[2])}).</div>${jauges}</div>` +
         `<details class="electre-calcul"><summary>Voir le calcul</summary>` +
         `<table class="electre-table"><tr><th>Profil</th><th title="Crédibilité que la commune soit au moins aussi bonne que le profil">Commune ≥ profil</th><th title="Crédibilité que le profil soit au moins aussi bon que la commune">Profil ≥ commune</th><th>Résultat (λ = ${electreFmt(electreEtat.lambda)})</th></tr>${lignesProfils}</table>${retient}` +
-        `<table class="electre-table"><tr><th>Indicateur</th><th>Valeur</th><th title="Premier quartile national">Q1</th><th title="Médiane nationale">Médiane</th><th title="Troisième quartile national">Q3</th><th>Poids</th></tr>${lignesInd}</table>` +
-        `<table class="electre-table electre-seuils"><tr><th title="q : seuil d'indifférence, p : seuil de préférence ; propres à chaque profil">Seuils q / p</th><th>Q1</th><th>Médiane</th><th>Q3</th></tr>${lignesSeuils}</table>` +
-        `<div class="electre-petit">${indice} Q1, médiane et Q3 : quartiles des communes de France métropolitaine (mêmes unités que la valeur)${cfg.seuils_par_profil ? ' ; sauf Quartiers prioritaires, dont les trois profils sont les terciles des communes qui ont un quartier prioritaire puis 0 (pas de quartier) — ou, dans la variante « Cho1 seulement au profil du haut », la pire valeur de France puis 0' : ''}. ` +
-        `Seuils q et p : propres à chaque profil, p = le plus petit entre 0,30 écart interquartile et la moitié de l'écart avec le profil voisin, q = p ÷ 3.</div></details>`;
+        `<table class="electre-table"><tr><th>Indicateur</th><th>Valeur</th>${profilNom0(cfg).map((n, h) => `<th title="${electreEch(n)}">${electreEch(profilCourt[h])}</th>`).join('')}<th>Poids</th></tr>${lignesInd}</table>` +
+        `<table class="electre-table electre-seuils"><tr><th title="q : seuil d'indifférence, p : seuil de préférence ; ${mode0(cfg) === 'constants' ? 'identiques pour tous les profils' : 'propres à chaque profil'}">Seuils q / p</th>${profilCourt.map(n => `<th>${electreEch(n)}</th>`).join('')}</tr>${lignesSeuils}</table>` +
+        `<div class="electre-petit">${indice} ${profilCourt.join(', ')} : ${profilCourt[0] !== 'Q1' ? 'percentiles' : 'quartiles'} des communes de France métropolitaine (mêmes unités que la valeur)` +
+        `${cfg.cho1 === 'terciles' ? ' ; sauf Quartiers prioritaires, dont les trois profils sont les terciles des communes qui ont un quartier prioritaire puis 0 (pas de quartier)' : cfg.cho1 === 'haut_seul' ? ' ; sauf Quartiers prioritaires, dont les profils sont la pire valeur de France (deux fois) puis 0 (pas de quartier)' : ''}. ` +
+        `${mode0(cfg) === 'par_profil' ? 'Seuils q et p : propres à chaque profil, p = le plus petit entre 0,30 écart interquartile et la moitié de l\'écart avec le profil voisin, q = p ÷ 3.'
+            : mode0(cfg) === 'hybride' ? 'Seuils q et p : q = 0,10 et p = 0,30 écart interquartile, sauf pour les profils qui violent encore la condition de séparation (p = la moitié de l\'écart avec le profil voisin, q = p ÷ 3).'
+            : 'Seuils q et p : constants, q = 0,10 et p = 0,30 écart interquartile.'}</div></details>`;
 }
 
 function electreRedessiner(recalculer = true) {
@@ -440,7 +458,7 @@ async function initialiserOngletElectre() {
     }
     electreEnCours = true;
     try {
-        const r = await fetch(BASE_PATH + 'electre_tri_parametres.json?v=20261030a');
+        const r = await fetch(BASE_PATH + 'electre_tri_parametres.json?v=20261031a');
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         electreParams = await r.json();
     } catch (e) {

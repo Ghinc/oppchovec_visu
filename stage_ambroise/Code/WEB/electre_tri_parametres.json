@@ -8,6 +8,19 @@
    "libelle": "Profils v2 (par défaut)",
    "description": "Quartiles nationaux pour tous les indicateurs, sauf Cho1 : terciles des communes de France qui ont un quartier prioritaire, puis 0 (pas de quartier). Seuils d'indifférence et de préférence propres à chaque profil, de sorte que les profils restent bien séparés.",
    "seuils_par_profil": true,
+   "seuils_mode": "par_profil",
+   "cho1": "terciles",
+   "noms_profils": [
+    "Q1 national",
+    "Médiane nationale",
+    "Q3 national"
+   ],
+   "noms_profils_courts": [
+    "Q1",
+    "médiane",
+    "Q3"
+   ],
+   "violations_separation": [],
    "seuils": {
     "q_frac": 0.1,
     "p_frac": 0.3,
@@ -693,6 +706,95 @@
    "libelle": "Quartiers bruts (version précédente)",
    "description": "Les trois quartiles nationaux pour tous les indicateurs (Cho1 : 0, 0, 0) et des seuils constants (0,10 et 0,30 fois l'écart interquartile). Version précédente, gardée pour comparer : certains profils y sont trop rapprochés (Cho1 agit comme un veto caché).",
    "seuils_par_profil": false,
+   "seuils_mode": "constants",
+   "cho1": "quartiles",
+   "noms_profils": [
+    "Q1 national",
+    "Médiane nationale",
+    "Q3 national"
+   ],
+   "noms_profils_courts": [
+    "Q1",
+    "médiane",
+    "Q3"
+   ],
+   "violations_separation": [
+    {
+     "cle": "Opp1",
+     "profil": 1,
+     "marge": -0.06425111684923057
+    },
+    {
+     "cle": "Opp1",
+     "profil": 2,
+     "marge": -0.0400535724207296
+    },
+    {
+     "cle": "Opp2",
+     "profil": 1,
+     "marge": -0.004587407139645561
+    },
+    {
+     "cle": "Opp2",
+     "profil": 2,
+     "marge": -0.028423027936660072
+    },
+    {
+     "cle": "Opp3",
+     "profil": 2,
+     "marge": -4.334928852955153
+    },
+    {
+     "cle": "Opp4",
+     "profil": 2,
+     "marge": -1.7163874710347584
+    },
+    {
+     "cle": "Cho1",
+     "profil": 1,
+     "marge": -0.6
+    },
+    {
+     "cle": "Cho1",
+     "profil": 2,
+     "marge": -0.6
+    },
+    {
+     "cle": "Cho2",
+     "profil": 2,
+     "marge": -0.7941139946356486
+    },
+    {
+     "cle": "Vec1",
+     "profil": 1,
+     "marge": -1489.9801285931521
+    },
+    {
+     "cle": "Vec1",
+     "profil": 2,
+     "marge": -317.4887775602897
+    },
+    {
+     "cle": "Vec2",
+     "profil": 2,
+     "marge": -0.014319803789766938
+    },
+    {
+     "cle": "Vec3",
+     "profil": 1,
+     "marge": -0.00239304270346985
+    },
+    {
+     "cle": "Vec3",
+     "profil": 2,
+     "marge": -0.00901444324380496
+    },
+    {
+     "cle": "Vec4",
+     "profil": 1,
+     "marge": -498.0
+    }
+   ],
    "seuils": {
     "q_frac": 0.1,
     "p_frac": 0.3,
@@ -1378,6 +1480,19 @@
    "libelle": "Cho1 seulement au profil du haut",
    "description": "Comme v2, mais Cho1 ne compte qu'au profil du haut (0, pas de quartier prioritaire) : aux deux profils du bas, le profil de Cho1 est la pire valeur de France, que toutes les communes passent. Variante de sensibilité.",
    "seuils_par_profil": true,
+   "seuils_mode": "par_profil",
+   "cho1": "haut_seul",
+   "noms_profils": [
+    "Q1 national",
+    "Médiane nationale",
+    "Q3 national"
+   ],
+   "noms_profils_courts": [
+    "Q1",
+    "médiane",
+    "Q3"
+   ],
+   "violations_separation": [],
    "seuils": {
     "q_frac": 0.1,
     "p_frac": 0.3,
@@ -2055,6 +2170,3634 @@
        12223
       ],
       "n_incomparables": 32412
+     }
+    ]
+   }
+  },
+  "cho1_seul": {
+   "libelle": "Cho1 corrigé seul",
+   "description": "Quartiles nationaux pour tous les indicateurs sauf Cho1 (terciles des communes avec quartier prioritaire, puis 0) et seuils constants (0,10 et 0,30 écart interquartile) : isole l'effet de la seule correction de Cho1.",
+   "seuils_par_profil": false,
+   "seuils_mode": "constants",
+   "cho1": "terciles",
+   "noms_profils": [
+    "Q1 national",
+    "Médiane nationale",
+    "Q3 national"
+   ],
+   "noms_profils_courts": [
+    "Q1",
+    "médiane",
+    "Q3"
+   ],
+   "violations_separation": [
+    {
+     "cle": "Opp1",
+     "profil": 1,
+     "marge": -0.06425111684923057
+    },
+    {
+     "cle": "Opp1",
+     "profil": 2,
+     "marge": -0.0400535724207296
+    },
+    {
+     "cle": "Opp2",
+     "profil": 1,
+     "marge": -0.004587407139645561
+    },
+    {
+     "cle": "Opp2",
+     "profil": 2,
+     "marge": -0.028423027936660072
+    },
+    {
+     "cle": "Opp3",
+     "profil": 2,
+     "marge": -4.334928852955153
+    },
+    {
+     "cle": "Opp4",
+     "profil": 2,
+     "marge": -1.7163874710347584
+    },
+    {
+     "cle": "Cho2",
+     "profil": 2,
+     "marge": -0.7941139946356486
+    },
+    {
+     "cle": "Vec1",
+     "profil": 1,
+     "marge": -1489.9801285931521
+    },
+    {
+     "cle": "Vec1",
+     "profil": 2,
+     "marge": -317.4887775602897
+    },
+    {
+     "cle": "Vec2",
+     "profil": 2,
+     "marge": -0.014319803789766938
+    },
+    {
+     "cle": "Vec3",
+     "profil": 1,
+     "marge": -0.00239304270346985
+    },
+    {
+     "cle": "Vec3",
+     "profil": 2,
+     "marge": -0.00901444324380496
+    },
+    {
+     "cle": "Vec4",
+     "profil": 1,
+     "marge": -498.0
+    }
+   ],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.2825016523814887,
+     3.5311646033421376,
+     3.8040250987312874
+    ],
+    "Opp2": [
+     0.637685784373786,
+     0.7321296824630573,
+     0.8027379597553141
+    ],
+    "Opp3": [
+     184.84396244949238,
+     193.7223189808784,
+     196.2025316455696
+    ],
+    "Opp4": [
+     92.74732937912854,
+     96.82056741143705,
+     98.63945578231294
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     97.21770134589511,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     26590.244680851065,
+     30522.67127071823,
+     35627.58921161826
+    ],
+    "Vec2": [
+     0.7561682213974958,
+     0.79157485154649,
+     0.8088852872955639
+    ],
+    "Vec3": [
+     0.8380283668414492,
+     0.8698577819798038,
+     0.8950657965778233
+    ],
+    "Vec4": [
+     586.0,
+     1102.0,
+     2276.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 11.358569196077212,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.052152344634979864,
+     0.052152344634979864,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.016505217538152817,
+     0.016505217538152817
+    ],
+    "Opp3": [
+     1.1358569196077213,
+     1.1358569196077213,
+     1.1358569196077213
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.5892126403184392,
+     0.5892126403184392
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.2782298654104892,
+     0.2782298654104892
+    ],
+    "Vec1": [
+     903.7344530767194,
+     903.7344530767194,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.005271706589806802,
+     0.005271706589806802
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.005703742973637405,
+     0.005703742973637405
+    ],
+    "Vec4": [
+     169.0,
+     169.0,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.1564570339049396,
+     0.1564570339049396,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04951565261445845,
+     0.04951565261445845
+    ],
+    "Opp3": [
+     3.4075707588231636,
+     3.4075707588231636,
+     3.4075707588231636
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.7676379209553175,
+     1.7676379209553175
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.8346895962314675,
+     0.8346895962314675
+    ],
+    "Vec1": [
+     2711.203359230158,
+     2711.203359230158,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.015815119769420405,
+     0.015815119769420405
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.017111228920912214,
+     0.017111228920912214
+    ],
+    "Vec4": [
+     507.0,
+     507.0,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 34.07570758823164,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.8,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.7,
+     0.9
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       3.6,
+       18.8,
+       34.9,
+       42.8
+      ],
+      "optimiste": [
+       3.5,
+       18.4,
+       35.3,
+       42.8
+      ],
+      "incomparables": 0.5,
+      "effectifs_pessimiste": [
+       1247,
+       6507,
+       12101,
+       14834
+      ],
+      "effectifs_optimiste": [
+       1212,
+       6400,
+       12243,
+       14834
+      ],
+      "n_incomparables": 172
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       5.0,
+       22.4,
+       37.1,
+       35.5
+      ],
+      "optimiste": [
+       4.4,
+       21.7,
+       38.4,
+       35.5
+      ],
+      "incomparables": 1.8,
+      "effectifs_pessimiste": [
+       1737,
+       7765,
+       12862,
+       12325
+      ],
+      "effectifs_optimiste": [
+       1535,
+       7519,
+       13310,
+       12325
+      ],
+      "n_incomparables": 630
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       8.7,
+       28.0,
+       37.8,
+       25.6
+      ],
+      "optimiste": [
+       3.5,
+       23.9,
+       46.9,
+       25.6
+      ],
+      "incomparables": 13.2,
+      "effectifs_pessimiste": [
+       3008,
+       9698,
+       13104,
+       8879
+      ],
+      "effectifs_optimiste": [
+       1229,
+       8296,
+       16284,
+       8880
+      ],
+      "n_incomparables": 4596
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       11.3,
+       31.1,
+       37.4,
+       20.2
+      ],
+      "optimiste": [
+       3.0,
+       23.1,
+       53.6,
+       20.3
+      ],
+      "incomparables": 22.5,
+      "effectifs_pessimiste": [
+       3926,
+       10795,
+       12964,
+       7004
+      ],
+      "effectifs_optimiste": [
+       1042,
+       7999,
+       18604,
+       7044
+      ],
+      "n_incomparables": 7795
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       17.7,
+       35.2,
+       33.7,
+       13.4
+      ],
+      "optimiste": [
+       1.0,
+       16.1,
+       67.5,
+       15.4
+      ],
+      "incomparables": 44.3,
+      "effectifs_pessimiste": [
+       6148,
+       12203,
+       11696,
+       4642
+      ],
+      "effectifs_optimiste": [
+       359,
+       5600,
+       23398,
+       5332
+      ],
+      "n_incomparables": 15353
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       21.6,
+       37.2,
+       31.4,
+       9.7
+      ],
+      "optimiste": [
+       0.7,
+       11.7,
+       73.7,
+       13.9
+      ],
+      "incomparables": 55.7,
+      "effectifs_pessimiste": [
+       7509,
+       12893,
+       10905,
+       3382
+      ],
+      "effectifs_optimiste": [
+       245,
+       4053,
+       25566,
+       4825
+      ],
+      "n_incomparables": 19311
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       31.5,
+       37.5,
+       25.2,
+       5.8
+      ],
+      "optimiste": [
+       0.1,
+       3.7,
+       79.6,
+       16.6
+      ],
+      "incomparables": 72.6,
+      "effectifs_pessimiste": [
+       10941,
+       12995,
+       8726,
+       2027
+      ],
+      "effectifs_optimiste": [
+       32,
+       1267,
+       27628,
+       5762
+      ],
+      "n_incomparables": 25180
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       44.5,
+       35.3,
+       17.7,
+       2.6
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       74.9,
+       25.0
+      ],
+      "incomparables": 86.2,
+      "effectifs_pessimiste": [
+       15424,
+       12244,
+       6135,
+       886
+      ],
+      "effectifs_optimiste": [
+       0,
+       33,
+       25973,
+       8683
+      ],
+      "n_incomparables": 29886
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       34.6,
+       11.6,
+       23.0,
+       30.9
+      ],
+      "optimiste": [
+       0.5,
+       0.3,
+       63.5,
+       35.7
+      ],
+      "incomparables": 46.6,
+      "effectifs_pessimiste": [
+       12004,
+       4011,
+       7962,
+       10712
+      ],
+      "effectifs_optimiste": [
+       177,
+       109,
+       22021,
+       12382
+      ],
+      "n_incomparables": 16170
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       35.0,
+       13.5,
+       25.1,
+       26.5
+      ],
+      "optimiste": [
+       0.5,
+       0.3,
+       67.7,
+       31.5
+      ],
+      "incomparables": 49.0,
+      "effectifs_pessimiste": [
+       12132,
+       4680,
+       8695,
+       9182
+      ],
+      "effectifs_optimiste": [
+       165,
+       114,
+       23483,
+       10927
+      ],
+      "n_incomparables": 17014
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       35.9,
+       16.5,
+       27.0,
+       20.6
+      ],
+      "optimiste": [
+       0.2,
+       0.5,
+       73.2,
+       26.0
+      ],
+      "incomparables": 53.4,
+      "effectifs_pessimiste": [
+       12444,
+       5723,
+       9376,
+       7146
+      ],
+      "effectifs_optimiste": [
+       85,
+       176,
+       25399,
+       9029
+      ],
+      "n_incomparables": 18509
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       36.6,
+       18.9,
+       27.9,
+       16.6
+      ],
+      "optimiste": [
+       0.2,
+       0.5,
+       76.7,
+       22.5
+      ],
+      "incomparables": 56.8,
+      "effectifs_pessimiste": [
+       12698,
+       6540,
+       9677,
+       5774
+      ],
+      "effectifs_optimiste": [
+       65,
+       187,
+       26617,
+       7820
+      ],
+      "n_incomparables": 19706
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       38.6,
+       22.8,
+       26.9,
+       11.8
+      ],
+      "optimiste": [
+       0.1,
+       0.5,
+       80.2,
+       19.1
+      ],
+      "incomparables": 63.4,
+      "effectifs_pessimiste": [
+       13379,
+       7898,
+       9331,
+       4081
+      ],
+      "effectifs_optimiste": [
+       41,
+       175,
+       27833,
+       6640
+      ],
+      "n_incomparables": 21999
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       40.2,
+       25.2,
+       25.8,
+       8.8
+      ],
+      "optimiste": [
+       0.1,
+       0.5,
+       81.7,
+       17.8
+      ],
+      "incomparables": 68.3,
+      "effectifs_pessimiste": [
+       13943,
+       8747,
+       8947,
+       3052
+      ],
+      "effectifs_optimiste": [
+       33,
+       165,
+       28330,
+       6161
+      ],
+      "n_incomparables": 23701
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       44.8,
+       28.0,
+       21.7,
+       5.5
+      ],
+      "optimiste": [
+       0.0,
+       0.4,
+       80.3,
+       19.3
+      ],
+      "incomparables": 77.2,
+      "effectifs_pessimiste": [
+       15553,
+       9711,
+       7532,
+       1893
+      ],
+      "effectifs_optimiste": [
+       6,
+       131,
+       27843,
+       6709
+      ],
+      "n_incomparables": 26777
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       51.8,
+       29.4,
+       16.3,
+       2.5
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       73.4,
+       26.5
+      ],
+      "incomparables": 87.3,
+      "effectifs_pessimiste": [
+       17969,
+       10197,
+       5654,
+       869
+      ],
+      "effectifs_optimiste": [
+       0,
+       30,
+       25462,
+       9197
+      ],
+      "n_incomparables": 30270
+     }
+    ]
+   }
+  },
+  "p20_50_80": {
+   "libelle": "Percentiles 20-50-80",
+   "description": "Profils = percentiles 20, 50 et 80 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). Certains profils violent encore la condition de séparation.",
+   "seuils_par_profil": false,
+   "seuils_mode": "constants",
+   "cho1": "terciles",
+   "noms_profils": [
+    "P20 national",
+    "Médiane nationale",
+    "P80 national"
+   ],
+   "noms_profils_courts": [
+    "P20",
+    "médiane",
+    "P80"
+   ],
+   "violations_separation": [
+    {
+     "cle": "Opp1",
+     "profil": 1,
+     "marge": -0.003512872570658354
+    },
+    {
+     "cle": "Opp2",
+     "profil": 2,
+     "marge": -0.014809970904891223
+    },
+    {
+     "cle": "Opp3",
+     "profil": 2,
+     "marge": -3.8931651965113416
+    },
+    {
+     "cle": "Opp4",
+     "profil": 2,
+     "marge": -1.4349799439951822
+    },
+    {
+     "cle": "Cho2",
+     "profil": 2,
+     "marge": -0.7941139946356486
+    },
+    {
+     "cle": "Vec1",
+     "profil": 1,
+     "marge": -577.5810893885741
+    },
+    {
+     "cle": "Vec2",
+     "profil": 2,
+     "marge": -0.010764692537464149
+    },
+    {
+     "cle": "Vec3",
+     "profil": 2,
+     "marge": -0.0035328546373716296
+    },
+    {
+     "cle": "Vec4",
+     "profil": 1,
+     "marge": -414.0
+    }
+   ],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.2217634081029165,
+     3.5311646033421376,
+     3.878055698179234
+    ],
+    "Opp2": [
+     0.6100146160572042,
+     0.7321296824630573,
+     0.816351016787083
+    ],
+    "Opp3": [
+     100.0,
+     193.7223189808784,
+     196.6442953020134
+    ],
+    "Opp4": [
+     90.83333333333333,
+     96.82056741143705,
+     98.92086330935251
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     96.51366872643895,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     25677.845641646487,
+     30522.67127071823,
+     37146.24135772335
+    ],
+    "Vec2": [
+     0.7416935612826725,
+     0.79157485154649,
+     0.8124403985478666
+    ],
+    "Vec3": [
+     0.828825646096533,
+     0.8698577819798038,
+     0.9005473851842566
+    ],
+    "Vec4": [
+     502.0,
+     1102.0,
+     2804.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 11.358569196077212,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.052152344634979864,
+     0.052152344634979864,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.016505217538152817,
+     0.016505217538152817
+    ],
+    "Opp3": [
+     1.1358569196077213,
+     1.1358569196077213,
+     1.1358569196077213
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.5892126403184392,
+     0.5892126403184392
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.2782298654104892,
+     0.2782298654104892
+    ],
+    "Vec1": [
+     903.7344530767194,
+     903.7344530767194,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.005271706589806802,
+     0.005271706589806802
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.005703742973637405,
+     0.005703742973637405
+    ],
+    "Vec4": [
+     169.0,
+     169.0,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.1564570339049396,
+     0.1564570339049396,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04951565261445845,
+     0.04951565261445845
+    ],
+    "Opp3": [
+     3.4075707588231636,
+     3.4075707588231636,
+     3.4075707588231636
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.7676379209553175,
+     1.7676379209553175
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.8346895962314675,
+     0.8346895962314675
+    ],
+    "Vec1": [
+     2711.203359230158,
+     2711.203359230158,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.015815119769420405,
+     0.015815119769420405
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.017111228920912214,
+     0.017111228920912214
+    ],
+    "Vec4": [
+     507.0,
+     507.0,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 34.07570758823164,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.75,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.65,
+     0.85
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       1.7,
+       20.6,
+       42.5,
+       35.1
+      ],
+      "optimiste": [
+       1.6,
+       20.4,
+       42.9,
+       35.1
+      ],
+      "incomparables": 0.6,
+      "effectifs_pessimiste": [
+       605,
+       7149,
+       14749,
+       12186
+      ],
+      "effectifs_optimiste": [
+       538,
+       7074,
+       14891,
+       12186
+      ],
+      "n_incomparables": 209
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       2.6,
+       24.8,
+       45.1,
+       27.5
+      ],
+      "optimiste": [
+       2.1,
+       24.0,
+       46.4,
+       27.5
+      ],
+      "incomparables": 1.9,
+      "effectifs_pessimiste": [
+       916,
+       8586,
+       15640,
+       9547
+      ],
+      "effectifs_optimiste": [
+       716,
+       8338,
+       16088,
+       9547
+      ],
+      "n_incomparables": 643
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       4.7,
+       31.9,
+       44.9,
+       18.4
+      ],
+      "optimiste": [
+       1.3,
+       26.1,
+       54.1,
+       18.4
+      ],
+      "incomparables": 12.1,
+      "effectifs_pessimiste": [
+       1633,
+       11073,
+       15590,
+       6393
+      ],
+      "effectifs_optimiste": [
+       465,
+       9060,
+       18770,
+       6394
+      ],
+      "n_incomparables": 4198
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       6.4,
+       36.0,
+       43.6,
+       14.0
+      ],
+      "optimiste": [
+       1.1,
+       24.9,
+       59.9,
+       14.0
+      ],
+      "incomparables": 20.7,
+      "effectifs_pessimiste": [
+       2225,
+       12496,
+       15113,
+       4855
+      ],
+      "effectifs_optimiste": [
+       395,
+       8646,
+       20779,
+       4869
+      ],
+      "n_incomparables": 7182
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       11.5,
+       41.4,
+       38.3,
+       8.8
+      ],
+      "optimiste": [
+       0.2,
+       17.0,
+       73.0,
+       9.9
+      ],
+      "incomparables": 42.1,
+      "effectifs_pessimiste": [
+       4003,
+       14348,
+       13294,
+       3044
+      ],
+      "effectifs_optimiste": [
+       73,
+       5886,
+       25312,
+       3418
+      ],
+      "n_incomparables": 14613
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       14.7,
+       44.1,
+       35.0,
+       6.2
+      ],
+      "optimiste": [
+       0.1,
+       12.2,
+       78.8,
+       8.8
+      ],
+      "incomparables": 53.6,
+      "effectifs_pessimiste": [
+       5104,
+       15298,
+       12144,
+       2143
+      ],
+      "effectifs_optimiste": [
+       49,
+       4249,
+       27346,
+       3045
+      ],
+      "n_incomparables": 18603
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       23.5,
+       45.5,
+       27.6,
+       3.4
+      ],
+      "optimiste": [
+       0.0,
+       3.7,
+       85.2,
+       11.1
+      ],
+      "incomparables": 71.0,
+      "effectifs_pessimiste": [
+       8147,
+       15789,
+       9587,
+       1166
+      ],
+      "effectifs_optimiste": [
+       5,
+       1294,
+       29553,
+       3837
+      ],
+      "n_incomparables": 24629
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       34.8,
+       44.9,
+       18.9,
+       1.4
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       82.1,
+       17.8
+      ],
+      "incomparables": 84.6,
+      "effectifs_pessimiste": [
+       12078,
+       15590,
+       6543,
+       478
+      ],
+      "effectifs_optimiste": [
+       0,
+       33,
+       28496,
+       6160
+      ],
+      "n_incomparables": 29342
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       16.7,
+       29.5,
+       28.4,
+       25.4
+      ],
+      "optimiste": [
+       0.0,
+       0.8,
+       69.2,
+       30.0
+      ],
+      "incomparables": 47.1,
+      "effectifs_pessimiste": [
+       5785,
+       10230,
+       9863,
+       8811
+      ],
+      "effectifs_optimiste": [
+       0,
+       286,
+       24009,
+       10394
+      ],
+      "n_incomparables": 16343
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       17.1,
+       31.3,
+       31.0,
+       20.6
+      ],
+      "optimiste": [
+       0.0,
+       0.8,
+       73.8,
+       25.4
+      ],
+      "incomparables": 49.6,
+      "effectifs_pessimiste": [
+       5938,
+       10874,
+       10737,
+       7140
+      ],
+      "effectifs_optimiste": [
+       0,
+       279,
+       25607,
+       8803
+      ],
+      "n_incomparables": 17190
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       18.0,
+       34.4,
+       32.6,
+       15.0
+      ],
+      "optimiste": [
+       0.0,
+       0.8,
+       79.1,
+       20.2
+      ],
+      "incomparables": 53.6,
+      "effectifs_pessimiste": [
+       6245,
+       11922,
+       11305,
+       5217
+      ],
+      "effectifs_optimiste": [
+       0,
+       261,
+       27422,
+       7006
+      ],
+      "n_incomparables": 18605
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       19.0,
+       36.5,
+       32.9,
+       11.7
+      ],
+      "optimiste": [
+       0.0,
+       0.7,
+       82.1,
+       17.2
+      ],
+      "incomparables": 57.0,
+      "effectifs_pessimiste": [
+       6586,
+       12652,
+       11399,
+       4052
+      ],
+      "effectifs_optimiste": [
+       0,
+       252,
+       28463,
+       5974
+      ],
+      "n_incomparables": 19771
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       21.6,
+       39.7,
+       30.8,
+       7.8
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       85.1,
+       14.3
+      ],
+      "incomparables": 63.2,
+      "effectifs_pessimiste": [
+       7504,
+       13773,
+       10690,
+       2722
+      ],
+      "effectifs_optimiste": [
+       0,
+       216,
+       29521,
+       4952
+      ],
+      "n_incomparables": 21935
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       23.8,
+       41.6,
+       29.0,
+       5.6
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       86.2,
+       13.2
+      ],
+      "incomparables": 67.9,
+      "effectifs_pessimiste": [
+       8248,
+       14442,
+       10047,
+       1952
+      ],
+      "effectifs_optimiste": [
+       0,
+       198,
+       29907,
+       4584
+      ],
+      "n_incomparables": 23564
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       29.5,
+       43.3,
+       24.0,
+       3.2
+      ],
+      "optimiste": [
+       0.0,
+       0.4,
+       85.4,
+       14.2
+      ],
+      "incomparables": 76.4,
+      "effectifs_pessimiste": [
+       10228,
+       15036,
+       8332,
+       1093
+      ],
+      "effectifs_optimiste": [
+       0,
+       137,
+       29617,
+       4935
+      ],
+      "n_incomparables": 26488
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       38.8,
+       42.4,
+       17.4,
+       1.4
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       80.3,
+       19.7
+      ],
+      "incomparables": 85.9,
+      "effectifs_pessimiste": [
+       13442,
+       14724,
+       6053,
+       470
+      ],
+      "effectifs_optimiste": [
+       0,
+       30,
+       27841,
+       6818
+      ],
+      "n_incomparables": 29800
+     }
+    ]
+   }
+  },
+  "p10_50_90": {
+   "libelle": "Percentiles 10-50-90",
+   "description": "Profils = percentiles 10, 50 et 90 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). Certains profils violent encore la condition de séparation.",
+   "seuils_par_profil": false,
+   "seuils_mode": "constants",
+   "cho1": "terciles",
+   "noms_profils": [
+    "P10 national",
+    "Médiane nationale",
+    "P90 national"
+   ],
+   "noms_profils_courts": [
+    "P10",
+    "médiane",
+    "P90"
+   ],
+   "violations_separation": [
+    {
+     "cle": "Opp3",
+     "profil": 2,
+     "marge": -2.9530465738714837
+    },
+    {
+     "cle": "Opp4",
+     "profil": 2,
+     "marge": -0.8686637661682055
+    },
+    {
+     "cle": "Cho2",
+     "profil": 2,
+     "marge": -0.7941139946356486
+    },
+    {
+     "cle": "Vec2",
+     "profil": 2,
+     "marge": -0.0018466174895074294
+    },
+    {
+     "cle": "Vec4",
+     "profil": 1,
+     "marge": -239.0
+    }
+   ],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.0689430411346277,
+     3.5311646033421376,
+     4.081176090985345
+    ],
+    "Opp2": [
+     0.5309226045909803,
+     0.7321296824630573,
+     0.8459710569168668
+    ],
+    "Opp3": [
+     94.73685175084806,
+     193.7223189808784,
+     197.58441392465326
+    ],
+    "Opp4": [
+     78.83552271483306,
+     96.82056741143705,
+     99.48717948717949
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     93.95337243276852,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     23462.638589434166,
+     30522.67127071823,
+     41970.11636687119
+    ],
+    "Vec2": [
+     0.6844153680347724,
+     0.79157485154649,
+     0.8213584735958234
+    ],
+    "Vec3": [
+     0.8009246401541246,
+     0.8698577819798038,
+     0.9146341058337576
+    ],
+    "Vec4": [
+     327.0,
+     1102.0,
+     4866.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 11.358569196077212,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.052152344634979864,
+     0.052152344634979864,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.016505217538152817,
+     0.016505217538152817
+    ],
+    "Opp3": [
+     1.1358569196077213,
+     1.1358569196077213,
+     1.1358569196077213
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.5892126403184392,
+     0.5892126403184392
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.2782298654104892,
+     0.2782298654104892
+    ],
+    "Vec1": [
+     903.7344530767194,
+     903.7344530767194,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.005271706589806802,
+     0.005271706589806802
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.005703742973637405,
+     0.005703742973637405
+    ],
+    "Vec4": [
+     169.0,
+     169.0,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.1564570339049396,
+     0.1564570339049396,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04951565261445845,
+     0.04951565261445845
+    ],
+    "Opp3": [
+     3.4075707588231636,
+     3.4075707588231636,
+     3.4075707588231636
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.7676379209553175,
+     1.7676379209553175
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.8346895962314675,
+     0.8346895962314675
+    ],
+    "Vec1": [
+     2711.203359230158,
+     2711.203359230158,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.015815119769420405,
+     0.015815119769420405
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.017111228920912214,
+     0.017111228920912214
+    ],
+    "Vec4": [
+     507.0,
+     507.0,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 34.07570758823164,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.7,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.6,
+     0.8
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       0.5,
+       21.8,
+       60.4,
+       17.2
+      ],
+      "optimiste": [
+       0.4,
+       21.5,
+       60.9,
+       17.2
+      ],
+      "incomparables": 0.5,
+      "effectifs_pessimiste": [
+       179,
+       7575,
+       20968,
+       5967
+      ],
+      "effectifs_optimiste": [
+       148,
+       7464,
+       21110,
+       5967
+      ],
+      "n_incomparables": 173
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       0.6,
+       26.7,
+       61.6,
+       11.0
+      ],
+      "optimiste": [
+       0.5,
+       25.6,
+       62.9,
+       11.0
+      ],
+      "incomparables": 1.5,
+      "effectifs_pessimiste": [
+       223,
+       9279,
+       21372,
+       3815
+      ],
+      "effectifs_optimiste": [
+       160,
+       8894,
+       21820,
+       3815
+      ],
+      "n_incomparables": 511
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       1.3,
+       35.3,
+       57.3,
+       6.0
+      ],
+      "optimiste": [
+       0.3,
+       27.2,
+       66.5,
+       6.0
+      ],
+      "incomparables": 10.1,
+      "effectifs_pessimiste": [
+       453,
+       12253,
+       19894,
+       2089
+      ],
+      "effectifs_optimiste": [
+       96,
+       9429,
+       23075,
+       2089
+      ],
+      "n_incomparables": 3515
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       1.7,
+       40.7,
+       53.6,
+       4.0
+      ],
+      "optimiste": [
+       0.2,
+       25.8,
+       70.0,
+       4.0
+      ],
+      "incomparables": 17.7,
+      "effectifs_pessimiste": [
+       587,
+       14134,
+       18590,
+       1378
+      ],
+      "effectifs_optimiste": [
+       74,
+       8967,
+       24269,
+       1379
+      ],
+      "n_incomparables": 6138
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       3.2,
+       49.7,
+       45.0,
+       2.1
+      ],
+      "optimiste": [
+       0.0,
+       17.2,
+       80.6,
+       2.2
+      ],
+      "incomparables": 37.7,
+      "effectifs_pessimiste": [
+       1095,
+       17256,
+       15610,
+       728
+      ],
+      "effectifs_optimiste": [
+       5,
+       5954,
+       27967,
+       763
+      ],
+      "n_incomparables": 13086
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       4.2,
+       54.6,
+       39.9,
+       1.3
+      ],
+      "optimiste": [
+       0.0,
+       12.4,
+       85.9,
+       1.7
+      ],
+      "incomparables": 48.7,
+      "effectifs_pessimiste": [
+       1465,
+       18937,
+       13827,
+       460
+      ],
+      "effectifs_optimiste": [
+       3,
+       4295,
+       29801,
+       590
+      ],
+      "n_incomparables": 16908
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       8.7,
+       60.3,
+       30.4,
+       0.6
+      ],
+      "optimiste": [
+       0.0,
+       3.7,
+       93.2,
+       3.0
+      ],
+      "incomparables": 67.6,
+      "effectifs_pessimiste": [
+       3015,
+       20921,
+       10552,
+       201
+      ],
+      "effectifs_optimiste": [
+       0,
+       1299,
+       32338,
+       1052
+      ],
+      "n_incomparables": 23450
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       15.5,
+       64.3,
+       20.1,
+       0.2
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       93.5,
+       6.4
+      ],
+      "incomparables": 81.6,
+      "effectifs_pessimiste": [
+       5365,
+       22303,
+       6957,
+       64
+      ],
+      "effectifs_optimiste": [
+       0,
+       33,
+       32428,
+       2228
+      ],
+      "n_incomparables": 28315
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       11.4,
+       34.8,
+       45.3,
+       8.5
+      ],
+      "optimiste": [
+       0.0,
+       0.8,
+       86.9,
+       12.3
+      ],
+      "incomparables": 46.9,
+      "effectifs_pessimiste": [
+       3938,
+       12077,
+       15729,
+       2945
+      ],
+      "effectifs_optimiste": [
+       0,
+       286,
+       30139,
+       4264
+      ],
+      "n_incomparables": 16260
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       11.5,
+       37.0,
+       45.2,
+       6.4
+      ],
+      "optimiste": [
+       0.0,
+       0.8,
+       88.8,
+       10.4
+      ],
+      "incomparables": 49.3,
+      "effectifs_pessimiste": [
+       3976,
+       12836,
+       15663,
+       2214
+      ],
+      "effectifs_optimiste": [
+       0,
+       279,
+       30816,
+       3594
+      ],
+      "n_incomparables": 17102
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       11.6,
+       40.7,
+       43.2,
+       4.4
+      ],
+      "optimiste": [
+       0.0,
+       0.8,
+       90.7,
+       8.6
+      ],
+      "incomparables": 53.3,
+      "effectifs_pessimiste": [
+       4040,
+       14127,
+       14996,
+       1526
+      ],
+      "effectifs_optimiste": [
+       0,
+       261,
+       31458,
+       2970
+      ],
+      "n_incomparables": 18492
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       11.8,
+       43.6,
+       41.4,
+       3.1
+      ],
+      "optimiste": [
+       0.0,
+       0.7,
+       91.8,
+       7.5
+      ],
+      "incomparables": 56.6,
+      "effectifs_pessimiste": [
+       4104,
+       15134,
+       14373,
+       1078
+      ],
+      "effectifs_optimiste": [
+       0,
+       252,
+       31852,
+       2585
+      ],
+      "n_incomparables": 19618
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       12.5,
+       48.9,
+       36.8,
+       1.8
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       92.9,
+       6.5
+      ],
+      "incomparables": 62.5,
+      "effectifs_pessimiste": [
+       4328,
+       16949,
+       12773,
+       639
+      ],
+      "effectifs_optimiste": [
+       0,
+       216,
+       32230,
+       2243
+      ],
+      "n_incomparables": 21689
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       13.1,
+       52.4,
+       33.4,
+       1.2
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       93.4,
+       6.1
+      ],
+      "incomparables": 66.7,
+      "effectifs_pessimiste": [
+       4528,
+       18162,
+       11586,
+       413
+      ],
+      "effectifs_optimiste": [
+       0,
+       198,
+       32388,
+       2103
+      ],
+      "n_incomparables": 23136
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       15.4,
+       57.4,
+       26.6,
+       0.6
+      ],
+      "optimiste": [
+       0.0,
+       0.4,
+       93.1,
+       6.5
+      ],
+      "incomparables": 74.3,
+      "effectifs_pessimiste": [
+       5356,
+       19908,
+       9232,
+       193
+      ],
+      "effectifs_optimiste": [
+       0,
+       137,
+       32297,
+       2255
+      ],
+      "n_incomparables": 25791
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       20.5,
+       60.7,
+       18.6,
+       0.2
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       90.9,
+       9.0
+      ],
+      "incomparables": 83.2,
+      "effectifs_pessimiste": [
+       7095,
+       21071,
+       6459,
+       64
+      ],
+      "effectifs_optimiste": [
+       0,
+       30,
+       31544,
+       3115
+      ],
+      "n_incomparables": 28870
+     }
+    ]
+   }
+  },
+  "p20_50_80_hybride": {
+   "libelle": "Percentiles 20-50-80, seuils réduits si besoin",
+   "description": "Comme « Percentiles 20-50-80 », mais pour les seuls profils qui violent encore la condition de séparation, p est réduit à la moitié de l'écart avec le profil voisin (q = p / 3) ; les autres gardent q = 0,10 et p = 0,30 écart interquartile.",
+   "seuils_par_profil": false,
+   "seuils_mode": "hybride",
+   "cho1": "terciles",
+   "noms_profils": [
+    "P20 national",
+    "Médiane nationale",
+    "P80 national"
+   ],
+   "noms_profils_courts": [
+    "P20",
+    "médiane",
+    "P80"
+   ],
+   "violations_separation": [],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.2217634081029165,
+     3.5311646033421376,
+     3.878055698179234
+    ],
+    "Opp2": [
+     0.6100146160572042,
+     0.7321296824630573,
+     0.816351016787083
+    ],
+    "Opp3": [
+     100.0,
+     193.7223189808784,
+     196.6442953020134
+    ],
+    "Opp4": [
+     90.83333333333333,
+     96.82056741143705,
+     98.92086330935251
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     96.51366872643895,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     25677.845641646487,
+     30522.67127071823,
+     37146.24135772335
+    ],
+    "Vec2": [
+     0.7416935612826725,
+     0.79157485154649,
+     0.8124403985478666
+    ],
+    "Vec3": [
+     0.828825646096533,
+     0.8698577819798038,
+     0.9005473851842566
+    ],
+    "Vec4": [
+     502.0,
+     1102.0,
+     2804.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 11.358569196077212,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.05156686587320351,
+     0.05156686587320351,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.01403688905400428,
+     0.01403688905400428
+    ],
+    "Opp3": [
+     1.1358569196077213,
+     0.48699605352249864,
+     0.48699605352249864
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.35004931631924313,
+     0.35004931631924313
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.14587753297121492,
+     0.14587753297121492
+    ],
+    "Vec1": [
+     807.470938178624,
+     807.470938178624,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.0034775911668961106,
+     0.0034775911668961106
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.0051149338674088005,
+     0.0051149338674088005
+    ],
+    "Vec4": [
+     100.00000000000001,
+     100.00000000000001,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.15470059761961052,
+     0.15470059761961052,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04211066716201284,
+     0.04211066716201284
+    ],
+    "Opp3": [
+     3.4075707588231636,
+     1.4609881605674957,
+     1.4609881605674957
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.0501479489577292,
+     1.0501479489577292
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.4376325989136447,
+     0.4376325989136447
+    ],
+    "Vec1": [
+     2422.412814535872,
+     2422.412814535872,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.01043277350068833,
+     0.01043277350068833
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.015344801602226399,
+     0.015344801602226399
+    ],
+    "Vec4": [
+     300.0,
+     300.0,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 34.07570758823164,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.7,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.6,
+     0.8
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       2.2,
+       25.3,
+       44.7,
+       27.8
+      ],
+      "optimiste": [
+       1.9,
+       24.6,
+       45.7,
+       27.8
+      ],
+      "incomparables": 1.4,
+      "effectifs_pessimiste": [
+       779,
+       8776,
+       15502,
+       9632
+      ],
+      "effectifs_optimiste": [
+       652,
+       8548,
+       15857,
+       9632
+      ],
+      "n_incomparables": 479
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       3.2,
+       29.0,
+       46.0,
+       21.8
+      ],
+      "optimiste": [
+       2.3,
+       27.2,
+       48.7,
+       21.8
+      ],
+      "incomparables": 3.6,
+      "effectifs_pessimiste": [
+       1104,
+       10074,
+       15963,
+       7548
+      ],
+      "effectifs_optimiste": [
+       790,
+       9447,
+       16904,
+       7548
+      ],
+      "n_incomparables": 1240
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       5.5,
+       37.0,
+       43.6,
+       13.8
+      ],
+      "optimiste": [
+       1.4,
+       25.0,
+       59.7,
+       13.9
+      ],
+      "incomparables": 19.6,
+      "effectifs_pessimiste": [
+       1914,
+       12834,
+       15137,
+       4804
+      ],
+      "effectifs_optimiste": [
+       479,
+       8675,
+       20705,
+       4830
+      ],
+      "n_incomparables": 6795
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       7.2,
+       40.3,
+       41.9,
+       10.7
+      ],
+      "optimiste": [
+       1.1,
+       22.7,
+       65.2,
+       10.9
+      ],
+      "incomparables": 28.5,
+      "effectifs_pessimiste": [
+       2500,
+       13969,
+       14520,
+       3700
+      ],
+      "effectifs_optimiste": [
+       392,
+       7879,
+       22628,
+       3790
+      ],
+      "n_incomparables": 9878
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       12.7,
+       45.8,
+       35.3,
+       6.3
+      ],
+      "optimiste": [
+       0.2,
+       13.2,
+       78.0,
+       8.6
+      ],
+      "incomparables": 51.8,
+      "effectifs_pessimiste": [
+       4399,
+       15881,
+       12230,
+       2179
+      ],
+      "effectifs_optimiste": [
+       71,
+       4580,
+       27068,
+       2970
+      ],
+      "n_incomparables": 17984
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       15.7,
+       47.5,
+       32.3,
+       4.5
+      ],
+      "optimiste": [
+       0.1,
+       9.8,
+       81.5,
+       8.6
+      ],
+      "incomparables": 61.1,
+      "effectifs_pessimiste": [
+       5453,
+       16470,
+       11221,
+       1545
+      ],
+      "effectifs_optimiste": [
+       48,
+       3394,
+       28271,
+       2976
+      ],
+      "n_incomparables": 21200
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       24.7,
+       48.7,
+       24.4,
+       2.2
+      ],
+      "optimiste": [
+       0.0,
+       2.6,
+       84.7,
+       12.6
+      ],
+      "incomparables": 77.3,
+      "effectifs_pessimiste": [
+       8571,
+       16890,
+       8469,
+       759
+      ],
+      "effectifs_optimiste": [
+       5,
+       909,
+       29387,
+       4388
+      ],
+      "n_incomparables": 26829
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       35.9,
+       47.8,
+       15.6,
+       0.7
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       77.4,
+       22.5
+      ],
+      "incomparables": 89.5,
+      "effectifs_pessimiste": [
+       12458,
+       16576,
+       5404,
+       251
+      ],
+      "effectifs_optimiste": [
+       0,
+       22,
+       26847,
+       7820
+      ],
+      "n_incomparables": 31035
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       16.9,
+       32.3,
+       30.8,
+       20.1
+      ],
+      "optimiste": [
+       0.0,
+       0.8,
+       74.3,
+       24.9
+      ],
+      "incomparables": 50.2,
+      "effectifs_pessimiste": [
+       5862,
+       11189,
+       10679,
+       6959
+      ],
+      "effectifs_optimiste": [
+       0,
+       281,
+       25768,
+       8640
+      ],
+      "n_incomparables": 17428
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       17.4,
+       34.1,
+       32.3,
+       16.2
+      ],
+      "optimiste": [
+       0.0,
+       0.8,
+       77.9,
+       21.3
+      ],
+      "incomparables": 52.8,
+      "effectifs_pessimiste": [
+       6031,
+       11837,
+       11217,
+       5604
+      ],
+      "effectifs_optimiste": [
+       0,
+       276,
+       27021,
+       7392
+      ],
+      "n_incomparables": 18321
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       18.5,
+       37.6,
+       32.6,
+       11.3
+      ],
+      "optimiste": [
+       0.0,
+       0.7,
+       82.3,
+       17.0
+      ],
+      "incomparables": 57.7,
+      "effectifs_pessimiste": [
+       6412,
+       13053,
+       11300,
+       3924
+      ],
+      "effectifs_optimiste": [
+       0,
+       255,
+       28549,
+       5885
+      ],
+      "n_incomparables": 20005
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       19.5,
+       39.6,
+       32.0,
+       8.9
+      ],
+      "optimiste": [
+       0.0,
+       0.7,
+       84.3,
+       15.0
+      ],
+      "incomparables": 60.9,
+      "effectifs_pessimiste": [
+       6766,
+       13722,
+       11100,
+       3101
+      ],
+      "effectifs_optimiste": [
+       0,
+       247,
+       29232,
+       5210
+      ],
+      "n_incomparables": 21119
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       22.4,
+       43.1,
+       28.9,
+       5.6
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       86.2,
+       13.3
+      ],
+      "incomparables": 68.0,
+      "effectifs_pessimiste": [
+       7765,
+       14958,
+       10015,
+       1951
+      ],
+      "effectifs_optimiste": [
+       0,
+       205,
+       29887,
+       4597
+      ],
+      "n_incomparables": 23604
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       24.5,
+       44.4,
+       27.0,
+       4.1
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       86.4,
+       13.0
+      ],
+      "incomparables": 72.3,
+      "effectifs_pessimiste": [
+       8504,
+       15418,
+       9359,
+       1408
+      ],
+      "effectifs_optimiste": [
+       0,
+       192,
+       29983,
+       4514
+      ],
+      "n_incomparables": 25071
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       30.4,
+       46.0,
+       21.5,
+       2.1
+      ],
+      "optimiste": [
+       0.0,
+       0.4,
+       83.9,
+       15.7
+      ],
+      "incomparables": 81.1,
+      "effectifs_pessimiste": [
+       10559,
+       15974,
+       7444,
+       712
+      ],
+      "effectifs_optimiste": [
+       0,
+       124,
+       29109,
+       5456
+      ],
+      "n_incomparables": 28128
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       39.7,
+       45.1,
+       14.5,
+       0.7
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       75.8,
+       24.2
+      ],
+      "incomparables": 90.4,
+      "effectifs_pessimiste": [
+       13772,
+       15639,
+       5031,
+       247
+      ],
+      "effectifs_optimiste": [
+       0,
+       20,
+       26289,
+       8380
+      ],
+      "n_incomparables": 31345
+     }
+    ]
+   }
+  },
+  "p10_50_90_hybride": {
+   "libelle": "Percentiles 10-50-90, seuils réduits si besoin",
+   "description": "Comme « Percentiles 10-50-90 », mais pour les seuls profils qui violent encore la condition de séparation, p est réduit à la moitié de l'écart avec le profil voisin (q = p / 3) ; les autres gardent q = 0,10 et p = 0,30 écart interquartile.",
+   "seuils_par_profil": false,
+   "seuils_mode": "hybride",
+   "cho1": "terciles",
+   "noms_profils": [
+    "P10 national",
+    "Médiane nationale",
+    "P90 national"
+   ],
+   "noms_profils_courts": [
+    "P10",
+    "médiane",
+    "P90"
+   ],
+   "violations_separation": [],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.0689430411346277,
+     3.5311646033421376,
+     4.081176090985345
+    ],
+    "Opp2": [
+     0.5309226045909803,
+     0.7321296824630573,
+     0.8459710569168668
+    ],
+    "Opp3": [
+     94.73685175084806,
+     193.7223189808784,
+     197.58441392465326
+    ],
+    "Opp4": [
+     78.83552271483306,
+     96.82056741143705,
+     99.48717948717949
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     93.95337243276852,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     23462.638589434166,
+     30522.67127071823,
+     41970.11636687119
+    ],
+    "Vec2": [
+     0.6844153680347724,
+     0.79157485154649,
+     0.8213584735958234
+    ],
+    "Vec3": [
+     0.8009246401541246,
+     0.8698577819798038,
+     0.9146341058337576
+    ],
+    "Vec4": [
+     327.0,
+     1102.0,
+     4866.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 11.358569196077212,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.052152344634979864,
+     0.052152344634979864,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.016505217538152817,
+     0.016505217538152817
+    ],
+    "Opp3": [
+     1.1358569196077213,
+     0.6436824906291416,
+     0.6436824906291416
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.44443534595707257,
+     0.44443534595707257
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.14587753297121492,
+     0.14587753297121492
+    ],
+    "Vec1": [
+     903.7344530767194,
+     903.7344530767194,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.004963937008222231,
+     0.004963937008222231
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.005703742973637405,
+     0.005703742973637405
+    ],
+    "Vec4": [
+     129.16666666666669,
+     129.16666666666669,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.1564570339049396,
+     0.1564570339049396,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04951565261445845,
+     0.04951565261445845
+    ],
+    "Opp3": [
+     3.4075707588231636,
+     1.9310474718874246,
+     1.9310474718874246
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.3333060378712176,
+     1.3333060378712176
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.4376325989136447,
+     0.4376325989136447
+    ],
+    "Vec1": [
+     2711.203359230158,
+     2711.203359230158,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.01489181102466669,
+     0.01489181102466669
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.017111228920912214,
+     0.017111228920912214
+    ],
+    "Vec4": [
+     387.5,
+     387.5,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 34.07570758823164,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.65,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.55,
+     0.75
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       0.5,
+       25.0,
+       61.3,
+       13.2
+      ],
+      "optimiste": [
+       0.4,
+       24.4,
+       61.9,
+       13.2
+      ],
+      "incomparables": 0.8,
+      "effectifs_pessimiste": [
+       180,
+       8675,
+       21259,
+       4575
+      ],
+      "effectifs_optimiste": [
+       147,
+       8478,
+       21489,
+       4575
+      ],
+      "n_incomparables": 263
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       0.7,
+       29.7,
+       61.0,
+       8.6
+      ],
+      "optimiste": [
+       0.5,
+       28.0,
+       62.9,
+       8.6
+      ],
+      "incomparables": 2.2,
+      "effectifs_pessimiste": [
+       253,
+       10295,
+       21148,
+       2993
+      ],
+      "effectifs_optimiste": [
+       171,
+       9703,
+       21822,
+       2993
+      ],
+      "n_incomparables": 755
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       1.3,
+       38.8,
+       55.3,
+       4.6
+      ],
+      "optimiste": [
+       0.3,
+       26.8,
+       68.3,
+       4.6
+      ],
+      "incomparables": 14.0,
+      "effectifs_pessimiste": [
+       457,
+       13471,
+       19167,
+       1594
+      ],
+      "effectifs_optimiste": [
+       95,
+       9295,
+       23705,
+       1594
+      ],
+      "n_incomparables": 4871
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       1.8,
+       43.9,
+       51.3,
+       3.1
+      ],
+      "optimiste": [
+       0.2,
+       24.7,
+       72.0,
+       3.1
+      ],
+      "incomparables": 22.1,
+      "effectifs_pessimiste": [
+       615,
+       15221,
+       17785,
+       1068
+      ],
+      "effectifs_optimiste": [
+       74,
+       8556,
+       24988,
+       1071
+      ],
+      "n_incomparables": 7683
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       3.3,
+       53.0,
+       42.1,
+       1.6
+      ],
+      "optimiste": [
+       0.0,
+       14.9,
+       83.3,
+       1.7
+      ],
+      "incomparables": 43.4,
+      "effectifs_pessimiste": [
+       1146,
+       18384,
+       14608,
+       551
+      ],
+      "effectifs_optimiste": [
+       5,
+       5175,
+       28907,
+       602
+      ],
+      "n_incomparables": 15043
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       4.4,
+       57.4,
+       37.3,
+       0.9
+      ],
+      "optimiste": [
+       0.0,
+       10.9,
+       87.6,
+       1.5
+      ],
+      "incomparables": 53.3,
+      "effectifs_pessimiste": [
+       1509,
+       19912,
+       12943,
+       325
+      ],
+      "effectifs_optimiste": [
+       3,
+       3787,
+       30380,
+       519
+      ],
+      "n_incomparables": 18477
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       8.9,
+       62.8,
+       27.9,
+       0.4
+      ],
+      "optimiste": [
+       0.0,
+       3.2,
+       93.7,
+       3.2
+      ],
+      "incomparables": 70.9,
+      "effectifs_pessimiste": [
+       3091,
+       21770,
+       9688,
+       140
+      ],
+      "effectifs_optimiste": [
+       0,
+       1093,
+       32501,
+       1095
+      ],
+      "n_incomparables": 24609
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       15.5,
+       66.5,
+       17.9,
+       0.1
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       93.1,
+       6.8
+      ],
+      "incomparables": 83.8,
+      "effectifs_pessimiste": [
+       5393,
+       23059,
+       6198,
+       39
+      ],
+      "effectifs_optimiste": [
+       0,
+       28,
+       32288,
+       2373
+      ],
+      "n_incomparables": 29074
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       11.4,
+       36.6,
+       45.2,
+       6.9
+      ],
+      "optimiste": [
+       0.0,
+       0.8,
+       88.4,
+       10.8
+      ],
+      "incomparables": 48.8,
+      "effectifs_pessimiste": [
+       3941,
+       12702,
+       15664,
+       2382
+      ],
+      "effectifs_optimiste": [
+       0,
+       282,
+       30653,
+       3754
+      ],
+      "n_incomparables": 16928
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       11.5,
+       38.9,
+       44.5,
+       5.2
+      ],
+      "optimiste": [
+       0.0,
+       0.8,
+       90.0,
+       9.2
+      ],
+      "incomparables": 51.2,
+      "effectifs_pessimiste": [
+       3980,
+       13492,
+       15428,
+       1789
+      ],
+      "effectifs_optimiste": [
+       0,
+       277,
+       31214,
+       3198
+      ],
+      "n_incomparables": 17776
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       11.7,
+       43.0,
+       41.9,
+       3.4
+      ],
+      "optimiste": [
+       0.0,
+       0.7,
+       91.5,
+       7.7
+      ],
+      "incomparables": 55.7,
+      "effectifs_pessimiste": [
+       4043,
+       14917,
+       14551,
+       1178
+      ],
+      "effectifs_optimiste": [
+       0,
+       256,
+       31755,
+       2678
+      ],
+      "n_incomparables": 19326
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       11.9,
+       45.9,
+       39.9,
+       2.4
+      ],
+      "optimiste": [
+       0.0,
+       0.7,
+       92.4,
+       6.9
+      ],
+      "incomparables": 58.9,
+      "effectifs_pessimiste": [
+       4114,
+       15908,
+       13826,
+       841
+      ],
+      "effectifs_optimiste": [
+       0,
+       250,
+       32046,
+       2393
+      ],
+      "n_incomparables": 20423
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       12.5,
+       51.3,
+       34.8,
+       1.4
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       93.3,
+       6.1
+      ],
+      "incomparables": 65.0,
+      "effectifs_pessimiste": [
+       4344,
+       17799,
+       12062,
+       484
+      ],
+      "effectifs_optimiste": [
+       0,
+       210,
+       32349,
+       2130
+      ],
+      "n_incomparables": 22560
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       13.1,
+       54.7,
+       31.4,
+       0.9
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       93.6,
+       5.9
+      ],
+      "incomparables": 69.1,
+      "effectifs_pessimiste": [
+       4545,
+       18972,
+       10876,
+       296
+      ],
+      "effectifs_optimiste": [
+       0,
+       193,
+       32452,
+       2044
+      ],
+      "n_incomparables": 23969
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       15.6,
+       59.5,
+       24.5,
+       0.4
+      ],
+      "optimiste": [
+       0.0,
+       0.4,
+       93.0,
+       6.6
+      ],
+      "incomparables": 76.7,
+      "effectifs_pessimiste": [
+       5397,
+       20645,
+       8513,
+       134
+      ],
+      "effectifs_optimiste": [
+       0,
+       130,
+       32265,
+       2294
+      ],
+      "n_incomparables": 26591
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       20.5,
+       62.8,
+       16.6,
+       0.1
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       90.5,
+       9.4
+      ],
+      "incomparables": 85.2,
+      "effectifs_pessimiste": [
+       7116,
+       21785,
+       5749,
+       39
+      ],
+      "effectifs_optimiste": [
+       0,
+       26,
+       31406,
+       3257
+      ],
+      "n_incomparables": 29570
      }
     ]
    }

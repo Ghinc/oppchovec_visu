@@ -85,9 +85,10 @@ test('ELECTRE TRI : le choix des profils (v2 par défaut, quartiles bruts = vers
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await ouvrir(page);
     await page.click('.electre-reglages > summary');
-    assert.deepEqual(await page.locator('#electre-config option').evaluateAll((o) => o.map((x) => x.value)), ['v2', 'quartiles_bruts', 'cho1_haut_seul']);
+    assert.deepEqual(await page.locator('#electre-config option').evaluateAll((o) => o.map((x) => x.value)),
+      ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride']);
     assert.equal(await page.locator('#electre-config').inputValue(), DEFAUT, 'la configuration par défaut est v2');
-    for (const config of ['quartiles_bruts', 'cho1_haut_seul', 'v2']) {
+    for (const config of ['quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', 'v2']) {
       await page.selectOption('#electre-config', config);
       const lam = params.configurations[config].lambda.defaut;
       assert.equal((await page.locator('#electre-lambda-val').textContent()).trim(), lam2(lam), `${config} : λ par défaut`);

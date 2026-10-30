@@ -2,7 +2,10 @@
 
 * Code/WEB/electre_tri_parametres.json : poids = ceux de l'indice, trois configurations (v2 par défaut, quartiles_bruts = version précédente, cho1_haut_seul), profils = quartiles de la France
   de Données/electre_tri/profils_france.json (Cho1 : terciles des communes avec quartier prioritaire, puis 0), 4 classes, calibrage de lambda cohérent ;
-* conditions de la méthode (guide de Mousseau et al., section 2.2.4) : profils croissants, condition de séparation g(b_h+1) - p(b_h+1) >= g(b_h) + p(b_h), q <= p < veto ; seuils = règle documentée ;
+* huit configurations : v2 (défaut), quartiles_bruts, cho1_haut_seul (version 2) et cho1_seul, p20_50_80, p10_50_90, p20_50_80_hybride, p10_50_90_hybride (version 3 : profils plus écartés, seuils constants,
+  ou réduits seulement là où la condition de séparation est violée) ; les trois premières sont inchangées ;
+* conditions de la méthode (guide de Mousseau et al., section 2.2.4) : profils croissants, condition de séparation g(b_h+1) - p(b_h+1) >= g(b_h) + p(b_h), q <= p < veto ; seuils = règle documentée
+  (assertion pour v2, 2b et les variantes hybrides ; seulement signalée pour les configurations à seuils constants) ;
 * tests/fixtures/electre_tri_reference.json (construire_electre_tri.py, numpy) : les classes des 360 communes sont retrouvées par une 3e implémentation, en boucles simples et sans numpy
   (la 1re est celle de py-mcda pour la version précédente, la 2e celle du JavaScript, testée dans tests/js/electre_tri.test.js) ;
 * propriétés de la méthode : la classe pessimiste ne dépasse jamais l'optimiste, elle ne baisse pas quand lambda baisse, le veto ne la relève jamais.
@@ -14,7 +17,10 @@ import unittest
 from common import FIXTURES, INDICATEURS, DIMENSIONS, PYDIR, STAGE, WEB, charger_json, exige_libs
 
 Q_FRAC, P_FRAC, V_FRAC, IQR_CHO1 = 0.10, 0.30, 3.0, 1.0
-CONFIGS = ("v2", "quartiles_bruts", "cho1_haut_seul")
+ANCIENNES = ("v2", "quartiles_bruts", "cho1_haut_seul")
+NOUVELLES = ("cho1_seul", "p20_50_80", "p10_50_90", "p20_50_80_hybride", "p10_50_90_hybride")
+CONFIGS = ANCIENNES + NOUVELLES
+PCT = {"p20_50_80": (20, 80), "p10_50_90": (10, 90), "p20_50_80_hybride": (20, 80), "p10_50_90_hybride": (10, 90)}
 TOL = 1e-12
 
 
@@ -29,15 +35,25 @@ def seuils_scalaires(cfg, crit, prof, q_frac, p_frac, veto):
     q = p x q_frac / p_frac ; sinon q et p constants. Le veto vaut v_frac x iqr."""
     H, m = len(prof), len(crit)
     iqr = [cfg["iqr"][c["cle"]] for c in crit]
-    if cfg["seuils_par_profil"]:
+    mode = cfg["seuils_mode"]
+    reduit = [[False] * m for _ in range(H)]
+    if mode == "hybride":              # couples de profils qui violent la condition de séparation avec les seuils de base (0,30 iqr) : leurs deux profils sont réduits
+        for h in range(H - 1):
+            for j in range(m):
+                if prof[h + 1][j] - P_FRAC * iqr[j] < prof[h][j] + P_FRAC * iqr[j] - TOL:
+                    reduit[h][j] = reduit[h + 1][j] = True
+    if mode in ("par_profil", "hybride"):
         p = []
         for h in range(H):
             ligne = []
             for j in range(m):
                 voisins = [abs(prof[k][j] - prof[h][j]) / 2 for k in (h - 1, h + 1) if 0 <= k < H]
-                ligne.append(min(p_frac * iqr[j], min(voisins)))
+                if mode == "hybride" and not reduit[h][j]:
+                    ligne.append(max(p_frac * iqr[j], q_frac * iqr[j] + 1e-9))
+                else:
+                    ligne.append(min(p_frac * iqr[j], min(voisins)))
             p.append(ligne)
-        q = [[x * (q_frac / p_frac) for x in ligne] for ligne in p]
+        q = [[(q_frac * iqr[j] if (mode == "hybride" and not reduit[h][j]) else p[h][j] * (q_frac / p_frac)) for j in range(m)] for h in range(H)]
         v = [V_FRAC * iqr[j] if veto else math.inf for j in range(m)]
     else:
         q1 = [q_frac * iqr[j] for j in range(m)]
@@ -85,6 +101,14 @@ class ParametresElectreTri(unittest.TestCase):
         cls.profils = charger_json(STAGE / "Données" / "electre_tri" / "profils_france.json")
         cls.calibrage = charger_json(STAGE / "Données" / "electre_tri" / "calibrage_france.json")
 
+    def attendus(self, cle, k):
+        """Profils attendus de l'indicateur k dans la configuration cle : quartiles, ou percentiles (sauf la médiane), et pour Cho1 selon la configuration."""
+        f = self.profils["profils"][k]
+        if cle in PCT and k != "Cho1":
+            lo, hi = PCT[cle]
+            return [self.profils["percentiles"][f"p{lo}"][k], f["mediane"], self.profils["percentiles"][f"p{hi}"][k]]
+        return [f["q1"], f["mediane"], f["q3"]]
+
     def test_criteres_poids_de_l_indice_et_profils_de_la_france(self):
         crit = self.params["criteres"]
         self.assertEqual([c["cle"] for c in crit], INDICATEURS)
@@ -104,7 +128,7 @@ class ParametresElectreTri(unittest.TestCase):
                 f = self.profils["profils"][c["cle"]]
                 b = cfg["profils"][c["cle"]]
                 if c["cle"] != "Cho1":
-                    self.assertEqual(b, [f["q1"], f["mediane"], f["q3"]], f"{cle} {c['cle']} : profils = quartiles de profils_france.json")
+                    self.assertEqual(b, self.attendus(cle, c["cle"]), f"{cle} {c['cle']} : profils = quartiles (ou percentiles) de profils_france.json")
                 self.assertLessEqual(b[0], b[1], f"{cle} {c['cle']}")
                 self.assertLessEqual(b[1], b[2], f"{cle} {c['cle']}")
                 # l'écart interquartile de référence est celui des quartiles, sauf Cho1 (Q1 = Q3 = 0)
@@ -123,7 +147,8 @@ class ParametresElectreTri(unittest.TestCase):
         self.assertTrue(c["provenance"] and "quartier prioritaire" in c["provenance"] and c["methode_terciles"])
         cfgs = self.params["configurations"]
         self.assertEqual(cfgs["quartiles_bruts"]["profils"]["Cho1"], [0.0, 0.0, 0.0])
-        self.assertEqual(cfgs["v2"]["profils"]["Cho1"], [c["tercile_bas"], c["tercile_haut"], 0.0])
+        for cle in ("v2",) + NOUVELLES:           # toutes les configurations de la version 3 gardent les profils de Cho1 de la v2
+            self.assertEqual(cfgs[cle]["profils"]["Cho1"], [c["tercile_bas"], c["tercile_haut"], 0.0], cle)
         self.assertEqual(cfgs["cho1_haut_seul"]["profils"]["Cho1"], [c["pire_valeur_france"], c["pire_valeur_france"], 0.0])
         # les trois communes corses avec quartier prioritaire retrouvent la valeur de l'appli (même formule que la France)
         for nom, val in c["verification_corse"].items():
@@ -145,10 +170,16 @@ class ParametresElectreTri(unittest.TestCase):
                     self.assertGreaterEqual(q[h], 0, f"{cle} {k}")
                     self.assertLessEqual(q[h], p[h] + TOL, f"{cle} {k} : q <= p")
                     self.assertGreater(cfg["v"][k], p[h], f"{cle} {k} : veto > p")
-        self.assertEqual(viols["v2"], [], "v2 : condition de séparation")
-        self.assertEqual(viols["cho1_haut_seul"], [], "cho1_haut_seul : condition de séparation")
+        for cle in ("v2", "cho1_haut_seul", "p20_50_80_hybride", "p10_50_90_hybride"):
+            self.assertEqual(viols[cle], [], f"{cle} : condition de séparation")
         self.assertIn("Cho1", viols["quartiles_bruts"])
         self.assertIn("Opp3", viols["quartiles_bruts"])
+        # configurations pures : la violation est seulement signalée (champ violations_separation du fichier), pas interdite
+        for cle in ("cho1_seul", "p20_50_80", "p10_50_90"):
+            self.assertEqual(sorted({v["cle"] for v in self.params["configurations"][cle]["violations_separation"]}), sorted(set(viols[cle])), cle)
+        self.assertTrue(viols["p20_50_80"] and viols["p10_50_90"], "les percentiles seuls ne suffisent pas à séparer les profils avec des seuils constants")
+        for cle in ("v2", "cho1_haut_seul", "p20_50_80_hybride", "p10_50_90_hybride"):
+            self.assertEqual(self.params["configurations"][cle]["violations_separation"], [], cle)
 
     def test_seuils_selon_la_regle(self):
         """p = min(0,30 x iqr ; moitié du plus petit écart avec les profils voisins), q = p / 3, veto = 3 x iqr ; la version précédente garde q = 0,10 iqr et p = 0,30 iqr pour tous les profils."""
@@ -162,10 +193,15 @@ class ParametresElectreTri(unittest.TestCase):
                     self.assertAlmostEqual(cfg["p"][k][h], p[h][j], places=12, msg=f"{cle} p {k} b{h + 1}")
                     self.assertAlmostEqual(cfg["q"][k][h], q[h][j], places=12, msg=f"{cle} q {k} b{h + 1}")
                 self.assertAlmostEqual(cfg["v"][k], v[j], places=9, msg=f"{cle} v {k}")
-                if cfg["seuils_par_profil"]:
+                if cfg["seuils_mode"] == "par_profil":
                     for h in range(3):
                         self.assertAlmostEqual(cfg["q"][k][h], cfg["p"][k][h] / 3, places=12, msg=f"{cle} q = p / 3 {k}")
                         self.assertLessEqual(cfg["p"][k][h], P_FRAC * cfg["iqr"][k] + TOL)
+                elif cfg["seuils_mode"] == "hybride":
+                    for h in range(3):                    # soit les seuils constants, soit les seuils réduits (q = p / 3, p au plus 0,30 iqr)
+                        constants = abs(cfg["q"][k][h] - Q_FRAC * cfg["iqr"][k]) < 1e-12 and abs(cfg["p"][k][h] - P_FRAC * cfg["iqr"][k]) < 1e-12
+                        reduits = abs(cfg["q"][k][h] - cfg["p"][k][h] / 3) < 1e-12 and cfg["p"][k][h] <= P_FRAC * cfg["iqr"][k] + TOL
+                        self.assertTrue(constants or reduits, f"{cle} {k} b{h + 1}")
                 else:
                     self.assertEqual(cfg["q"][k], [Q_FRAC * cfg["iqr"][k]] * 3)
                     self.assertEqual(cfg["p"][k], [P_FRAC * cfg["iqr"][k]] * 3)
@@ -196,20 +232,47 @@ class ParametresElectreTri(unittest.TestCase):
                     # pessimiste <= optimiste : la classe pessimiste moyenne ne dépasse pas l'optimiste
                     moy = lambda r: sum(h * x for h, x in enumerate(r))
                     self.assertLessEqual(moy(ligne["pessimiste"]), moy(ligne["optimiste"]) + 1e-9)
+            # lambda par défaut : celui de la règle v3 pour les nouvelles configurations (ou une valeur provisoire signalée si aucun lambda ne la satisfait), inchangé pour les anciennes
             # plus lambda est grand, plus la classe la plus basse grossit (sans veto)
             bas = [r["pessimiste"][0] for r in cal["resultats"]]
             self.assertEqual(bas, sorted(bas), cle)
 
     def test_lambda_par_defaut_selon_la_regle(self):
-        """Le plus élevé des lambda pour lequel aucune classe pessimiste n'est sous 5 % et moins de 5 % des communes sont incomparables ; 0,70 pour la version précédente (conservé)."""
+        """Anciennes configurations : lambda par défaut inchangé (0,70, 0,55, 0,55), règle d'origine (aucune classe sous 5 % et moins de 5 % d'incomparables) conservée dans le calibrage.
+        Nouvelles : règle v3, le lambda le plus élevé pour lequel aucune classe pessimiste n'est sous 5 % (sans veto) ; si aucun ne la satisfait, lambda provisoire = celui qui maximise la plus petite classe."""
+        attendu_anciennes = {"quartiles_bruts": 0.70, "v2": 0.55, "cho1_haut_seul": 0.55}
         for cle, cfg in self.params["configurations"].items():
             lignes = cfg["calibrage_france"]["resultats"]
             n = cfg["calibrage_france"]["communes"]
-            ok = [l["lambda"] for l in lignes if min(l["effectifs_pessimiste"]) / n >= 0.05 and l["n_incomparables"] / n < 0.05]
-            self.assertTrue(ok, cle)
-            self.assertEqual(self.calibrage["configurations"][cle]["lambda_regle"], max(ok), cle)
-            attendu = 0.70 if cle == "quartiles_bruts" else max(ok)
-            self.assertEqual(cfg["lambda"]["defaut"], attendu, cle)
+            v3 = [l["lambda"] for l in lignes if min(l["effectifs_pessimiste"]) / n >= 0.05]
+            self.assertEqual(self.calibrage["regle_v3"]["lambda"][cle], max(v3) if v3 else None, cle)
+            if cle in ANCIENNES:
+                self.assertEqual(cfg["lambda"]["defaut"], attendu_anciennes[cle], cle)
+                ok = [l["lambda"] for l in lignes if min(l["effectifs_pessimiste"]) / n >= 0.05 and l["n_incomparables"] / n < 0.05]
+                self.assertEqual(self.calibrage["configurations"][cle]["lambda_regle"], max(ok), cle)
+            elif v3:
+                self.assertEqual(cfg["lambda"]["defaut"], max(v3), cle)
+                self.assertFalse(self.calibrage["configurations"][cle]["lambda_provisoire"], cle)
+            else:
+                meilleur = max(lignes, key=lambda l: (min(l["effectifs_pessimiste"]) / n, l["lambda"]))["lambda"]
+                self.assertEqual(cfg["lambda"]["defaut"], meilleur, cle)
+                self.assertTrue(self.calibrage["configurations"][cle]["lambda_provisoire"], cle)
+
+    def test_percentiles(self):
+        """Percentiles 10, 20, 80 et 90 : ordonnés autour des quartiles, avec méthode et provenance ; Cho2 est plafonné à 100 (percentiles 80 et 90 = troisième quartile)."""
+        pc = self.profils["percentiles"]
+        self.assertTrue(pc["methode"] and pc["provenance"])
+        for k in INDICATEURS:
+            if k == "Cho1":
+                continue
+            f = self.profils["profils"][k]
+            self.assertLessEqual(pc["p10"][k], pc["p20"][k], k)
+            self.assertLessEqual(pc["p20"][k], f["q1"] + TOL, k)
+            self.assertLessEqual(f["q1"], f["mediane"], k)
+            self.assertLessEqual(f["q3"] - TOL, pc["p80"][k], k)
+            self.assertLessEqual(pc["p80"][k], pc["p90"][k], k)
+        self.assertEqual((pc["p80"]["Cho2"], pc["p90"]["Cho2"], self.profils["profils"]["Cho2"]["q3"]), (100.0, 100.0, 100.0))
+        self.assertIn("Cho2", [x["cle"] for x in pc["plafonds"]])
 
 
 class ClassesElectreTri(unittest.TestCase):
@@ -224,7 +287,7 @@ class ClassesElectreTri(unittest.TestCase):
 
     def test_implementation_independante_en_boucles_simples(self):
         crit = self.params["criteres"]
-        self.assertGreaterEqual(len(self.ref["grille"]), 41, "les 17 jeux de la version précédente + ceux des deux nouvelles configurations")
+        self.assertGreaterEqual(len(self.ref["grille"]), 103, "les 17 jeux d'origine, les 24 de la v2 et ceux des cinq configurations de la v3")
         for cle, g in self.ref["grille"].items():
             cfg = self.params["configurations"][g.get("config", "quartiles_bruts")]
             ps, os_ = [], []
@@ -241,8 +304,9 @@ class ClassesElectreTri(unittest.TestCase):
         self.assertEqual(len(anciens), 17)
         self.assertIn("lambda=0.70;veto=aucun;opp2=normal", anciens)
         self.assertIn("lambda=0.70;veto=aucun;opp2=normal;q=0.05;p=0.15", anciens)
-        for cle in ("v2", "cho1_haut_seul"):
+        for cle in ANCIENNES[:1] + ANCIENNES[2:] + NOUVELLES:
             self.assertTrue(any(g.get("config") == cle for g in self.ref["grille"].values()), cle)
+        self.assertEqual(len([k for k, g in self.ref["grille"].items() if g.get("config") in ("v2", "cho1_haut_seul")]), 24, "les 24 jeux de la v2 sont conservés")
 
     def test_proprietes_de_la_methode(self):
         for cle, g in self.ref["grille"].items():
@@ -278,6 +342,15 @@ class ClassesElectreTri(unittest.TestCase):
             self.assertEqual([g["pessimiste"].count(h) for h in range(4)], [115, 170, 60, 15], cle)
             self.assertEqual([g["optimiste"].count(h) for h in range(4)], [98, 168, 79, 15], cle)
             self.assertEqual(sum(1 for p, o in zip(g["pessimiste"], g["optimiste"]) if p != o), 33, cle)
+        # configurations de la version 3 : (prudente, favorable, contrastées) à leur lambda par défaut
+        attendu = {"cho1_seul": ([313, 46, 1, 0], [5, 45, 297, 13], 351), "p20_50_80": ([222, 131, 7, 0], [8, 139, 212, 1], 309), "p10_50_90": ([53, 296, 11, 0], [1, 174, 185, 0], 206),
+                   "p20_50_80_hybride": ([205, 148, 7, 0], [11, 153, 195, 1], 290), "p10_50_90_hybride": ([41, 290, 29, 0], [3, 223, 134, 0], 131)}
+        for cle, (pru, fav, contr) in attendu.items():
+            lam = self.params["configurations"][cle]["lambda"]["defaut"]
+            g = self.ref["grille"][f"config={cle};lambda={lam:.2f};veto=aucun;opp2=normal"]
+            self.assertEqual([g["pessimiste"].count(h) for h in range(4)], pru, cle)
+            self.assertEqual([g["optimiste"].count(h) for h in range(4)], fav, cle)
+            self.assertEqual(sum(1 for p, o in zip(g["pessimiste"], g["optimiste"]) if p != o), contr, cle)
 
     def test_cho1_ne_bloque_plus_a_lui_seul(self):
         """Avec les quartiles nuls, une commune avec quartier prioritaire ne passe aucun profil sur Cho1 (veto caché) ; avec les terciles (v2), Ajaccio peut sortir de la classe la plus basse."""

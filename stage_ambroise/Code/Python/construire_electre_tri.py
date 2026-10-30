@@ -7,7 +7,9 @@ une commune passe un profil si une majorité pondérée d'indicateurs (niveau de
 Poids = ceux de l'indice (1/12 par indicateur de Opp et Vec, 1/6 par indicateur de Cho).
 Deux règles d'affectation : pessimiste (la classe est celle du plus haut profil que la commune surclasse) et optimiste ; quand elles diffèrent, la commune est « incomparable » à un profil.
 
-Trois configurations (CONFIGURATIONS), la première est celle de l'appli par défaut :
+Huit configurations (CONFIGURATIONS), la première (v2) est celle de l'appli par défaut ; les trois premières décrites ci-dessous sont celles de la version 2, les cinq autres (version 3) testent des profils
+plus écartés avec des seuils inchangés : cho1_seul (quartiles nationaux, Cho1 corrigé seul, seuils constants), p20_50_80 et p10_50_90 (percentiles nationaux comme profils, seuils constants),
+p20_50_80_hybride et p10_50_90_hybride (idem, mais p réduit au demi-écart entre profils pour les seuls profils qui violent encore la condition de séparation) :
   v2               profils = quartiles nationaux, sauf Cho1 (terciles des communes qui ont un quartier prioritaire, puis 0) ; seuils q et p propres à chaque profil
   quartiles_bruts  la version précédente : 3 quartiles nationaux pour tous les indicateurs (Cho1 : 0, 0, 0), q et p constants (0,10 et 0,30 fois l'écart interquartile)
   cho1_haut_seul   comme v2, mais Cho1 ne compte qu'au profil du haut (0) : aux deux autres, le profil de Cho1 est la pire valeur de France, que toutes les communes passent
@@ -66,19 +68,45 @@ TOLERANCE = 1e-12
 
 CONFIGURATIONS = {
     "v2": {
-        "libelle": "Profils v2 (par défaut)", "seuils_par_profil": True, "cho1": "terciles",
+        "libelle": "Profils v2 (par défaut)", "seuils_par_profil": True, "mode": "par_profil", "cho1": "terciles", "pct": None,
         "description": "Quartiles nationaux pour tous les indicateurs, sauf Cho1 : terciles des communes de France qui ont un quartier prioritaire, puis 0 (pas de quartier). "
                        "Seuils d'indifférence et de préférence propres à chaque profil, de sorte que les profils restent bien séparés.",
     },
     "quartiles_bruts": {
-        "libelle": "Quartiers bruts (version précédente)", "seuils_par_profil": False, "cho1": "quartiles",
+        "libelle": "Quartiers bruts (version précédente)", "seuils_par_profil": False, "mode": "constants", "cho1": "quartiles", "pct": None,
         "description": "Les trois quartiles nationaux pour tous les indicateurs (Cho1 : 0, 0, 0) et des seuils constants (0,10 et 0,30 fois l'écart interquartile). "
                        "Version précédente, gardée pour comparer : certains profils y sont trop rapprochés (Cho1 agit comme un veto caché).",
     },
     "cho1_haut_seul": {
-        "libelle": "Cho1 seulement au profil du haut", "seuils_par_profil": True, "cho1": "haut_seul",
+        "libelle": "Cho1 seulement au profil du haut", "seuils_par_profil": True, "mode": "par_profil", "cho1": "haut_seul", "pct": None,
         "description": "Comme v2, mais Cho1 ne compte qu'au profil du haut (0, pas de quartier prioritaire) : aux deux profils du bas, le profil de Cho1 est la pire valeur de France, "
                        "que toutes les communes passent. Variante de sensibilité.",
+    },
+    # ---- version 3 : profils plus écartés, seuils inchangés (Cho1 garde les terciles de la v2)
+    "cho1_seul": {
+        "libelle": "Cho1 corrigé seul", "seuils_par_profil": False, "mode": "constants", "cho1": "terciles", "pct": None,
+        "description": "Quartiles nationaux pour tous les indicateurs sauf Cho1 (terciles des communes avec quartier prioritaire, puis 0) et seuils constants (0,10 et 0,30 écart interquartile) : "
+                       "isole l'effet de la seule correction de Cho1.",
+    },
+    "p20_50_80": {
+        "libelle": "Percentiles 20-50-80", "seuils_par_profil": False, "mode": "constants", "cho1": "terciles", "pct": (20, 80),
+        "description": "Profils = percentiles 20, 50 et 80 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). "
+                       "Certains profils violent encore la condition de séparation.",
+    },
+    "p10_50_90": {
+        "libelle": "Percentiles 10-50-90", "seuils_par_profil": False, "mode": "constants", "cho1": "terciles", "pct": (10, 90),
+        "description": "Profils = percentiles 10, 50 et 90 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). "
+                       "Certains profils violent encore la condition de séparation.",
+    },
+    "p20_50_80_hybride": {
+        "libelle": "Percentiles 20-50-80, seuils réduits si besoin", "seuils_par_profil": False, "mode": "hybride", "cho1": "terciles", "pct": (20, 80),
+        "description": "Comme « Percentiles 20-50-80 », mais pour les seuls profils qui violent encore la condition de séparation, p est réduit à la moitié de l'écart avec le profil voisin (q = p / 3) ; "
+                       "les autres gardent q = 0,10 et p = 0,30 écart interquartile.",
+    },
+    "p10_50_90_hybride": {
+        "libelle": "Percentiles 10-50-90, seuils réduits si besoin", "seuils_par_profil": False, "mode": "hybride", "cho1": "terciles", "pct": (10, 90),
+        "description": "Comme « Percentiles 10-50-90 », mais pour les seuls profils qui violent encore la condition de séparation, p est réduit à la moitié de l'écart avec le profil voisin (q = p / 3) ; "
+                       "les autres gardent q = 0,10 et p = 0,30 écart interquartile.",
     },
 }
 CONFIG_DEFAUT = "v2"
@@ -144,6 +172,27 @@ def seuils_par_profil(prof, iqr, p_frac, q_sur_p):
     return p * q_sur_p, p
 
 
+def seuils_hybrides(prof, iqr, q_frac, p_frac, p_frac_base=P_FRAC):
+    """Seuils constants (q = q_frac x iqr, p = p_frac x iqr), sauf pour les profils qui violent la condition de séparation avec les seuils de base (p_frac_base x iqr) :
+    ceux-là (les deux profils du couple) ont p = min(p_frac x iqr ; moitié du plus petit écart avec les profils voisins) et q = p x q_frac / p_frac. Renvoie q, p et les profils réduits (H x m)."""
+    p0 = p_frac_base * iqr
+    reduits = np.zeros(prof.shape, dtype=bool)
+    for h in range(prof.shape[0] - 1):
+        viol = prof[h + 1] - p0 < prof[h] + p0 - TOLERANCE
+        reduits[h] |= viol
+        reduits[h + 1] |= viol
+    q_red, p_red = seuils_par_profil(prof, iqr, p_frac, q_frac / p_frac)
+    q1 = q_frac * iqr
+    p1 = np.maximum(p_frac * iqr, q1 + 1e-9)
+    return np.where(reduits, q_red, q1), np.where(reduits, p_red, p1), reduits
+
+
+def violations_separation(prof, p, noms=INDICATEURS):
+    """Couples de profils consécutifs qui violent g(b_h+1) - p(b_h+1) >= g(b_h) + p(b_h) : liste de (critère, h, marge négative)."""
+    return [(k, h + 1, float(prof[h + 1, j] - p[h + 1, j] - prof[h, j] - p[h, j])) for j, k in enumerate(noms) for h in range(prof.shape[0] - 1)
+            if prof[h + 1, j] - p[h + 1, j] < prof[h, j] + p[h, j] - TOLERANCE]
+
+
 def profils_cho1(profils_json, mode):
     """Les trois profils de Cho1 selon la configuration : quartiles (0, 0, 0), terciles puis 0, ou pire valeur de France (deux fois) puis 0."""
     if mode == "quartiles":
@@ -157,18 +206,29 @@ def profils_cho1(profils_json, mode):
     raise ValueError(mode)
 
 
+def profils_percentiles(profils_json, bas, haut):
+    """Profils (percentile bas, médiane, percentile haut) de chaque indicateur sauf Cho1, d'après le bloc « percentiles » de profils_france.json."""
+    pc = profils_json["percentiles"]
+    return {k: [pc[f"p{bas}"][k], profils_json["profils"][k]["mediane"], pc[f"p{haut}"][k]] for k in INDICATEURS if k != "Cho1"}
+
+
 def options_configuration(cle, profils_json):
     """Arguments de parametres_numeriques / classer pour une configuration."""
     cfg = CONFIGURATIONS[cle]
-    return {"par_profil": cfg["seuils_par_profil"], "cho1": profils_cho1(profils_json, cfg["cho1"])}
+    return {"mode": cfg["mode"], "cho1": profils_cho1(profils_json, cfg["cho1"]),
+            "autres": profils_percentiles(profils_json, *cfg["pct"]) if cfg["pct"] else None}
 
 
-def parametres_numeriques(profils_france, q_frac=Q_FRAC, p_frac=P_FRAC, v_frac=None, inverser=(), par_profil=False, cho1=None):
+def parametres_numeriques(profils_france, q_frac=Q_FRAC, p_frac=P_FRAC, v_frac=None, inverser=(), par_profil=False, cho1=None, mode=None, autres=None):
     """Profils (3 x 10), seuils q et p (3 x 10, propres à chaque profil), veto v (10) et sens, comme dans l'application.
-    profils_france : dict des quartiles de profils_france.json ; cho1 : les 3 profils de Cho1 s'ils ne sont pas les quartiles."""
+    profils_france : dict des quartiles de profils_france.json ; cho1 : les 3 profils de Cho1 s'ils ne sont pas les quartiles ; autres : profils d'autres indicateurs s'ils ne sont pas les quartiles ;
+    mode : « constants » (q et p identiques pour tous les profils), « par_profil » (p réduit au demi-écart entre profils partout) ou « hybride » (réduit seulement là où la condition de séparation est violée)."""
+    mode = mode or ("par_profil" if par_profil else "constants")
     prof = np.array([[profils_france[k]["q1"], profils_france[k]["mediane"], profils_france[k]["q3"]] for k in INDICATEURS]).T
     iqr = np.array([profils_france[k]["q3"] - profils_france[k]["q1"] for k in INDICATEURS])
     iqr[I_CHO1] = IQR_CHO1
+    for k, b in (autres or {}).items():
+        prof[:, INDICATEURS.index(k)] = b
     if cho1 is not None:
         prof[:, I_CHO1] = cho1
     sens = np.ones(len(INDICATEURS))
@@ -177,8 +237,11 @@ def parametres_numeriques(profils_france, q_frac=Q_FRAC, p_frac=P_FRAC, v_frac=N
         sens[i] = -1
         prof[:, i] = -prof[::-1, i]
     H = prof.shape[0]
-    if par_profil:
+    if mode == "par_profil":
         q, p = seuils_par_profil(prof, iqr, p_frac, q_frac / p_frac)
+        v = np.full(len(INDICATEURS), np.inf) if v_frac is None else v_frac * iqr
+    elif mode == "hybride":
+        q, p, _ = seuils_hybrides(prof, iqr, q_frac, p_frac)
         v = np.full(len(INDICATEURS), np.inf) if v_frac is None else v_frac * iqr
     else:
         q1 = q_frac * iqr
@@ -245,12 +308,19 @@ def configuration_json(cle, profils_json, calibrage):
     cfg = CONFIGURATIONS[cle]
     kw = options_configuration(cle, profils_json)
     prof, q, p, v, sens, iqr = parametres_numeriques(profils_json["profils"], v_frac=V_FRAC, **kw)
-    if cfg["seuils_par_profil"]:
-        verifier_conditions(prof, q, p, v)
+    if cfg["mode"] in ("par_profil", "hybride"):
+        verifier_conditions(prof, q, p, v)                      # séparation, ordre, 0 <= q <= p < v
+    else:                                                       # seuils constants : l'ordre est exigé, la séparation seulement signalée
+        for j, k in enumerate(INDICATEURS):
+            assert (np.diff(prof[:, j]) >= 0).all(), f"{cle} {k} : profils non croissants"
     lam = lambda_defaut(cle, calibrage)
     cal = calibrage["configurations"][cle]
+    bas, haut = cfg["pct"] if cfg["pct"] else (25, 75)
     return {
-        "libelle": cfg["libelle"], "description": cfg["description"], "seuils_par_profil": cfg["seuils_par_profil"],
+        "libelle": cfg["libelle"], "description": cfg["description"], "seuils_par_profil": cfg["seuils_par_profil"], "seuils_mode": cfg["mode"], "cho1": cfg["cho1"],
+        "noms_profils": [f"{'Q1' if bas == 25 else 'P' + str(bas)} national", "Médiane nationale", f"{'Q3' if haut == 75 else 'P' + str(haut)} national"],
+        "noms_profils_courts": ["Q1" if bas == 25 else f"P{bas}", "médiane", "Q3" if haut == 75 else f"P{haut}"],
+        "violations_separation": [{"cle": k, "profil": h, "marge": m} for k, h, m in violations_separation(prof, p)],
         "seuils": {"q_frac": Q_FRAC, "p_frac": P_FRAC, "v_frac": V_FRAC, "iqr_cho1": IQR_CHO1},
         "profils": {k: [float(x) for x in prof[:, i]] for i, k in enumerate(INDICATEURS)},
         "iqr": {k: float(iqr[i]) for i, k in enumerate(INDICATEURS)},
@@ -282,7 +352,7 @@ def grille_reference(g, profils_json, calibrage):
                 grille[cle_grille(lam, veto, inv)] = {"lambda": lam, "veto": veto, "opp2_inverse": bool(inv), "pessimiste": ps.tolist(), "optimiste": op.tolist()}
     ps, op = classer(g, pq, 0.70, q_frac=0.05, p_frac=0.15, **kw0)
     grille[cle_grille(0.70, None, (), qp=(0.05, 0.15))] = {"lambda": 0.70, "veto": None, "opp2_inverse": False, "q_frac": 0.05, "p_frac": 0.15, "pessimiste": ps.tolist(), "optimiste": op.tolist()}
-    for cle in ("v2", "cho1_haut_seul"):
+    for cle in [c for c in CONFIGURATIONS if c != "quartiles_bruts"]:
         kw = options_configuration(cle, profils_json)
         defaut = lambda_defaut(cle, calibrage)
         for lam in sorted({0.55, 0.60, 0.65, 0.70, 0.80, defaut}):

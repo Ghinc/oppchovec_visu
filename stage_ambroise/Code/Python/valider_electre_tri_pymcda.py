@@ -9,7 +9,7 @@ Chaque tirage utilise le calcul de concordance, de discordance et de crédibilit
 La version précédente (seuils constants) est aussi validée avec les trois profils d'un coup, comme le 2026-10-21.
 
 Usage (depuis stage_ambroise/Code/Python/, paquet mcda installé : pip install mcda) :
-    python valider_electre_tri_pymcda.py
+    python valider_electre_tri_pymcda.py [configuration ...]
 """
 
 import json
@@ -57,7 +57,8 @@ def main():
     calibrage = json.loads((ce.DONNEES / "calibrage_france.json").read_text(encoding="utf-8"))
     communes, g = ce.charger_communes()
     total, ok = 0, 0
-    for cle in ce.CONFIGURATIONS:
+    cles = sys.argv[1:] or list(ce.CONFIGURATIONS)          # configurations à valider (par défaut toutes ; chacune prend plusieurs minutes)
+    for cle in cles:
         kw = ce.options_configuration(cle, profils_json)
         lam0 = ce.lambda_defaut(cle, calibrage)
         for lam, veto in ((lam0, None), (lam0, ce.V_FRAC)):
