@@ -19,8 +19,14 @@ from common import FIXTURES, INDICATEURS, DIMENSIONS, PYDIR, STAGE, WEB, charger
 Q_FRAC, P_FRAC, V_FRAC, IQR_CHO1 = 0.10, 0.30, 3.0, 1.0
 ANCIENNES = ("v2", "quartiles_bruts", "cho1_haut_seul")
 NOUVELLES = ("cho1_seul", "p20_50_80", "p10_50_90", "p20_50_80_hybride", "p10_50_90_hybride")
-CONFIGS = ANCIENNES + NOUVELLES
-PCT = {"p20_50_80": (20, 80), "p10_50_90": (10, 90), "p20_50_80_hybride": (20, 80), "p10_50_90_hybride": (10, 90)}
+PRECEDENTES = ANCIENNES + NOUVELLES                  # les huit configurations des versions 2 et 3 (poids égaux entre dimensions), inchangées
+POIDS_BETTI = ("betti_corse", "betti_france", "betti_france_p1p99")
+BETTI = tuple(f"{base}_{p}" for base in ("cho1_seul", "p20_50_80") for p in POIDS_BETTI)
+CONFIGS = PRECEDENTES + BETTI
+PCT = {"p20_50_80": (20, 80), "p10_50_90": (10, 90), "p20_50_80_hybride": (20, 80), "p10_50_90_hybride": (10, 90), **{f"p20_50_80_{p}": (20, 80) for p in POIDS_BETTI}}
+BASE = {cle: (cle.rsplit("_betti", 1)[0] if cle in BETTI else cle) for cle in CONFIGS}
+LAMBDAS = [0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85]
+PLAFONDS = {"20": 0.20, "25": 0.25, "30": 0.30}
 TOL = 1e-12
 
 
@@ -70,7 +76,7 @@ def electre_tri_scalaire(valeurs, crit, cfg, lam, veto, inverser_opp2, q_frac=Q_
     a = [valeurs[j] * sens[j] for j in range(m)]
     prof = profils_orientes(cfg, crit, sens)
     q, p, v = seuils_scalaires(cfg, crit, prof, q_frac, p_frac, veto)
-    w = [c["poids"] for c in crit]
+    w = [(cfg["poids"][c["cle"]] if "poids" in cfg else c["poids"]) for c in crit]          # poids propres à la configuration (Betti) ou poids égaux entre dimensions
 
     def sigma(x, y, h):          # crédibilité de « x est au moins aussi bon que y », avec les seuils du profil h
         C, ds = 0.0, []
@@ -147,7 +153,7 @@ class ParametresElectreTri(unittest.TestCase):
         self.assertTrue(c["provenance"] and "quartier prioritaire" in c["provenance"] and c["methode_terciles"])
         cfgs = self.params["configurations"]
         self.assertEqual(cfgs["quartiles_bruts"]["profils"]["Cho1"], [0.0, 0.0, 0.0])
-        for cle in ("v2",) + NOUVELLES:           # toutes les configurations de la version 3 gardent les profils de Cho1 de la v2
+        for cle in ("v2",) + NOUVELLES + BETTI:           # toutes les configurations de la version 3 gardent les profils de Cho1 de la v2
             self.assertEqual(cfgs[cle]["profils"]["Cho1"], [c["tercile_bas"], c["tercile_haut"], 0.0], cle)
         self.assertEqual(cfgs["cho1_haut_seul"]["profils"]["Cho1"], [c["pire_valeur_france"], c["pire_valeur_france"], 0.0])
         # les trois communes corses avec quartier prioritaire retrouvent la valeur de l'appli (même formule que la France)
@@ -175,7 +181,7 @@ class ParametresElectreTri(unittest.TestCase):
         self.assertIn("Cho1", viols["quartiles_bruts"])
         self.assertIn("Opp3", viols["quartiles_bruts"])
         # configurations pures : la violation est seulement signalée (champ violations_separation du fichier), pas interdite
-        for cle in ("cho1_seul", "p20_50_80", "p10_50_90"):
+        for cle in ("cho1_seul", "p20_50_80", "p10_50_90") + BETTI:
             self.assertEqual(sorted({v["cle"] for v in self.params["configurations"][cle]["violations_separation"]}), sorted(set(viols[cle])), cle)
         self.assertTrue(viols["p20_50_80"] and viols["p10_50_90"], "les percentiles seuls ne suffisent pas à séparer les profils avec des seuils constants")
         for cle in ("v2", "cho1_haut_seul", "p20_50_80_hybride", "p10_50_90_hybride"):
@@ -245,6 +251,8 @@ class ParametresElectreTri(unittest.TestCase):
             lignes = cfg["calibrage_france"]["resultats"]
             n = cfg["calibrage_france"]["communes"]
             v3 = [l["lambda"] for l in lignes if min(l["effectifs_pessimiste"]) / n >= 0.05]
+            if cle in BETTI:
+                continue                                    # règle v4 : test_regle_v4
             self.assertEqual(self.calibrage["regle_v3"]["lambda"][cle], max(v3) if v3 else None, cle)
             if cle in ANCIENNES:
                 self.assertEqual(cfg["lambda"]["defaut"], attendu_anciennes[cle], cle)
@@ -257,6 +265,80 @@ class ParametresElectreTri(unittest.TestCase):
                 meilleur = max(lignes, key=lambda l: (min(l["effectifs_pessimiste"]) / n, l["lambda"]))["lambda"]
                 self.assertEqual(cfg["lambda"]["defaut"], meilleur, cle)
                 self.assertTrue(self.calibrage["configurations"][cle]["lambda_provisoire"], cle)
+
+    def test_regle_v4(self):
+        """Règle v4 pour les 14 configurations : lambda le plus élevé de la grille tel que, sans veto, aucune classe pessimiste nationale ne soit sous 5 % et qu'au plus 20, 25 ou 30 % des communes soient
+        incomparables. C'est le lambda par défaut des six configurations « betti » (plafond de 25 %) ; les huit autres gardent le leur."""
+        r4 = self.calibrage["regle_v4"]
+        self.assertEqual(r4["plafonds"], [0.20, 0.25, 0.30])
+        self.assertEqual(list(r4["lambda"]), list(CONFIGS))
+        for cle, cfg in self.params["configurations"].items():
+            lignes, n = cfg["calibrage_france"]["resultats"], cfg["calibrage_france"]["communes"]
+            self.assertEqual([l["lambda"] for l in lignes], LAMBDAS)
+            for nom, plafond in PLAFONDS.items():
+                ok = [l["lambda"] for l in lignes if min(l["effectifs_pessimiste"]) / n >= 0.05 and l["n_incomparables"] <= plafond * n]
+                self.assertEqual(r4["lambda"][cle][nom], max(ok) if ok else None, f"{cle} plafond {nom} %")
+            # un plafond plus large ne peut pas donner un lambda plus bas
+            v = [r4["lambda"][cle][k] for k in ("20", "25", "30")]
+            self.assertEqual(v, sorted(v, key=lambda x: -1 if x is None else x), cle)
+            if cle in BETTI:
+                self.assertEqual(cfg["lambda"]["defaut"], r4["lambda"][cle]["25"], cle)
+                self.assertFalse(self.calibrage["configurations"][cle]["lambda_provisoire"], cle)
+
+    def test_poids_de_betti(self):
+        """Trois calculs de Betti (Corse, France, France entre les percentiles 1 et 99) : les ingrédients enregistrés redonnent les poids (formule de calculerPkBetti) ; betti_corse est recalculé ici
+        à la main depuis les données de l'appli ; dans chaque dimension le poids est partagé à égalité entre ses indicateurs ; les configurations « betti » portent ces poids."""
+        pb = charger_json(STAGE / "Données" / "electre_tri" / "poids_betti.json")
+        for nom in POIDS_BETTI:
+            b = pb[nom]
+            ro = b["correlations"]
+            for i in range(3):
+                self.assertAlmostEqual(ro[i][i], 1, places=12)
+                self.assertAlmostEqual(b["cv"][i], b["ecart_type"][i] / b["moyenne"][i], places=12, msg=nom)
+                self.assertAlmostEqual(b["p2"][i], 1 / (sum(abs(x) for x in ro[i]) / 3), places=12, msg=nom)
+            brut = [b["cv"][i] * b["p2"][i] for i in range(3)]
+            for i in range(3):
+                self.assertAlmostEqual(b["pk"][i], brut[i] / sum(brut), places=12, msg=nom)
+            self.assertAlmostEqual(sum(b["pk"]), 1, places=12)
+            for i, (d, ks) in enumerate(DIMENSIONS.items()):
+                for k in ks:
+                    self.assertAlmostEqual(b["poids_indicateurs"][k], b["pk"][i] / len(ks), places=12, msg=f"{nom} {k}")
+        self.assertEqual(pb["betti_corse"]["communes"], 360)
+        self.assertGreater(pb["betti_france"]["communes"], 34000)
+        # betti_corse recalculé depuis data_scores_0_10.json (360 communes, min-max sur la Corse, scores de dimension, écart-type de la population)
+        data = charger_json(WEB / "data_scores_0_10.json")
+        if "Zone" in next(iter(data.values())):
+            data = {v["Zone"]: v for v in data.values()}
+        noms = sorted(data)
+        norm = {}
+        for k in INDICATEURS:
+            col = [float(data[c][k]) for c in noms]
+            lo, hi = min(col), max(col)
+            norm[k] = [(x - lo) / (hi - lo) for x in col]
+        S = [[sum(norm[k][i] for k in ks) / len(ks) for i in range(360)] for ks in DIMENSIONS.values()]
+        moy = [sum(x) / 360 for x in S]
+        sd = [math.sqrt(sum((v - m) ** 2 for v in x) / 360) for x, m in zip(S, moy)]
+
+        def pearson(a, b):
+            ma, mb = sum(a) / 360, sum(b) / 360
+            return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
+        brut = [sd[i] / moy[i] / (sum(abs(pearson(S[i], S[j])) for j in range(3)) / 3) for i in range(3)]
+        for a, b in zip([x / sum(brut) for x in brut], pb["betti_corse"]["pk"]):
+            self.assertAlmostEqual(a, b, places=10)
+        for cle in BETTI:
+            cfg = self.params["configurations"][cle]
+            self.assertEqual(cfg["poids"], pb[cfg["poids_nom"]]["poids_indicateurs"], cle)
+            self.assertAlmostEqual(sum(cfg["poids"].values()), 1, places=12)
+            self.assertEqual(cfg["base"], BASE[cle])
+        for cle in PRECEDENTES:
+            self.assertNotIn("poids", self.params["configurations"][cle], f"{cle} : poids égaux, inchangée")
+
+    def test_configurations_betti_memes_profils_et_seuils_que_leur_base(self):
+        """Seuls les poids (et le lambda) distinguent une configuration « betti » de sa base (cho1_seul ou p20_50_80)."""
+        cfgs = self.params["configurations"]
+        for cle in BETTI:
+            for champ in ("profils", "iqr", "q", "p", "v", "seuils_mode", "cho1", "noms_profils", "violations_separation"):
+                self.assertEqual(cfgs[cle][champ], cfgs[BASE[cle]][champ], f"{cle} {champ}")
 
     def test_percentiles(self):
         """Percentiles 10, 20, 80 et 90 : ordonnés autour des quartiles, avec méthode et provenance ; Cho2 est plafonné à 100 (percentiles 80 et 90 = troisième quartile)."""
@@ -287,7 +369,8 @@ class ClassesElectreTri(unittest.TestCase):
 
     def test_implementation_independante_en_boucles_simples(self):
         crit = self.params["criteres"]
-        self.assertGreaterEqual(len(self.ref["grille"]), 103, "les 17 jeux d'origine, les 24 de la v2 et ceux des cinq configurations de la v3")
+        self.assertGreaterEqual(len(self.ref["grille"]), 175, "les 103 jeux des versions précédentes (17 d'origine, 24 de la v2, 62 de la v3) et ceux des six configurations « betti »")
+        self.assertEqual(sum(1 for g in self.ref["grille"].values() if g.get("config") not in BETTI), 103, "les 103 jeux des versions précédentes sont conservés")
         for cle, g in self.ref["grille"].items():
             cfg = self.params["configurations"][g.get("config", "quartiles_bruts")]
             ps, os_ = [], []
@@ -304,7 +387,7 @@ class ClassesElectreTri(unittest.TestCase):
         self.assertEqual(len(anciens), 17)
         self.assertIn("lambda=0.70;veto=aucun;opp2=normal", anciens)
         self.assertIn("lambda=0.70;veto=aucun;opp2=normal;q=0.05;p=0.15", anciens)
-        for cle in ANCIENNES[:1] + ANCIENNES[2:] + NOUVELLES:
+        for cle in ANCIENNES[:1] + ANCIENNES[2:] + NOUVELLES + BETTI:
             self.assertTrue(any(g.get("config") == cle for g in self.ref["grille"].values()), cle)
         self.assertEqual(len([k for k, g in self.ref["grille"].items() if g.get("config") in ("v2", "cho1_haut_seul")]), 24, "les 24 jeux de la v2 sont conservés")
 
@@ -345,6 +428,11 @@ class ClassesElectreTri(unittest.TestCase):
         # configurations de la version 3 : (prudente, favorable, contrastées) à leur lambda par défaut
         attendu = {"cho1_seul": ([313, 46, 1, 0], [5, 45, 297, 13], 351), "p20_50_80": ([222, 131, 7, 0], [8, 139, 212, 1], 309), "p10_50_90": ([53, 296, 11, 0], [1, 174, 185, 0], 206),
                    "p20_50_80_hybride": ([205, 148, 7, 0], [11, 153, 195, 1], 290), "p10_50_90_hybride": ([41, 290, 29, 0], [3, 223, 134, 0], 131)}
+        # configurations « betti » (à leur lambda par défaut, règle v4) : (prudente, favorable, contrastées)
+        attendu.update({
+            "cho1_seul_betti_corse": ([201, 126, 30, 3], [85, 175, 96, 4], 153), "cho1_seul_betti_france": ([196, 122, 39, 3], [75, 165, 116, 4], 164),
+            "cho1_seul_betti_france_p1p99": ([191, 135, 32, 2], [68, 182, 108, 2], 166), "p20_50_80_betti_corse": ([165, 162, 31, 2], [47, 213, 97, 3], 160),
+            "p20_50_80_betti_france": ([150, 168, 40, 2], [40, 200, 117, 3], 164), "p20_50_80_betti_france_p1p99": ([144, 182, 32, 2], [38, 212, 108, 2], 158)})
         for cle, (pru, fav, contr) in attendu.items():
             lam = self.params["configurations"][cle]["lambda"]["defaut"]
             g = self.ref["grille"][f"config={cle};lambda={lam:.2f};veto=aucun;opp2=normal"]
@@ -374,7 +462,8 @@ class ClassesElectreTri(unittest.TestCase):
         profils = pj["profils"]
         g = np.array(self.valeurs)
         for cle, ref in self.ref["grille"].items():
-            kw = {"v_frac": ref["veto"], "inverser": ("Opp2",) if ref["opp2_inverse"] else (), **c.options_configuration(ref.get("config", "quartiles_bruts"), pj)}
+            config = ref.get("config", "quartiles_bruts")
+            kw = {"v_frac": ref["veto"], "inverser": ("Opp2",) if ref["opp2_inverse"] else (), **(c.options_configuration(config, pj) if config == "quartiles_bruts" else c.options_complet(config, pj))}
             if "q_frac" in ref:
                 kw.update(q_frac=ref["q_frac"], p_frac=ref["p_frac"])
             ps, op = c.classer(g, profils, ref["lambda"], **kw)
@@ -383,7 +472,7 @@ class ClassesElectreTri(unittest.TestCase):
         stab, modale = c.stabilite(g, profils, **c.options_configuration("quartiles_bruts", pj))
         self.assertAlmostEqual(float(np.median(stab)), self.ref["stabilite"]["mediane"], places=12)
         for cle, s in self.ref["stabilite_configurations"].items():
-            st, md = c.stabilite(g, profils, config=self.params["configurations"][cle]["robustesse"], **c.options_configuration(cle, pj))
+            st, md = c.stabilite(g, profils, config=self.params["configurations"][cle]["robustesse"], **(c.options_configuration(cle, pj) if cle == "quartiles_bruts" else c.options_complet(cle, pj)))
             self.assertAlmostEqual(float(np.median(st)), s["mediane"], places=12, msg=cle)
             self.assertEqual(md.tolist(), s["classe_modale"], cle)
 

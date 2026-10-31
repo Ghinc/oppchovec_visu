@@ -25,14 +25,21 @@ from mcda import PerformanceTable                                  # noqa: E402
 from mcda.outranking.electre import ElectreTri                     # noqa: E402
 
 
-def classes_pymcda(g, noms, prof, q, p, v, lam, par_profil=True):
+def classes_pymcda(g, noms, prof, q, p, v, lam, w=None, bloc=45):
+    """Idem par blocs de `bloc` communes : la classe d'une commune ne dépend que de ses comparaisons avec les profils, mais construct() calcule aussi toutes les paires commune-commune
+    (coût quadratique) ; par blocs, la validation de 360 communes passe de plusieurs minutes à moins d'une minute par jeu de paramètres, avec les mêmes résultats."""
+    sorties = [_classes_pymcda_bloc(g[i:i + bloc], noms[i:i + bloc], prof, q, p, v, lam, w) for i in range(0, len(noms), bloc)]
+    return np.concatenate([x[0] for x in sorties]), np.concatenate([x[1] for x in sorties])
+
+
+def _classes_pymcda_bloc(g, noms, prof, q, p, v, lam, w=None):
     """Classes (pessimiste, optimiste) calculées à partir des crédibilités de py-mcda, un profil à la fois (seuils q[h], p[h] de ce profil). g : N x m ; prof, q, p : H x m ; v : m.
     sigma(a, b_h) et sigma(b_h, a) viennent de ElectreTri.construct() ; l'affectation (pessimiste : plus haut profil surclassé ; optimiste : premier profil strictement préféré) est celle d'ELECTRE TRI-B."""
     H = prof.shape[0]
     cols = ce.INDICATEURS
     v_lib = np.where(np.isinf(v), 1e12, v)
     perf = PerformanceTable(pd.DataFrame(g, columns=cols, index=noms))
-    poids = dict(zip(cols, ce.POIDS))
+    poids = dict(zip(cols, ce.POIDS if w is None else w))          # poids de la configuration (égaux entre dimensions, ou de Betti)
     ab, ba = [], []
     for h in range(H):
         m = ElectreTri(perf, poids, PerformanceTable(pd.DataFrame(prof[h:h + 1], columns=cols, index=["b"])),
@@ -59,13 +66,14 @@ def main():
     total, ok = 0, 0
     cles = sys.argv[1:] or list(ce.CONFIGURATIONS)          # configurations à valider (par défaut toutes ; chacune prend plusieurs minutes)
     for cle in cles:
-        kw = ce.options_configuration(cle, profils_json)
+        kw = ce.options_complet(cle, profils_json)
+        w = kw.pop("w")
         lam0 = ce.lambda_defaut(cle, calibrage)
-        for lam, veto in ((lam0, None), (lam0, ce.V_FRAC)):
+        for lam, veto in ((lam0, None), (lam0, ce.V_FRAC)) + (((0.60, None),) if cle in ce.CONFIGS_BETTI and lam0 != 0.60 else ()):
             prof, q, p, v, sens, _ = ce.parametres_numeriques(profils_json["profils"], v_frac=veto, **kw)
-            mine = ce.electre_tri(g, prof, ce.POIDS, q, p, v, lam)
+            mine = ce.electre_tri(g, prof, w, q, p, v, lam)
             try:
-                lib = classes_pymcda(g, communes, prof, q, p, v, lam)
+                lib = classes_pymcda(g, communes, prof, q, p, v, lam, w)
             except Exception as e:                                  # seuils nuls (variante Cho1 au profil du haut) : py-mcda divise par p - q
                 print(f"{cle:<16} lambda {lam:.2f} veto {'aucun' if veto is None else veto:<6} : py-mcda ne calcule pas ({type(e).__name__}: {str(e)[:60]})")
                 continue

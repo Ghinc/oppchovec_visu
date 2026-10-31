@@ -89,7 +89,7 @@ def main():
     resultats = {"calcule_le": str(datetime.date.today()), "communes": int(len(F)), "communes_avec_qpv": int(avec_qpv.sum()), "configurations": {}}
     cal["regle_v3"] = {"description": "Règle v3 : lambda le plus élevé de la grille pour lequel aucune classe pessimiste n'est sous 5 % des communes (sans veto) ; les incomparables n'entrent plus dans le choix. "
                                       "Pour quartiles_bruts, v2 et cho1_haut_seul, information seulement : leur lambda par défaut reste 0,70, 0,55 et 0,55.", "lambda": {}}
-    for cle in ce.CONFIGURATIONS:
+    for cle in ce.CONFIGS_AVANT_BETTI:
         if cle in NOUVELLES:
             sans, avec = cf.tableau(g, profils_json, cle, False), cf.tableau(g, profils_json, cle, True)
             regle = lambda_regle_v3(sans)
@@ -107,7 +107,7 @@ def main():
         cal["regle_v3"]["lambda"][cle] = lambda_regle_v3(cal["configurations"][cle]["sans_veto"])      # None : aucun lambda ne satisfait la règle
     # part des communes françaises avec quartier prioritaire en classe basse (vue prudente) et incomparables parmi elles, selon lambda, pour les huit configurations (sans veto)
     resultats["qpv_selon_lambda"] = {}
-    for cle in ce.CONFIGURATIONS:
+    for cle in ce.CONFIGS_AVANT_BETTI:
         lignes = []
         for lam in ce.LAMBDAS_CALIBRAGE:
             ps, op = ce.classer(g, profils_json["profils"], lam, **ce.options_configuration(cle, profils_json))

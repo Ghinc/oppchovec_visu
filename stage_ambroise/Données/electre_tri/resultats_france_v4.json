@@ -1,0 +1,555 @@
+{
+ "calcule_le": "2026-10-31",
+ "communes": 34689,
+ "communes_avec_qpv": 768,
+ "configurations": {
+  "cho1_seul_betti_corse": {
+   "lambda": 0.65,
+   "pessimiste": [
+    14.5,
+    34.0,
+    35.3,
+    16.2
+   ],
+   "optimiste": [
+    4.2,
+    30.5,
+    48.1,
+    17.3
+   ],
+   "incomparables": 22.7,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     65.6,
+     30.6,
+     3.8,
+     0.0
+    ],
+    "optimiste": [
+     16.1,
+     54.0,
+     27.9,
+     2.0
+    ],
+    "incomparables": 65.6
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     13.4,
+     34.0,
+     36.0,
+     16.6
+    ]
+   }
+  },
+  "cho1_seul_betti_france": {
+   "lambda": 0.65,
+   "pessimiste": [
+    15.0,
+    33.2,
+    34.8,
+    17.0
+   ],
+   "optimiste": [
+    3.9,
+    28.9,
+    49.3,
+    17.9
+   ],
+   "incomparables": 24.1,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     62.9,
+     32.3,
+     4.7,
+     0.1
+    ],
+    "optimiste": [
+     14.2,
+     53.5,
+     30.2,
+     2.1
+    ],
+    "incomparables": 65.4
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     13.9,
+     33.2,
+     35.5,
+     17.4
+    ]
+   }
+  },
+  "cho1_seul_betti_france_p1p99": {
+   "lambda": 0.65,
+   "pessimiste": [
+    12.7,
+    33.3,
+    36.2,
+    17.8
+   ],
+   "optimiste": [
+    3.2,
+    26.6,
+    51.8,
+    18.4
+   ],
+   "incomparables": 23.6,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     66.9,
+     29.4,
+     3.6,
+     0.0
+    ],
+    "optimiste": [
+     17.8,
+     54.8,
+     25.5,
+     1.8
+    ],
+    "incomparables": 64.6
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     11.5,
+     33.4,
+     36.9,
+     18.2
+    ]
+   }
+  },
+  "p20_50_80_betti_corse": {
+   "lambda": 0.65,
+   "pessimiste": [
+    8.4,
+    40.1,
+    40.7,
+    10.8
+   ],
+   "optimiste": [
+    1.6,
+    33.0,
+    53.9,
+    11.4
+   ],
+   "incomparables": 20.0,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     28.4,
+     67.8,
+     3.8,
+     0.0
+    ],
+    "optimiste": [
+     0.4,
+     69.8,
+     28.4,
+     1.4
+    ],
+    "incomparables": 52.9
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     7.9,
+     39.5,
+     41.6,
+     11.0
+    ]
+   }
+  },
+  "p20_50_80_betti_france": {
+   "lambda": 0.65,
+   "pessimiste": [
+    8.7,
+    39.5,
+    40.3,
+    11.6
+   ],
+   "optimiste": [
+    1.6,
+    31.2,
+    55.2,
+    12.0
+   ],
+   "incomparables": 21.4,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     21.0,
+     74.2,
+     4.8,
+     0.0
+    ],
+    "optimiste": [
+     0.3,
+     67.4,
+     31.0,
+     1.3
+    ],
+    "incomparables": 47.3
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     8.4,
+     38.7,
+     41.1,
+     11.8
+    ]
+   }
+  },
+  "p20_50_80_betti_france_p1p99": {
+   "lambda": 0.65,
+   "pessimiste": [
+    7.2,
+    38.8,
+    42.1,
+    11.9
+   ],
+   "optimiste": [
+    1.2,
+    28.6,
+    58.0,
+    12.2
+   ],
+   "incomparables": 21.3,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     41.0,
+     55.3,
+     3.6,
+     0.0
+    ],
+    "optimiste": [
+     0.7,
+     72.0,
+     27.0,
+     0.4
+    ],
+    "incomparables": 62.0
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     6.4,
+     38.5,
+     43.0,
+     12.1
+    ]
+   }
+  }
+ },
+ "qpv_selon_lambda": {
+  "cho1_seul_betti_corse": [
+   {
+    "lambda": 0.5,
+    "classe_basse": 24.1,
+    "incomparables": 0.0,
+    "classe_basse_sans_quartier": 3.6
+   },
+   {
+    "lambda": 0.55,
+    "classe_basse": 43.9,
+    "incomparables": 11.8,
+    "classe_basse_sans_quartier": 6.1
+   },
+   {
+    "lambda": 0.6,
+    "classe_basse": 51.7,
+    "incomparables": 44.5,
+    "classe_basse_sans_quartier": 9.2
+   },
+   {
+    "lambda": 0.65,
+    "classe_basse": 65.6,
+    "incomparables": 65.6,
+    "classe_basse_sans_quartier": 13.4
+   },
+   {
+    "lambda": 0.7,
+    "classe_basse": 70.4,
+    "incomparables": 84.9,
+    "classe_basse_sans_quartier": 18.0
+   },
+   {
+    "lambda": 0.75,
+    "classe_basse": 82.8,
+    "incomparables": 95.6,
+    "classe_basse_sans_quartier": 24.5
+   },
+   {
+    "lambda": 0.8,
+    "classe_basse": 87.4,
+    "incomparables": 99.7,
+    "classe_basse_sans_quartier": 36.3
+   },
+   {
+    "lambda": 0.85,
+    "classe_basse": 97.5,
+    "incomparables": 100.0,
+    "classe_basse_sans_quartier": 43.5
+   }
+  ],
+  "cho1_seul_betti_france": [
+   {
+    "lambda": 0.5,
+    "classe_basse": 21.9,
+    "incomparables": 0.0,
+    "classe_basse_sans_quartier": 4.1
+   },
+   {
+    "lambda": 0.55,
+    "classe_basse": 37.9,
+    "incomparables": 18.4,
+    "classe_basse_sans_quartier": 6.6
+   },
+   {
+    "lambda": 0.6,
+    "classe_basse": 47.7,
+    "incomparables": 43.2,
+    "classe_basse_sans_quartier": 10.3
+   },
+   {
+    "lambda": 0.65,
+    "classe_basse": 62.9,
+    "incomparables": 65.4,
+    "classe_basse_sans_quartier": 13.9
+   },
+   {
+    "lambda": 0.7,
+    "classe_basse": 69.0,
+    "incomparables": 84.5,
+    "classe_basse_sans_quartier": 18.5
+   },
+   {
+    "lambda": 0.75,
+    "classe_basse": 75.9,
+    "incomparables": 93.6,
+    "classe_basse_sans_quartier": 27.7
+   },
+   {
+    "lambda": 0.8,
+    "classe_basse": 84.9,
+    "incomparables": 99.3,
+    "classe_basse_sans_quartier": 36.0
+   },
+   {
+    "lambda": 0.85,
+    "classe_basse": 94.8,
+    "incomparables": 99.9,
+    "classe_basse_sans_quartier": 43.5
+   }
+  ],
+  "cho1_seul_betti_france_p1p99": [
+   {
+    "lambda": 0.5,
+    "classe_basse": 33.6,
+    "incomparables": 0.0,
+    "classe_basse_sans_quartier": 2.8
+   },
+   {
+    "lambda": 0.55,
+    "classe_basse": 43.2,
+    "incomparables": 8.1,
+    "classe_basse_sans_quartier": 4.7
+   },
+   {
+    "lambda": 0.6,
+    "classe_basse": 53.4,
+    "incomparables": 33.5,
+    "classe_basse_sans_quartier": 7.7
+   },
+   {
+    "lambda": 0.65,
+    "classe_basse": 66.9,
+    "incomparables": 64.6,
+    "classe_basse_sans_quartier": 11.5
+   },
+   {
+    "lambda": 0.7,
+    "classe_basse": 76.4,
+    "incomparables": 78.9,
+    "classe_basse_sans_quartier": 17.5
+   },
+   {
+    "lambda": 0.75,
+    "classe_basse": 84.0,
+    "incomparables": 95.1,
+    "classe_basse_sans_quartier": 23.3
+   },
+   {
+    "lambda": 0.8,
+    "classe_basse": 94.1,
+    "incomparables": 97.8,
+    "classe_basse_sans_quartier": 34.9
+   },
+   {
+    "lambda": 0.85,
+    "classe_basse": 97.7,
+    "incomparables": 100.0,
+    "classe_basse_sans_quartier": 42.6
+   }
+  ],
+  "p20_50_80_betti_corse": [
+   {
+    "lambda": 0.5,
+    "classe_basse": 4.4,
+    "incomparables": 0.0,
+    "classe_basse_sans_quartier": 1.5
+   },
+   {
+    "lambda": 0.55,
+    "classe_basse": 11.5,
+    "incomparables": 8.5,
+    "classe_basse_sans_quartier": 2.9
+   },
+   {
+    "lambda": 0.6,
+    "classe_basse": 17.7,
+    "incomparables": 32.2,
+    "classe_basse_sans_quartier": 4.9
+   },
+   {
+    "lambda": 0.65,
+    "classe_basse": 28.4,
+    "incomparables": 52.9,
+    "classe_basse_sans_quartier": 7.9
+   },
+   {
+    "lambda": 0.7,
+    "classe_basse": 46.6,
+    "incomparables": 78.0,
+    "classe_basse_sans_quartier": 11.6
+   },
+   {
+    "lambda": 0.75,
+    "classe_basse": 68.8,
+    "incomparables": 95.4,
+    "classe_basse_sans_quartier": 16.8
+   },
+   {
+    "lambda": 0.8,
+    "classe_basse": 73.6,
+    "incomparables": 99.5,
+    "classe_basse_sans_quartier": 26.7
+   },
+   {
+    "lambda": 0.85,
+    "classe_basse": 92.8,
+    "incomparables": 99.9,
+    "classe_basse_sans_quartier": 33.7
+   }
+  ],
+  "p20_50_80_betti_france": [
+   {
+    "lambda": 0.5,
+    "classe_basse": 3.6,
+    "incomparables": 0.0,
+    "classe_basse_sans_quartier": 1.8
+   },
+   {
+    "lambda": 0.55,
+    "classe_basse": 5.1,
+    "incomparables": 10.2,
+    "classe_basse_sans_quartier": 3.3
+   },
+   {
+    "lambda": 0.6,
+    "classe_basse": 11.8,
+    "incomparables": 27.5,
+    "classe_basse_sans_quartier": 5.7
+   },
+   {
+    "lambda": 0.65,
+    "classe_basse": 21.0,
+    "incomparables": 47.3,
+    "classe_basse_sans_quartier": 8.4
+   },
+   {
+    "lambda": 0.7,
+    "classe_basse": 38.9,
+    "incomparables": 72.5,
+    "classe_basse_sans_quartier": 11.9
+   },
+   {
+    "lambda": 0.75,
+    "classe_basse": 52.2,
+    "incomparables": 89.1,
+    "classe_basse_sans_quartier": 19.3
+   },
+   {
+    "lambda": 0.8,
+    "classe_basse": 70.3,
+    "incomparables": 99.2,
+    "classe_basse_sans_quartier": 26.9
+   },
+   {
+    "lambda": 0.85,
+    "classe_basse": 88.2,
+    "incomparables": 99.9,
+    "classe_basse_sans_quartier": 33.7
+   }
+  ],
+  "p20_50_80_betti_france_p1p99": [
+   {
+    "lambda": 0.5,
+    "classe_basse": 9.0,
+    "incomparables": 0.0,
+    "classe_basse_sans_quartier": 1.1
+   },
+   {
+    "lambda": 0.55,
+    "classe_basse": 18.1,
+    "incomparables": 10.5,
+    "classe_basse_sans_quartier": 2.3
+   },
+   {
+    "lambda": 0.6,
+    "classe_basse": 32.7,
+    "incomparables": 33.6,
+    "classe_basse_sans_quartier": 3.9
+   },
+   {
+    "lambda": 0.65,
+    "classe_basse": 41.0,
+    "incomparables": 62.0,
+    "classe_basse_sans_quartier": 6.4
+   },
+   {
+    "lambda": 0.7,
+    "classe_basse": 52.5,
+    "incomparables": 80.3,
+    "classe_basse_sans_quartier": 11.0
+   },
+   {
+    "lambda": 0.75,
+    "classe_basse": 70.8,
+    "incomparables": 94.9,
+    "classe_basse_sans_quartier": 15.8
+   },
+   {
+    "lambda": 0.8,
+    "classe_basse": 87.8,
+    "incomparables": 98.3,
+    "classe_basse_sans_quartier": 25.7
+   },
+   {
+    "lambda": 0.85,
+    "classe_basse": 93.0,
+    "incomparables": 99.9,
+    "classe_basse_sans_quartier": 32.9
+   }
+  ]
+ }
+}

@@ -9,6 +9,7 @@ const { test, avecAppli, sauter, lireJson, RACINE } = require('./helpers/context
 const params = lireJson('electre_tri_parametres.json');
 const reference = JSON.parse(fs.readFileSync(path.join(RACINE, 'tests', 'fixtures', 'electre_tri_reference.json'), 'utf8'));
 const communes = reference.communes;
+const BETTI = ['cho1_seul', 'p20_50_80'].flatMap((b) => ['betti_corse', 'betti_france', 'betti_france_p1p99'].map((p) => `${b}_${p}`));
 const DEFAUT = params.configuration_defaut, LAM = params.configurations[DEFAUT].lambda.defaut;
 // clé du jeu de la référence : les jeux de la version précédente (quartiles_bruts) n'ont pas de préfixe « config= »
 const cle = (lam, veto, opp2, config = DEFAUT) => `${config === 'quartiles_bruts' ? '' : `config=${config};`}lambda=${lam.toFixed(2)};veto=${veto ? '3.0' : 'aucun'};opp2=${opp2 ? 'inverse' : 'normal'}`;
@@ -86,9 +87,9 @@ test('ELECTRE TRI : le choix des profils (v2 par défaut, quartiles bruts = vers
     await ouvrir(page);
     await page.click('.electre-reglages > summary');
     assert.deepEqual(await page.locator('#electre-config option').evaluateAll((o) => o.map((x) => x.value)),
-      ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride']);
+      ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI]);
     assert.equal(await page.locator('#electre-config').inputValue(), DEFAUT, 'la configuration par défaut est v2');
-    for (const config of ['quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', 'v2']) {
+    for (const config of ['quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI, 'v2']) {
       await page.selectOption('#electre-config', config);
       const lam = params.configurations[config].lambda.defaut;
       assert.equal((await page.locator('#electre-lambda-val').textContent()).trim(), lam2(lam), `${config} : λ par défaut`);
@@ -100,6 +101,15 @@ test('ELECTRE TRI : le choix des profils (v2 par défaut, quartiles bruts = vers
       await page.check('#electre-veto');
       comparer(await classesPage(page), reference.grille[cle(0.60, true, false, config)], `${config}, λ = 0,60 avec veto`);
       await page.uncheck('#electre-veto');
+    }
+    // configuration « betti » : la fiche d'une commune affiche les poids de la configuration (poids de Betti de la France, partagés à égalité dans la dimension)
+    await page.selectOption('#electre-config', 'p20_50_80_betti_france');
+    await page.evaluate(() => electreSelectionner('Ajaccio'));
+    const fiche = ((await page.locator('#electre-fiche').textContent()) || '').replace(/\s+/g, ' ');
+    const w = params.configurations.p20_50_80_betti_france.poids;
+    for (const k of ['Opp1', 'Cho1', 'Vec1']) {
+      const txt = `${(100 * w[k]).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+      assert.ok(fiche.includes(txt), `poids de ${k} (${txt}) absent de la fiche`);
     }
     // version précédente : on retrouve ses effectifs de la Corse
     await page.selectOption('#electre-config', 'quartiles_bruts');

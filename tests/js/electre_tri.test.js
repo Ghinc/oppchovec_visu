@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { lireJson, WEB, RACINE } = require('./helpers/outils');
+const { lireJson, WEB, RACINE, chargerApp } = require('./helpers/outils');
 const E = require(path.join(WEB, 'electre_tri.js'));
 
 const params = lireJson('electre_tri_parametres.json');
@@ -15,8 +15,12 @@ const INDICATEURS = params.criteres.map((c) => c.cle);
 const communes = reference.communes;
 const valeurs = communes.map((c) => INDICATEURS.map((k) => Number(data[c][k])));
 
-const CONFIGS = ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride'];
-const PCT = { p20_50_80: [20, 80], p10_50_90: [10, 90], p20_50_80_hybride: [20, 80], p10_50_90_hybride: [10, 90] };
+const PRECEDENTES = ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride'];
+const POIDS_BETTI = ['betti_corse', 'betti_france', 'betti_france_p1p99'];
+const BETTI = ['cho1_seul', 'p20_50_80'].flatMap((b) => POIDS_BETTI.map((p) => `${b}_${p}`));
+const CONFIGS = [...PRECEDENTES, ...BETTI];
+const PCT = { p20_50_80: [20, 80], p10_50_90: [10, 90], p20_50_80_hybride: [20, 80], p10_50_90_hybride: [10, 90], ...Object.fromEntries(POIDS_BETTI.map((p) => [`p20_50_80_${p}`, [20, 80]])) };
+const poidsBetti = JSON.parse(fs.readFileSync(path.join(RACINE, 'stage_ambroise', 'Données', 'electre_tri', 'poids_betti.json'), 'utf8'));
 
 function classes(lam, options) {
   const prm = E.electrePreparer(params, options);
@@ -64,7 +68,7 @@ test('paramètres : poids qui somment à 1, 3 profils croissants par configurati
     assert.ok(cfg.lambda.min <= cfg.lambda.defaut && cfg.lambda.defaut <= cfg.lambda.max, cle);
   }
   assert.deepEqual(params.configurations.quartiles_bruts.profils.Cho1, [0, 0, 0]);
-  for (const cle of ['v2', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride']) assert.deepEqual(params.configurations[cle].profils.Cho1, [cho1.tercile_bas, cho1.tercile_haut, 0], cle);
+  for (const cle of ['v2', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI]) assert.deepEqual(params.configurations[cle].profils.Cho1, [cho1.tercile_bas, cho1.tercile_haut, 0], cle);
   assert.deepEqual(params.configurations.cho1_haut_seul.profils.Cho1, [cho1.pire_valeur_france, cho1.pire_valeur_france, 0]);
   // poids de l'indice : 1/12 par indicateur de Opp et de Vec, 1/6 par indicateur de Cho
   for (const c of params.criteres) assert.ok(Math.abs(c.poids - (c.dimension === 'Cho' ? 1 / 6 : 1 / 12)) < 1e-12, c.cle);
@@ -94,17 +98,39 @@ test('seuils propres à chaque profil : q et p recalculés par le JavaScript = c
   assert.deepEqual(E.electrePreparer(params, {}).p, E.electrePreparer(params, { configuration: 'v2' }).p);
 });
 
-test('les jeux de la référence : 17 d\'origine, 24 de la v2, ceux des cinq configurations de la v3', () => {
+test('poids : égaux entre dimensions pour les huit configurations précédentes, ceux de Betti (poids_betti.json) pour les six nouvelles ; le calcul de Betti de la Corse est celui de l\'appli', async () => {
+  for (const cle of PRECEDENTES) {
+    assert.equal(params.configurations[cle].poids, undefined, `${cle} : poids égaux, inchangée`);
+    assert.deepEqual(E.electrePreparer(params, { configuration: cle }).w, params.criteres.map((c) => c.poids), cle);
+  }
+  for (const cle of BETTI) {
+    const cfg = params.configurations[cle], prm = E.electrePreparer(params, { configuration: cle });
+    assert.deepEqual(prm.w, params.criteres.map((c) => poidsBetti[cfg.poids_nom].poids_indicateurs[c.cle]), cle);
+    assert.ok(Math.abs(prm.w.reduce((s, x) => s + x, 0) - 1) < 1e-12, `${cle} : somme des poids`);
+    assert.equal(cfg.base, cle.replace(/_betti.*$/, ''));
+    for (const champ of ['profils', 'iqr', 'q', 'p', 'v']) assert.deepEqual(cfg[champ], params.configurations[cfg.base][champ], `${cle} ${champ} = ceux de ${cfg.base}`);
+  }
+  // betti_corse = poids de l'appli (calculerPkBetti sur les 360 communes), partagés à égalité entre les indicateurs de chaque dimension
+  const app = await chargerApp(), pk = app.ev("referencePk('betti').pk");
+  ['Opp', 'Cho', 'Vec'].forEach((d, i) => {
+    assert.ok(Math.abs(pk[i] - poidsBetti.betti_corse.pk[i]) < 1e-9, `${d} : ${pk[i]} contre ${poidsBetti.betti_corse.pk[i]}`);
+    const crit = params.criteres.filter((c) => c.dimension === d);
+    for (const c of crit) assert.ok(Math.abs(poidsBetti.betti_corse.poids_indicateurs[c.cle] - pk[i] / crit.length) < 1e-9, c.cle);
+  });
+});
+
+test('les jeux de la référence : 17 d\'origine, 24 de la v2, ceux des cinq configurations de la v3 et des six configurations « betti »', () => {
   const g = Object.values(reference.grille);
   assert.equal(g.filter((x) => !x.config).length, 17);
   assert.equal(g.filter((x) => x.config === 'v2' || x.config === 'cho1_haut_seul').length, 24);
-  for (const cle of ['cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride']) assert.ok(g.filter((x) => x.config === cle).length >= 12, cle);
+  for (const cle of ['cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI]) assert.ok(g.filter((x) => x.config === cle).length >= 12, cle);
+  assert.equal(g.filter((x) => !BETTI.includes(x.config)).length, 103, 'les 103 jeux des versions précédentes sont conservés');
 });
 
 test('le JavaScript redonne exactement les classes de la référence Python, sur les 360 communes et toute la grille de paramètres', () => {
   assert.equal(communes.length, 360);
   const cles = Object.keys(reference.grille);
-  assert.ok(cles.length >= 103, `${cles.length} jeux de paramètres`);
+  assert.ok(cles.length >= 175, `${cles.length} jeux de paramètres`);
   assert.equal(cles.filter((k) => !reference.grille[k].config).length, 17, 'les 17 jeux de la version précédente sont conservés');
   for (const cle of cles) {
     const g = reference.grille[cle];

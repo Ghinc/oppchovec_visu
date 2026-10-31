@@ -88,7 +88,7 @@ def repartition(classes, H=4):
 
 def tableau(F, profils_json, cle, veto):
     """Lignes de calibrage (une par lambda) de la configuration cle, avec ou sans veto."""
-    kw = ce.options_configuration(cle, profils_json)
+    kw = ce.options_complet(cle, profils_json)
     lignes = []
     for lam in ce.LAMBDAS_CALIBRAGE:
         ps, op = ce.classer(F, profils_json["profils"], lam, v_frac=ce.V_FRAC if veto else None, **kw)
@@ -130,7 +130,7 @@ def main():
         "calcule_le": str(datetime.date.today()), "communes": int(len(F)), "communes_avec_qpv": int(avec_qpv.sum()), "configurations": {},
     }
     resultats = {"calcule_le": calibrage["calcule_le"], "communes": int(len(F)), "communes_avec_qpv": int(avec_qpv.sum()), "configurations": {}}
-    for cle in ce.CONFIGURATIONS:
+    for cle in ce.CONFIGS_V2:
         sans, avec = tableau(g, profils_json, cle, False), tableau(g, profils_json, cle, True)
         regle = lambda_de_la_regle(sans)
         assert regle is not None, f"{cle} : aucun lambda ne satisfait la règle"

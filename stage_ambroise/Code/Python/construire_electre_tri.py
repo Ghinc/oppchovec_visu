@@ -110,6 +110,25 @@ CONFIGURATIONS = {
     },
 }
 CONFIG_DEFAUT = "v2"
+CONFIGS_V2 = ["v2", "quartiles_bruts", "cho1_haut_seul"]
+CONFIGS_AVANT_BETTI = list(CONFIGURATIONS)                     # les huit configurations des versions 2 et 3, à poids égaux entre dimensions
+
+# ---- version « poids de Betti » : cho1_seul et p20_50_80 avec trois jeux de poids entre dimensions (Données/electre_tri/poids_betti.json, produit par poids_betti.py)
+POIDS_BETTI = {
+    "betti_corse": ("poids de Betti calculés sur la Corse", "poids de Betti calculés sur les 360 communes corses (ceux de l'indice dans l'appli)"),
+    "betti_france": ("poids de Betti calculés sur la France", "poids de Betti calculés sur les communes de France métropolitaine (population de référence d'ELECTRE TRI), min-max sur la France"),
+    "betti_france_p1p99": ("poids de Betti calculés sur la France, percentiles 1-99", "poids de Betti calculés sur la France, avec une normalisation entre les percentiles 1 et 99 de chaque indicateur"),
+}
+CONFIGS_BETTI = []
+for _base in ("cho1_seul", "p20_50_80"):
+    for _p, (_court, _long) in POIDS_BETTI.items():
+        CONFIGURATIONS[f"{_base}_{_p}"] = {
+            **CONFIGURATIONS[_base], "libelle": f"{CONFIGURATIONS[_base]['libelle']}, {_court}", "poids": _p, "base": _base,
+            "description": CONFIGURATIONS[_base]["description"] + f" Poids entre dimensions : {_long} ; dans chaque dimension, le poids reste partagé à égalité entre ses indicateurs.",
+        }
+        CONFIGS_BETTI.append(f"{_base}_{_p}")
+LAMBDA_PLAFONDS = (0.20, 0.25, 0.30)                           # règle v4 : plafonds de communes incomparables (le plafond de 25 % donne le lambda par défaut)
+PLAFOND_DEFAUT = 0.25
 CLASSES = [
     {"cle": "tres_en_retrait", "libelle": "Bien en deçà du niveau national", "court": "Bien en deçà", "couleur": "#b2182b", "description": "sous le premier quartile national sur la majorité des indicateurs"},
     {"cle": "en_retrait", "libelle": "En deçà du niveau national", "court": "En deçà", "couleur": "#ef8a62", "description": "entre le premier quartile et la médiane nationale"},
@@ -262,6 +281,24 @@ def verifier_conditions(prof, q, p, v, noms=INDICATEURS):
         assert (v[j] > p[:, j]).all(), f"{k} : le veto doit dépasser p ({v[j]} <= {p[:, j].max()})"
 
 
+_POIDS_BETTI_JSON = {}
+
+
+def poids_de(cle):
+    """Poids des 10 indicateurs d'une configuration : égaux entre dimensions (POIDS) ou ceux d'un calcul de Betti (poids_betti.json)."""
+    nom = CONFIGURATIONS[cle].get("poids", "egaux")
+    if nom == "egaux":
+        return POIDS
+    if not _POIDS_BETTI_JSON:
+        _POIDS_BETTI_JSON.update(json.loads((DONNEES / "poids_betti.json").read_text(encoding="utf-8")))
+    return np.array([_POIDS_BETTI_JSON[nom]["poids_indicateurs"][k] for k in INDICATEURS])
+
+
+def options_complet(cle, profils_json):
+    """options_configuration + poids de la configuration (argument « w » de classer et de stabilite)."""
+    return {**options_configuration(cle, profils_json), "w": poids_de(cle)}
+
+
 def classer(g, profils_france, lam, w=POIDS, **kw):
     prof, q, p, v, sens, _ = parametres_numeriques(profils_france, **kw)
     return electre_tri(g * sens, prof, w, q, p, v, lam)
@@ -270,9 +307,10 @@ def classer(g, profils_france, lam, w=POIDS, **kw):
 def stabilite(g, profils_france, config=ROBUSTESSE, **kw):
     """Part des tirages (poids, lambda, seuils) qui donnent à la commune sa classe pessimiste la plus fréquente."""
     rng = np.random.default_rng(config["graine"])
+    w0 = kw.pop("w", POIDS)                                     # poids de la configuration : les tirages de Dirichlet sont centrés dessus
     cpt = np.zeros((g.shape[0], 4))
     for _ in range(config["tirages"]):
-        w = rng.dirichlet(POIDS * config["concentration_poids"])
+        w = rng.dirichlet(w0 * config["concentration_poids"])
         qf = rng.uniform(*config["q_frac"])
         pf = qf * rng.uniform(*config["p_sur_q"])
         ps, _ = classer(g, profils_france, rng.uniform(*config["lambda"]), w=w, q_frac=qf, p_frac=pf, **kw)
@@ -308,6 +346,8 @@ def configuration_json(cle, profils_json, calibrage):
     cfg = CONFIGURATIONS[cle]
     kw = options_configuration(cle, profils_json)
     prof, q, p, v, sens, iqr = parametres_numeriques(profils_json["profils"], v_frac=V_FRAC, **kw)
+    poids = {} if "poids" not in cfg else {"poids_nom": cfg["poids"], "poids_libelle": POIDS_BETTI[cfg["poids"]][0], "base": cfg["base"],
+                                           "poids": {k: float(x) for k, x in zip(INDICATEURS, poids_de(cle))}}
     if cfg["mode"] in ("par_profil", "hybride"):
         verifier_conditions(prof, q, p, v)                      # séparation, ordre, 0 <= q <= p < v
     else:                                                       # seuils constants : l'ordre est exigé, la séparation seulement signalée
@@ -317,7 +357,7 @@ def configuration_json(cle, profils_json, calibrage):
     cal = calibrage["configurations"][cle]
     bas, haut = cfg["pct"] if cfg["pct"] else (25, 75)
     return {
-        "libelle": cfg["libelle"], "description": cfg["description"], "seuils_par_profil": cfg["seuils_par_profil"], "seuils_mode": cfg["mode"], "cho1": cfg["cho1"],
+        "libelle": cfg["libelle"], "description": cfg["description"], **poids, "seuils_par_profil": cfg["seuils_par_profil"], "seuils_mode": cfg["mode"], "cho1": cfg["cho1"],
         "noms_profils": [f"{'Q1' if bas == 25 else 'P' + str(bas)} national", "Médiane nationale", f"{'Q3' if haut == 75 else 'P' + str(haut)} national"],
         "noms_profils_courts": ["Q1" if bas == 25 else f"P{bas}", "médiane", "Q3" if haut == 75 else f"P{haut}"],
         "violations_separation": [{"cle": k, "profil": h, "marge": m} for k, h, m in violations_separation(prof, p)],
@@ -353,7 +393,7 @@ def grille_reference(g, profils_json, calibrage):
     ps, op = classer(g, pq, 0.70, q_frac=0.05, p_frac=0.15, **kw0)
     grille[cle_grille(0.70, None, (), qp=(0.05, 0.15))] = {"lambda": 0.70, "veto": None, "opp2_inverse": False, "q_frac": 0.05, "p_frac": 0.15, "pessimiste": ps.tolist(), "optimiste": op.tolist()}
     for cle in [c for c in CONFIGURATIONS if c != "quartiles_bruts"]:
-        kw = options_configuration(cle, profils_json)
+        kw = options_complet(cle, profils_json)
         defaut = lambda_defaut(cle, calibrage)
         for lam in sorted({0.55, 0.60, 0.65, 0.70, 0.80, defaut}):
             for veto in (None, V_FRAC):
@@ -394,7 +434,7 @@ def main():
     stab, modale = stabilite(g, pq, **options_configuration("quartiles_bruts", profils_json))
     stab_config = {}
     for cle in CONFIGURATIONS:
-        s, m = stabilite(g, pq, config=configurations[cle]["robustesse"], **options_configuration(cle, profils_json))
+        s, m = stabilite(g, pq, config=configurations[cle]["robustesse"], **options_complet(cle, profils_json))
         stab_config[cle] = {"config": configurations[cle]["robustesse"], "mediane": float(np.median(s)), "part_au_moins_80_pct": float((s >= 0.8).mean()), "classe_modale": m.tolist()}
     reference = {
         "description": "Classes ELECTRE TRI des 360 communes (ordre alphabétique des noms) calculées par construire_electre_tri.py (numpy), pour une grille de lambda, de veto et de sens d'Opp2 et pour trois configurations "
@@ -407,7 +447,7 @@ def main():
     (FIXTURES / "electre_tri_reference.json").write_text(json.dumps(reference, ensure_ascii=False), encoding="utf-8")
     for cle in CONFIGURATIONS:
         lam = configurations[cle]["lambda"]["defaut"]
-        ps, op = classer(g, pq, lam, **options_configuration(cle, profils_json))
+        ps, op = classer(g, pq, lam, **options_complet(cle, profils_json))
         print(f"{cle:<16} lambda = {lam:.2f} : pessimiste {np.bincount(ps, minlength=4).tolist()}, optimiste {np.bincount(op, minlength=4).tolist()}, "
               f"incomparables {int((ps != op).sum())} ; stabilité médiane {stab_config[cle]['mediane']:.2f}")
     print("écrit :", WEB / "electre_tri_parametres.json", "et", FIXTURES / "electre_tri_reference.json")

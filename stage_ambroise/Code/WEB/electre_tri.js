@@ -14,6 +14,8 @@ const profilNom0 = cfg => cfg.noms_profils || ['Q1 national', 'Médiane national
 
 // Configuration choisie (options.configuration, sinon celle par défaut du fichier)
 const electreConfig = (params, options = {}) => params.configurations[options.configuration ?? params.configuration_defaut];
+// Poids des critères : ceux de la configuration (poids de Betti entre dimensions, partagés à égalité dans chaque dimension) s'ils y sont, sinon ceux des critères (poids égaux entre dimensions)
+const electrePoids = (params, cfg) => params.criteres.map(c => (cfg.poids ? cfg.poids[c.cle] : c.poids));
 
 // Profils, seuils et poids prêts à l'emploi. options : configuration, vetoActif, opp2Inverse (Opp2 : moins = mieux), qFrac, pFrac, vFrac (sinon valeurs du fichier).
 // q et p sont des tableaux profil x critère : seuils propres à chaque profil (identiques pour tous les profils dans la configuration quartiles_bruts).
@@ -54,7 +56,7 @@ function electrePreparer(params, options = {}) {
         p = profils.map(() => p1);
         v = crit.map((c, j) => (options.vetoActif ? Math.max(vFrac * iqr[j], p1[j] + 1e-9) : Infinity));
     }
-    return { profils, q, p, v, w: crit.map(c => c.poids), sens, m: crit.length, H };
+    return { profils, q, p, v, w: electrePoids(params, cfg), sens, m: crit.length, H };
 }
 
 // valeurs brutes d'une commune (dans l'ordre des critères) -> valeurs orientées (plus haut = mieux)
@@ -160,10 +162,10 @@ function electreDirichlet(rng, alphas) {
 // Pour chaque commune : part des tirages qui donnent sa classe pessimiste la plus fréquente, et cette classe. valeursCommunes : tableau de vecteurs de valeurs brutes
 function electreStabilite(valeursCommunes, params, options = {}) {
     const cfg = electreConfig(params, options).robustesse, rng = electrePrng(cfg.graine), n = valeursCommunes.length, H = electreConfig(params, options).profils[params.criteres[0].cle].length;
-    const cpt = Array.from({ length: n }, () => new Array(H + 1).fill(0));
+    const cpt = Array.from({ length: n }, () => new Array(H + 1).fill(0)), poidsConfig = electrePoids(params, electreConfig(params, options));
     const lamMin = cfg.lambda[0], lamMax = cfg.lambda[1];
     for (let t = 0; t < cfg.tirages; t++) {
-        const w = electreDirichlet(rng, params.criteres.map(c => c.poids * cfg.concentration_poids));
+        const w = electreDirichlet(rng, poidsConfig.map(x => x * cfg.concentration_poids));
         const qf = cfg.q_frac[0] + (cfg.q_frac[1] - cfg.q_frac[0]) * rng();
         const pf = qf * (cfg.p_sur_q[0] + (cfg.p_sur_q[1] - cfg.p_sur_q[0]) * rng());
         const lam = lamMin + (lamMax - lamMin) * rng();
@@ -372,8 +374,8 @@ function electreCommuneHtml(nom) {
     if (electreEtat.stab) { const f = electreFiabilite(electreEtat.stab[i]); fiab = `<span class="electre-fiab electre-fiab-${f.niveau}">Fiabilité du classement : ${f.mot}</span> <span class="electre-petit">(${electrePct(electreEtat.stab[i])} des tirages)</span>`; }
     // points forts (au niveau national ou au-dessus) et points faibles (sous le premier quartile national), les plus lourds d'abord
     const lignes = crit.map((c, j) => ({ c, j, pos: d.position[j] }));
-    const forts = lignes.filter(x => x.pos >= 2).sort((a, b) => b.pos - a.pos || b.c.poids - a.c.poids);
-    const faibles = lignes.filter(x => x.pos === 0).sort((a, b) => b.c.poids - a.c.poids);
+    const forts = lignes.filter(x => x.pos >= 2).sort((a, b) => b.pos - a.pos || prm.w[b.j] - prm.w[a.j]);
+    const faibles = lignes.filter(x => x.pos === 0).sort((a, b) => prm.w[b.j] - prm.w[a.j]);
     const puces = (liste, classe) => (liste.length ? liste.slice(0, ELECTRE_FORCES_MAX).map(x => `<span class="electre-pt ${classe}" title="${electreEch(x.c.capacite)}">${electreEch(classe === 'fort' && x.c.cle === 'Cho1' ? 'Pas de quartier prioritaire' : x.c.nom)}</span>`).join('') +
         (liste.length > ELECTRE_FORCES_MAX ? `<span class="electre-petit"> +${liste.length - ELECTRE_FORCES_MAX} autres</span>` : '') : '<span class="electre-petit">aucun</span>');
     // jauges : position de chaque indicateur par rapport aux quartiles nationaux
@@ -386,7 +388,7 @@ function electreCommuneHtml(nom) {
         const ok = ab.sigma >= electreEtat.lambda;
         return `<tr><td>${profilNom[h] || 'Profil ' + (h + 1)}</td><td>${electreFmt(ab.sigma)}</td><td>${electreFmt(ba.sigma)}</td><td>${ok ? '<span class="electre-ok">surclasse ✓</span>' : 'ne surclasse pas'}</td></tr>`;
     }).join('');
-    const lignesInd = crit.map((c, j) => `<tr><td title="${electreEch(c.provenance)}">${electreEch(c.cle)} · ${electreEch(c.nom)}</td><td>${fmtVal(c, val[j])}</td>${cfg.profils[c.cle].map(x => `<td>${fmtNum(c, x)}</td>`).join('')}<td>${electreFmt(100 * c.poids, 1)} %</td></tr>`).join('');
+    const lignesInd = crit.map((c, j) => `<tr><td title="${electreEch(c.provenance)}">${electreEch(c.cle)} · ${electreEch(c.nom)}</td><td>${fmtVal(c, val[j])}</td>${cfg.profils[c.cle].map(x => `<td>${fmtNum(c, x)}</td>`).join('')}<td>${electreFmt(100 * prm.w[j], 1)} %</td></tr>`).join('');
     // seuils d'indifférence (q) et de préférence (p) de chaque profil : ils dépendent du profil dans les configurations à seuils par profil
     const fmtSeuil = (c, x) => electreFmt(x * ((meta[c.indicateur] && meta[c.indicateur].facteur) || 1), (meta[c.indicateur] ? meta[c.indicateur].decimales : 2) + 1);
     const lignesSeuils = crit.map((c, j) => `<tr><td>${electreEch(c.nom)}</td>${prm.profils.map((b, h) => `<td>${fmtSeuil(c, prm.q[h][j])} / ${fmtSeuil(c, prm.p[h][j])}</td>`).join('')}</tr>`).join('');
