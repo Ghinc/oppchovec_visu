@@ -17,6 +17,15 @@ const electreConfig = (params, options = {}) => params.configurations[options.co
 // Poids des critères : ceux de la configuration (poids de Betti entre dimensions, partagés à égalité dans chaque dimension) s'ils y sont, sinon ceux des critères (poids égaux entre dimensions)
 const electrePoids = (params, cfg) => params.criteres.map(c => (cfg.poids ? cfg.poids[c.cle] : c.poids));
 
+// Valeurs d'une commune telles que la configuration les voit : pour les configurations « Opp3 : usage / arrêt » (analyse de sensibilité), l'Opp3 de l'appli (curseurs compris) plus le décalage de la variante
+// (cfg.opp3.delta, par commune corse) ; pour toutes les autres configurations, les valeurs de l'appli sans changement. valeurs : dans l'ordre des critères.
+function electreAjuster(valeurs, nom, params, options = {}) {
+    const d = electreConfig(params, options).opp3?.delta?.[nom];
+    if (!d) return valeurs;
+    const j = params.criteres.findIndex(c => c.cle === 'Opp3');
+    return valeurs.map((x, k) => (k === j ? x + d : x));
+}
+
 // Profils, seuils et poids prêts à l'emploi. options : configuration, vetoActif, opp2Inverse (Opp2 : moins = mieux), qFrac, pFrac, vFrac (sinon valeurs du fichier).
 // q et p sont des tableaux profil x critère : seuils propres à chaque profil (identiques pour tous les profils dans la configuration quartiles_bruts).
 function electrePreparer(params, options = {}) {
@@ -211,7 +220,7 @@ function electreValeurs(nom) {
     const v = typeof indicateursCommune !== 'undefined' && indicateursCommune[nom];
     if (!v) return null;
     const r = electreParams.criteres.map(c => Number(v[c.indicateur]));
-    return r.every(isFinite) ? r : null;
+    return r.every(isFinite) ? electreAjuster(r, nom, electreParams, electreOptions()) : null;
 }
 
 function electreCalculer() {
@@ -460,7 +469,7 @@ async function initialiserOngletElectre() {
     }
     electreEnCours = true;
     try {
-        const r = await fetch(BASE_PATH + 'electre_tri_parametres.json?v=20261031a');
+        const r = await fetch(BASE_PATH + 'electre_tri_parametres.json?v=20261101a');
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         electreParams = await r.json();
     } catch (e) {
@@ -510,7 +519,7 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
 
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-        electreConfig, electrePreparer, electreOrienter, electreConcordance, electreDiscordance, electreCredibilite, electreComparer, electreClasser, electreDetail,
+        electreConfig, electreAjuster, electrePreparer, electreOrienter, electreConcordance, electreDiscordance, electreCredibilite, electreComparer, electreClasser, electreDetail,
         electrePrng, electreGamma, electreDirichlet, electreStabilite,
     };
 }

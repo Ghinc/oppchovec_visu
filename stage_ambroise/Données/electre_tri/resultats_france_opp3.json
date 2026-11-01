@@ -1,0 +1,295 @@
+{
+ "calcule_le": "2026-11-01",
+ "communes": 34689,
+ "communes_avec_qpv": 768,
+ "configurations": {
+  "p20_50_80_usage": {
+   "opp3": "usage",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": null,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    6.4,
+    36.0,
+    43.6,
+    14.0
+   ],
+   "optimiste": [
+    1.1,
+    24.9,
+    59.9,
+    14.0
+   ],
+   "incomparables": 20.7,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     47.1,
+     49.6,
+     3.3,
+     0.0
+    ],
+    "optimiste": [
+     10.4,
+     69.1,
+     20.4,
+     0.0
+    ],
+    "incomparables": 52.9
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     5.5,
+     35.7,
+     44.5,
+     14.3
+    ]
+   }
+  },
+  "p20_50_80_usage_betti_corse": {
+   "opp3": "usage",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": 0.6,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    8.4,
+    40.1,
+    40.7,
+    10.8
+   ],
+   "optimiste": [
+    1.7,
+    33.0,
+    53.8,
+    11.4
+   ],
+   "incomparables": 20.0,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     27.6,
+     68.4,
+     4.0,
+     0.0
+    ],
+    "optimiste": [
+     0.4,
+     69.7,
+     28.4,
+     1.6
+    ],
+    "incomparables": 52.1
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     8.0,
+     39.5,
+     41.5,
+     11.0
+    ]
+   }
+  },
+  "p20_50_80_usage_betti_france_p1p99": {
+   "opp3": "usage",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": null,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    7.2,
+    38.9,
+    42.1,
+    11.9
+   ],
+   "optimiste": [
+    1.2,
+    28.6,
+    58.0,
+    12.2
+   ],
+   "incomparables": 21.3,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     41.0,
+     55.5,
+     3.5,
+     0.0
+    ],
+    "optimiste": [
+     0.7,
+     72.0,
+     27.0,
+     0.4
+    ],
+    "incomparables": 62.1
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     6.4,
+     38.5,
+     43.0,
+     12.1
+    ]
+   }
+  },
+  "p20_50_80_arret": {
+   "opp3": "arret",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.9,
+    37.3,
+    43.4,
+    14.5
+   ],
+   "optimiste": [
+    1.2,
+    26.6,
+    57.8,
+    14.5
+   ],
+   "incomparables": 17.6,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     47.1,
+     41.9,
+     10.9,
+     0.0
+    ],
+    "optimiste": [
+     10.5,
+     66.7,
+     22.8,
+     0.0
+    ],
+    "incomparables": 47.4
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     3.9,
+     37.1,
+     44.1,
+     14.8
+    ]
+   }
+  },
+  "p20_50_80_arret_betti_corse": {
+   "opp3": "arret",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": 0.65,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    5.2,
+    45.2,
+    38.6,
+    11.0
+   ],
+   "optimiste": [
+    1.5,
+    36.6,
+    50.4,
+    11.5
+   ],
+   "incomparables": 16.0,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     27.5,
+     52.5,
+     19.3,
+     0.8
+    ],
+    "optimiste": [
+     0.4,
+     65.2,
+     32.2,
+     2.2
+    ],
+    "incomparables": 40.2
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.7,
+     45.0,
+     39.1,
+     11.2
+    ]
+   }
+  },
+  "p20_50_80_arret_betti_france_p1p99": {
+   "opp3": "arret",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.8,
+    42.5,
+    40.6,
+    12.0
+   ],
+   "optimiste": [
+    1.2,
+    31.8,
+    54.8,
+    12.2
+   ],
+   "incomparables": 17.8,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     39.3,
+     46.5,
+     14.2,
+     0.0
+    ],
+    "optimiste": [
+     0.5,
+     68.4,
+     30.3,
+     0.8
+    ],
+    "incomparables": 53.3
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.1,
+     42.5,
+     41.2,
+     12.3
+    ]
+   }
+  }
+ }
+}

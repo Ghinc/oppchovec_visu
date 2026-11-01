@@ -18,13 +18,20 @@ const valeurs = communes.map((c) => INDICATEURS.map((k) => Number(data[c][k])));
 const PRECEDENTES = ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride'];
 const POIDS_BETTI = ['betti_corse', 'betti_france', 'betti_france_p1p99'];
 const BETTI = ['cho1_seul', 'p20_50_80'].flatMap((b) => POIDS_BETTI.map((p) => `${b}_${p}`));
-const CONFIGS = [...PRECEDENTES, ...BETTI];
-const PCT = { p20_50_80: [20, 80], p10_50_90: [10, 90], p20_50_80_hybride: [20, 80], p10_50_90_hybride: [10, 90], ...Object.fromEntries(POIDS_BETTI.map((p) => [`p20_50_80_${p}`, [20, 80]])) };
+// six configurations « Opp3 : usage / arrêt » (analyse de sensibilité) : p20_50_80 avec un autre Opp3 et trois jeux de poids (égaux, Betti Corse, Betti France P1-P99 recalculés avec cet Opp3)
+const OPP3 = ['usage', 'arret'].flatMap((v) => ['egaux', 'betti_corse', 'betti_france_p1p99'].map((p) => `p20_50_80_${v}${p === 'egaux' ? '' : `_${p}`}`));
+const OPP3_DE = Object.fromEntries(OPP3.map((c) => [c, c.includes('_usage') ? 'usage' : 'arret']));
+const CONFIGS = [...PRECEDENTES, ...BETTI, ...OPP3];
+const PCT = { p20_50_80: [20, 80], p10_50_90: [10, 90], p20_50_80_hybride: [20, 80], p10_50_90_hybride: [10, 90], ...Object.fromEntries(POIDS_BETTI.map((p) => [`p20_50_80_${p}`, [20, 80]])), ...Object.fromEntries(OPP3.map((c) => [c, [20, 80]])) };
+const opp3Variantes = JSON.parse(fs.readFileSync(path.join(RACINE, 'stage_ambroise', 'Données', 'electre_tri', 'opp3_variantes.json'), 'utf8'));
 const poidsBetti = JSON.parse(fs.readFileSync(path.join(RACINE, 'stage_ambroise', 'Données', 'electre_tri', 'poids_betti.json'), 'utf8'));
+
+// valeurs des communes telles que la configuration les voit (Opp3 de la variante pour les configurations « Opp3 »)
+const valeursDe = (options) => valeurs.map((v, i) => E.electreAjuster(v, communes[i], params, options));
 
 function classes(lam, options) {
   const prm = E.electrePreparer(params, options);
-  const r = valeurs.map((v) => E.electreClasser(E.electreOrienter(v, prm), prm, lam));
+  const r = valeursDe(options).map((v) => E.electreClasser(E.electreOrienter(v, prm), prm, lam));
   return { pess: r.map((x) => x.pess), opt: r.map((x) => x.opt) };
 }
 
@@ -60,7 +67,8 @@ test('paramètres : poids qui somment à 1, 3 profils croissants par configurati
       assert.ok(b[0] <= b[1] && b[1] <= b[2], `${cle} ${c.cle} croissants`);
       assert.ok(cfg.iqr[c.cle] > 0, `${cle} ${c.cle} : écart interquartile positif`);
       const f = profilsFrance.profils[c.cle];
-      const attendu = PCT[cle] ? [profilsFrance.percentiles[`p${PCT[cle][0]}`][c.cle], f.mediane, profilsFrance.percentiles[`p${PCT[cle][1]}`][c.cle]] : [f.q1, f.mediane, f.q3];
+      let attendu = PCT[cle] ? [profilsFrance.percentiles[`p${PCT[cle][0]}`][c.cle], f.mediane, profilsFrance.percentiles[`p${PCT[cle][1]}`][c.cle]] : [f.q1, f.mediane, f.q3];
+      if (OPP3.includes(cle) && c.cle === 'Opp3') { const st = opp3Variantes.variantes[OPP3_DE[cle]].france; attendu = [st.p20, st.mediane, st.p80]; }
       if (c.cle !== 'Cho1') assert.deepEqual(b, attendu, `${cle} ${c.cle} : profils = quartiles (ou percentiles) de profils_france.json`);
     }
     // calibrage de la France : chaque ligne somme à 100 %
@@ -68,7 +76,7 @@ test('paramètres : poids qui somment à 1, 3 profils croissants par configurati
     assert.ok(cfg.lambda.min <= cfg.lambda.defaut && cfg.lambda.defaut <= cfg.lambda.max, cle);
   }
   assert.deepEqual(params.configurations.quartiles_bruts.profils.Cho1, [0, 0, 0]);
-  for (const cle of ['v2', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI]) assert.deepEqual(params.configurations[cle].profils.Cho1, [cho1.tercile_bas, cho1.tercile_haut, 0], cle);
+  for (const cle of ['v2', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI, ...OPP3]) assert.deepEqual(params.configurations[cle].profils.Cho1, [cho1.tercile_bas, cho1.tercile_haut, 0], cle);
   assert.deepEqual(params.configurations.cho1_haut_seul.profils.Cho1, [cho1.pire_valeur_france, cho1.pire_valeur_france, 0]);
   // poids de l'indice : 1/12 par indicateur de Opp et de Vec, 1/6 par indicateur de Cho
   for (const c of params.criteres) assert.ok(Math.abs(c.poids - (c.dimension === 'Cho' ? 1 / 6 : 1 / 12)) < 1e-12, c.cle);
@@ -110,6 +118,15 @@ test('poids : égaux entre dimensions pour les huit configurations précédentes
     assert.equal(cfg.base, cle.replace(/_betti.*$/, ''));
     for (const champ of ['profils', 'iqr', 'q', 'p', 'v']) assert.deepEqual(cfg[champ], params.configurations[cfg.base][champ], `${cle} ${champ} = ceux de ${cfg.base}`);
   }
+  // configurations « Opp3 » : poids égaux (usage et arrêt) ou de Betti recalculés avec l'Opp3 de la variante (opp3_variantes.json)
+  for (const cle of OPP3) {
+    const cfg = params.configurations[cle], prm = E.electrePreparer(params, { configuration: cle });
+    if (!cfg.poids) assert.deepEqual(prm.w, params.criteres.map((c) => c.poids), cle);
+    else {
+      assert.deepEqual(prm.w, params.criteres.map((c) => opp3Variantes.variantes[OPP3_DE[cle]].poids[cfg.poids_nom].poids_indicateurs[c.cle]), cle);
+      assert.ok(Math.abs(prm.w.reduce((s, x) => s + x, 0) - 1) < 1e-12, `${cle} : somme des poids`);
+    }
+  }
   // betti_corse = poids de l'appli (calculerPkBetti sur les 360 communes), partagés à égalité entre les indicateurs de chaque dimension
   const app = await chargerApp(), pk = app.ev("referencePk('betti').pk");
   ['Opp', 'Cho', 'Vec'].forEach((d, i) => {
@@ -124,13 +141,14 @@ test('les jeux de la référence : 17 d\'origine, 24 de la v2, ceux des cinq con
   assert.equal(g.filter((x) => !x.config).length, 17);
   assert.equal(g.filter((x) => x.config === 'v2' || x.config === 'cho1_haut_seul').length, 24);
   for (const cle of ['cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI]) assert.ok(g.filter((x) => x.config === cle).length >= 12, cle);
-  assert.equal(g.filter((x) => !BETTI.includes(x.config)).length, 103, 'les 103 jeux des versions précédentes sont conservés');
+  assert.equal(g.filter((x) => !BETTI.includes(x.config) && !OPP3.includes(x.config)).length, 103, 'les 103 jeux des versions précédentes sont conservés');
+  for (const cle of OPP3) assert.ok(g.filter((x) => x.config === cle).length >= 12, cle);
 });
 
 test('le JavaScript redonne exactement les classes de la référence Python, sur les 360 communes et toute la grille de paramètres', () => {
   assert.equal(communes.length, 360);
   const cles = Object.keys(reference.grille);
-  assert.ok(cles.length >= 175, `${cles.length} jeux de paramètres`);
+  assert.ok(cles.length >= 247, `${cles.length} jeux de paramètres`);
   assert.equal(cles.filter((k) => !reference.grille[k].config).length, 17, 'les 17 jeux de la version précédente sont conservés');
   for (const cle of cles) {
     const g = reference.grille[cle];
@@ -195,7 +213,8 @@ test('robustesse : tirages déterministes, stabilité dans ]0, 1], médiane proc
   for (const configuration of CONFIGS) {
     const ref = configuration === 'quartiles_bruts' ? reference.stabilite : reference.stabilite_configurations[configuration];
     const options = { configuration };
-    const a = E.electreStabilite(valeurs, params, options), b = E.electreStabilite(valeurs, params, options);
+    const vals = valeursDe(options);
+    const a = E.electreStabilite(vals, params, options), b = E.electreStabilite(vals, params, options);
     assert.deepEqual(a.stabilite, b.stabilite, 'même graine -> mêmes résultats');
     assert.equal(a.stabilite.length, 360);
     a.stabilite.forEach((s, i) => assert.ok(s > 0 && s <= 1, `${configuration} ${communes[i]}`));
@@ -207,6 +226,22 @@ test('robustesse : tirages déterministes, stabilité dans ]0, 1], médiane proc
     const accord = a.modale.filter((m, i) => m === ref.classe_modale[i]).length / 360;
     assert.ok(accord > 0.9, `${configuration} : classe modale en accord avec Python : ${accord}`);
   }
+});
+
+test('configurations « Opp3 » : le décalage de la variante s\'ajoute à l\'Opp3 de l\'appli (curseurs compris) pour les communes concernées seulement ; les autres configurations ne changent rien', () => {
+  const j = INDICATEURS.indexOf('Opp3'), i = communes.indexOf('Ajaccio'), k = communes.indexOf('Cristinacce');
+  for (const cle of OPP3) {
+    const d = opp3Variantes.variantes[OPP3_DE[cle]].delta;
+    const a = E.electreAjuster(valeurs[i], 'Ajaccio', params, { configuration: cle });
+    assert.equal(a[j], valeurs[i][j] + (d.Ajaccio || 0), cle);
+    a.forEach((x, m) => { if (m !== j) assert.equal(x, valeurs[i][m]); });
+    assert.deepEqual(E.electreAjuster(valeurs[k], 'Cristinacce', params, { configuration: cle }), valeurs[k].map((x, m) => (m === j ? x + (d.Cristinacce || 0) : x)), cle);
+  }
+  assert.equal(opp3Variantes.variantes.usage.delta.Ajaccio, -100, 'usage : Ajaccio perd le bonus bus');
+  for (const cle of [...PRECEDENTES, ...BETTI]) assert.equal(E.electreAjuster(valeurs[i], 'Ajaccio', params, { configuration: cle }), valeurs[i], cle);
+  // valeur modifiée par un curseur : le décalage s'y ajoute
+  const v = valeurs[i].slice(); v[j] += 7;
+  assert.equal(E.electreAjuster(v, 'Ajaccio', params, { configuration: 'p20_50_80_usage' })[j], valeurs[i][j] + 7 - 100);
 });
 
 test('tirages : Dirichlet de somme 1 et de moyenne alpha / somme(alpha) ; gamma de moyenne alpha', () => {

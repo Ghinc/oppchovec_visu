@@ -14,6 +14,10 @@ p20_50_80_hybride et p10_50_90_hybride (idem, mais p réduit au demi-écart entr
   quartiles_bruts  la version précédente : 3 quartiles nationaux pour tous les indicateurs (Cho1 : 0, 0, 0), q et p constants (0,10 et 0,30 fois l'écart interquartile)
   cho1_haut_seul   comme v2, mais Cho1 ne compte qu'au profil du haut (0) : aux deux autres, le profil de Cho1 est la pire valeur de France, que toutes les communes passent
 
+Six configurations « Opp3 : usage / arrêt » (analyse de sensibilité, CONFIGS_OPP3) : p20_50_80 avec l'Opp3 sans le bonus bus (`usage`) ou avec la présence d'un arrêt (`arret`) et trois jeux de poids
+(égaux, Betti Corse, Betti France P1-P99, recalculés avec cet Opp3). Profils d'Opp3, écart interquartile, poids et décalage par commune corse : Données/electre_tri/opp3_variantes.json (opp3_variantes.py).
+L'indice de l'application et son Opp3 ne changent pas : dans l'onglet, l'Opp3 d'une commune corse est celui de l'application plus le décalage de la variante.
+
 Seuils propres à chaque profil (guide de Mousseau et al., section 2.2.4 : la condition de séparation g(b_h+1) - p(b_h+1) >= g(b_h) + p(b_h) doit tenir) :
   p_j(b_h) = min(0,30 x écart interquartile_j ; la moitié du plus petit écart entre g_j(b_h) et les profils voisins), q_j(b_h) = p_j(b_h) / 3, veto v_j = 3 x écart interquartile_j.
 Cho1 n'a pas d'écart interquartile (Q1 = Q3 = 0) : son écart de référence est fixé à 1 par convention.
@@ -127,6 +131,24 @@ for _base in ("cho1_seul", "p20_50_80"):
             "description": CONFIGURATIONS[_base]["description"] + f" Poids entre dimensions : {_long} ; dans chaque dimension, le poids reste partagé à égalité entre ses indicateurs.",
         }
         CONFIGS_BETTI.append(f"{_base}_{_p}")
+# ---- version « Opp3 : usage ou arrêt » (analyse de sensibilité) : p20_50_80 avec trois jeux de poids (égaux, Betti Corse, Betti France P1-P99) et un Opp3 différent.
+# Seul Opp3 change (données de Données/electre_tri/opp3_variantes.json, produit par opp3_variantes.py) : l'indice de l'appli et son Opp3 ne sont pas touchés ; dans l'onglet,
+# l'Opp3 d'une commune corse est celui de l'appli (curseurs compris) plus le décalage de la variante (opp3.delta de electre_tri_parametres.json).
+LIBELLES_OPP3 = {"usage": "Opp3 : usage", "arret": "Opp3 : arrêt (analyse de sensibilité)"}
+POIDS_OPP3 = ("egaux", "betti_corse", "betti_france_p1p99")
+CONFIGS_OPP3 = []
+for _v, _lib in LIBELLES_OPP3.items():
+    for _p in POIDS_OPP3:
+        _cle = f"p20_50_80_{_v}" + ("" if _p == "egaux" else f"_{_p}")
+        _poids = {} if _p == "egaux" else {"poids": _p}
+        CONFIGURATIONS[_cle] = {
+            **CONFIGURATIONS["p20_50_80"], "libelle": f"{CONFIGURATIONS['p20_50_80']['libelle']}, {_lib}" + ("" if _p == "egaux" else f", {POIDS_BETTI[_p][0]}"), "opp3": _v, "base": "p20_50_80", **_poids,
+            "description": CONFIGURATIONS["p20_50_80"]["description"] + (" Opp3 = part des ménages avec voiture + 100 si des actifs vont travailler en transports en commun (indice d'origine, sans le bonus « réseau de bus urbain »)."
+                                                                          if _v == "usage" else
+                                                                          " Opp3 = part des ménages avec voiture + 100 si la commune a au moins un arrêt desservi (export des arrêts de transport en France, sans le bonus « réseau de bus urbain »). Analyse de sensibilité.")
+            + (" Poids égaux entre dimensions." if _p == "egaux" else f" Poids entre dimensions : {POIDS_BETTI[_p][1]}, recalculés avec cet Opp3."),
+        }
+        CONFIGS_OPP3.append(_cle)
 LAMBDA_PLAFONDS = (0.20, 0.25, 0.30)                           # règle v4 : plafonds de communes incomparables (le plafond de 25 % donne le lambda par défaut)
 PLAFOND_DEFAUT = 0.25
 CLASSES = [
@@ -234,18 +256,27 @@ def profils_percentiles(profils_json, bas, haut):
 def options_configuration(cle, profils_json):
     """Arguments de parametres_numeriques / classer pour une configuration."""
     cfg = CONFIGURATIONS[cle]
-    return {"mode": cfg["mode"], "cho1": profils_cho1(profils_json, cfg["cho1"]),
-            "autres": profils_percentiles(profils_json, *cfg["pct"]) if cfg["pct"] else None}
+    autres = profils_percentiles(profils_json, *cfg["pct"]) if cfg["pct"] else None
+    options = {"mode": cfg["mode"], "cho1": profils_cho1(profils_json, cfg["cho1"]), "autres": autres}
+    if cfg.get("opp3"):                  # variante d'Opp3 : profils (percentiles bas et haut, médiane) et écart interquartile de la variante, sur les mêmes communes que profils_france.json
+        st = opp3_variantes()["variantes"][cfg["opp3"]]["france"]
+        bas, haut = cfg["pct"]
+        options["autres"] = {**autres, "Opp3": [st[f"p{bas}"], st["mediane"], st[f"p{haut}"]]}
+        options["iqr_surcharge"] = {"Opp3": st["iqr"]}
+    return options
 
 
-def parametres_numeriques(profils_france, q_frac=Q_FRAC, p_frac=P_FRAC, v_frac=None, inverser=(), par_profil=False, cho1=None, mode=None, autres=None):
+def parametres_numeriques(profils_france, q_frac=Q_FRAC, p_frac=P_FRAC, v_frac=None, inverser=(), par_profil=False, cho1=None, mode=None, autres=None, iqr_surcharge=None):
     """Profils (3 x 10), seuils q et p (3 x 10, propres à chaque profil), veto v (10) et sens, comme dans l'application.
     profils_france : dict des quartiles de profils_france.json ; cho1 : les 3 profils de Cho1 s'ils ne sont pas les quartiles ; autres : profils d'autres indicateurs s'ils ne sont pas les quartiles ;
+    iqr_surcharge : écart interquartile à utiliser à la place de celui de profils_france pour certains indicateurs (variantes d'Opp3) ;
     mode : « constants » (q et p identiques pour tous les profils), « par_profil » (p réduit au demi-écart entre profils partout) ou « hybride » (réduit seulement là où la condition de séparation est violée)."""
     mode = mode or ("par_profil" if par_profil else "constants")
     prof = np.array([[profils_france[k]["q1"], profils_france[k]["mediane"], profils_france[k]["q3"]] for k in INDICATEURS]).T
     iqr = np.array([profils_france[k]["q3"] - profils_france[k]["q1"] for k in INDICATEURS])
     iqr[I_CHO1] = IQR_CHO1
+    for k, v_ in (iqr_surcharge or {}).items():          # écart interquartile propre à la configuration (variantes d'Opp3)
+        iqr[INDICATEURS.index(k)] = v_
     for k, b in (autres or {}).items():
         prof[:, INDICATEURS.index(k)] = b
     if cho1 is not None:
@@ -282,6 +313,25 @@ def verifier_conditions(prof, q, p, v, noms=INDICATEURS):
 
 
 _POIDS_BETTI_JSON = {}
+_OPP3_JSON = {}
+
+
+def opp3_variantes():
+    """Données des variantes d'Opp3 (Données/electre_tri/opp3_variantes.json, produit par opp3_variantes.py)."""
+    if not _OPP3_JSON:
+        _OPP3_JSON.update(json.loads((DONNEES / "opp3_variantes.json").read_text(encoding="utf-8")))
+    return _OPP3_JSON
+
+
+def valeurs_config(g, communes, cle):
+    """Valeurs des 360 communes (communes : noms, dans l'ordre de g) telles que la configuration les voit : celles de l'appli, avec l'Opp3 de la variante pour les configurations « Opp3 »."""
+    v = CONFIGURATIONS[cle].get("opp3")
+    if not v:
+        return g
+    delta = opp3_variantes()["variantes"][v]["delta"]
+    out = g.copy()
+    out[:, INDICATEURS.index("Opp3")] += np.array([delta.get(c, 0.0) for c in communes])
+    return out
 
 
 def poids_de(cle):
@@ -289,6 +339,8 @@ def poids_de(cle):
     nom = CONFIGURATIONS[cle].get("poids", "egaux")
     if nom == "egaux":
         return POIDS
+    if CONFIGURATIONS[cle].get("opp3"):                                   # Betti recalculé avec l'Opp3 de la variante
+        return np.array([opp3_variantes()["variantes"][CONFIGURATIONS[cle]["opp3"]]["poids"][nom]["poids_indicateurs"][k] for k in INDICATEURS])
     if not _POIDS_BETTI_JSON:
         _POIDS_BETTI_JSON.update(json.loads((DONNEES / "poids_betti.json").read_text(encoding="utf-8")))
     return np.array([_POIDS_BETTI_JSON[nom]["poids_indicateurs"][k] for k in INDICATEURS])
@@ -355,6 +407,9 @@ def configuration_json(cle, profils_json, calibrage):
             assert (np.diff(prof[:, j]) >= 0).all(), f"{cle} {k} : profils non croissants"
     lam = lambda_defaut(cle, calibrage)
     cal = calibrage["configurations"][cle]
+    if cfg.get("opp3"):
+        v_ = opp3_variantes()["variantes"][cfg["opp3"]]
+        poids = {**poids, "opp3": {"variante": cfg["opp3"], "libelle": LIBELLES_OPP3[cfg["opp3"]], "description": v_["description"], "delta": v_["delta"]}}
     bas, haut = cfg["pct"] if cfg["pct"] else (25, 75)
     return {
         "libelle": cfg["libelle"], "description": cfg["description"], **poids, "seuils_par_profil": cfg["seuils_par_profil"], "seuils_mode": cfg["mode"], "cho1": cfg["cho1"],
@@ -380,9 +435,10 @@ def cle_grille(lam, veto, inverse, config=None, qp=None):
     return base + (f";q={qp[0]};p={qp[1]}" if qp else "")
 
 
-def grille_reference(g, profils_json, calibrage):
+def grille_reference(g0, profils_json, calibrage, communes):
     """Classes des 360 communes pour la grille de paramètres : les 17 jeux de la version précédente (clés inchangées) puis ceux des configurations v2 et cho1_haut_seul."""
     grille = {}
+    g = g0
     kw0 = options_configuration("quartiles_bruts", profils_json)
     pq = profils_json["profils"]
     for lam in (0.55, 0.60, 0.70, 0.80):
@@ -394,6 +450,7 @@ def grille_reference(g, profils_json, calibrage):
     grille[cle_grille(0.70, None, (), qp=(0.05, 0.15))] = {"lambda": 0.70, "veto": None, "opp2_inverse": False, "q_frac": 0.05, "p_frac": 0.15, "pessimiste": ps.tolist(), "optimiste": op.tolist()}
     for cle in [c for c in CONFIGURATIONS if c != "quartiles_bruts"]:
         kw = options_complet(cle, profils_json)
+        g = valeurs_config(g0, communes, cle)
         defaut = lambda_defaut(cle, calibrage)
         for lam in sorted({0.55, 0.60, 0.65, 0.70, 0.80, defaut}):
             for veto in (None, V_FRAC):
@@ -429,12 +486,12 @@ def main():
     (WEB / "electre_tri_parametres.json").write_text(json.dumps(parametres, indent=1, ensure_ascii=False), encoding="utf-8")
 
     # référence Python pour les tests du JavaScript : grille de paramètres sur les 360 communes
-    grille = grille_reference(g, profils_json, calibrage)
+    grille = grille_reference(g, profils_json, calibrage, communes)
     pq = profils_json["profils"]
     stab, modale = stabilite(g, pq, **options_configuration("quartiles_bruts", profils_json))
     stab_config = {}
     for cle in CONFIGURATIONS:
-        s, m = stabilite(g, pq, config=configurations[cle]["robustesse"], **options_complet(cle, profils_json))
+        s, m = stabilite(valeurs_config(g, communes, cle), pq, config=configurations[cle]["robustesse"], **options_complet(cle, profils_json))
         stab_config[cle] = {"config": configurations[cle]["robustesse"], "mediane": float(np.median(s)), "part_au_moins_80_pct": float((s >= 0.8).mean()), "classe_modale": m.tolist()}
     reference = {
         "description": "Classes ELECTRE TRI des 360 communes (ordre alphabétique des noms) calculées par construire_electre_tri.py (numpy), pour une grille de lambda, de veto et de sens d'Opp2 et pour trois configurations "
@@ -447,7 +504,7 @@ def main():
     (FIXTURES / "electre_tri_reference.json").write_text(json.dumps(reference, ensure_ascii=False), encoding="utf-8")
     for cle in CONFIGURATIONS:
         lam = configurations[cle]["lambda"]["defaut"]
-        ps, op = classer(g, pq, lam, **options_complet(cle, profils_json))
+        ps, op = classer(valeurs_config(g, communes, cle), pq, lam, **options_complet(cle, profils_json))
         print(f"{cle:<16} lambda = {lam:.2f} : pessimiste {np.bincount(ps, minlength=4).tolist()}, optimiste {np.bincount(op, minlength=4).tolist()}, "
               f"incomparables {int((ps != op).sum())} ; stabilité médiane {stab_config[cle]['mediane']:.2f}")
     print("écrit :", WEB / "electre_tri_parametres.json", "et", FIXTURES / "electre_tri_reference.json")

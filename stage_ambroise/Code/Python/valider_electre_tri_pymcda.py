@@ -69,11 +69,12 @@ def main():
         kw = ce.options_complet(cle, profils_json)
         w = kw.pop("w")
         lam0 = ce.lambda_defaut(cle, calibrage)
-        for lam, veto in ((lam0, None), (lam0, ce.V_FRAC)) + (((0.60, None),) if cle in ce.CONFIGS_BETTI and lam0 != 0.60 else ()):
-            prof, q, p, v, sens, _ = ce.parametres_numeriques(profils_json["profils"], v_frac=veto, **kw)
-            mine = ce.electre_tri(g, prof, w, q, p, v, lam)
+        gv = ce.valeurs_config(g, communes, cle)                  # configurations « Opp3 » : Opp3 de la variante
+        for lam, veto in ((lam0, None), (lam0, ce.V_FRAC)) + (((0.60, None),) if cle in ce.CONFIGS_BETTI + ce.CONFIGS_OPP3 and lam0 != 0.60 else ()):
+            prof, q, p, v, sens, _ = ce.parametres_numeriques(profils_json["profils"], v_frac=veto, **kw)           # kw : profils et écart interquartile d'Opp3 de la variante pour les configurations « Opp3 »
+            mine = ce.electre_tri(gv, prof, w, q, p, v, lam)
             try:
-                lib = classes_pymcda(g, communes, prof, q, p, v, lam, w)
+                lib = classes_pymcda(gv, communes, prof, q, p, v, lam, w)
             except Exception as e:                                  # seuils nuls (variante Cho1 au profil du haut) : py-mcda divise par p - q
                 print(f"{cle:<16} lambda {lam:.2f} veto {'aucun' if veto is None else veto:<6} : py-mcda ne calcule pas ({type(e).__name__}: {str(e)[:60]})")
                 continue

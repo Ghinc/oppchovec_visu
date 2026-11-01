@@ -10,6 +10,8 @@ const params = lireJson('electre_tri_parametres.json');
 const reference = JSON.parse(fs.readFileSync(path.join(RACINE, 'tests', 'fixtures', 'electre_tri_reference.json'), 'utf8'));
 const communes = reference.communes;
 const BETTI = ['cho1_seul', 'p20_50_80'].flatMap((b) => ['betti_corse', 'betti_france', 'betti_france_p1p99'].map((p) => `${b}_${p}`));
+// six configurations « Opp3 : usage / arrêt » (analyse de sensibilité)
+const OPP3 = ['usage', 'arret'].flatMap((v) => ['egaux', 'betti_corse', 'betti_france_p1p99'].map((p) => `p20_50_80_${v}${p === 'egaux' ? '' : `_${p}`}`));
 const DEFAUT = params.configuration_defaut, LAM = params.configurations[DEFAUT].lambda.defaut;
 // clé du jeu de la référence : les jeux de la version précédente (quartiles_bruts) n'ont pas de préfixe « config= »
 const cle = (lam, veto, opp2, config = DEFAUT) => `${config === 'quartiles_bruts' ? '' : `config=${config};`}lambda=${lam.toFixed(2)};veto=${veto ? '3.0' : 'aucun'};opp2=${opp2 ? 'inverse' : 'normal'}`;
@@ -87,9 +89,11 @@ test('ELECTRE TRI : le choix des profils (v2 par défaut, quartiles bruts = vers
     await ouvrir(page);
     await page.click('.electre-reglages > summary');
     assert.deepEqual(await page.locator('#electre-config option').evaluateAll((o) => o.map((x) => x.value)),
-      ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI]);
+      ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI, ...OPP3]);
+    const libelles = await page.locator('#electre-config option').evaluateAll((o) => o.map((x) => x.textContent));
+    for (const c of OPP3) assert.ok(libelles[Object.keys(params.configurations).indexOf(c)].includes(c.includes('_usage') ? 'Opp3 : usage' : 'Opp3 : arrêt (analyse de sensibilité)'), `libellé de ${c}`);
     assert.equal(await page.locator('#electre-config').inputValue(), DEFAUT, 'la configuration par défaut est v2');
-    for (const config of ['quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI, 'v2']) {
+    for (const config of ['quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI, ...OPP3, 'v2']) {
       await page.selectOption('#electre-config', config);
       const lam = params.configurations[config].lambda.defaut;
       assert.equal((await page.locator('#electre-lambda-val').textContent()).trim(), lam2(lam), `${config} : λ par défaut`);
@@ -111,6 +115,16 @@ test('ELECTRE TRI : le choix des profils (v2 par défaut, quartiles bruts = vers
       const txt = `${(100 * w[k]).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
       assert.ok(fiche.includes(txt), `poids de ${k} (${txt}) absent de la fiche`);
     }
+    // configurations « Opp3 » : l'onglet voit l'Opp3 de la variante (Opp3 de l'appli + décalage) ; l'Opp3 de l'appli et l'indice ne changent pas
+    const opp3Appli = await page.evaluate(() => Number(indicateursCommune.Ajaccio.Indicateur_Opp3));
+    const indiceAvant = await page.evaluate(() => indiceFinale.Ajaccio);
+    for (const [config, delta] of [['p20_50_80_usage', params.configurations.p20_50_80_usage.opp3.delta.Ajaccio ?? 0], ['p20_50_80_arret_betti_corse', params.configurations.p20_50_80_arret_betti_corse.opp3.delta.Ajaccio ?? 0], ['p20_50_80', 0]]) {
+      await page.selectOption('#electre-config', config);
+      assert.equal(await page.evaluate(() => electreValeurs('Ajaccio')[2]), opp3Appli + delta, `${config} : Opp3 d'Ajaccio vu par l'onglet`);
+      assert.equal(await page.evaluate(() => Number(indicateursCommune.Ajaccio.Indicateur_Opp3)), opp3Appli, 'Opp3 de l\'appli inchangé');
+    }
+    assert.equal(await page.evaluate(() => indiceFinale.Ajaccio), indiceAvant, 'indice de l\'appli inchangé');
+    assert.equal(await page.locator('#electre-config').inputValue(), 'p20_50_80');
     // version précédente : on retrouve ses effectifs de la Corse
     await page.selectOption('#electre-config', 'quartiles_bruts');
     const g = reference.grille['lambda=0.70;veto=aucun;opp2=normal'];
