@@ -164,3 +164,21 @@ test('ELECTRE TRI : l\'onglet suit les indicateurs de l\'appli (modifier une com
     assert.deepEqual(nouvellesErreurs(), []);
   });
 });
+
+test('ELECTRE TRI : encart « Comment c’est calculé ? » affiché au départ, masquable et réaffichable, sans toucher à la carte', { skip: sauter }, async () => {
+  await avecAppli(async ({ page, nouvellesErreurs }) => {
+    await ouvrir(page);
+    const corps = page.locator('#electre-explication ol');
+    assert.ok(await corps.isVisible(), 'visible au départ');
+    const texte = await corps.innerText();
+    for (const mot of ['premier quartile', 'médiane', 'troisième quartile', 'Vue prudente', 'Vue favorable', 'λ', 'tiers']) assert.ok(texte.includes(mot), mot);
+    const avant = await classesPage(page);
+    await page.click('#electre-explication > summary');
+    assert.ok(!(await corps.isVisible()), 'masqué après un clic');
+    await page.click('#electre-explication > summary');
+    assert.ok(await corps.isVisible(), 'réaffiché après un second clic');
+    assert.deepEqual(await classesPage(page), avant, 'le calcul des classes n’est pas modifié');
+    assert.ok(await page.locator('#map-electre').isVisible() && (await page.locator('#map-electre').boundingBox()).height > 150, 'la carte garde de la place');
+    assert.deepEqual(nouvellesErreurs(), []);
+  });
+});

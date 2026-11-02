@@ -2685,3 +2685,10 @@ body.mode-echelle-epci #electretab > :not(.epci-indisponible) { display: none !i
 .electre-case.pleine { background: var(--c); }
 .electre-val { margin-left: auto; font-size: 11.5px; color: #444; white-space: nowrap; }
 .electre-invite { padding: 14px 10px; background: #eef4fb; border: 1px dashed #4a90d9; border-radius: 6px; font-size: 13px; text-align: center; }
+
+.electre-explication { flex: 0 0 auto; padding: 4px 14px 6px; border-bottom: 1px solid #ddd; background: #f6f8fb; font-size: 12.5px; line-height: 1.45; max-height: 38vh; overflow-y: auto; }
+.electre-explication > summary { cursor: pointer; font-weight: 600; font-size: 13px; padding: 2px 0; }
+.electre-explication > summary .electre-petit { font-weight: normal; margin-left: 6px; }
+.electre-explication ol { margin: 4px 0 4px 0; padding-left: 20px; max-width: 110ch; }
+.electre-explication li { margin: 3px 0; }
+.electre-explication p { margin: 4px 0 2px; }

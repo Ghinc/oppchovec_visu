@@ -438,6 +438,17 @@
               </div>
             </details>
           </div>
+          <details class="electre-explication" id="electre-explication" open>
+            <summary>Comment c'est calculé ? <span class="electre-petit">(cliquer pour masquer ou afficher)</span></summary>
+            <ol>
+              <li><strong>Des repères nationaux.</strong> Pour chaque indicateur, on prend le premier quartile, la médiane et le troisième quartile des communes de France métropolitaine. Ils découpent le niveau national en 4 classes, de « Bien en deçà » à « Quart supérieur ».</li>
+              <li><strong>Un test indicateur par indicateur.</strong> Pour chaque repère, on regarde si la commune l'atteint. Un écart très faible ne compte presque pas contre elle, un écart net compte pleinement.</li>
+              <li><strong>Un vote pondéré.</strong> Les 10 indicateurs « votent » avec leurs poids, ceux de l'indice : chacune des trois dimensions (Opp, Cho, Vec) pèse un tiers. La commune dépasse un repère si le vote atteint le niveau d'exigence (λ, 0,70 par défaut, réglable dans « Réglages »).</li>
+              <li><strong>Deux lectures.</strong> <em>Vue prudente</em> : la plus haute classe dont la commune dépasse clairement le repère de départ. <em>Vue favorable</em> : la meilleure classe qu'on ne peut pas écarter. Quand elles diffèrent, le profil de la commune est contrasté.</li>
+              <li><strong>Pas de moyenne qui compense tout.</strong> Un très bon score ne rattrape pas entièrement un très mauvais. L'option « Veto » va plus loin : un indicateur très faible bloque le passage.</li>
+            </ol>
+            <p class="electre-petit">Cette lecture complète l'indice OppChoVec sans le remplacer : l'indice classe les communes entre elles, ELECTRE TRI les situe par rapport à la France.</p>
+          </details>
           <div class="electre-layout">
             <div class="electre-carte-col">
               <div id="map-electre" class="map"></div>
