@@ -277,7 +277,7 @@ class FichiersAnnexes(unittest.TestCase):
             o4 = x["Opp4"]
             self.assertAlmostEqual((o4["g4"] + o4["debit"] + o4["fibre"]) / 3, d["Opp4"], delta=1e-3, msg=c)
             c2 = x["Cho2"]
-            self.assertAlmostEqual(min(100.0, 100 - 100 * c2["etrangers_18_plus"] / c2["population"]), d["Cho2"], delta=1e-3, msg=c)
+            self.assertAlmostEqual(100 * c2["francais_18_plus"] / c2["pop_16_plus"], d["Cho2"], delta=1e-3, msg=c)
             if not x["Vec1"]["departemental"]:
                 self.assertAlmostEqual(x["Vec1"]["revenu_fiscal"] / x["Vec1"]["foyers"], d["Vec1"], delta=1e-3, msg=c)
 

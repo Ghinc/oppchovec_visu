@@ -101,7 +101,8 @@ test('Évolution : détail du calcul au clic sur un score (dimensions puis indic
     t = await texte();
     for (const mot of ['Chômeurs (15-64 ans)', 'CDI et non-salariés']) assert.ok(t.includes(mot), mot);
     await page.click('.evolution-ligne-score[data-variable="Cho2"]');
-    assert.ok((await texte()).includes('Population totale'));
+    t = await texte();
+    for (const mot of ['Personnes de 16 ans et plus', 'Français de 18 ans et plus (estimés)']) assert.ok(t.includes(mot), mot);
     for (const k of ['Opp1', 'Vec3', 'Cho2']) await page.click(`.evolution-ligne-score[data-variable="${k}"]`);
     assert.equal(await page.locator('.evolution-detail').count(), 2, 'seuls les deux scores restent ouverts');
     // le détail reste ouvert quand on change de commune ; un second clic le referme

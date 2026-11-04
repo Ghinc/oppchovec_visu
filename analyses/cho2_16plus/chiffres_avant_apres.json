@@ -1,0 +1,1288 @@
+{
+ "avant": {
+  "pk": {
+   "Opp": 0.48492740922823147,
+   "Cho": 0.17816426884651188,
+   "Vec": 0.33690832192525666
+  },
+  "cv": {
+   "Opp": 0.29003256947429124,
+   "Cho": 0.09803824348407875,
+   "Vec": 0.18171058741716858
+  },
+  "moyenne_abs_rho": {
+   "Opp": 0.49072218076498214,
+   "Cho": 0.4514821268760336,
+   "Vec": 0.4425212642066983
+  },
+  "cho2_min": 71.42860317467373,
+  "cho2_min_communes": [
+   "Érone"
+  ],
+  "cho2_max": 100.0,
+  "cho2_nb_au_max": 43,
+  "cho2_mediane": 97.00035485270635,
+  "cho2_moyenne": 95.80367696786038,
+  "indice_betti_0": [
+   "Érone"
+  ],
+  "indice_betti_10": [
+   "Afa"
+  ],
+  "indice_egal_0": [
+   "Érone"
+  ],
+  "indice_egal_10": [
+   "Afa"
+  ],
+  "cho_0": [
+   "Bastia"
+  ],
+  "cho_10_nb": 43,
+  "spearman_betti_egal": 0.9267288585045667,
+  "kendall_betti_egal": 0.7931290622098421,
+  "ajaccio": {
+   "betti": 6.640075826215844,
+   "egal": 4.1308872031884105,
+   "rang_betti": 40,
+   "rang_egal": 256
+  },
+  "jenks_indice_betti": [
+   0.0,
+   2.717510755817644,
+   3.964573576350215,
+   5.402956227326148,
+   7.214132879622025,
+   10.0
+  ],
+  "effectifs_indice_betti": {
+   "1": 80,
+   "2": 77,
+   "3": 100,
+   "4": 83,
+   "5": 20
+  },
+  "jenks_indice_egal": [
+   0.0,
+   3.64116591990188,
+   4.850347108729446,
+   6.113379370348805,
+   7.618910057456084,
+   10.0
+  ],
+  "effectifs_indice_egal": {
+   "1": 67,
+   "2": 105,
+   "3": 109,
+   "4": 64,
+   "5": 15
+  },
+  "jenks_cho": [
+   0.0,
+   2.4441253192962096,
+   6.370909158977285,
+   8.310420589916886,
+   9.319319915309048,
+   10.0
+  ],
+  "effectifs_cho": {
+   "1": 4,
+   "2": 15,
+   "3": 58,
+   "4": 127,
+   "5": 156
+  },
+  "fourchette_largeur": {
+   "min": 101,
+   "mediane": 272.0,
+   "max": 357,
+   "communes_largeur_max": [
+    "Ajaccio",
+    "Bastia",
+    "Porto-Vecchio"
+   ],
+   "nb_rang_fixe": 0
+  },
+  "fourchettes_suivies": {
+   "Ajaccio": {
+    "meilleur": 1,
+    "pire": 358,
+    "largeur": 357,
+    "rang_betti": 40
+   },
+   "Bastia": {
+    "meilleur": 3,
+    "pire": 360,
+    "largeur": 357,
+    "rang_betti": 111
+   },
+   "Porto-Vecchio": {
+    "meilleur": 2,
+    "pire": 359,
+    "largeur": 357,
+    "rang_betti": 60
+   },
+   "Afa": {
+    "meilleur": 1,
+    "pire": 176,
+    "largeur": 175,
+    "rang_betti": 1
+   },
+   "Érone": {
+    "meilleur": 166,
+    "pire": 360,
+    "largeur": 194,
+    "rang_betti": 360
+   }
+  },
+  "top10_betti": [
+   "Afa",
+   "Bastelicaccia",
+   "Alata",
+   "Eccica-Suarella",
+   "Cauro",
+   "Appietto",
+   "Biguglia",
+   "Ville-di-Pietrabugno",
+   "Corbara",
+   "Poggio-d'Oletta"
+  ],
+  "bas10_betti": [
+   "San-Gavino-di-Fiumorbo",
+   "Pietricaggio",
+   "Perelli",
+   "Valle-d'Orezza",
+   "Avapessa",
+   "Poggio-di-Nazza",
+   "Pastricciola",
+   "Parata",
+   "Ota",
+   "Érone"
+  ],
+  "lisa": {
+   "lisa_data": 100,
+   "lisa_data_1pct": 40,
+   "lisa_data_betti": 117,
+   "lisa_data_betti_1pct": 54
+  },
+  "moran_I": {
+   "lisa_data": 0.4244422262576449,
+   "lisa_data_1pct": 0.4244422262576449,
+   "lisa_data_betti": 0.5064979400222588,
+   "lisa_data_betti_1pct": 0.5064979400222588
+  },
+  "cah_effectifs": {
+   "3": {
+    "1": 263,
+    "2": 13,
+    "3": 84
+   },
+   "5": {
+    "1": 79,
+    "2": 70,
+    "3": 114,
+    "4": 13,
+    "5": 84
+   }
+  }
+ },
+ "apres": {
+  "pk": {
+   "Opp": 0.4414437692522905,
+   "Cho": 0.20411848952571887,
+   "Vec": 0.3544377412219907
+  },
+  "cv": {
+   "Opp": 0.29003256947429124,
+   "Cho": 0.1177717353350446,
+   "Vec": 0.18171058741716858
+  },
+  "moyenne_abs_rho": {
+   "Opp": 0.5340292182226781,
+   "Cho": 0.4689778904603917,
+   "Vec": 0.4167099903333604
+  },
+  "cho2_min": 70.30806548904249,
+  "cho2_min_communes": [
+   "Aghione"
+  ],
+  "cho2_max": 100.0,
+  "cho2_nb_au_max": 38,
+  "cho2_mediane": 94.73683665034582,
+  "cho2_moyenne": 93.61523564556045,
+  "indice_betti_0": [
+   "Érone"
+  ],
+  "indice_betti_10": [
+   "Afa"
+  ],
+  "indice_egal_0": [
+   "Érone"
+  ],
+  "indice_egal_10": [
+   "Afa"
+  ],
+  "cho_0": [
+   "Bastia"
+  ],
+  "cho_10_nb": 38,
+  "spearman_betti_egal": 0.9265205235637105,
+  "kendall_betti_egal": 0.7826369545032497,
+  "ajaccio": {
+   "betti": 5.963332143333176,
+   "egal": 3.9487089712618664,
+   "rang_betti": 58,
+   "rang_egal": 273
+  },
+  "jenks_indice_betti": [
+   0.0,
+   2.93728554790395,
+   4.328141993549169,
+   5.614403446119186,
+   7.234026287638886,
+   10.0
+  ],
+  "effectifs_indice_betti": {
+   "1": 88,
+   "2": 94,
+   "3": 98,
+   "4": 64,
+   "5": 16
+  },
+  "jenks_indice_egal": [
+   0.0,
+   3.2975498834615555,
+   4.553412431616662,
+   5.747460444193996,
+   7.463514233537021,
+   10.0
+  ],
+  "effectifs_indice_egal": {
+   "1": 43,
+   "2": 97,
+   "3": 108,
+   "4": 95,
+   "5": 17
+  },
+  "jenks_cho": [
+   0.0,
+   1.2034040808481166,
+   5.661520698610722,
+   7.859482338247389,
+   9.039052573352885,
+   10.0
+  ],
+  "effectifs_cho": {
+   "1": 3,
+   "2": 15,
+   "3": 63,
+   "4": 141,
+   "5": 138
+  },
+  "fourchette_largeur": {
+   "min": 135,
+   "mediane": 289.0,
+   "max": 357,
+   "communes_largeur_max": [
+    "Ajaccio",
+    "Bastia",
+    "Porto-Vecchio"
+   ],
+   "nb_rang_fixe": 0
+  },
+  "fourchettes_suivies": {
+   "Ajaccio": {
+    "meilleur": 1,
+    "pire": 358,
+    "largeur": 357,
+    "rang_betti": 58
+   },
+   "Bastia": {
+    "meilleur": 3,
+    "pire": 360,
+    "largeur": 357,
+    "rang_betti": 163
+   },
+   "Porto-Vecchio": {
+    "meilleur": 2,
+    "pire": 359,
+    "largeur": 357,
+    "rang_betti": 97
+   },
+   "Afa": {
+    "meilleur": 1,
+    "pire": 221,
+    "largeur": 220,
+    "rang_betti": 1
+   },
+   "Érone": {
+    "meilleur": 166,
+    "pire": 360,
+    "largeur": 194,
+    "rang_betti": 360
+   }
+  },
+  "top10_betti": [
+   "Afa",
+   "Bastelicaccia",
+   "Alata",
+   "Eccica-Suarella",
+   "Cauro",
+   "Appietto",
+   "Ville-di-Pietrabugno",
+   "Biguglia",
+   "Poggio-d'Oletta",
+   "Grosseto-Prugna"
+  ],
+  "bas10_betti": [
+   "Perelli",
+   "Partinello",
+   "Pastricciola",
+   "Avapessa",
+   "Piedicorte-di-Gaggio",
+   "Castineta",
+   "Pietricaggio",
+   "Poggio-di-Nazza",
+   "Ota",
+   "Érone"
+  ],
+  "lisa": {
+   "lisa_data": 84,
+   "lisa_data_1pct": 37,
+   "lisa_data_betti": 114,
+   "lisa_data_betti_1pct": 47
+  },
+  "moran_I": {
+   "lisa_data": 0.38148742901868016,
+   "lisa_data_1pct": 0.38148742901868016,
+   "lisa_data_betti": 0.47726211921280715,
+   "lisa_data_betti_1pct": 0.47726211921280715
+  },
+  "cah_effectifs": {
+   "3": {
+    "1": 153,
+    "2": 17,
+    "3": 190
+   },
+   "5": {
+    "1": 153,
+    "2": 17,
+    "3": 44,
+    "4": 30,
+    "5": 116
+   }
+  }
+ },
+ "changements_classe_betti": [
+  {
+   "commune": "Albitreccia",
+   "classe_avant": 5,
+   "classe_apres": 4,
+   "rang_avant": 20,
+   "rang_apres": 19,
+   "cho2_avant": 97.71204967820869,
+   "cho2_apres": 94.12998474467112
+  },
+  {
+   "commune": "Arbellara",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 200,
+   "rang_apres": 245,
+   "cho2_avant": 94.97697032536212,
+   "cho2_apres": 86.2101243627374
+  },
+  {
+   "commune": "Carbuccia",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 92,
+   "rang_apres": 101,
+   "cho2_avant": 97.0377673898558,
+   "cho2_apres": 92.59905645944139
+  },
+  {
+   "commune": "Casaglione",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 82,
+   "rang_apres": 82,
+   "cho2_avant": 92.22416812609457,
+   "cho2_apres": 89.26924356962867
+  },
+  {
+   "commune": "Casalabriva",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 192,
+   "rang_apres": 213,
+   "cho2_avant": 88.3631027697578,
+   "cho2_apres": 84.5708372915194
+  },
+  {
+   "commune": "Cozzano",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 198,
+   "rang_apres": 215,
+   "cho2_avant": 97.271446033953,
+   "cho2_apres": 92.1322275080257
+  },
+  {
+   "commune": "Figari",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 76,
+   "rang_apres": 98,
+   "cho2_avant": 90.5118442380153,
+   "cho2_apres": 85.01836023711333
+  },
+  {
+   "commune": "Monacia-d'Aullène",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 181,
+   "rang_apres": 182,
+   "cho2_avant": 97.22060219144802,
+   "cho2_apres": 95.3209172179845
+  },
+  {
+   "commune": "Olivese",
+   "classe_avant": 2,
+   "classe_apres": 1,
+   "rang_avant": 275,
+   "rang_apres": 291,
+   "cho2_avant": 100.0,
+   "cho2_apres": 95.97989949748744
+  },
+  {
+   "commune": "Osani",
+   "classe_avant": 2,
+   "classe_apres": 1,
+   "rang_avant": 271,
+   "rang_apres": 274,
+   "cho2_avant": 95.36082474226805,
+   "cho2_apres": 92.04545454545455
+  },
+  {
+   "commune": "Piana",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 185,
+   "rang_apres": 202,
+   "cho2_avant": 89.10225011917035,
+   "cho2_apres": 86.37390616572544
+  },
+  {
+   "commune": "Porto-Vecchio",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 60,
+   "rang_apres": 97,
+   "cho2_avant": 87.2286014149466,
+   "cho2_apres": 81.37425094314762
+  },
+  {
+   "commune": "Propriano",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 172,
+   "rang_apres": 212,
+   "cho2_avant": 86.27511701407745,
+   "cho2_apres": 80.98148300671359
+  },
+  {
+   "commune": "Sari-Solenzara",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 83,
+   "rang_apres": 96,
+   "cho2_avant": 94.88913321338961,
+   "cho2_apres": 90.55971545211463
+  },
+  {
+   "commune": "Sarrola-Carcopino",
+   "classe_avant": 5,
+   "classe_apres": 4,
+   "rang_avant": 17,
+   "rang_apres": 17,
+   "cho2_avant": 95.12092092518144,
+   "cho2_apres": 91.08272135809095
+  },
+  {
+   "commune": "Serra-di-Ferro",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 81,
+   "rang_apres": 89,
+   "cho2_avant": 89.09482721031162,
+   "cho2_apres": 85.19956543733217
+  },
+  {
+   "commune": "Serra-di-Scopamène",
+   "classe_avant": 2,
+   "classe_apres": 1,
+   "rang_avant": 257,
+   "rang_apres": 283,
+   "cho2_avant": 80.14814814814815,
+   "cho2_apres": 76.4367816091954
+  },
+  {
+   "commune": "San-Gavino-di-Carbini",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 66,
+   "rang_apres": 95,
+   "cho2_avant": 85.8970099667774,
+   "cho2_apres": 79.20625860390156
+  },
+  {
+   "commune": "Viggianello",
+   "classe_avant": 5,
+   "classe_apres": 4,
+   "rang_avant": 18,
+   "rang_apres": 18,
+   "cho2_avant": 96.02422907488987,
+   "cho2_apres": 92.13025780189959
+  },
+  {
+   "commune": "Zonza",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 67,
+   "rang_apres": 86,
+   "cho2_avant": 91.11947963303538,
+   "cho2_apres": 85.5352263855508
+  },
+  {
+   "commune": "Alando",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 97,
+   "rang_apres": 116,
+   "cho2_avant": 99.0,
+   "cho2_apres": 94.28571428571429
+  },
+  {
+   "commune": "Aléria",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 149,
+   "rang_apres": 188,
+   "cho2_avant": 87.22540802823114,
+   "cho2_apres": 81.30806961279065
+  },
+  {
+   "commune": "Borgo",
+   "classe_avant": 5,
+   "classe_apres": 4,
+   "rang_avant": 19,
+   "rang_apres": 22,
+   "cho2_avant": 93.11937788342244,
+   "cho2_apres": 87.64894020177938
+  },
+  {
+   "commune": "Calenzana",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 62,
+   "rang_apres": 83,
+   "cho2_avant": 93.27588000411147,
+   "cho2_apres": 86.95899919907556
+  },
+  {
+   "commune": "Calvi",
+   "classe_avant": 2,
+   "classe_apres": 1,
+   "rang_avant": 231,
+   "rang_apres": 277,
+   "cho2_avant": 78.72732618992282,
+   "cho2_apres": 72.48977314578934
+  },
+  {
+   "commune": "Canari",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 188,
+   "rang_apres": 190,
+   "cho2_avant": 96.46495577738575,
+   "cho2_apres": 94.48686275098359
+  },
+  {
+   "commune": "Castellare-di-Mercurio",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 180,
+   "rang_apres": 187,
+   "cho2_avant": 100.0,
+   "cho2_apres": 96.875
+  },
+  {
+   "commune": "Castello-di-Rostino",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 165,
+   "rang_apres": 196,
+   "cho2_avant": 95.95859430546557,
+   "cho2_apres": 90.9728432968889
+  },
+  {
+   "commune": "Castifao",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 199,
+   "rang_apres": 199,
+   "cho2_avant": 95.55514272474487,
+   "cho2_apres": 93.8814911507616
+  },
+  {
+   "commune": "Cateri",
+   "classe_avant": 2,
+   "classe_apres": 1,
+   "rang_avant": 280,
+   "rang_apres": 289,
+   "cho2_avant": 98.77102656456952,
+   "cho2_apres": 95.92432873314202
+  },
+  {
+   "commune": "Cervione",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 85,
+   "rang_apres": 85,
+   "cho2_avant": 96.29595160539786,
+   "cho2_apres": 93.1391801150554
+  },
+  {
+   "commune": "Costa",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 94,
+   "rang_apres": 91,
+   "cho2_avant": 100.0,
+   "cho2_apres": 95.65215915662878
+  },
+  {
+   "commune": "Feliceto",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 195,
+   "rang_apres": 228,
+   "cho2_avant": 96.46920588229335,
+   "cho2_apres": 89.6866076414041
+  },
+  {
+   "commune": "Galéria",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 100,
+   "rang_apres": 90,
+   "cho2_avant": 97.36517814749091,
+   "cho2_apres": 95.84549161722383
+  },
+  {
+   "commune": "Ghisonaccia",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 202,
+   "rang_apres": 241,
+   "cho2_avant": 80.5288539710121,
+   "cho2_apres": 74.28661008770796
+  },
+  {
+   "commune": "Lano",
+   "classe_avant": 1,
+   "classe_apres": 2,
+   "rang_avant": 284,
+   "rang_apres": 268,
+   "cho2_avant": 100.0,
+   "cho2_apres": 100.0
+  },
+  {
+   "commune": "Lugo-di-Nazza",
+   "classe_avant": 2,
+   "classe_apres": 1,
+   "rang_avant": 270,
+   "rang_apres": 276,
+   "cho2_avant": 97.26191579835049,
+   "cho2_apres": 93.24324342371035
+  },
+  {
+   "commune": "Mazzola",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 203,
+   "rang_apres": 186,
+   "cho2_avant": 90.9090909090909,
+   "cho2_apres": 90.9090909090909
+  },
+  {
+   "commune": "Meria",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 190,
+   "rang_apres": 184,
+   "cho2_avant": 100.0,
+   "cho2_apres": 97.5609756097561
+  },
+  {
+   "commune": "Monte",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 153,
+   "rang_apres": 197,
+   "cho2_avant": 85.37764086497833,
+   "cho2_apres": 79.44333546216207
+  },
+  {
+   "commune": "Muro",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 187,
+   "rang_apres": 192,
+   "cho2_avant": 97.28395061728395,
+   "cho2_apres": 94.4954128440367
+  },
+  {
+   "commune": "Noceta",
+   "classe_avant": 2,
+   "classe_apres": 1,
+   "rang_avant": 273,
+   "rang_apres": 286,
+   "cho2_avant": 100.0,
+   "cho2_apres": 95.71428571428571
+  },
+  {
+   "commune": "Olmo",
+   "classe_avant": 2,
+   "classe_apres": 1,
+   "rang_avant": 263,
+   "rang_apres": 302,
+   "cho2_avant": 79.13671618178718,
+   "cho2_apres": 72.81620778188814
+  },
+  {
+   "commune": "Penta-Acquatella",
+   "classe_avant": 1,
+   "classe_apres": 2,
+   "rang_avant": 281,
+   "rang_apres": 269,
+   "cho2_avant": 100.0,
+   "cho2_apres": 100.0
+  },
+  {
+   "commune": "Penta-di-Casinca",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 71,
+   "rang_apres": 87,
+   "cho2_avant": 94.43861524566645,
+   "cho2_apres": 89.24152786169304
+  },
+  {
+   "commune": "Poggio-Mezzana",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 86,
+   "rang_apres": 94,
+   "cho2_avant": 92.42937853107344,
+   "cho2_apres": 88.25254615214641
+  },
+  {
+   "commune": "Prunelli-di-Fiumorbo",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 99,
+   "rang_apres": 125,
+   "cho2_avant": 90.68014358422717,
+   "cho2_apres": 85.50502109920471
+  },
+  {
+   "commune": "Rapaggio",
+   "classe_avant": 2,
+   "classe_apres": 1,
+   "rang_avant": 249,
+   "rang_apres": 273,
+   "cho2_avant": 98.06451612903226,
+   "cho2_apres": 92.0
+  },
+  {
+   "commune": "Rogliano",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 103,
+   "rang_apres": 115,
+   "cho2_avant": 92.44807221012275,
+   "cho2_apres": 88.95305292572198
+  },
+  {
+   "commune": "Saliceto",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 196,
+   "rang_apres": 183,
+   "cho2_avant": 100.0,
+   "cho2_apres": 97.82608985370885
+  },
+  {
+   "commune": "Scata",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 183,
+   "rang_apres": 185,
+   "cho2_avant": 100.0,
+   "cho2_apres": 97.36842105263158
+  },
+  {
+   "commune": "Solaro",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 91,
+   "rang_apres": 103,
+   "cho2_avant": 99.56521739130434,
+   "cho2_apres": 94.2367601246106
+  },
+  {
+   "commune": "Stazzona",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 189,
+   "rang_apres": 200,
+   "cho2_avant": 95.77780397669781,
+   "cho2_apres": 92.10528037984605
+  },
+  {
+   "commune": "San-Gavino-di-Tenda",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 179,
+   "rang_apres": 210,
+   "cho2_avant": 100.0,
+   "cho2_apres": 92.95774647887325
+  },
+  {
+   "commune": "San-Giovanni-di-Moriani",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 96,
+   "rang_apres": 149,
+   "cho2_avant": 100.0,
+   "cho2_apres": 90.52631578947368
+  },
+  {
+   "commune": "San-Giuliano",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 201,
+   "rang_apres": 226,
+   "cho2_avant": 81.06393323812891,
+   "cho2_apres": 76.23318990410331
+  },
+  {
+   "commune": "Santa-Maria-Poggio",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 95,
+   "rang_apres": 111,
+   "cho2_avant": 97.14791378998868,
+   "cho2_apres": 91.64171774965527
+  },
+  {
+   "commune": "San-Nicolao",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 163,
+   "rang_apres": 191,
+   "cho2_avant": 90.14447677222809,
+   "cho2_apres": 86.37370696408797
+  },
+  {
+   "commune": "Santo-Pietro-di-Tenda",
+   "classe_avant": 2,
+   "classe_apres": 1,
+   "rang_avant": 277,
+   "rang_apres": 278,
+   "cho2_avant": 99.73410990049821,
+   "cho2_apres": 96.98547399986124
+  },
+  {
+   "commune": "Taglio-Isolaccio",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 169,
+   "rang_apres": 180,
+   "cho2_avant": 96.24398073836277,
+   "cho2_apres": 92.33208955223881
+  },
+  {
+   "commune": "Talasani",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 87,
+   "rang_apres": 105,
+   "cho2_avant": 94.80813263330181,
+   "cho2_apres": 89.25777776531939
+  },
+  {
+   "commune": "Venzolasca",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 84,
+   "rang_apres": 100,
+   "cho2_avant": 92.07072056450288,
+   "cho2_apres": 86.35488469203413
+  },
+  {
+   "commune": "Vignale",
+   "classe_avant": 4,
+   "classe_apres": 3,
+   "rang_avant": 88,
+   "rang_apres": 88,
+   "cho2_avant": 98.60249711824194,
+   "cho2_apres": 94.14653219440183
+  },
+  {
+   "commune": "Zilia",
+   "classe_avant": 3,
+   "classe_apres": 2,
+   "rang_avant": 145,
+   "rang_apres": 193,
+   "cho2_avant": 94.25349732042179,
+   "cho2_apres": 86.76979617434972
+  }
+ ],
+ "nb_changements_classe_egal": 111,
+ "nb_changements_classe_cho": 111,
+ "rangs": {
+  "spearman": 0.9861668171307905,
+  "kendall": 0.900928505106778,
+  "ecart_median": 10.0,
+  "ecart_max": 53,
+  "commune_ecart_max": "San-Giovanni-di-Moriani",
+  "nb_ecart_10_plus": 192,
+  "plus_gros_reculs": [
+   [
+    "Île-Rousse",
+    122,
+    175
+   ],
+   [
+    "San-Giovanni-di-Moriani",
+    96,
+    149
+   ],
+   [
+    "Bastia",
+    111,
+    163
+   ],
+   [
+    "Palasca",
+    119,
+    169
+   ],
+   [
+    "Zilia",
+    145,
+    193
+   ],
+   [
+    "Calvi",
+    231,
+    277
+   ],
+   [
+    "Arbellara",
+    200,
+    245
+   ],
+   [
+    "Monte",
+    153,
+    197
+   ],
+   [
+    "Propriano",
+    172,
+    212
+   ],
+   [
+    "Olmo",
+    263,
+    302
+   ]
+  ],
+  "plus_gros_gains": [
+   [
+    "Piazzole",
+    157,
+    106
+   ],
+   [
+    "Mausoléo",
+    178,
+    130
+   ],
+   [
+    "Favalello",
+    152,
+    110
+   ],
+   [
+    "Piedigriggio",
+    102,
+    60
+   ],
+   [
+    "Erbajolo",
+    220,
+    179
+   ],
+   [
+    "Bilia",
+    121,
+    81
+   ],
+   [
+    "Ortale",
+    168,
+    129
+   ],
+   [
+    "Quercitello",
+    182,
+    144
+   ],
+   [
+    "Prato-di-Giovellina",
+    151,
+    118
+   ],
+   [
+    "Rapale",
+    213,
+    181
+   ]
+  ]
+ },
+ "lecture": {
+  "dcho2_mediane": -2.21536044510448,
+  "dcho2_min": -9.473684210526315,
+  "dcho2_max": 5.68235890938729,
+  "nb_cho2_monte": 69,
+  "nb_cho2_baisse": 272,
+  "spearman_dcho2_part_16_17": -0.906927411706888,
+  "spearman_drang_part_etrangers": 0.6234686205714752,
+  "spearman_drang_part_16_17": 0.7382682958763007
+ },
+ "serie": {
+  "serie_temporelle": {
+   "avant": {
+    "p_k": {
+     "Opp": 0.4637520360017869,
+     "Cho": 0.219372400062858,
+     "Vec": 0.31687556393535504
+    },
+    "seuils_jenks_indice": [
+     1.9945081404394902,
+     3.0800482557728555,
+     4.220154291295622,
+     5.949118894164794
+    ],
+    "seuils_jenks_variation_indice": [
+     -0.1610073111634689,
+     0.6899562530904866,
+     1.4734182969206064,
+     2.4756851473004087
+    ],
+    "OppChoVec": {
+     "moyenne_2016": 2.741214673100643,
+     "moyenne_2021": 3.5669633404152283,
+     "moyenne_ponderee_2016": 3.7497730420078454,
+     "moyenne_ponderee_2021": 4.982534534992721,
+     "progression": 217,
+     "stables": 118,
+     "recul": 25
+    },
+    "Cho": {
+     "moyenne_2016": 8.665934178154231,
+     "moyenne_2021": 8.626205480802335,
+     "moyenne_ponderee_2016": 5.291878671007818,
+     "moyenne_ponderee_2021": 5.26123782139694,
+     "progression": 58,
+     "stables": 236,
+     "recul": 66
+    },
+    "Cho2": {
+     "2016": {
+      "mediane": 97.07401270371187,
+      "moyenne": 95.97404533637479,
+      "min": 77.18491260367463,
+      "a_100": 46
+     },
+     "2021": {
+      "mediane": 97.03771619870402,
+      "moyenne": 95.84842142993472,
+      "min": 77.20968443193433,
+      "a_100": 47
+     }
+    }
+   },
+   "apres": {
+    "p_k": {
+     "Opp": 0.4369737176256307,
+     "Cho": 0.22519201446926068,
+     "Vec": 0.33783426790510845
+    },
+    "seuils_jenks_indice": [
+     1.851117207583486,
+     3.0533420979920973,
+     4.466963047146461,
+     6.29829702270024
+    ],
+    "seuils_jenks_variation_indice": [
+     -0.23291592054762766,
+     0.5961736331626222,
+     1.4300987753947974,
+     2.4787667692231645
+    ],
+    "OppChoVec": {
+     "moyenne_2016": 2.536898475165706,
+     "moyenne_2021": 3.3968605691791254,
+     "moyenne_ponderee_2016": 3.400171331074019,
+     "moyenne_ponderee_2021": 4.655100132176088,
+     "progression": 223,
+     "stables": 117,
+     "recul": 20
+    },
+    "Cho": {
+     "moyenne_2016": 8.415924433090522,
+     "moyenne_2021": 8.394676683784471,
+     "moyenne_ponderee_2016": 4.998128274725015,
+     "moyenne_ponderee_2021": 4.980010730845896,
+     "progression": 60,
+     "stables": 233,
+     "recul": 67
+    },
+    "Cho2": {
+     "2016": {
+      "mediane": 94.73684210526315,
+      "moyenne": 93.65237706140923,
+      "min": 71.6690121026505,
+      "a_100": 42
+     },
+     "2021": {
+      "mediane": 94.86461031316225,
+      "moyenne": 93.5634417151621,
+      "min": 71.7419450731357,
+      "a_100": 36
+     }
+    }
+   }
+  },
+  "serie_temporelle_robuste": {
+   "avant": {
+    "p_k": {
+     "Opp": 0.45907197183666804,
+     "Cho": 0.2217034189066391,
+     "Vec": 0.3192246092566928
+    },
+    "seuils_jenks_indice": [
+     1.852943861447107,
+     2.7978714545657475,
+     3.969825564988374,
+     5.9188151721696
+    ],
+    "seuils_jenks_variation_indice": [
+     -0.29357307421719003,
+     0.361407792043718,
+     0.9554853713099116,
+     1.7108344282363777
+    ],
+    "OppChoVec": {
+     "moyenne_2016": 2.4194663720318252,
+     "moyenne_2021": 3.2272269087601186,
+     "moyenne_ponderee_2016": 3.5517726730966803,
+     "moyenne_ponderee_2021": 4.803109224525329,
+     "progression": 217,
+     "stables": 126,
+     "recul": 17
+    },
+    "Cho": {
+     "moyenne_2016": 8.665934178154231,
+     "moyenne_2021": 8.626205480802335,
+     "moyenne_ponderee_2016": 5.291878671007818,
+     "moyenne_ponderee_2021": 5.26123782139694,
+     "progression": 58,
+     "stables": 236,
+     "recul": 66
+    },
+    "Cho2": {
+     "2016": {
+      "mediane": 97.07401270371187,
+      "moyenne": 95.97404533637479,
+      "min": 77.18491260367463,
+      "a_100": 46
+     },
+     "2021": {
+      "mediane": 97.03771619870402,
+      "moyenne": 95.84842142993472,
+      "min": 77.20968443193433,
+      "a_100": 47
+     }
+    }
+   },
+   "apres": {
+    "p_k": {
+     "Opp": 0.43334532130515346,
+     "Cho": 0.22767259240926363,
+     "Vec": 0.3389820862855829
+    },
+    "seuils_jenks_indice": [
+     1.7524030299735882,
+     2.7118670289542948,
+     3.8763087917139316,
+     5.7997738236640926
+    ],
+    "seuils_jenks_variation_indice": [
+     -0.30193697264239594,
+     0.4073421157808035,
+     1.0527857208068383,
+     1.9013941721207168
+    ],
+    "OppChoVec": {
+     "moyenne_2016": 2.3019657865620724,
+     "moyenne_2021": 3.1345763113758505,
+     "moyenne_ponderee_2016": 3.280768455606125,
+     "moyenne_ponderee_2021": 4.541585387587249,
+     "progression": 221,
+     "stables": 127,
+     "recul": 12
+    },
+    "Cho": {
+     "moyenne_2016": 8.415924433090522,
+     "moyenne_2021": 8.394676683784471,
+     "moyenne_ponderee_2016": 4.998128274725015,
+     "moyenne_ponderee_2021": 4.980010730845896,
+     "progression": 60,
+     "stables": 233,
+     "recul": 67
+    },
+    "Cho2": {
+     "2016": {
+      "mediane": 94.73684210526315,
+      "moyenne": 93.65237706140923,
+      "min": 71.6690121026505,
+      "a_100": 42
+     },
+     "2021": {
+      "mediane": 94.86461031316225,
+      "moyenne": 93.5634417151621,
+      "min": 71.7419450731357,
+      "a_100": 36
+     }
+    }
+   }
+  }
+ }
+}

@@ -79,7 +79,7 @@ const traductions = {
             Indicateur_Opp3: "Avoir les moyens de mobilité. Part des ménages avec au moins une voiture, +100 points si des actifs vont travailler en transports en commun, +100 points pour les quatre communes qui ont un réseau de bus urbain régulier (Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse). Source : INSEE, recensement 2023.",
             Indicateur_Opp4: "Avoir accès aux TIC. Moyenne de la part de la population couverte en 4G (au moins un opérateur), de la part des locaux éligibles à un débit d'au moins 30 Mbit/s et de la part des locaux raccordables à la fibre. Source : ARCEP, T4 2024.",
             Indicateur_Cho1: "Ne pas être discriminé. −log(nombre de personnes vivant en quartier prioritaire de la politique de la ville), 0 si aucune. Source : INSEE, population communale en QPV 2024 (référence 1er janvier 2020).",
-            Indicateur_Cho2: "Avoir les moyens d'influencer les décisions politiques. Part de Français parmi les 18 ans et plus, proxy des personnes ayant le droit de vote dans la commune. Source : INSEE, recensement 2023.",
+            Indicateur_Cho2: "Avoir les moyens d'influencer les décisions politiques. Part des Français de 18 ans et plus (proxy des personnes ayant le droit de vote) parmi la population de 16 ans et plus (personnes en âge de travailler), définition du guide BRRISE (Bourdeau-Lepage, 2020). Source : INSEE, recensement 2023.",
             Indicateur_Vec1: "Avoir un revenu décent. Revenu fiscal moyen par foyer fiscal de la commune (revenu fiscal de référence total divisé par le nombre de foyers fiscaux). Source : DGFiP, revenus 2024 ; pour les communes sous secret statistique, moyenne du département.",
             Indicateur_Vec2: "Avoir un logement décent. Moyenne de la densité d'occupation (personnes par pièce) et de la part de maisons dans les résidences principales. Source : INSEE, recensement 2023.",
             Indicateur_Vec3: "Stabilité de l'emploi. Statuts d'emploi pondérés : chômeurs 0, autres contrats (CDD, intérim, emplois aidés, apprentis) 0,5, CDI, fonctionnaires et non-salariés 1. Source : INSEE, recensement 2023.",
@@ -121,7 +121,7 @@ const traductions = {
             Indicateur_Opp3: "Having the means of mobility. Share of households with at least one car, +100 points if workers commute by public transport, +100 points for the four municipalities with a regular urban bus network (Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse). Source: INSEE, 2023 census.",
             Indicateur_Opp4: "Having access to ICT. Average of the share of the population covered by 4G (at least one operator), the share of premises eligible for at least 30 Mbit/s and the share of premises connectable to fibre. Source: ARCEP, Q4 2024.",
             Indicateur_Cho1: "Not being discriminated against. −log(number of people living in a priority neighbourhood), 0 if none. Source: INSEE, municipal population in priority neighbourhoods (QPV 2024, reference 1 January 2020).",
-            Indicateur_Cho2: "Having the means to influence political decisions. Share of French nationals among people aged 18 and over, a proxy for people with voting rights in the municipality. Source: INSEE, 2023 census.",
+            Indicateur_Cho2: "Having the means to influence political decisions. French nationals aged 18 and over (a proxy for people with voting rights) as a share of the population aged 16 and over (working-age population), as defined in the BRRISE guide (Bourdeau-Lepage, 2020). Source: INSEE, 2023 census.",
             Indicateur_Vec1: "Having a decent income. Mean tax income per tax household of the municipality (total reference tax income divided by the number of tax households). Source: DGFiP, 2024 incomes; municipalities under statistical secrecy take the département average.",
             Indicateur_Vec2: "Having decent housing. Average of occupancy density (people per room) and the share of houses among main residences. Source: INSEE, 2023 census.",
             Indicateur_Vec3: "Job stability. Weighted employment statuses: unemployed 0, other contracts (fixed-term, temp, subsidised, apprentices) 0.5, permanent, civil servants and self-employed 1. Source: INSEE, 2023 census.",
@@ -171,9 +171,9 @@ const traductions = {
 
 // Seuils de Jenks - seront chargés dynamiquement depuis seuils_jenks.json
 let seuilsJenks = {
-    oppchovec: [0, 3.64, 4.85, 6.11, 7.62, 10],  // 5 classes - valeurs par défaut basées sur Jenks
+    oppchovec: [0, 3.30, 4.55, 5.75, 7.46, 10],  // 5 classes - valeurs par défaut basées sur Jenks
     opp: [0, 3.47, 4.87, 6.08, 7.31, 10],
-    cho: [0, 2.44, 6.37, 8.31, 9.32, 10],
+    cho: [0, 1.20, 5.66, 7.86, 9.04, 10],
     vec: [0, 2.61, 3.96, 5.24, 7.30, 10]
 };
 
@@ -2247,7 +2247,7 @@ const SOURCES_DONNEES = {
     personnes_qpv: { provenance: 'INSEE, population communale en quartier prioritaire (QPV 2024), publiée le 10/07/2025', annee: '2024 (population au 1er janvier 2020)' }
   },
   Cho2: { indicateur: { provenance: `${RP23}, tables détaillées NAT1 (nationalité) et POP1 (population par sexe et âge)`, annee: '2023' },
-    francais: { provenance: `${RP23}, tables détaillées NAT1 (nationalité) et POP1 (population par sexe et âge) ; part de Français parmi les 18 ans et plus, estimée à partir de ces tables`, annee: '2023' } },
+    francais: { provenance: `${RP23}, tables détaillées NAT1 (nationalité) et POP1 (population par sexe et âge) ; part des Français de 18 ans et plus parmi les 16 ans et plus, estimée à partir de ces tables`, annee: '2023' } },
   Vec1: (() => { const f = { provenance: 'DGFiP, impôt sur le revenu par commune (IRCOM, revenus 2024) : revenu fiscal de référence total / nombre de foyers fiscaux ; communes sous secret statistique : moyenne du département', annee: 'revenus 2024' }; return { indicateur: f, revenu: f }; })(),
   Vec2: {
     indicateur: { provenance: `${RP23}, base communale Logement`, annee: '2023' },
@@ -2466,11 +2466,14 @@ const VARIABLES_CALCUL = {
   },
   Cho1: { personnes_qpv: ['Personnes en quartier prioritaire', "Habitants vivant dans un quartier prioritaire de la politique de la ville (0 s'il n'y en a pas). L'indicateur est moins le logarithme de ce nombre : plus il est grand, plus l'indicateur baisse."] },
   Cho2: {
-    population: ['Population', 'Nombre d\'habitants de la commune (recensement).'],
-    pop_18_24: ['Personnes de 18 à 24 ans', 'Habitants de 18 à 24 ans.'],
-    francais_15_24: ['Français de 15 à 24 ans', 'Habitants de nationalité française de 15 à 24 ans (les tables de nationalité ne séparent pas les 18-24 ans).'],
+    pop_16_plus: ['Personnes de 16 ans et plus', 'Habitants de 16 ans et plus, en âge de travailler (dénominateur de l\'indicateur).'],
+    pop_18_plus: ['Personnes de 18 ans et plus', 'Habitants de 18 ans et plus, toutes nationalités.'],
+    pop_15_24: ['Personnes de 15 à 24 ans', 'Habitants de 15 à 24 ans, toutes nationalités.'],
+    pop_18_24: ['Personnes de 18 à 24 ans', 'Habitants de 18 à 24 ans, toutes nationalités.'],
+    etrangers_15_24: ['Étrangers de 15 à 24 ans', 'Habitants étrangers de 15 à 24 ans (les tables de nationalité ne séparent pas les 18-24 ans).'],
     etrangers_25_plus: ['Étrangers de 25 ans et plus', 'Habitants étrangers de 25 ans et plus.'],
-    etrangers_18_plus: ['Étrangers de 18 ans et plus (estimés)', 'Estimation du nombre d\'étrangers de 18 ans et plus, proxy des personnes sans droit de vote : (18-24 ans − 0,7 × Français de 15-24 ans) + étrangers de 25 ans et plus.']
+    etrangers_18_plus: ['Étrangers de 18 ans et plus (estimés)', 'Étrangers de 15 à 24 ans × (18-24 ans ÷ 15-24 ans de la commune) + étrangers de 25 ans et plus. L\'estimation reste entre le plus petit et le plus grand nombre possible d\'après les tables du recensement.'],
+    francais_18_plus: ['Français de 18 ans et plus (estimés)', 'Personnes de 18 ans et plus − étrangers de 18 ans et plus : proxy des personnes ayant le droit de vote.']
   },
   Vec1: {
     revenu_fiscal: ['Revenu fiscal de référence total', 'Somme des revenus fiscaux de référence des foyers fiscaux de la commune.'],
@@ -2523,9 +2526,10 @@ function explicationIndicateur(cle, d) {
       formule: 'Moins le logarithme népérien du nombre de personnes vivant en quartier prioritaire de la politique de la ville ; 0 s\'il n\'y en a pas.',
       lignes: [['personnes_qpv', fmtDetail(d.personnes_qpv, 0)]] };
     case 'Cho2': return {
-      formule: 'Part de Français parmi les 18 ans et plus = 100 − 100 × étrangers de 18 ans et plus ÷ population.',
-      lignes: [['population', fmtDetail(d.population, 0)], ['pop_18_24', fmtDetail(d.pop_18_24, 0)], ['francais_15_24', fmtDetail(d.francais_15_24, 0)],
-        ['etrangers_25_plus', fmtDetail(d.etrangers_25_plus, 0)], ['etrangers_18_plus', fmtDetail(d.etrangers_18_plus, 0)]] };
+      formule: 'Part des Français de 18 ans et plus parmi les 16 ans et plus = 100 × Français de 18 ans et plus ÷ personnes de 16 ans et plus.',
+      lignes: [['pop_16_plus', fmtDetail(d.pop_16_plus, 0)], ['pop_18_plus', fmtDetail(d.pop_18_plus, 0)], ['pop_15_24', fmtDetail(d.pop_15_24, 0)], ['pop_18_24', fmtDetail(d.pop_18_24, 0)],
+        ['etrangers_15_24', fmtDetail(d.etrangers_15_24, 0)], ['etrangers_25_plus', fmtDetail(d.etrangers_25_plus, 0)], ['etrangers_18_plus', fmtDetail(d.etrangers_18_plus, 0)],
+        ['francais_18_plus', fmtDetail(d.francais_18_plus, 0)]] };
     case 'Vec1': return {
       formule: 'Revenu fiscal de référence total de la commune ÷ nombre de foyers fiscaux.' + (d.departemental ? ' Commune sous secret statistique : valeur remplacée par la moyenne du département.' : ''),
       lignes: d.departemental ? [['departement', `${fmtDetail(d.valeur, 0)} €`]] : [['revenu_fiscal', `${fmtDetail(d.revenu_fiscal, 0)} €`], ['foyers', fmtDetail(d.foyers, 0)]] };

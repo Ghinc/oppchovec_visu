@@ -1,0 +1,1114 @@
+{
+ "controle_profils_cho2": {
+  "n": [
+   34740,
+   34740
+  ],
+  "q1": [
+   97.21770134589511,
+   97.21770134589511
+  ],
+  "mediane": [
+   99.12473480217271,
+   99.12473480217271
+  ],
+  "q3": [
+   100.0,
+   100.0
+  ]
+ },
+ "controle_calibrage": {
+  "communes": [
+   34689,
+   34689
+  ],
+  "identique": true
+ },
+ "cho2_france": {
+  "communes": 34740,
+  "plafond_utilise": [],
+  "hors_encadrement": [],
+  "sans_population_16_plus": [
+   "55039",
+   "55050",
+   "55139",
+   "55189",
+   "55239",
+   "55307"
+  ]
+ },
+ "corse_identique_indice": 0.0,
+ "profils_cho2": {
+  "avant": {
+   "n": 34740,
+   "q1": 97.21770134589511,
+   "mediane": 99.12473480217271,
+   "q3": 100.0
+  },
+  "apres": {
+   "n": 34740,
+   "q1": 92.48554913294798,
+   "mediane": 94.51583492778175,
+   "q3": 95.83761488575135
+  },
+  "iqr_avant": 2.782298654104892,
+  "iqr_apres": 3.3520657528033695,
+  "part_100_avant": 0.31727115716753024,
+  "part_100_apres": 0.013615428900402994
+ },
+ "calibrage": {
+  "communes_avant": 34689,
+  "communes_apres": 34689,
+  "avant": [
+   {
+    "lambda": 0.5,
+    "pessimiste": [
+     4.4,
+     18.3,
+     34.6,
+     42.8
+    ],
+    "optimiste": [
+     4.4,
+     18.3,
+     34.6,
+     42.8
+    ],
+    "incomparables": 0.0
+   },
+   {
+    "lambda": 0.55,
+    "pessimiste": [
+     5.8,
+     21.9,
+     36.8,
+     35.5
+    ],
+    "optimiste": [
+     5.7,
+     22.0,
+     36.8,
+     35.5
+    ],
+    "incomparables": 0.1
+   },
+   {
+    "lambda": 0.6,
+    "pessimiste": [
+     9.3,
+     27.4,
+     37.7,
+     25.6
+    ],
+    "optimiste": [
+     8.3,
+     27.9,
+     38.2,
+     25.6
+    ],
+    "incomparables": 1.4
+   },
+   {
+    "lambda": 0.65,
+    "pessimiste": [
+     11.9,
+     30.6,
+     37.3,
+     20.2
+    ],
+    "optimiste": [
+     9.9,
+     31.1,
+     38.8,
+     20.3
+    ],
+    "incomparables": 3.5
+   },
+   {
+    "lambda": 0.7,
+    "pessimiste": [
+     18.1,
+     34.8,
+     33.7,
+     13.4
+    ],
+    "optimiste": [
+     8.2,
+     33.8,
+     42.7,
+     15.4
+    ],
+    "incomparables": 20.1
+   },
+   {
+    "lambda": 0.75,
+    "pessimiste": [
+     21.9,
+     36.9,
+     31.4,
+     9.7
+    ],
+    "optimiste": [
+     7.0,
+     33.0,
+     46.0,
+     13.9
+    ],
+    "incomparables": 32.5
+   },
+   {
+    "lambda": 0.8,
+    "pessimiste": [
+     31.6,
+     37.4,
+     25.1,
+     5.8
+    ],
+    "optimiste": [
+     3.1,
+     27.9,
+     52.4,
+     16.6
+    ],
+    "incomparables": 58.0
+   },
+   {
+    "lambda": 0.85,
+    "pessimiste": [
+     44.5,
+     35.2,
+     17.7,
+     2.6
+    ],
+    "optimiste": [
+     0.8,
+     17.9,
+     56.2,
+     25.0
+    ],
+    "incomparables": 80.7
+   }
+  ],
+  "apres": [
+   {
+    "lambda": 0.5,
+    "pessimiste": [
+     3.8,
+     16.8,
+     39.3,
+     40.0
+    ],
+    "optimiste": [
+     3.8,
+     16.9,
+     39.3,
+     40.0
+    ],
+    "incomparables": 0.0
+   },
+   {
+    "lambda": 0.55,
+    "pessimiste": [
+     5.0,
+     21.0,
+     41.3,
+     32.7
+    ],
+    "optimiste": [
+     5.0,
+     21.0,
+     41.3,
+     32.7
+    ],
+    "incomparables": 0.1
+   },
+   {
+    "lambda": 0.6,
+    "pessimiste": [
+     8.4,
+     27.5,
+     41.5,
+     22.5
+    ],
+    "optimiste": [
+     7.4,
+     27.9,
+     42.1,
+     22.6
+    ],
+    "incomparables": 1.6
+   },
+   {
+    "lambda": 0.65,
+    "pessimiste": [
+     11.0,
+     31.2,
+     40.4,
+     17.3
+    ],
+    "optimiste": [
+     8.8,
+     31.5,
+     42.0,
+     17.7
+    ],
+    "incomparables": 4.2
+   },
+   {
+    "lambda": 0.7,
+    "pessimiste": [
+     17.5,
+     36.1,
+     36.0,
+     10.4
+    ],
+    "optimiste": [
+     7.0,
+     33.8,
+     44.6,
+     14.6
+    ],
+    "incomparables": 23.2
+   },
+   {
+    "lambda": 0.75,
+    "pessimiste": [
+     21.5,
+     38.5,
+     32.8,
+     7.1
+    ],
+    "optimiste": [
+     6.0,
+     32.8,
+     45.9,
+     15.4
+    ],
+    "incomparables": 37.1
+   },
+   {
+    "lambda": 0.8,
+    "pessimiste": [
+     31.7,
+     39.1,
+     25.3,
+     3.9
+    ],
+    "optimiste": [
+     2.5,
+     26.5,
+     48.3,
+     22.7
+    ],
+    "incomparables": 63.5
+   },
+   {
+    "lambda": 0.85,
+    "pessimiste": [
+     45.2,
+     36.2,
+     16.9,
+     1.7
+    ],
+    "optimiste": [
+     0.6,
+     16.3,
+     47.3,
+     35.8
+    ],
+    "incomparables": 84.3
+   }
+  ],
+  "regle_ecrite_avant": 0.65,
+  "regle_ecrite_apres": 0.65
+ },
+ "corse": {
+  "lambda": 0.7,
+  "avant": {
+   "pessimiste": [
+    237,
+    112,
+    9,
+    2
+   ],
+   "optimiste": [
+    144,
+    155,
+    58,
+    3
+   ],
+   "contrastees": 119,
+   "spearman_indice_pessimiste": 0.5614971136006639,
+   "spearman_indice_optimiste": 0.5590189654200194,
+   "spearman_indice_classe_moyenne": 0.6184244117093455
+  },
+  "apres": {
+   "pessimiste": [
+    222,
+    108,
+    27,
+    3
+   ],
+   "optimiste": [
+    104,
+    158,
+    83,
+    15
+   ],
+   "contrastees": 144,
+   "spearman_indice_pessimiste": 0.6008418484211762,
+   "spearman_indice_optimiste": 0.5454676192986078,
+   "spearman_indice_classe_moyenne": 0.6410950270725201
+  },
+  "donnees_nouvelles_profils_anciens": {
+   "pessimiste": [
+    281,
+    71,
+    6,
+    2
+   ],
+   "optimiste": [
+    174,
+    134,
+    49,
+    3
+   ]
+  },
+  "changent_pessimiste": [
+   {
+    "commune": "Albertacce",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Albitreccia",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Ampriani",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Brando",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Campile",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Canavaggia",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Castellare-di-Casinca",
+    "avant": 1,
+    "apres": 0
+   },
+   {
+    "commune": "Cauro",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Coggia",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Cognocoli-Monticchi",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Foce",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Grosseto-Prugna",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Luri",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Mausoléo",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Moltifao",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Montegrosso",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Oletta",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Olmeta-di-Tuda",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Olmeto",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Olmiccia",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Ortale",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Piazzole",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Piedigriggio",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Pietracorbara",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Pioggiola",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Piève",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Poggio-d'Oletta",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Rapale",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "San-Martino-di-Lota",
+    "avant": 1,
+    "apres": 3
+   },
+   {
+    "commune": "Sant'Andréa-di-Cotone",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Santa-Reparata-di-Balagna",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Sari-d'Orcino",
+    "avant": 1,
+    "apres": 0
+   },
+   {
+    "commune": "Sisco",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Taglio-Isolaccio",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Tavera",
+    "avant": 1,
+    "apres": 0
+   },
+   {
+    "commune": "Tomino",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Valle-di-Mezzana",
+    "avant": 1,
+    "apres": 0
+   },
+   {
+    "commune": "Vallecalle",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Venaco",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Vero",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Vico",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Ville-di-Pietrabugno",
+    "avant": 1,
+    "apres": 2
+   }
+  ],
+  "changent_optimiste": [
+   {
+    "commune": "Albertacce",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Albitreccia",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Ambiegna",
+    "avant": 0,
+    "apres": 2
+   },
+   {
+    "commune": "Ampriani",
+    "avant": 0,
+    "apres": 2
+   },
+   {
+    "commune": "Arbori",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Aregno",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Asco",
+    "avant": 2,
+    "apres": 3
+   },
+   {
+    "commune": "Azzana",
+    "avant": 2,
+    "apres": 3
+   },
+   {
+    "commune": "Balogna",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Barrettali",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Bilia",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Bustanico",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Calacuccia",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Campi",
+    "avant": 2,
+    "apres": 3
+   },
+   {
+    "commune": "Campile",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Canavaggia",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Cannelle",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Carbini",
+    "avant": 2,
+    "apres": 3
+   },
+   {
+    "commune": "Casabianca",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Castifao",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Castiglione",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Corrano",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Corscia",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Croce",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Crocicchia",
+    "avant": 0,
+    "apres": 2
+   },
+   {
+    "commune": "Erbajolo",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Ersa",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Favalello",
+    "avant": 0,
+    "apres": 2
+   },
+   {
+    "commune": "Felce",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Ficaja",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Frasseto",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Galéria",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Granace",
+    "avant": 2,
+    "apres": 1
+   },
+   {
+    "commune": "Guagno",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Lama",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Lano",
+    "avant": 2,
+    "apres": 3
+   },
+   {
+    "commune": "Lento",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Loreto-di-Casinca",
+    "avant": 1,
+    "apres": 3
+   },
+   {
+    "commune": "Loreto-di-Tallano",
+    "avant": 1,
+    "apres": 0
+   },
+   {
+    "commune": "Lozzi",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Mausoléo",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Moltifao",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Monacia-d'Aullène",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Muracciole",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Murzo",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Novale",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Oletta",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Olmi-Cappella",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Olmiccia",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Ortale",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Petreto-Bicchisano",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Piedicroce",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Piedigriggio",
+    "avant": 1,
+    "apres": 3
+   },
+   {
+    "commune": "Piedipartino",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Pietracorbara",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Piobetta",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Pioggiola",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Piève",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Poggio-d'Oletta",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Poggiolo",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Prato-di-Giovellina",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Quercitello",
+    "avant": 2,
+    "apres": 3
+   },
+   {
+    "commune": "Rapaggio",
+    "avant": 1,
+    "apres": 0
+   },
+   {
+    "commune": "Rapale",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Riventosa",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Saliceto",
+    "avant": 2,
+    "apres": 3
+   },
+   {
+    "commune": "Sampolo",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "San-Gavino-di-Tenda",
+    "avant": 2,
+    "apres": 1
+   },
+   {
+    "commune": "San-Giovanni-di-Moriani",
+    "avant": 2,
+    "apres": 0
+   },
+   {
+    "commune": "San-Lorenzo",
+    "avant": 1,
+    "apres": 0
+   },
+   {
+    "commune": "San-Martino-di-Lota",
+    "avant": 2,
+    "apres": 3
+   },
+   {
+    "commune": "Sant'Andréa-di-Cotone",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Santa-Maria-Siché",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Santa-Reparata-di-Balagna",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Santa-Reparata-di-Moriani",
+    "avant": 0,
+    "apres": 2
+   },
+   {
+    "commune": "Sisco",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Sorio",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Taglio-Isolaccio",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Tarrano",
+    "avant": 2,
+    "apres": 3
+   },
+   {
+    "commune": "Tolla",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Tomino",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Tox",
+    "avant": 0,
+    "apres": 2
+   },
+   {
+    "commune": "Valle-d'Orezza",
+    "avant": 2,
+    "apres": 3
+   },
+   {
+    "commune": "Vallecalle",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Vallica",
+    "avant": 0,
+    "apres": 2
+   },
+   {
+    "commune": "Vero",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Vivario",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Volpajola",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Zalana",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Zigliara",
+    "avant": 1,
+    "apres": 2
+   },
+   {
+    "commune": "Zuani",
+    "avant": 0,
+    "apres": 1
+   },
+   {
+    "commune": "Zérubia",
+    "avant": 0,
+    "apres": 2
+   }
+  ],
+  "suivies": {
+   "Ajaccio": {
+    "avant": [
+     0,
+     2
+    ],
+    "apres": [
+     0,
+     2
+    ]
+   },
+   "Bastia": {
+    "avant": [
+     0,
+     1
+    ],
+    "apres": [
+     0,
+     1
+    ]
+   },
+   "Porto-Vecchio": {
+    "avant": [
+     0,
+     2
+    ],
+    "apres": [
+     0,
+     2
+    ]
+   },
+   "Afa": {
+    "avant": [
+     3,
+     3
+    ],
+    "apres": [
+     3,
+     3
+    ]
+   },
+   "Érone": {
+    "avant": [
+     0,
+     0
+    ],
+    "apres": [
+     0,
+     0
+    ]
+   },
+   "Corte": {
+    "avant": [
+     0,
+     0
+    ],
+    "apres": [
+     0,
+     0
+    ]
+   }
+  }
+ }
+}

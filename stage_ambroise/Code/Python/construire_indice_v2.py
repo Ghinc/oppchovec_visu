@@ -12,7 +12,9 @@ Indicateurs (mêmes définitions que la v1 sauf mention) :
   Opp4  (4G + débit >= 30 Mbit/s + fibre) / 3, en % : 4G = population couverte par au moins un opérateur (ARCEP T4 2024 x grille INSEE de 200 m) ; débit et fibre = locaux éligibles
         (ARCEP « Ma connexion internet » T4 2024, offres filaires).
   Cho1  -log(nombre de personnes vivant en quartier prioritaire), 0 sans quartier ; INSEE, population communale en QPV 2024 (référence 1er janvier 2020, publiée en 2025).
-  Cho2  % de Français parmi les 18 ans et plus (proxy du droit de vote), méthode de proportion_etrangers_18plus_final.py ; recensement 2023, tables NAT1 et POP1.
+  Cho2  % de Français de 18 ans et plus (proxy des personnes ayant le droit de vote) parmi la population de 16 ans et plus (personnes en âge de travailler), définition du guide
+        BRRISE (Bourdeau-Lepage, 2020) ; étrangers de 18-24 ans estimés selon la structure d'âge de la commune (cho2_droit_de_vote.py) ; recensement 2023, tables NAT1 et POP1.
+        Jusqu'en novembre 2026 : 100 - étrangers de 18 ans et plus (facteur 0,7) / population totale (étiquette Git indice-courant-v2-cho2-pop-totale).
   Vec1  revenu fiscal moyen par foyer fiscal (DGFiP, IRCOM revenus 2024) ; communes sous secret statistique : moyenne du département.
   Vec2  (exp(-personnes par pièce) + part de maisons) / 2 ; recensement 2023, base « Logement ». Personnes par pièce = personnes des ménages / pièces des résidences principales ;
         maisons = part des résidences principales de type maison. La v1 avait un terme de confort (salle de bain + chauffage)/2 (poids 1/3) qui ne reposait sur aucune donnée mesurée :
@@ -36,6 +38,7 @@ import numpy as np
 import pandas as pd
 
 from calculer_diversite_jour import effectifs_jour
+from cho2_droit_de_vote import cho2, effectifs_nat1_large, effectifs_pop1_large
 from construire_serie_temporelle import indicateur_revenu_fiscal, opp2_nuit_jour
 
 RACINE = Path(__file__).resolve().parents[2]
@@ -113,18 +116,17 @@ def indicateurs(dossier):
     for c in codes:
         sortie[c]["Vec3"] = {"valeur": float((0.5 * autres[c] + stable[c]) / tot[c]), "chomeur": float(chom[c]), "autres": float(autres[c]), "stable": float(stable[c])}
 
-    # --- Cho2 : part de Français parmi les 18 ans et plus
+    # --- Cho2 : Français de 18 ans et plus parmi les 16 ans et plus (cho2_droit_de_vote.py)
     pop = lire(rp / "TD_POP1_2023.csv").reindex(codes)
-    total = pop.drop(columns=["LIBGEO"]).astype(float).sum(axis=1)
-    p1824 = pop[[col for col in pop.columns if any(col.split("\n")[-1].strip() == f"{a} ans" and col.startswith(("Homme", "Femme")) for a in range(18, 25))]].astype(float).sum(axis=1)
     nat = lire(rp / "TD_NAT1_2023.csv").reindex(codes)
-    fr1524 = nat[[col for col in nat.columns if col.startswith("De 15") and "Fran" in col]].astype(float).sum(axis=1)
-    etr25 = nat[[col for col in nat.columns if col.startswith(("De 25", "55")) and "Etranger" in col]].astype(float).sum(axis=1)
-    etr18 = (p1824 - 0.7 * fr1524) + etr25
-    cho2 = (100 - 100 * etr18 / total).clip(upper=100)
+    total = pop.drop(columns=["LIBGEO"]).astype(float).sum(axis=1)
+    c2 = cho2(**effectifs_pop1_large(pop), **effectifs_nat1_large(nat))
+    if c2["plafond_utilise"].any():
+        print("ATTENTION Cho2 > 100 avant plafond (données à vérifier) :", ", ".join(noms[c] for c in c2.index[c2["plafond_utilise"]]))
     for c in codes:
-        sortie[c]["Cho2"] = {"valeur": float(cho2[c]), "population": float(total[c]), "pop_18_24": float(p1824[c]), "francais_15_24": float(fr1524[c]),
-                             "etrangers_25_plus": float(etr25[c]), "etrangers_18_plus": float(etr18[c])}
+        sortie[c]["Cho2"] = {"valeur": float(c2.loc[c, "valeur"]), "population": float(total[c]),
+                             **{k: float(c2.loc[c, k]) for k in ["pop_16_plus", "pop_18_plus", "pop_15_24", "pop_18_24", "etrangers_15_24", "etrangers_25_plus",
+                                                                  "etrangers_18_plus", "francais_18_plus", "etrangers_18_plus_min", "etrangers_18_plus_max"]}}
 
     # --- Opp4 : 4G, débit, fibre
     deb = pd.read_csv(dossier / "arcep_2024_T4" / "commune_debit_filaire.csv", sep=";", dtype={"code_insee": str}).set_index("code_insee")

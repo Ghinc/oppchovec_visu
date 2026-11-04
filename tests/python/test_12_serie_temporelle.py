@@ -114,6 +114,24 @@ class SerieTemporelle(unittest.TestCase):
         self.assertGreater(moy("2021", "debit"), moy("2016", "debit") + 15)
         self.assertGreater(moy("2021", "g4"), moy("2016", "g4") + 15)
 
+    def test_cho2_meme_formule_que_l_indice_courant_plafond_jamais_utilise_et_encadrement_exact(self):
+        """Cho2 = 100 x Français 18+ / pop 16+ (guide BRRISE 2020) aux deux dates ; le plafond à 100 ne sert jamais et les étrangers adultes estimés
+        restent dans l'encadrement exact tiré de NAT1 et POP1B. Un échec signale des données de commune à vérifier."""
+        trop, hors = [], []
+        for c in self.noms:
+            for an in ("2016", "2021"):
+                o = self.d["communes"][c][an]["composantes"]["Cho2"]
+                part = o["pop_18_24"] / o["pop_15_24"] if o["pop_15_24"] > 0 else 0.0
+                etr = o["etrangers_15_24"] * part + o["etrangers_25_plus"]
+                self.assertAlmostEqual(o["etrangers_18_plus"], etr, delta=1e-4, msg=(c, an))
+                self.assertAlmostEqual(100 * (o["pop_18_plus"] - etr) / o["pop_16_plus"], self.d["communes"][c][an]["indicateurs"]["Cho2"], delta=1e-4, msg=(c, an))
+                if o["pop_18_plus"] - etr > o["pop_16_plus"] + 1e-6:
+                    trop.append((c, an))
+                if not o["etrangers_18_plus_min"] - 1e-4 <= o["etrangers_18_plus"] <= o["etrangers_18_plus_max"] + 1e-4:
+                    hors.append((c, an))
+        self.assertEqual(trop, [], "Cho2 dépasserait 100 avant plafond (données à vérifier)")
+        self.assertEqual(hors, [], "étrangers adultes estimés hors de l'encadrement exact (données à vérifier)")
+
     def test_cho2_2021_proche_de_l_indicateur_courant_calcule_en_2023(self):
         actuel = donnees_actuelles()
         a = [self.d["communes"][c]["2021"]["indicateurs"]["Cho2"] for c in self.noms]
@@ -121,7 +139,7 @@ class SerieTemporelle(unittest.TestCase):
         n = len(a)
         ma, mb = sum(a) / n, sum(b) / n
         r = sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
-        self.assertGreater(r, 0.8)                            # mesuré : 0,830 (millésimes différents : 2021 et 2023, bruit des petites communes)
+        self.assertGreater(r, 0.85)                           # mesuré : 0,894 depuis la définition BRRISE commune aux deux (0,830 avant ; millésimes 2021 et 2023, bruit des petites communes)
         self.assertTrue(all(0 <= x <= 100 for x in a))
 
     def test_recalcul_independant_des_scores(self):

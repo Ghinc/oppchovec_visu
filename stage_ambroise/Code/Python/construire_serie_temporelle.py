@@ -18,9 +18,10 @@ Indicateurs (identiques aux deux dates ; recensement INSEE, bases « principaux 
         + 100 pour les 3 villes ayant un réseau de bus (Ajaccio, Bastia, Porto-Vecchio ; inchangé)
   Cho1  -log(nombre de personnes vivant en quartier prioritaire), 0 sans quartier, comme l'appli, mais sur la géographie QPV de 2015 aux deux dates (Ajaccio, Bastia,
         Porto-Vecchio) : population 2013 pour 2016 et population 2018 pour 2021 (Données/qpv2015_population.json). La géographie 2024 de l'appli n'est pas utilisée.
-  Cho2  part des Français parmi les 18 ans et plus (%), avec la méthode de proportion_etrangers_18plus_final.py appliquée aux deux dates : étrangers de 18 ans et plus =
-        (population de 18 à 24 ans, POP1B) - 0,7 x (Français de 15 à 24 ans, NAT1) + (étrangers de 25 ans et plus, NAT1), rapportés à la population totale ;
-        Cho2 = 100 - cette proportion, plafonné à 100 (retrouve le fichier actuel, calculé en 2022, à 0,01 point près pour 357 communes sur 360)
+  Cho2  part des Français de 18 ans et plus (proxy du droit de vote) parmi la population de 16 ans et plus (%), guide BRRISE (Bourdeau-Lepage, 2020), comme l'indice courant :
+        étrangers de 18-24 ans = étrangers de 15-24 ans (NAT1) x part des 18-24 ans parmi les 15-24 ans de la commune (POP1B) ; Français 18+ = population 18+ - étrangers 18+
+        (cho2_droit_de_vote.py). Jusqu'en novembre 2026 : 100 - étrangers 18+ (facteur 0,7) / population totale (étiquette Git indice-courant-v2-cho2-pop-totale).
+        Sources : C:/These/Données2/serie_cho2_sources (voir son LISEZ_MOI.md) ; recalcul de Cho2 seul : recalculer_cho2_serie.py.
   Vec4  nombre d'équipements de la BPE (INSEE) accessibles en 20 minutes ou moins en voiture depuis le centre de la commune (temps de trajet OSRM, même réseau routier
         aux deux dates), sur les 147 types d'équipements présents et géolocalisés en 2016 ET en 2021, après rapprochement des types recodés (pharmacie D301 -> D307, gynécologie D204 et D205 -> D214) (BPE 2016 ; BPE 2021 ensemble_xy, coordonnées Lambert-93 converties) ;
         calculé par calculer_vec4_serie.py serie2021 -> Données/vec4_serie_2016_2021.json. Corrélation avec le Vec4 de l'appli (BPE 2024) : 0,996.
@@ -55,6 +56,7 @@ import numpy as np
 import pandas as pd
 
 from calculer_diversite_jour import effectifs_jour
+from cho2_droit_de_vote import cho2, effectifs_nat1_long, effectifs_pop1b_long
 
 RACINE = Path(__file__).resolve().parents[2]
 GEOJSON = RACINE / "Données" / "Commune_Corse.geojson"
@@ -157,20 +159,19 @@ def indicateurs_recensement(dossier, an, seuil_transports=0):
 
 
 def indicateur_nationalite(dossier):
-    """Cho2 : part des Français parmi les 18 ans et plus (proxy du droit de vote), par la méthode de proportion_etrangers_18plus_final.py (tables POP1B et NAT1 de l'année).
-    Renvoie (Cho2, composantes : population totale et étrangers de 18 ans et plus estimés)."""
+    """Cho2 : part des Français de 18 ans et plus (proxy du droit de vote) parmi les 16 ans et plus (guide BRRISE 2020), comme l'indice courant (cho2_droit_de_vote.py),
+    à partir des tables POP1B et NAT1 de l'année. Renvoie (Cho2, composantes)."""
     pop = pd.read_csv(trouver(dossier, "POP1B"), sep=";", dtype={"CODGEO": str, "AGED100": str}, usecols=["CODGEO", "AGED100", "NB"], encoding="latin1")
     pop = pop[pop["CODGEO"].str.startswith(("2A", "2B"))]
-    total = pop.groupby("CODGEO")["NB"].sum()
-    t1824 = pop[pop["AGED100"].isin([f"{i:03d}" for i in range(18, 25)])].groupby("CODGEO")["NB"].sum().reindex(total.index).fillna(0)
     nat = pd.read_csv(trouver(dossier, "NAT1"), sep=";", dtype=str, encoding="latin1")
     nat = nat[nat["CODGEO"].str.startswith(("2A", "2B"))].copy()
-    nat["NB"] = nat["NB"].astype(float)
-    somme = lambda m: nat.loc[m, "NB"].groupby(nat.loc[m, "CODGEO"]).sum().reindex(total.index).fillna(0)
-    francais_1524 = somme((nat["AGE4"] == "15") & (nat["INATC"] == "1"))
-    etrangers_25p = somme(nat["AGE4"].isin(["25", "55"]) & (nat["INATC"] == "2"))
-    etrangers_18p = (t1824 - 0.7 * francais_1524) + etrangers_25p          # Français 18-24 ans approchés par 0,7 x Français 15-24 ans
-    return (100 - 100 * etrangers_18p / total).clip(upper=100).rename("Cho2"), pd.DataFrame({"population": total, "etrangers_18p": etrangers_18p})
+    eff, total = effectifs_pop1b_long(pop)
+    c2 = cho2(**eff, **effectifs_nat1_long(nat, total.index))
+    if c2["plafond_utilise"].any():
+        print(f"ATTENTION {dossier} : Cho2 > 100 avant plafond (données à vérifier) :", ", ".join(c2.index[c2["plafond_utilise"]]))
+    comp = c2.drop(columns=["valeur", "plafond_utilise"])
+    comp.insert(0, "population", total)
+    return c2["valeur"].rename("Cho2"), comp
 
 
 def indicateur_mediane(dossier, an):

@@ -115,7 +115,7 @@ Composantes :
            → −log du nombre de personnes vivant en quartier prioritaire, 0 si aucune (INSEE, QPV 2024)
 
   Cho2 - Droit de vote (proxy)         : {data['choix']['Cho2_ParticipationElectorale']}
-           → Part de Français parmi les 18 ans et plus, proxy des personnes ayant le droit de vote (INSEE, recensement 2023)
+           → Part des Français de 18 ans et plus (proxy du droit de vote) parmi les 16 ans et plus (INSEE, recensement 2023)
 
 
 🏠 VÉCU - Détail des indicateurs

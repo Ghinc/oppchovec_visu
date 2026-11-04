@@ -81,13 +81,37 @@ class IndicateursDepuisLesComposantes(unittest.TestCase):
         avec = {nom: c["Cho1"]["personnes_qpv"] for nom, c in self.v2.items() if c["Cho1"]["personnes_qpv"] > 0}
         self.assertEqual(avec, {"Ajaccio": 5778, "Porto-Vecchio": 1127, "Bastia": 11027})          # INSEE, population communale en QPV 2024
 
-    def test_cho2_francais_18_ans_et_plus(self):
+    def test_cho2_francais_18_ans_et_plus_parmi_les_16_ans_et_plus(self):
+        """Cho2 = 100 x Français 18+ / pop 16+ (guide BRRISE 2020) ; étrangers 18-24 = étrangers 15-24 x pop 18-24 / pop 15-24 (structure d'âge de la commune)."""
         def f(c):
             o = c["Cho2"]
-            etr = (o["pop_18_24"] - 0.7 * o["francais_15_24"]) + o["etrangers_25_plus"]
+            part = o["pop_18_24"] / o["pop_15_24"] if o["pop_15_24"] > 0 else 0.0
+            etr = o["etrangers_15_24"] * part + o["etrangers_25_plus"]
             self.assertAlmostEqual(o["etrangers_18_plus"], etr, delta=1e-6)
-            return min(100.0, 100 - 100 * etr / o["population"])
+            self.assertAlmostEqual(o["francais_18_plus"], o["pop_18_plus"] - etr, delta=1e-6)
+            return 100 * (o["pop_18_plus"] - etr) / o["pop_16_plus"]
         self.verifier("Cho2", f)
+
+    def test_cho2_le_plafond_a_100_ne_sert_jamais(self):
+        """Le plafond à 100 n'est qu'une sécurité : s'il sert pour une commune, ses données sont sûrement fausses (à signaler)."""
+        trop = {nom: 100 * c["Cho2"]["francais_18_plus"] / c["Cho2"]["pop_16_plus"] for nom, c in self.v2.items()
+                if c["Cho2"]["pop_16_plus"] <= 0 or c["Cho2"]["francais_18_plus"] > c["Cho2"]["pop_16_plus"] + 1e-9}
+        self.assertEqual(trop, {}, "Cho2 dépasserait 100 avant plafond (données de ces communes à vérifier)")
+
+    def test_cho2_etrangers_adultes_dans_l_encadrement_exact(self):
+        """L'estimation des étrangers de 18 ans et plus reste entre les bornes exactes tirées de NAT1 et POP1, pour les 360 communes :
+        0 <= étrangers 15-17 <= min(étrangers 15-24, pop 15-17)."""
+        hors = {}
+        for nom, c in self.v2.items():
+            o = c["Cho2"]
+            lo = o["etrangers_25_plus"] + max(0.0, o["etrangers_15_24"] - (o["pop_15_24"] - o["pop_18_24"]))
+            hi = o["etrangers_25_plus"] + min(o["etrangers_15_24"], o["pop_18_24"])
+            self.assertAlmostEqual(o["etrangers_18_plus_min"], lo, delta=1e-6, msg=nom)
+            self.assertAlmostEqual(o["etrangers_18_plus_max"], hi, delta=1e-6, msg=nom)
+            if not lo - 1e-9 <= o["etrangers_18_plus"] <= hi + 1e-9:
+                hors[nom] = (lo, o["etrangers_18_plus"], hi)
+        self.assertEqual(len(self.v2), 360)
+        self.assertEqual(hors, {}, "étrangers adultes estimés hors de l'encadrement exact (données de ces communes à vérifier)")
 
     def test_vec1_revenu_fiscal_moyen_par_foyer(self):
         propres = {}
@@ -157,7 +181,8 @@ class ReconstruireLIndiceV2DepuisLesSources(unittest.TestCase):
 # ------------------------------------------------------------------------------------------------------------
 SCRIPTS_PYTHON = ["regenerer_data_scores.py", "exporter_sous_composantes.py", "calculer_jenks_5_classes.py",
                   "graphique_ecarts_types_cah.py", "preparer_donnees_cah_web_complet.py", "generer_cah_data_js_complet.py",
-                  "generer_donnees_communes_chatbot.py", "construire_indice_v2.py", "construire_serie_temporelle.py"]
+                  "generer_donnees_communes_chatbot.py", "construire_indice_v2.py", "construire_serie_temporelle.py",
+                  "calculer_diversite_jour.py", "cho2_droit_de_vote.py"]                  # modules importés par construire_indice_v2.py
 
 
 def construire_miroir(racine_tmp):
