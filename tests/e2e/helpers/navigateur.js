@@ -59,8 +59,10 @@ const ERREURS_CONNUES = [];
 const REQUETES_IGNOREES = [/favicon\.ico/];
 
 /** Ouvre la page de l'appli et attend qu'elle soit entièrement initialisée. Renvoie {page, erreurs, alertes}. */
-async function ouvrirAppli(browser, baseUrl) {
+async function ouvrirAppli(browser, baseUrl, options = {}) {
   const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
+  // Les onglets masqués de la version thèse (site.js) gardent leurs tests : on ne les masque que pour le test qui demande siteThese
+  if (!options.siteThese) await page.addInitScript(() => { window.SITE_TOUS_ONGLETS = true; });
   const etat = { page, erreurs: [], alertes: [], requetesEchouees: [] };
   page.on('pageerror', (e) => etat.erreurs.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) etat.erreurs.push('console: ' + m.text()); });

@@ -104,6 +104,7 @@
           <button class="tab-button" data-tab="opptab" id="tab-opp">Opp</button>
           <button class="tab-button" data-tab="chotab" id="tab-cho">Cho</button>
           <button class="tab-button" data-tab="vectab" id="tab-vec">Vec</button>
+          <button class="tab-button" data-tab="comparertab">Comparer ma commune</button>
           <button class="tab-button" data-tab="lisatab">LISA</button>
           <button class="tab-button" data-tab="cahtab">CAH</button>
           <button class="tab-button" data-tab="datavistab" style="display: inline-block !important; visibility: visible !important; opacity: 1 !important; background-color: #ffcccc !important;">Data Visualisation</button>
@@ -126,6 +127,28 @@
         </div>
         <div class="tab-content" id="vectab">
           <div id="map-vec" class="map"></div>
+        </div>
+        <div class="tab-content" id="comparertab">
+          <div class="comparer-entete">
+            <strong>Comparer ma commune</strong>
+            <label class="comparer-choix"><input type="radio" name="comparer-vue" value="commune" checked> Ma commune face aux autres</label>
+            <label class="comparer-choix"><input type="radio" name="comparer-vue" value="largeur"> Solidité du classement (largeur de la fourchette de rang)</label>
+          </div>
+          <div id="comparer-poids" class="comparer-poids">
+            <strong>Jouer avec la pondération</strong>
+            <label class="comparer-curseur">Opp <input type="range" id="comparer-p-opp" min="0" max="1000" step="1" value="333"> <output id="comparer-p-opp-val"></output></label>
+            <label class="comparer-curseur">Cho <input type="range" id="comparer-p-cho" min="0" max="1000" step="1" value="333"> <output id="comparer-p-cho-val"></output></label>
+            <label class="comparer-curseur">Vec <input type="range" id="comparer-p-vec" min="0" max="1000" step="1" value="333"> <output id="comparer-p-vec-val"></output></label>
+            <button type="button" id="comparer-recalculer">Recalculer</button>
+            <button type="button" id="comparer-poids-betti" title="Poids de Betti et al. (2008)">Poids de Betti</button>
+            <button type="button" id="comparer-poids-egaux">Poids égaux</button>
+            <button type="button" id="comparer-poids-retour" hidden>Revenir à la carte d'origine</button>
+          </div>
+          <div id="comparer-resume" class="comparer-resume"></div>
+          <div class="comparer-carte-col">
+            <div id="map-comparer" class="map"></div>
+            <div id="comparer-legende" class="comparer-legende-carte"></div>
+          </div>
         </div>
         <div class="tab-content" id="lisatab">
           <!-- Sous-onglets LISA -->
@@ -511,8 +534,9 @@
   <script src="stage_ambroise/Code/WEB/evolution.js?v=20261023a"></script>
   <script src="stage_ambroise/Code/WEB/epci.js?v=20261023a"></script>
   <script src="stage_ambroise/Code/WEB/rang_fourchette.js?v=20261102b"></script>
-  <script src="stage_ambroise/Code/WEB/comparer.js?v=20261102b"></script>
+  <script src="stage_ambroise/Code/WEB/comparer.js?v=20261104b"></script>
   <script src="stage_ambroise/Code/WEB/electre_tri.js?v=20261104a"></script>
-  <script src="stage_ambroise/Code/WEB/script.js?v=20261102b"></script>
+  <script src="stage_ambroise/Code/WEB/site.js?v=20261104b"></script>
+  <script src="stage_ambroise/Code/WEB/script.js?v=20261104b"></script>
 </body>
 </html>

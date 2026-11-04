@@ -2685,8 +2685,16 @@ function estDecompose(indicateur, communeNom) {
             && brouillonSousComp.valeurs[indicateur]);
 }
 
+// Clic sur une commune (ou un EPCI) de la carte de Comparer : elle est choisie dans la liste déroulante et sa fiche s'affiche
+function selectionnerCommuneDepuisCarte(nom) {
+  const liste = document.getElementById('communeSelect');
+  if (liste && [...liste.options].some(o => o.value === nom)) liste.value = nom;
+  afficherCommune(nom);
+}
+
 // fonction pour afficher le detail d'une commune
 function afficherCommune(communeNom) {
+  if (typeof rafraichirComparer === 'function') rafraichirComparer(communeNom);      // onglet « Comparer ma commune » (si déjà ouvert)
   if (typeof echelleEstEPCI === 'function' && echelleEstEPCI()) {       // échelle EPCI : le panneau montre la fiche de l'EPCI choisi
     epciAfficherDansPanneau(communeNom);
     return;
@@ -3308,6 +3316,8 @@ function recalculerCarteOppChoVec() {
         initialiserOngletParangons();
     }
 
+    // Onglet « Comparer ma commune » : catégories et fourchettes suivent les scores courants (simulation comprise)
+    if (typeof rafraichirComparer === 'function') rafraichirComparer();
     // Les corrélations reposent sur des données communales : pas de recalcul à l'échelle EPCI (elles se recalculent au retour aux communes)
     if (typeof echelleEstEPCI === 'function' && echelleEstEPCI()) return;
 
@@ -4837,6 +4847,11 @@ document.addEventListener('DOMContentLoaded', function() {
             // Si on clique sur l'onglet Corrélation, initialiser (lazy loading)
             if (targetTab === 'correlationtab' && !echelleEstEPCI()) {
                 initialiserOngletCorrelation();
+            }
+
+            // Si on clique sur l'onglet Comparer ma commune, initialiser (lazy loading)
+            if (targetTab === 'comparertab') {
+                initialiserOngletComparer();
             }
 
             // Si on clique sur l'onglet Parangons, initialiser (lazy loading)
