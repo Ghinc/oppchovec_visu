@@ -134,7 +134,14 @@ for _base in ("cho1_seul", "p20_50_80"):
 # ---- version « Opp3 : usage ou arrêt » (analyse de sensibilité) : p20_50_80 avec trois jeux de poids (égaux, Betti Corse, Betti France P1-P99) et un Opp3 différent.
 # Seul Opp3 change (données de Données/electre_tri/opp3_variantes.json, produit par opp3_variantes.py) : l'indice de l'appli et son Opp3 ne sont pas touchés ; dans l'onglet,
 # l'Opp3 d'une commune corse est celui de l'appli (curseurs compris) plus le décalage de la variante (opp3.delta de electre_tri_parametres.json).
-LIBELLES_OPP3 = {"usage": "Opp3 : usage", "arret": "Opp3 : arrêt (analyse de sensibilité)"}
+LIBELLES_OPP3 = {"usage": "Opp3 : usage", "arret": "Opp3 : arrêt (analyse de sensibilité)", "offre": "Opp3 : offre de transport (500 m)", "offre_1km": "Opp3 : offre de transport (1 km, sensibilité)"}
+DESCRIPTIONS_OPP3 = {
+    "usage": " Opp3 = part des ménages avec voiture + 100 si des actifs vont travailler en transports en commun (indice d'origine, sans le bonus « réseau de bus urbain »).",
+    "arret": " Opp3 = part des ménages avec voiture + 100 si la commune a au moins un arrêt desservi (export des arrêts de transport en France, sans le bonus « réseau de bus urbain »). Analyse de sensibilité.",
+    "offre": " Opp3 = part des ménages avec voiture + 100 x part de la population qui habite à moins de 500 m d'un lieu d'arrêt (grille de population de 200 m, lieux d'arrêt de l'export des arrêts de transport en France ; "
+             "sans le bonus « réseau de bus urbain »). Variante principale de l'offre de transport.",
+    "offre_1km": " Opp3 = part des ménages avec voiture + 100 x part de la population qui habite à moins de 1 km d'un lieu d'arrêt (sans le bonus « réseau de bus urbain »). Sensibilité au rayon.",
+}
 POIDS_OPP3 = ("egaux", "betti_corse", "betti_france_p1p99")
 CONFIGS_OPP3 = []
 for _v, _lib in LIBELLES_OPP3.items():
@@ -143,9 +150,7 @@ for _v, _lib in LIBELLES_OPP3.items():
         _poids = {} if _p == "egaux" else {"poids": _p}
         CONFIGURATIONS[_cle] = {
             **CONFIGURATIONS["p20_50_80"], "libelle": f"{CONFIGURATIONS['p20_50_80']['libelle']}, {_lib}" + ("" if _p == "egaux" else f", {POIDS_BETTI[_p][0]}"), "opp3": _v, "base": "p20_50_80", **_poids,
-            "description": CONFIGURATIONS["p20_50_80"]["description"] + (" Opp3 = part des ménages avec voiture + 100 si des actifs vont travailler en transports en commun (indice d'origine, sans le bonus « réseau de bus urbain »)."
-                                                                          if _v == "usage" else
-                                                                          " Opp3 = part des ménages avec voiture + 100 si la commune a au moins un arrêt desservi (export des arrêts de transport en France, sans le bonus « réseau de bus urbain »). Analyse de sensibilité.")
+            "description": CONFIGURATIONS["p20_50_80"]["description"] + DESCRIPTIONS_OPP3[_v]
             + (" Poids égaux entre dimensions." if _p == "egaux" else f" Poids entre dimensions : {POIDS_BETTI[_p][1]}, recalculés avec cet Opp3."),
         }
         CONFIGS_OPP3.append(_cle)

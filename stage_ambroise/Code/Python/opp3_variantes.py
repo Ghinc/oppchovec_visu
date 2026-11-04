@@ -43,6 +43,8 @@ sys.stdout.reconfigure(encoding="utf-8")
 GTFS = da.D / "gtfs_corse"
 RP = "C:/These/Données2/medianes_france/rp2023/"
 SORTIE = ce.DONNEES / "opp3_variantes.json"
+VARIANTES_OFFRE = {"offre": "opp3_motorisation_offre", "offre_1km": "opp3_motorisation_offre_1km", "pop_desservie": "opp3_pop_desservie", "nb_arrets": "opp3_nb_arrets"}   # opp3_offre.py, lancé avant
+PARQUET_OFFRE = da.D / "opp3_offre_communes.parquet"
 BUS_CORSE = {"2A004", "2B033", "2A247", "2B134"}                 # Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse (appli actuelle)
 RESSOURCE_AGREGAT_PDL = 79818
 QUANTILES = {"q1": 25, "mediane": 50, "q3": 75, "p10": 10, "p20": 20, "p80": 80, "p90": 90}
@@ -50,6 +52,11 @@ LIBELLES = {
     "usage": ("Opp3 : usage", "Opp3 = V + 100 x [au moins un actif en transports en commun] : l'indice d'origine, sans le bonus « réseau de bus urbain » (qui n'existe qu'en Corse)."),
     "arret": ("Opp3 : arrêt (analyse de sensibilité)", "Opp3 = V + 100 x [au moins un arrêt desservi sur la commune], sans le bonus « réseau de bus urbain ». Corse : export des arrêts du 13 janvier 2026 complété par les "
                                                        "fichiers actuels de Via Bastia et des chemins de fer de la Corse ; France hors Corse : export seul. Flux scolaires, saisonniers, maritimes, aériens et autocars longue distance exclus."),
+    "offre": ("Opp3 : offre de transport (500 m)", "Opp3 = V + 100 x [part de la population à moins de 500 m d'un lieu d'arrêt] (grille Filosofi 200 m, lieux d'arrêt de `opp3_arret`), sans le bonus « réseau de bus urbain ». "
+                                                  "Variante principale de l'offre de transport (opp3_offre.py)."),
+    "offre_1km": ("Opp3 : offre de transport (1 km)", "Comme « offre », avec un rayon de 1 km (variante de sensibilité)."),
+    "pop_desservie": ("Opp3 : population desservie seule", "Opp3 = 100 x [part de la population à moins de 500 m d'un lieu d'arrêt], sans la motorisation (comparaison)."),
+    "nb_arrets": ("Opp3 : nombre de lieux d'arrêt", "Opp3 = ln(1 + nombre de lieux d'arrêt de la commune) (comparaison)."),
     "arret_export": ("Opp3 : arrêt, export seul", "Comme « arrêt », mais la Corse n'a que les arrêts de l'export du 13 janvier 2026 (variante de sensibilité)."),
 }
 
@@ -160,6 +167,10 @@ def charger():
     arret = {"arret": pd.Series([(c in complet) if c in corse_codes else (c in export) for c in I3.index], index=I3.index),
              "arret_export": pd.Series([(c in export) for c in I3.index], index=I3.index)}
     opp3 = {"actuel": I3, "usage": V + tc, "arret": V + 100.0 * arret["arret"], "arret_export": V + 100.0 * arret["arret_export"]}
+    if PARQUET_OFFRE.exists():                                      # variantes « offre de transport » (opp3_offre.py)
+        offre = pd.read_parquet(PARQUET_OFFRE)
+        for k, col in VARIANTES_OFFRE.items():
+            opp3[k] = offre[col].reindex(I3.index)
     for k, s in opp3.items():
         assert s.notna().all() and (s >= 0).all() and (s <= 300).all(), k
 
@@ -179,18 +190,22 @@ def main():
                                  "formule_tc": "100 x [P23_ACTOCC15P_COMMUN > 0] (base_cc_caract_emp_2023)"},
               "bilan_arrets": bilan, "communes_avec_bonus_bus": bus_appli, "variantes": {}}
     G_france = F.to_numpy(float)
-    for k in ("actuel", "usage", "arret", "arret_export"):
+    for k in ("actuel", "usage", "arret", "arret_export") + tuple(k for k in VARIANTES_OFFRE if k in opp3):
         st_france = statistiques(opp3[k].to_numpy())                            # population des profils : les 34 740 communes de métropole
         val_corse = opp3[k].reindex(idx_corse).to_numpy()
         entree = {"france": st_france, "corse": statistiques(val_corse), "seuils_p20_50_80": seuils_et_separation(st_france),
                   "quartiles_et_percentiles": {q: st_france[q] for q in QUANTILES}}
         if k != "actuel":
-            entree["part_drapeau"] = {"france": float(((opp3[k] - V) > 50).mean()), "corse": float(((opp3[k].reindex(idx_corse) - V.reindex(idx_corse)) > 50).mean())}
+            if k in VARIANTES_OFFRE:
+                entree["part_drapeau"] = None                       # pas un drapeau : part de la population desservie, continue
+            else:
+                entree["part_drapeau"] = {"france": float(((opp3[k] - V) > 50).mean()), "corse": float(((opp3[k].reindex(idx_corse) - V.reindex(idx_corse)) > 50).mean())}
             lib, desc = LIBELLES[k]
             entree.update({"libelle": lib, "description": desc})
             delta = val_corse - g_corse[:, j3]
-            assert np.abs(delta / 100 - np.round(delta / 100)).max() < 1e-9, "les décalages sont des multiples de 100"
-            delta = 100.0 * np.round(delta / 100)            # exacts (le bruit de 1e-14 des différences de flottants est écarté)
+            if k not in VARIANTES_OFFRE:
+                assert np.abs(delta / 100 - np.round(delta / 100)).max() < 1e-9, "les décalages sont des multiples de 100"
+                delta = 100.0 * np.round(delta / 100)        # exacts (le bruit de 1e-14 des différences de flottants est écarté)
             entree["delta"] = {n: float(d) for n, d in zip(communes, delta) if abs(d) > 1e-12}
             # Betti : Corse (360 communes, min-max) et France (34 689 communes, percentiles 1-99), Opp3 remplacé par la variante
             gc = g_corse.copy()
@@ -214,14 +229,14 @@ def main():
     sortie["controle_betti_actuel"] = "avec l'Opp3 actuel, les poids de Betti recalculés ici retombent sur ceux de poids_betti.json (à 1e-12)"
     # fiche par commune corse
     sortie["corse"] = {nom: {"code": code, "V": float(V[code]), "tc": bool(tc[code] > 0), "bus": bool(code in BUS_CORSE), "arret_export": bool(arret["arret_export"][code]), "arret": bool(arret["arret"][code]),
-                             **{f"opp3_{k}": float(opp3[k][code]) for k in ("actuel", "usage", "arret", "arret_export")}}
+                             **{f"opp3_{k}": float(opp3[k][code]) for k in ("actuel", "usage", "arret", "arret_export") + tuple(k for k in VARIANTES_OFFRE if k in opp3)}}
                        for nom, code in zip(communes, idx_corse)}
     SORTIE.write_text(json.dumps(sortie, ensure_ascii=False, indent=1), encoding="utf-8")
     print("écrit", SORTIE)
     print(f"V séparé : écart max {ecart_v:.2e} sur {len(I3)} communes ; bonus bus : {bus_appli}")
     print("arrêt, communes de France avec un arrêt (calibrage) :", int(arret["arret_export"].reindex(univers).sum()), "(export filtré) ;", "Corse export", bilan["corse"]["export_filtre"], "complété", bilan["corse"]["complete"])
     for k, e in sortie["variantes"].items():
-        print(f"{k:<14} part du drapeau France {100 * e.get('part_drapeau', {'france': 0})['france']:.1f} % ; p20/med/p80 {[round(x, 1) for x in e['seuils_p20_50_80']['profils']]} ; "
+        print(f"{k:<14} part du drapeau France {100 * (e.get('part_drapeau') or {'france': float('nan')})['france']:.1f} % ; p20/med/p80 {[round(x, 1) for x in e['seuils_p20_50_80']['profils']]} ; "
               f"violations {e['seuils_p20_50_80']['violations']}" + (f" ; Betti Corse {[round(x, 4) for x in e['poids']['betti_corse']['pk']]}" if "poids" in e else ""))
 
 

@@ -11,7 +11,7 @@ const reference = JSON.parse(fs.readFileSync(path.join(RACINE, 'tests', 'fixture
 const communes = reference.communes;
 const BETTI = ['cho1_seul', 'p20_50_80'].flatMap((b) => ['betti_corse', 'betti_france', 'betti_france_p1p99'].map((p) => `${b}_${p}`));
 // six configurations « Opp3 : usage / arrêt » (analyse de sensibilité)
-const OPP3 = ['usage', 'arret'].flatMap((v) => ['egaux', 'betti_corse', 'betti_france_p1p99'].map((p) => `p20_50_80_${v}${p === 'egaux' ? '' : `_${p}`}`));
+const OPP3 = ['usage', 'arret', 'offre', 'offre_1km'].flatMap((v) => ['egaux', 'betti_corse', 'betti_france_p1p99'].map((p) => `p20_50_80_${v}${p === 'egaux' ? '' : `_${p}`}`));
 const DEFAUT = params.configuration_defaut, LAM = params.configurations[DEFAUT].lambda.defaut;
 // clé du jeu de la référence : les jeux de la version précédente (quartiles_bruts) n'ont pas de préfixe « config= »
 const cle = (lam, veto, opp2, config = DEFAUT) => `${config === 'quartiles_bruts' ? '' : `config=${config};`}lambda=${lam.toFixed(2)};veto=${veto ? '3.0' : 'aucun'};opp2=${opp2 ? 'inverse' : 'normal'}`;
@@ -91,7 +91,7 @@ test('ELECTRE TRI : le choix des profils (v2 par défaut, quartiles bruts = vers
     assert.deepEqual(await page.locator('#electre-config option').evaluateAll((o) => o.map((x) => x.value)),
       ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI, ...OPP3]);
     const libelles = await page.locator('#electre-config option').evaluateAll((o) => o.map((x) => x.textContent));
-    for (const c of OPP3) assert.ok(libelles[Object.keys(params.configurations).indexOf(c)].includes(c.includes('_usage') ? 'Opp3 : usage' : 'Opp3 : arrêt (analyse de sensibilité)'), `libellé de ${c}`);
+    for (const c of OPP3) assert.ok(libelles[Object.keys(params.configurations).indexOf(c)].includes(c.includes('_usage') ? 'Opp3 : usage' : c.includes('_offre_1km') ? 'Opp3 : offre de transport (1 km' : c.includes('_offre') ? 'Opp3 : offre de transport (500 m)' : 'Opp3 : arrêt (analyse de sensibilité)'), `libellé de ${c}`);
     assert.equal(await page.locator('#electre-config').inputValue(), DEFAUT, 'la configuration par défaut est v2');
     for (const config of ['quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI, ...OPP3, 'v2']) {
       await page.selectOption('#electre-config', config);

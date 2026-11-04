@@ -15401,6 +15401,5982 @@
      }
     ]
    }
+  },
+  "p20_50_80_offre": {
+   "libelle": "Percentiles 20-50-80, Opp3 : offre de transport (500 m)",
+   "description": "Profils = percentiles 20, 50 et 80 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). Certains profils violent encore la condition de séparation. Opp3 = part des ménages avec voiture + 100 x part de la population qui habite à moins de 500 m d'un lieu d'arrêt (grille de population de 200 m, lieux d'arrêt de l'export des arrêts de transport en France ; sans le bonus « réseau de bus urbain »). Variante principale de l'offre de transport. Poids égaux entre dimensions.",
+   "opp3": {
+    "variante": "offre",
+    "libelle": "Opp3 : offre de transport (500 m)",
+    "description": "Opp3 = V + 100 x [part de la population à moins de 500 m d'un lieu d'arrêt] (grille Filosofi 200 m, lieux d'arrêt de `opp3_arret`), sans le bonus « réseau de bus urbain ». Variante principale de l'offre de transport (opp3_offre.py).",
+    "delta": {
+     "Afa": -95.18662388110117,
+     "Aghione": -99.99999999999999,
+     "Aiti": -100.00000000000001,
+     "Ajaccio": -105.03736844781128,
+     "Alata": -100.0,
+     "Albertacce": -21.333333333333314,
+     "Albitreccia": -96.26168224299066,
+     "Algajola": -16.258992805755383,
+     "Altiani": -11.881188118811849,
+     "Aléria": -50.91015854374632,
+     "Appietto": -99.99999999999999,
+     "Aregno": 51.5151515151515,
+     "Arro": -100.00000000000001,
+     "Asco": 94.87179487179488,
+     "Aullène": -9.876543209876559,
+     "Avapessa": 81.25,
+     "Azilone-Ampaza": -100.0,
+     "Barbaggio": 58.34658187599365,
+     "Barrettali": 87.6923076923077,
+     "Bastelicaccia": -97.90270900087388,
+     "Bastia": -100.71260898725689,
+     "Belgodère": -58.29555757026293,
+     "Biguglia": -41.64301354310277,
+     "Bilia": -100.00000000000001,
+     "Bisinchi": -100.00000000000001,
+     "Bocognano": -51.526717557251885,
+     "Bonifacio": -55.58484349258649,
+     "Borgo": -63.78484933821457,
+     "Brando": -4.365904365904385,
+     "Cagnano": 4.477611940298502,
+     "Calacuccia": -88.9908256880734,
+     "Calcatoggio": -86.69201520912549,
+     "Calenzana": -61.00591715976333,
+     "Calvi": -47.235749069034654,
+     "Campana": -100.0,
+     "Campi": -100.0,
+     "Campile": 8.196721311475414,
+     "Campo": 96.98492462311557,
+     "Canale-di-Verde": -100.0,
+     "Canari": -100.0,
+     "Carbuccia": -91.07142857142856,
+     "Cargiaca": -100.0,
+     "Cargèse": -43.4155141310884,
+     "Casabianca": -100.0,
+     "Casaglione": -73.83720930232559,
+     "Casalabriva": -37.67123287671234,
+     "Casalta": -100.0,
+     "Castellare-di-Casinca": -100.0,
+     "Castello-di-Rostino": -35.176470588235276,
+     "Castifao": 1.4634146341463463,
+     "Castineta": -100.0,
+     "Cateri": 97.2027972027972,
+     "Cauro": -64.58160729080362,
+     "Centuri": -100.00000000000001,
+     "Cervione": -81.59340659340661,
+     "Chiatra": -100.0,
+     "Ciamannacce": -100.0,
+     "Coggia": -75.92116538131962,
+     "Cognocoli-Monticchi": 33.84615384615384,
+     "Conca": -97.1014492753623,
+     "Corbara": -17.139614074914846,
+     "Corrano": 94.11764705882352,
+     "Corte": -25.120508326029807,
+     "Costa": 96.22641509433963,
+     "Coti-Chiavari": -100.0,
+     "Cozzano": 77.77777777777779,
+     "Cristinacce": 93.54838709677419,
+     "Crocicchia": -100.0,
+     "Cuttoli-Corticchiato": -99.2771754239644,
+     "Eccica-Suarella": -97.48991483639624,
+     "Farinole": -100.0,
+     "Feliceto": 81.0,
+     "Figari": -77.06106870229009,
+     "Foce": -100.0,
+     "Forciolo": -100.0,
+     "Frasseto": -6.557377049180332,
+     "Furiani": -10.887350534927634,
+     "Galéria": -94.01574803149606,
+     "Ghisonaccia": -59.996673320026616,
+     "Granace": -99.99999999999999,
+     "Grosseto-Prugna": -91.56255658156797,
+     "Guitera-les-Bains": 15.165876777251185,
+     "Isolaccio-di-Fiumorbo": -100.0,
+     "Lama": 83.71040723981902,
+     "Lecci": -45.034642032332584,
+     "Lento": -100.00000000000001,
+     "Letia": -100.0,
+     "Levie": 54.38596491228071,
+     "Linguizzetta": -68.18181818181819,
+     "Lucciana": -51.25930165998855,
+     "Lumio": -42.501074344649794,
+     "Luri": -71.96904557179707,
+     "Manso": 16.49484536082474,
+     "Marignana": 73.17073170731706,
+     "Matra": -100.0,
+     "Mausoléo": 99.99999999999999,
+     "Meria": 27.972027972027973,
+     "Moca-Croce": -100.0,
+     "Moltifao": -100.0,
+     "Monacia-d'Aullène": 78.7003610108303,
+     "Moncale": -99.99999999999999,
+     "Monte": -96.82179341657208,
+     "Montegrosso": 23.297002724795632,
+     "Monticello": -9.617400419287208,
+     "Morosaglia": -47.8515625,
+     "Murato": -99.99999999999999,
+     "Muro": 74.88584474885845,
+     "Nessa": 100.0,
+     "Nonza": -100.0,
+     "Novale": -99.99999999999999,
+     "Novella": -10.852713178294579,
+     "Ocana": -99.99999999999999,
+     "Occhiatana": -37.36730360934183,
+     "Oletta": -99.99999999999999,
+     "Olmeta-di-Tuda": -100.0,
+     "Olmeto": -68.53759011328526,
+     "Olmi-Cappella": 82.3293172690763,
+     "Olmiccia": -62.30366492146598,
+     "Olmo": -97.2972972972973,
+     "Omessa": -68.01275239107332,
+     "Osani": 16.66666666666667,
+     "Ota": 75.12605042016806,
+     "Palasca": -17.741935483870947,
+     "Palneca": -26.923076923076934,
+     "Pancheraccia": -100.00000000000001,
+     "Partinello": 65.30612244897958,
+     "Patrimonio": -48.78048780487805,
+     "Penta-di-Casinca": -52.89954786711226,
+     "Peri": -98.4548825710754,
+     "Petreto-Bicchisano": 44.101433296582144,
+     "Piana": -28.661417322834637,
+     "Pianottoli-Caldarello": 45.47619047619047,
+     "Piazzali": -100.0,
+     "Piedicorte-di-Gaggio": -100.00000000000001,
+     "Pietracorbara": -91.30434782608695,
+     "Pietralba": -30.75170842824602,
+     "Pietrosella": -100.0,
+     "Pigna": 57.86163522012578,
+     "Pila-Canale": -63.07692307692308,
+     "Pino": 80.17241379310346,
+     "Piobetta": -100.00000000000001,
+     "Pioggiola": -28.099173553719027,
+     "Piève": -100.00000000000001,
+     "Poggio-Mezzana": -96.51162790697674,
+     "Poggio-d'Oletta": -100.00000000000001,
+     "Poggio-di-Venaco": -95.07042253521126,
+     "Poggiolo": -100.0,
+     "Porri": -99.99999999999999,
+     "Porto-Vecchio": -146.4585540793871,
+     "Propriano": -42.11309523809524,
+     "Prunelli-di-Casacconi": -99.99999999999999,
+     "Prunelli-di-Fiumorbo": -76.57008876235136,
+     "Pruno": -100.00000000000001,
+     "Quenza": -25.72254335260115,
+     "Quercitello": -100.0,
+     "Rapale": -100.0,
+     "Renno": -73.6111111111111,
+     "Riventosa": 13.008130081300806,
+     "Rogliano": -41.3472706155633,
+     "Rutali": -99.99999999999999,
+     "Saint-Florent": -44.09553295002212,
+     "Sainte-Lucie-de-Tallano": -25.58139534883719,
+     "San-Damiano": -99.99999999999999,
+     "San-Gavino-di-Carbini": -87.91866028708135,
+     "San-Giuliano": -65.33637400228048,
+     "San-Martino-di-Lota": -0.5427408412483032,
+     "San-Nicolao": -55.4925584691708,
+     "Sant'Andréa-di-Cotone": -100.00000000000001,
+     "Sant'Antonino": -22.887323943661954,
+     "Santa-Lucia-di-Mercurio": -100.0,
+     "Santa-Lucia-di-Moriani": -93.24382849718492,
+     "Santa-Maria-Poggio": -100.0,
+     "Santa-Maria-Siché": 68.099173553719,
+     "Santa-Reparata-di-Balagna": -8.042895442359253,
+     "Santo-Pietro-di-Tenda": 15.032679738562095,
+     "Santo-Pietro-di-Venaco": -99.99999999999999,
+     "Sari-Solenzara": -35.42749173358527,
+     "Sari-d'Orcino": -100.00000000000001,
+     "Sarrola-Carcopino": -35.5322862129145,
+     "Sartène": -51.920744035584306,
+     "Scolca": -99.99999999999999,
+     "Sermano": -100.00000000000001,
+     "Serra-di-Ferro": -92.28650137741049,
+     "Serra-di-Fiumorbo": -98.08306709265176,
+     "Serra-di-Scopamène": -13.580246913580254,
+     "Serriera": 11.84210526315789,
+     "Silvareccio": -100.0,
+     "Sisco": -75.7627118644068,
+     "Soccia": -100.0,
+     "Solaro": -97.32914375490967,
+     "Sollacaro": -99.99999999999999,
+     "Sorbo-Ocagnano": 48.700816629547134,
+     "Sorbollano": 96.22641509433963,
+     "Sotta": -70.17472572125153,
+     "Soveria": -41.02564102564102,
+     "Speloncato": 81.32118451025057,
+     "Taglio-Isolaccio": 0.6217616580310903,
+     "Talasani": -84.13793103448278,
+     "Tallone": -91.86295503211991,
+     "Tavaco": -99.6845425867508,
+     "Tavera": -76.07788595271211,
+     "Tomino": 7.462686567164184,
+     "Ucciani": 30.551989730423614,
+     "Urbalacone": -8.108108108108098,
+     "Urtaca": -20.10178117048349,
+     "Valle-di-Campoloro": -96.94656488549619,
+     "Valle-di-Mezzana": -100.00000000000001,
+     "Valle-di-Rostino": -99.99999999999999,
+     "Vallecalle": -100.0,
+     "Velone-Orneto": -100.0,
+     "Venaco": -12.53644314868805,
+     "Ventiseri": -77.38921516284036,
+     "Venzolasca": -70.86614173228348,
+     "Vero": -98.72476089266738,
+     "Vescovato": -35.32516891891893,
+     "Vico": -57.93871866295265,
+     "Viggianello": -100.0,
+     "Vignale": -100.00000000000001,
+     "Ville-di-Paraso": 68.76712328767123,
+     "Ville-di-Pietrabugno": -0.1306335728282022,
+     "Vivario": -65.95744680851062,
+     "Volpajola": -77.66798418972331,
+     "Zicavo": 81.45695364238411,
+     "Zigliara": -100.0,
+     "Zilia": -33.33333333333334,
+     "Zonza": -75.99254426840633,
+     "Zévaco": 97.2972972972973,
+     "Érone": 33.33333333333334,
+     "Évisa": 70.65637065637065,
+     "Île-Rousse": -100.13463480309659
+    }
+   },
+   "seuils_par_profil": false,
+   "seuils_mode": "constants",
+   "cho1": "terciles",
+   "noms_profils": [
+    "P20 national",
+    "Médiane nationale",
+    "P80 national"
+   ],
+   "noms_profils_courts": [
+    "P20",
+    "médiane",
+    "P80"
+   ],
+   "violations_separation": [
+    {
+     "cle": "Opp1",
+     "profil": 1,
+     "marge": -0.003512872570658354
+    },
+    {
+     "cle": "Opp2",
+     "profil": 2,
+     "marge": -0.014809970904891223
+    },
+    {
+     "cle": "Opp3",
+     "profil": 1,
+     "marge": -10.38583976210186
+    },
+    {
+     "cle": "Opp3",
+     "profil": 2,
+     "marge": -0.03250462719497449
+    },
+    {
+     "cle": "Opp4",
+     "profil": 2,
+     "marge": -1.4349799439951822
+    },
+    {
+     "cle": "Cho2",
+     "profil": 2,
+     "marge": -0.7941139946356486
+    },
+    {
+     "cle": "Vec1",
+     "profil": 1,
+     "marge": -577.5810893885741
+    },
+    {
+     "cle": "Vec2",
+     "profil": 2,
+     "marge": -0.010764692537464149
+    },
+    {
+     "cle": "Vec3",
+     "profil": 2,
+     "marge": -0.0035328546373716296
+    },
+    {
+     "cle": "Vec4",
+     "profil": 1,
+     "marge": -414.0
+    }
+   ],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.2217634081029165,
+     3.5311646033421376,
+     3.878055698179234
+    ],
+    "Opp2": [
+     0.6100146160572042,
+     0.7321296824630573,
+     0.816351016787083
+    ],
+    "Opp3": [
+     95.41222820729398,
+     134.16549774608896,
+     183.27210241979083
+    ],
+    "Opp4": [
+     90.83333333333333,
+     96.82056741143705,
+     98.92086330935251
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     96.51366872643895,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     25677.845641646487,
+     30522.67127071823,
+     37146.24135772335
+    ],
+    "Vec2": [
+     0.7416935612826725,
+     0.79157485154649,
+     0.8124403985478666
+    ],
+    "Vec3": [
+     0.828825646096533,
+     0.8698577819798038,
+     0.9005473851842566
+    ],
+    "Vec4": [
+     502.0,
+     1102.0,
+     2804.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 81.89851550149473,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.052152344634979864,
+     0.052152344634979864,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.016505217538152817,
+     0.016505217538152817
+    ],
+    "Opp3": [
+     8.189851550149474,
+     8.189851550149474,
+     8.189851550149474
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.5892126403184392,
+     0.5892126403184392
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.2782298654104892,
+     0.2782298654104892
+    ],
+    "Vec1": [
+     903.7344530767194,
+     903.7344530767194,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.005271706589806802,
+     0.005271706589806802
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.005703742973637405,
+     0.005703742973637405
+    ],
+    "Vec4": [
+     169.0,
+     169.0,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.1564570339049396,
+     0.1564570339049396,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04951565261445845,
+     0.04951565261445845
+    ],
+    "Opp3": [
+     24.569554650448417,
+     24.569554650448417,
+     24.569554650448417
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.7676379209553175,
+     1.7676379209553175
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.8346895962314675,
+     0.8346895962314675
+    ],
+    "Vec1": [
+     2711.203359230158,
+     2711.203359230158,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.015815119769420405,
+     0.015815119769420405
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.017111228920912214,
+     0.017111228920912214
+    ],
+    "Vec4": [
+     507.0,
+     507.0,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 245.69554650448418,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.65,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.55,
+     0.75
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       1.3,
+       21.0,
+       45.1,
+       32.6
+      ],
+      "optimiste": [
+       1.2,
+       20.6,
+       45.6,
+       32.6
+      ],
+      "incomparables": 0.7,
+      "effectifs_pessimiste": [
+       456,
+       7270,
+       15660,
+       11303
+      ],
+      "effectifs_optimiste": [
+       401,
+       7151,
+       15834,
+       11303
+      ],
+      "n_incomparables": 229
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       1.9,
+       25.6,
+       46.9,
+       25.6
+      ],
+      "optimiste": [
+       1.6,
+       24.2,
+       48.6,
+       25.6
+      ],
+      "incomparables": 2.1,
+      "effectifs_pessimiste": [
+       675,
+       8864,
+       16275,
+       8875
+      ],
+      "effectifs_optimiste": [
+       549,
+       8389,
+       16876,
+       8875
+      ],
+      "n_incomparables": 726
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       3.5,
+       33.4,
+       46.4,
+       16.8
+      ],
+      "optimiste": [
+       1.3,
+       24.4,
+       57.5,
+       16.8
+      ],
+      "incomparables": 12.9,
+      "effectifs_pessimiste": [
+       1200,
+       11589,
+       16087,
+       5813
+      ],
+      "effectifs_optimiste": [
+       448,
+       8474,
+       19949,
+       5818
+      ],
+      "n_incomparables": 4476
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       4.9,
+       37.8,
+       44.8,
+       12.5
+      ],
+      "optimiste": [
+       1.2,
+       22.8,
+       63.5,
+       12.5
+      ],
+      "incomparables": 21.4,
+      "effectifs_pessimiste": [
+       1689,
+       13119,
+       15558,
+       4323
+      ],
+      "effectifs_optimiste": [
+       412,
+       7916,
+       22011,
+       4350
+      ],
+      "n_incomparables": 7417
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       9.2,
+       45.3,
+       38.4,
+       7.1
+      ],
+      "optimiste": [
+       0.3,
+       14.7,
+       76.9,
+       8.2
+      ],
+      "incomparables": 44.1,
+      "effectifs_pessimiste": [
+       3207,
+       15716,
+       13316,
+       2450
+      ],
+      "effectifs_optimiste": [
+       99,
+       5095,
+       26664,
+       2831
+      ],
+      "n_incomparables": 15282
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       12.2,
+       48.8,
+       34.1,
+       4.9
+      ],
+      "optimiste": [
+       0.2,
+       10.4,
+       81.6,
+       7.8
+      ],
+      "incomparables": 56.0,
+      "effectifs_pessimiste": [
+       4220,
+       16939,
+       11846,
+       1684
+      ],
+      "effectifs_optimiste": [
+       69,
+       3606,
+       28317,
+       2697
+      ],
+      "n_incomparables": 19443
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       20.3,
+       51.8,
+       25.4,
+       2.5
+      ],
+      "optimiste": [
+       0.0,
+       2.6,
+       87.0,
+       10.4
+      ],
+      "incomparables": 74.1,
+      "effectifs_pessimiste": [
+       7029,
+       17974,
+       8806,
+       880
+      ],
+      "effectifs_optimiste": [
+       6,
+       909,
+       30183,
+       3591
+      ],
+      "n_incomparables": 25713
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       30.7,
+       52.6,
+       15.8,
+       0.9
+      ],
+      "optimiste": [
+       0.0,
+       0.0,
+       82.7,
+       17.3
+      ],
+      "incomparables": 87.7,
+      "effectifs_pessimiste": [
+       10663,
+       18237,
+       5470,
+       319
+      ],
+      "effectifs_optimiste": [
+       0,
+       12,
+       28693,
+       5984
+      ],
+      "n_incomparables": 30410
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       16.4,
+       20.5,
+       37.9,
+       25.2
+      ],
+      "optimiste": [
+       0.2,
+       0.6,
+       69.6,
+       29.7
+      ],
+      "incomparables": 37.6,
+      "effectifs_pessimiste": [
+       5673,
+       7103,
+       13156,
+       8757
+      ],
+      "effectifs_optimiste": [
+       69,
+       194,
+       24135,
+       10291
+      ],
+      "n_incomparables": 13048
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       16.7,
+       23.5,
+       39.7,
+       20.1
+      ],
+      "optimiste": [
+       0.1,
+       0.6,
+       74.5,
+       24.8
+      ],
+      "incomparables": 41.1,
+      "effectifs_pessimiste": [
+       5797,
+       8141,
+       13766,
+       6985
+      ],
+      "effectifs_optimiste": [
+       49,
+       203,
+       25840,
+       8597
+      ],
+      "n_incomparables": 14267
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       17.3,
+       28.9,
+       39.8,
+       14.0
+      ],
+      "optimiste": [
+       0.1,
+       0.6,
+       80.3,
+       19.1
+      ],
+      "incomparables": 47.5,
+      "effectifs_pessimiste": [
+       6001,
+       10017,
+       13813,
+       4858
+      ],
+      "effectifs_optimiste": [
+       29,
+       194,
+       27849,
+       6617
+      ],
+      "n_incomparables": 16461
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       18.0,
+       32.5,
+       38.8,
+       10.7
+      ],
+      "optimiste": [
+       0.1,
+       0.5,
+       83.2,
+       16.2
+      ],
+      "incomparables": 52.1,
+      "effectifs_pessimiste": [
+       6254,
+       11267,
+       13466,
+       3702
+      ],
+      "effectifs_optimiste": [
+       23,
+       186,
+       28875,
+       5605
+      ],
+      "n_incomparables": 18072
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       20.1,
+       39.1,
+       34.4,
+       6.5
+      ],
+      "optimiste": [
+       0.0,
+       0.5,
+       86.6,
+       12.9
+      ],
+      "incomparables": 61.2,
+      "effectifs_pessimiste": [
+       6967,
+       13548,
+       11936,
+       2238
+      ],
+      "effectifs_optimiste": [
+       3,
+       157,
+       30051,
+       4478
+      ],
+      "n_incomparables": 21232
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       21.9,
+       42.7,
+       30.8,
+       4.6
+      ],
+      "optimiste": [
+       0.0,
+       0.4,
+       87.4,
+       12.2
+      ],
+      "incomparables": 67.3,
+      "effectifs_pessimiste": [
+       7592,
+       14819,
+       10699,
+       1579
+      ],
+      "effectifs_optimiste": [
+       2,
+       126,
+       30327,
+       4234
+      ],
+      "n_incomparables": 23362
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       26.9,
+       47.0,
+       23.7,
+       2.5
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       86.4,
+       13.5
+      ],
+      "incomparables": 77.6,
+      "effectifs_pessimiste": [
+       9316,
+       16316,
+       8206,
+       851
+      ],
+      "effectifs_optimiste": [
+       0,
+       32,
+       29960,
+       4697
+      ],
+      "n_incomparables": 26920
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       35.2,
+       48.8,
+       15.2,
+       0.9
+      ],
+      "optimiste": [
+       0.0,
+       0.0,
+       80.8,
+       19.2
+      ],
+      "incomparables": 88.4,
+      "effectifs_pessimiste": [
+       12195,
+       16917,
+       5261,
+       316
+      ],
+      "effectifs_optimiste": [
+       0,
+       12,
+       28032,
+       6645
+      ],
+      "n_incomparables": 30648
+     }
+    ]
+   }
+  },
+  "p20_50_80_offre_betti_corse": {
+   "libelle": "Percentiles 20-50-80, Opp3 : offre de transport (500 m), poids de Betti calculés sur la Corse",
+   "description": "Profils = percentiles 20, 50 et 80 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). Certains profils violent encore la condition de séparation. Opp3 = part des ménages avec voiture + 100 x part de la population qui habite à moins de 500 m d'un lieu d'arrêt (grille de population de 200 m, lieux d'arrêt de l'export des arrêts de transport en France ; sans le bonus « réseau de bus urbain »). Variante principale de l'offre de transport. Poids entre dimensions : poids de Betti calculés sur les 360 communes corses (ceux de l'indice dans l'appli), recalculés avec cet Opp3.",
+   "poids_nom": "betti_corse",
+   "poids_libelle": "poids de Betti calculés sur la Corse",
+   "base": "p20_50_80",
+   "poids": {
+    "Opp1": 0.12193267987502207,
+    "Opp2": 0.12193267987502207,
+    "Opp3": 0.12193267987502207,
+    "Opp4": 0.12193267987502207,
+    "Cho1": 0.08662217108492327,
+    "Cho2": 0.08662217108492327,
+    "Vec1": 0.0847562345825163,
+    "Vec2": 0.0847562345825163,
+    "Vec3": 0.0847562345825163,
+    "Vec4": 0.0847562345825163
+   },
+   "opp3": {
+    "variante": "offre",
+    "libelle": "Opp3 : offre de transport (500 m)",
+    "description": "Opp3 = V + 100 x [part de la population à moins de 500 m d'un lieu d'arrêt] (grille Filosofi 200 m, lieux d'arrêt de `opp3_arret`), sans le bonus « réseau de bus urbain ». Variante principale de l'offre de transport (opp3_offre.py).",
+    "delta": {
+     "Afa": -95.18662388110117,
+     "Aghione": -99.99999999999999,
+     "Aiti": -100.00000000000001,
+     "Ajaccio": -105.03736844781128,
+     "Alata": -100.0,
+     "Albertacce": -21.333333333333314,
+     "Albitreccia": -96.26168224299066,
+     "Algajola": -16.258992805755383,
+     "Altiani": -11.881188118811849,
+     "Aléria": -50.91015854374632,
+     "Appietto": -99.99999999999999,
+     "Aregno": 51.5151515151515,
+     "Arro": -100.00000000000001,
+     "Asco": 94.87179487179488,
+     "Aullène": -9.876543209876559,
+     "Avapessa": 81.25,
+     "Azilone-Ampaza": -100.0,
+     "Barbaggio": 58.34658187599365,
+     "Barrettali": 87.6923076923077,
+     "Bastelicaccia": -97.90270900087388,
+     "Bastia": -100.71260898725689,
+     "Belgodère": -58.29555757026293,
+     "Biguglia": -41.64301354310277,
+     "Bilia": -100.00000000000001,
+     "Bisinchi": -100.00000000000001,
+     "Bocognano": -51.526717557251885,
+     "Bonifacio": -55.58484349258649,
+     "Borgo": -63.78484933821457,
+     "Brando": -4.365904365904385,
+     "Cagnano": 4.477611940298502,
+     "Calacuccia": -88.9908256880734,
+     "Calcatoggio": -86.69201520912549,
+     "Calenzana": -61.00591715976333,
+     "Calvi": -47.235749069034654,
+     "Campana": -100.0,
+     "Campi": -100.0,
+     "Campile": 8.196721311475414,
+     "Campo": 96.98492462311557,
+     "Canale-di-Verde": -100.0,
+     "Canari": -100.0,
+     "Carbuccia": -91.07142857142856,
+     "Cargiaca": -100.0,
+     "Cargèse": -43.4155141310884,
+     "Casabianca": -100.0,
+     "Casaglione": -73.83720930232559,
+     "Casalabriva": -37.67123287671234,
+     "Casalta": -100.0,
+     "Castellare-di-Casinca": -100.0,
+     "Castello-di-Rostino": -35.176470588235276,
+     "Castifao": 1.4634146341463463,
+     "Castineta": -100.0,
+     "Cateri": 97.2027972027972,
+     "Cauro": -64.58160729080362,
+     "Centuri": -100.00000000000001,
+     "Cervione": -81.59340659340661,
+     "Chiatra": -100.0,
+     "Ciamannacce": -100.0,
+     "Coggia": -75.92116538131962,
+     "Cognocoli-Monticchi": 33.84615384615384,
+     "Conca": -97.1014492753623,
+     "Corbara": -17.139614074914846,
+     "Corrano": 94.11764705882352,
+     "Corte": -25.120508326029807,
+     "Costa": 96.22641509433963,
+     "Coti-Chiavari": -100.0,
+     "Cozzano": 77.77777777777779,
+     "Cristinacce": 93.54838709677419,
+     "Crocicchia": -100.0,
+     "Cuttoli-Corticchiato": -99.2771754239644,
+     "Eccica-Suarella": -97.48991483639624,
+     "Farinole": -100.0,
+     "Feliceto": 81.0,
+     "Figari": -77.06106870229009,
+     "Foce": -100.0,
+     "Forciolo": -100.0,
+     "Frasseto": -6.557377049180332,
+     "Furiani": -10.887350534927634,
+     "Galéria": -94.01574803149606,
+     "Ghisonaccia": -59.996673320026616,
+     "Granace": -99.99999999999999,
+     "Grosseto-Prugna": -91.56255658156797,
+     "Guitera-les-Bains": 15.165876777251185,
+     "Isolaccio-di-Fiumorbo": -100.0,
+     "Lama": 83.71040723981902,
+     "Lecci": -45.034642032332584,
+     "Lento": -100.00000000000001,
+     "Letia": -100.0,
+     "Levie": 54.38596491228071,
+     "Linguizzetta": -68.18181818181819,
+     "Lucciana": -51.25930165998855,
+     "Lumio": -42.501074344649794,
+     "Luri": -71.96904557179707,
+     "Manso": 16.49484536082474,
+     "Marignana": 73.17073170731706,
+     "Matra": -100.0,
+     "Mausoléo": 99.99999999999999,
+     "Meria": 27.972027972027973,
+     "Moca-Croce": -100.0,
+     "Moltifao": -100.0,
+     "Monacia-d'Aullène": 78.7003610108303,
+     "Moncale": -99.99999999999999,
+     "Monte": -96.82179341657208,
+     "Montegrosso": 23.297002724795632,
+     "Monticello": -9.617400419287208,
+     "Morosaglia": -47.8515625,
+     "Murato": -99.99999999999999,
+     "Muro": 74.88584474885845,
+     "Nessa": 100.0,
+     "Nonza": -100.0,
+     "Novale": -99.99999999999999,
+     "Novella": -10.852713178294579,
+     "Ocana": -99.99999999999999,
+     "Occhiatana": -37.36730360934183,
+     "Oletta": -99.99999999999999,
+     "Olmeta-di-Tuda": -100.0,
+     "Olmeto": -68.53759011328526,
+     "Olmi-Cappella": 82.3293172690763,
+     "Olmiccia": -62.30366492146598,
+     "Olmo": -97.2972972972973,
+     "Omessa": -68.01275239107332,
+     "Osani": 16.66666666666667,
+     "Ota": 75.12605042016806,
+     "Palasca": -17.741935483870947,
+     "Palneca": -26.923076923076934,
+     "Pancheraccia": -100.00000000000001,
+     "Partinello": 65.30612244897958,
+     "Patrimonio": -48.78048780487805,
+     "Penta-di-Casinca": -52.89954786711226,
+     "Peri": -98.4548825710754,
+     "Petreto-Bicchisano": 44.101433296582144,
+     "Piana": -28.661417322834637,
+     "Pianottoli-Caldarello": 45.47619047619047,
+     "Piazzali": -100.0,
+     "Piedicorte-di-Gaggio": -100.00000000000001,
+     "Pietracorbara": -91.30434782608695,
+     "Pietralba": -30.75170842824602,
+     "Pietrosella": -100.0,
+     "Pigna": 57.86163522012578,
+     "Pila-Canale": -63.07692307692308,
+     "Pino": 80.17241379310346,
+     "Piobetta": -100.00000000000001,
+     "Pioggiola": -28.099173553719027,
+     "Piève": -100.00000000000001,
+     "Poggio-Mezzana": -96.51162790697674,
+     "Poggio-d'Oletta": -100.00000000000001,
+     "Poggio-di-Venaco": -95.07042253521126,
+     "Poggiolo": -100.0,
+     "Porri": -99.99999999999999,
+     "Porto-Vecchio": -146.4585540793871,
+     "Propriano": -42.11309523809524,
+     "Prunelli-di-Casacconi": -99.99999999999999,
+     "Prunelli-di-Fiumorbo": -76.57008876235136,
+     "Pruno": -100.00000000000001,
+     "Quenza": -25.72254335260115,
+     "Quercitello": -100.0,
+     "Rapale": -100.0,
+     "Renno": -73.6111111111111,
+     "Riventosa": 13.008130081300806,
+     "Rogliano": -41.3472706155633,
+     "Rutali": -99.99999999999999,
+     "Saint-Florent": -44.09553295002212,
+     "Sainte-Lucie-de-Tallano": -25.58139534883719,
+     "San-Damiano": -99.99999999999999,
+     "San-Gavino-di-Carbini": -87.91866028708135,
+     "San-Giuliano": -65.33637400228048,
+     "San-Martino-di-Lota": -0.5427408412483032,
+     "San-Nicolao": -55.4925584691708,
+     "Sant'Andréa-di-Cotone": -100.00000000000001,
+     "Sant'Antonino": -22.887323943661954,
+     "Santa-Lucia-di-Mercurio": -100.0,
+     "Santa-Lucia-di-Moriani": -93.24382849718492,
+     "Santa-Maria-Poggio": -100.0,
+     "Santa-Maria-Siché": 68.099173553719,
+     "Santa-Reparata-di-Balagna": -8.042895442359253,
+     "Santo-Pietro-di-Tenda": 15.032679738562095,
+     "Santo-Pietro-di-Venaco": -99.99999999999999,
+     "Sari-Solenzara": -35.42749173358527,
+     "Sari-d'Orcino": -100.00000000000001,
+     "Sarrola-Carcopino": -35.5322862129145,
+     "Sartène": -51.920744035584306,
+     "Scolca": -99.99999999999999,
+     "Sermano": -100.00000000000001,
+     "Serra-di-Ferro": -92.28650137741049,
+     "Serra-di-Fiumorbo": -98.08306709265176,
+     "Serra-di-Scopamène": -13.580246913580254,
+     "Serriera": 11.84210526315789,
+     "Silvareccio": -100.0,
+     "Sisco": -75.7627118644068,
+     "Soccia": -100.0,
+     "Solaro": -97.32914375490967,
+     "Sollacaro": -99.99999999999999,
+     "Sorbo-Ocagnano": 48.700816629547134,
+     "Sorbollano": 96.22641509433963,
+     "Sotta": -70.17472572125153,
+     "Soveria": -41.02564102564102,
+     "Speloncato": 81.32118451025057,
+     "Taglio-Isolaccio": 0.6217616580310903,
+     "Talasani": -84.13793103448278,
+     "Tallone": -91.86295503211991,
+     "Tavaco": -99.6845425867508,
+     "Tavera": -76.07788595271211,
+     "Tomino": 7.462686567164184,
+     "Ucciani": 30.551989730423614,
+     "Urbalacone": -8.108108108108098,
+     "Urtaca": -20.10178117048349,
+     "Valle-di-Campoloro": -96.94656488549619,
+     "Valle-di-Mezzana": -100.00000000000001,
+     "Valle-di-Rostino": -99.99999999999999,
+     "Vallecalle": -100.0,
+     "Velone-Orneto": -100.0,
+     "Venaco": -12.53644314868805,
+     "Ventiseri": -77.38921516284036,
+     "Venzolasca": -70.86614173228348,
+     "Vero": -98.72476089266738,
+     "Vescovato": -35.32516891891893,
+     "Vico": -57.93871866295265,
+     "Viggianello": -100.0,
+     "Vignale": -100.00000000000001,
+     "Ville-di-Paraso": 68.76712328767123,
+     "Ville-di-Pietrabugno": -0.1306335728282022,
+     "Vivario": -65.95744680851062,
+     "Volpajola": -77.66798418972331,
+     "Zicavo": 81.45695364238411,
+     "Zigliara": -100.0,
+     "Zilia": -33.33333333333334,
+     "Zonza": -75.99254426840633,
+     "Zévaco": 97.2972972972973,
+     "Érone": 33.33333333333334,
+     "Évisa": 70.65637065637065,
+     "Île-Rousse": -100.13463480309659
+    }
+   },
+   "seuils_par_profil": false,
+   "seuils_mode": "constants",
+   "cho1": "terciles",
+   "noms_profils": [
+    "P20 national",
+    "Médiane nationale",
+    "P80 national"
+   ],
+   "noms_profils_courts": [
+    "P20",
+    "médiane",
+    "P80"
+   ],
+   "violations_separation": [
+    {
+     "cle": "Opp1",
+     "profil": 1,
+     "marge": -0.003512872570658354
+    },
+    {
+     "cle": "Opp2",
+     "profil": 2,
+     "marge": -0.014809970904891223
+    },
+    {
+     "cle": "Opp3",
+     "profil": 1,
+     "marge": -10.38583976210186
+    },
+    {
+     "cle": "Opp3",
+     "profil": 2,
+     "marge": -0.03250462719497449
+    },
+    {
+     "cle": "Opp4",
+     "profil": 2,
+     "marge": -1.4349799439951822
+    },
+    {
+     "cle": "Cho2",
+     "profil": 2,
+     "marge": -0.7941139946356486
+    },
+    {
+     "cle": "Vec1",
+     "profil": 1,
+     "marge": -577.5810893885741
+    },
+    {
+     "cle": "Vec2",
+     "profil": 2,
+     "marge": -0.010764692537464149
+    },
+    {
+     "cle": "Vec3",
+     "profil": 2,
+     "marge": -0.0035328546373716296
+    },
+    {
+     "cle": "Vec4",
+     "profil": 1,
+     "marge": -414.0
+    }
+   ],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.2217634081029165,
+     3.5311646033421376,
+     3.878055698179234
+    ],
+    "Opp2": [
+     0.6100146160572042,
+     0.7321296824630573,
+     0.816351016787083
+    ],
+    "Opp3": [
+     95.41222820729398,
+     134.16549774608896,
+     183.27210241979083
+    ],
+    "Opp4": [
+     90.83333333333333,
+     96.82056741143705,
+     98.92086330935251
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     96.51366872643895,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     25677.845641646487,
+     30522.67127071823,
+     37146.24135772335
+    ],
+    "Vec2": [
+     0.7416935612826725,
+     0.79157485154649,
+     0.8124403985478666
+    ],
+    "Vec3": [
+     0.828825646096533,
+     0.8698577819798038,
+     0.9005473851842566
+    ],
+    "Vec4": [
+     502.0,
+     1102.0,
+     2804.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 81.89851550149473,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.052152344634979864,
+     0.052152344634979864,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.016505217538152817,
+     0.016505217538152817
+    ],
+    "Opp3": [
+     8.189851550149474,
+     8.189851550149474,
+     8.189851550149474
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.5892126403184392,
+     0.5892126403184392
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.2782298654104892,
+     0.2782298654104892
+    ],
+    "Vec1": [
+     903.7344530767194,
+     903.7344530767194,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.005271706589806802,
+     0.005271706589806802
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.005703742973637405,
+     0.005703742973637405
+    ],
+    "Vec4": [
+     169.0,
+     169.0,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.1564570339049396,
+     0.1564570339049396,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04951565261445845,
+     0.04951565261445845
+    ],
+    "Opp3": [
+     24.569554650448417,
+     24.569554650448417,
+     24.569554650448417
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.7676379209553175,
+     1.7676379209553175
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.8346895962314675,
+     0.8346895962314675
+    ],
+    "Vec1": [
+     2711.203359230158,
+     2711.203359230158,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.015815119769420405,
+     0.015815119769420405
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.017111228920912214,
+     0.017111228920912214
+    ],
+    "Vec4": [
+     507.0,
+     507.0,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 245.69554650448418,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.65,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.55,
+     0.75
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       0.7,
+       24.4,
+       50.1,
+       24.7
+      ],
+      "optimiste": [
+       0.7,
+       24.4,
+       50.1,
+       24.7
+      ],
+      "incomparables": 0.0,
+      "effectifs_pessimiste": [
+       241,
+       8476,
+       17395,
+       8577
+      ],
+      "effectifs_optimiste": [
+       241,
+       8476,
+       17395,
+       8577
+      ],
+      "n_incomparables": 0
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       1.6,
+       33.0,
+       47.8,
+       17.5
+      ],
+      "optimiste": [
+       1.2,
+       31.4,
+       49.8,
+       17.5
+      ],
+      "incomparables": 2.4,
+      "effectifs_pessimiste": [
+       572,
+       11458,
+       16579,
+       6080
+      ],
+      "effectifs_optimiste": [
+       427,
+       10895,
+       17287,
+       6080
+      ],
+      "n_incomparables": 835
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       3.0,
+       39.7,
+       44.7,
+       12.7
+      ],
+      "optimiste": [
+       1.7,
+       33.2,
+       52.3,
+       12.8
+      ],
+      "incomparables": 8.9,
+      "effectifs_pessimiste": [
+       1028,
+       13762,
+       15507,
+       4392
+      ],
+      "effectifs_optimiste": [
+       576,
+       11518,
+       18158,
+       4437
+      ],
+      "n_incomparables": 3089
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       5.2,
+       45.7,
+       40.0,
+       9.1
+      ],
+      "optimiste": [
+       1.6,
+       30.9,
+       57.8,
+       9.8
+      ],
+      "incomparables": 21.7,
+      "effectifs_pessimiste": [
+       1816,
+       15865,
+       13862,
+       3146
+      ],
+      "effectifs_optimiste": [
+       544,
+       10718,
+       20033,
+       3394
+      ],
+      "n_incomparables": 7541
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       8.5,
+       50.7,
+       34.8,
+       6.1
+      ],
+      "optimiste": [
+       1.2,
+       25.3,
+       65.0,
+       8.5
+      ],
+      "incomparables": 38.5,
+      "effectifs_pessimiste": [
+       2936,
+       17584,
+       12061,
+       2108
+      ],
+      "effectifs_optimiste": [
+       409,
+       8771,
+       22553,
+       2956
+      ],
+      "n_incomparables": 13346
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       13.8,
+       54.0,
+       28.8,
+       3.3
+      ],
+      "optimiste": [
+       0.3,
+       16.1,
+       73.7,
+       9.9
+      ],
+      "incomparables": 60.3,
+      "effectifs_pessimiste": [
+       4784,
+       18747,
+       10006,
+       1152
+      ],
+      "effectifs_optimiste": [
+       107,
+       5599,
+       25560,
+       3423
+      ],
+      "n_incomparables": 20904
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       22.4,
+       56.2,
+       20.0,
+       1.4
+      ],
+      "optimiste": [
+       0.2,
+       9.2,
+       76.7,
+       13.9
+      ],
+      "incomparables": 78.7,
+      "effectifs_pessimiste": [
+       7783,
+       19481,
+       6925,
+       500
+      ],
+      "effectifs_optimiste": [
+       58,
+       3203,
+       26594,
+       4834
+      ],
+      "n_incomparables": 27287
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       29.7,
+       55.2,
+       14.4,
+       0.7
+      ],
+      "optimiste": [
+       0.0,
+       3.5,
+       77.1,
+       19.4
+      ],
+      "incomparables": 88.5,
+      "effectifs_pessimiste": [
+       10317,
+       19137,
+       4991,
+       244
+      ],
+      "effectifs_optimiste": [
+       6,
+       1210,
+       26737,
+       6736
+      ],
+      "n_incomparables": 30704
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       16.2,
+       24.2,
+       41.5,
+       18.2
+      ],
+      "optimiste": [
+       0.1,
+       0.6,
+       76.6,
+       22.7
+      ],
+      "incomparables": 41.4,
+      "effectifs_pessimiste": [
+       5611,
+       8383,
+       14392,
+       6303
+      ],
+      "effectifs_optimiste": [
+       37,
+       200,
+       26567,
+       7885
+      ],
+      "n_incomparables": 14353
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       16.6,
+       29.6,
+       40.3,
+       13.5
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       81.0,
+       18.4
+      ],
+      "incomparables": 47.4,
+      "effectifs_pessimiste": [
+       5750,
+       10267,
+       13984,
+       4688
+      ],
+      "effectifs_optimiste": [
+       14,
+       196,
+       28112,
+       6367
+      ],
+      "n_incomparables": 16455
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       17.1,
+       34.6,
+       38.4,
+       10.0
+      ],
+      "optimiste": [
+       0.0,
+       0.5,
+       84.2,
+       15.3
+      ],
+      "incomparables": 53.3,
+      "effectifs_pessimiste": [
+       5942,
+       11987,
+       13308,
+       3452
+      ],
+      "effectifs_optimiste": [
+       5,
+       178,
+       29209,
+       5297
+      ],
+      "n_incomparables": 18485
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       18.4,
+       39.4,
+       34.8,
+       7.4
+      ],
+      "optimiste": [
+       0.0,
+       0.4,
+       86.1,
+       13.4
+      ],
+      "incomparables": 59.8,
+      "effectifs_pessimiste": [
+       6368,
+       13683,
+       12061,
+       2577
+      ],
+      "effectifs_optimiste": [
+       3,
+       151,
+       29880,
+       4655
+      ],
+      "n_incomparables": 20745
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       20.1,
+       44.2,
+       30.5,
+       5.1
+      ],
+      "optimiste": [
+       0.0,
+       0.2,
+       87.4,
+       12.4
+      ],
+      "incomparables": 67.2,
+      "effectifs_pessimiste": [
+       6975,
+       15343,
+       10593,
+       1778
+      ],
+      "effectifs_optimiste": [
+       0,
+       61,
+       30325,
+       4303
+      ],
+      "n_incomparables": 23304
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       23.3,
+       47.5,
+       26.2,
+       3.0
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       86.8,
+       13.1
+      ],
+      "incomparables": 75.0,
+      "effectifs_pessimiste": [
+       8080,
+       16466,
+       9087,
+       1056
+      ],
+      "effectifs_optimiste": [
+       0,
+       31,
+       30110,
+       4548
+      ],
+      "n_incomparables": 26021
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       29.4,
+       50.7,
+       18.5,
+       1.4
+      ],
+      "optimiste": [
+       0.0,
+       0.0,
+       83.7,
+       16.3
+      ],
+      "incomparables": 85.1,
+      "effectifs_pessimiste": [
+       10185,
+       17599,
+       6433,
+       472
+      ],
+      "effectifs_optimiste": [
+       0,
+       11,
+       29039,
+       5639
+      ],
+      "n_incomparables": 29511
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       34.3,
+       51.1,
+       13.9,
+       0.7
+      ],
+      "optimiste": [
+       0.0,
+       0.0,
+       78.9,
+       21.1
+      ],
+      "incomparables": 90.5,
+      "effectifs_pessimiste": [
+       11903,
+       17716,
+       4828,
+       242
+      ],
+      "effectifs_optimiste": [
+       0,
+       7,
+       27369,
+       7313
+      ],
+      "n_incomparables": 31399
+     }
+    ]
+   }
+  },
+  "p20_50_80_offre_betti_france_p1p99": {
+   "libelle": "Percentiles 20-50-80, Opp3 : offre de transport (500 m), poids de Betti calculés sur la France, percentiles 1-99",
+   "description": "Profils = percentiles 20, 50 et 80 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). Certains profils violent encore la condition de séparation. Opp3 = part des ménages avec voiture + 100 x part de la population qui habite à moins de 500 m d'un lieu d'arrêt (grille de population de 200 m, lieux d'arrêt de l'export des arrêts de transport en France ; sans le bonus « réseau de bus urbain »). Variante principale de l'offre de transport. Poids entre dimensions : poids de Betti calculés sur la France, avec une normalisation entre les percentiles 1 et 99 de chaque indicateur, recalculés avec cet Opp3.",
+   "poids_nom": "betti_france_p1p99",
+   "poids_libelle": "poids de Betti calculés sur la France, percentiles 1-99",
+   "base": "p20_50_80",
+   "poids": {
+    "Opp1": 0.10970666695738553,
+    "Opp2": 0.10970666695738553,
+    "Opp3": 0.10970666695738553,
+    "Opp4": 0.10970666695738553,
+    "Cho1": 0.12354746401039461,
+    "Cho2": 0.12354746401039461,
+    "Vec1": 0.07851960103741715,
+    "Vec2": 0.07851960103741715,
+    "Vec3": 0.07851960103741715,
+    "Vec4": 0.07851960103741715
+   },
+   "opp3": {
+    "variante": "offre",
+    "libelle": "Opp3 : offre de transport (500 m)",
+    "description": "Opp3 = V + 100 x [part de la population à moins de 500 m d'un lieu d'arrêt] (grille Filosofi 200 m, lieux d'arrêt de `opp3_arret`), sans le bonus « réseau de bus urbain ». Variante principale de l'offre de transport (opp3_offre.py).",
+    "delta": {
+     "Afa": -95.18662388110117,
+     "Aghione": -99.99999999999999,
+     "Aiti": -100.00000000000001,
+     "Ajaccio": -105.03736844781128,
+     "Alata": -100.0,
+     "Albertacce": -21.333333333333314,
+     "Albitreccia": -96.26168224299066,
+     "Algajola": -16.258992805755383,
+     "Altiani": -11.881188118811849,
+     "Aléria": -50.91015854374632,
+     "Appietto": -99.99999999999999,
+     "Aregno": 51.5151515151515,
+     "Arro": -100.00000000000001,
+     "Asco": 94.87179487179488,
+     "Aullène": -9.876543209876559,
+     "Avapessa": 81.25,
+     "Azilone-Ampaza": -100.0,
+     "Barbaggio": 58.34658187599365,
+     "Barrettali": 87.6923076923077,
+     "Bastelicaccia": -97.90270900087388,
+     "Bastia": -100.71260898725689,
+     "Belgodère": -58.29555757026293,
+     "Biguglia": -41.64301354310277,
+     "Bilia": -100.00000000000001,
+     "Bisinchi": -100.00000000000001,
+     "Bocognano": -51.526717557251885,
+     "Bonifacio": -55.58484349258649,
+     "Borgo": -63.78484933821457,
+     "Brando": -4.365904365904385,
+     "Cagnano": 4.477611940298502,
+     "Calacuccia": -88.9908256880734,
+     "Calcatoggio": -86.69201520912549,
+     "Calenzana": -61.00591715976333,
+     "Calvi": -47.235749069034654,
+     "Campana": -100.0,
+     "Campi": -100.0,
+     "Campile": 8.196721311475414,
+     "Campo": 96.98492462311557,
+     "Canale-di-Verde": -100.0,
+     "Canari": -100.0,
+     "Carbuccia": -91.07142857142856,
+     "Cargiaca": -100.0,
+     "Cargèse": -43.4155141310884,
+     "Casabianca": -100.0,
+     "Casaglione": -73.83720930232559,
+     "Casalabriva": -37.67123287671234,
+     "Casalta": -100.0,
+     "Castellare-di-Casinca": -100.0,
+     "Castello-di-Rostino": -35.176470588235276,
+     "Castifao": 1.4634146341463463,
+     "Castineta": -100.0,
+     "Cateri": 97.2027972027972,
+     "Cauro": -64.58160729080362,
+     "Centuri": -100.00000000000001,
+     "Cervione": -81.59340659340661,
+     "Chiatra": -100.0,
+     "Ciamannacce": -100.0,
+     "Coggia": -75.92116538131962,
+     "Cognocoli-Monticchi": 33.84615384615384,
+     "Conca": -97.1014492753623,
+     "Corbara": -17.139614074914846,
+     "Corrano": 94.11764705882352,
+     "Corte": -25.120508326029807,
+     "Costa": 96.22641509433963,
+     "Coti-Chiavari": -100.0,
+     "Cozzano": 77.77777777777779,
+     "Cristinacce": 93.54838709677419,
+     "Crocicchia": -100.0,
+     "Cuttoli-Corticchiato": -99.2771754239644,
+     "Eccica-Suarella": -97.48991483639624,
+     "Farinole": -100.0,
+     "Feliceto": 81.0,
+     "Figari": -77.06106870229009,
+     "Foce": -100.0,
+     "Forciolo": -100.0,
+     "Frasseto": -6.557377049180332,
+     "Furiani": -10.887350534927634,
+     "Galéria": -94.01574803149606,
+     "Ghisonaccia": -59.996673320026616,
+     "Granace": -99.99999999999999,
+     "Grosseto-Prugna": -91.56255658156797,
+     "Guitera-les-Bains": 15.165876777251185,
+     "Isolaccio-di-Fiumorbo": -100.0,
+     "Lama": 83.71040723981902,
+     "Lecci": -45.034642032332584,
+     "Lento": -100.00000000000001,
+     "Letia": -100.0,
+     "Levie": 54.38596491228071,
+     "Linguizzetta": -68.18181818181819,
+     "Lucciana": -51.25930165998855,
+     "Lumio": -42.501074344649794,
+     "Luri": -71.96904557179707,
+     "Manso": 16.49484536082474,
+     "Marignana": 73.17073170731706,
+     "Matra": -100.0,
+     "Mausoléo": 99.99999999999999,
+     "Meria": 27.972027972027973,
+     "Moca-Croce": -100.0,
+     "Moltifao": -100.0,
+     "Monacia-d'Aullène": 78.7003610108303,
+     "Moncale": -99.99999999999999,
+     "Monte": -96.82179341657208,
+     "Montegrosso": 23.297002724795632,
+     "Monticello": -9.617400419287208,
+     "Morosaglia": -47.8515625,
+     "Murato": -99.99999999999999,
+     "Muro": 74.88584474885845,
+     "Nessa": 100.0,
+     "Nonza": -100.0,
+     "Novale": -99.99999999999999,
+     "Novella": -10.852713178294579,
+     "Ocana": -99.99999999999999,
+     "Occhiatana": -37.36730360934183,
+     "Oletta": -99.99999999999999,
+     "Olmeta-di-Tuda": -100.0,
+     "Olmeto": -68.53759011328526,
+     "Olmi-Cappella": 82.3293172690763,
+     "Olmiccia": -62.30366492146598,
+     "Olmo": -97.2972972972973,
+     "Omessa": -68.01275239107332,
+     "Osani": 16.66666666666667,
+     "Ota": 75.12605042016806,
+     "Palasca": -17.741935483870947,
+     "Palneca": -26.923076923076934,
+     "Pancheraccia": -100.00000000000001,
+     "Partinello": 65.30612244897958,
+     "Patrimonio": -48.78048780487805,
+     "Penta-di-Casinca": -52.89954786711226,
+     "Peri": -98.4548825710754,
+     "Petreto-Bicchisano": 44.101433296582144,
+     "Piana": -28.661417322834637,
+     "Pianottoli-Caldarello": 45.47619047619047,
+     "Piazzali": -100.0,
+     "Piedicorte-di-Gaggio": -100.00000000000001,
+     "Pietracorbara": -91.30434782608695,
+     "Pietralba": -30.75170842824602,
+     "Pietrosella": -100.0,
+     "Pigna": 57.86163522012578,
+     "Pila-Canale": -63.07692307692308,
+     "Pino": 80.17241379310346,
+     "Piobetta": -100.00000000000001,
+     "Pioggiola": -28.099173553719027,
+     "Piève": -100.00000000000001,
+     "Poggio-Mezzana": -96.51162790697674,
+     "Poggio-d'Oletta": -100.00000000000001,
+     "Poggio-di-Venaco": -95.07042253521126,
+     "Poggiolo": -100.0,
+     "Porri": -99.99999999999999,
+     "Porto-Vecchio": -146.4585540793871,
+     "Propriano": -42.11309523809524,
+     "Prunelli-di-Casacconi": -99.99999999999999,
+     "Prunelli-di-Fiumorbo": -76.57008876235136,
+     "Pruno": -100.00000000000001,
+     "Quenza": -25.72254335260115,
+     "Quercitello": -100.0,
+     "Rapale": -100.0,
+     "Renno": -73.6111111111111,
+     "Riventosa": 13.008130081300806,
+     "Rogliano": -41.3472706155633,
+     "Rutali": -99.99999999999999,
+     "Saint-Florent": -44.09553295002212,
+     "Sainte-Lucie-de-Tallano": -25.58139534883719,
+     "San-Damiano": -99.99999999999999,
+     "San-Gavino-di-Carbini": -87.91866028708135,
+     "San-Giuliano": -65.33637400228048,
+     "San-Martino-di-Lota": -0.5427408412483032,
+     "San-Nicolao": -55.4925584691708,
+     "Sant'Andréa-di-Cotone": -100.00000000000001,
+     "Sant'Antonino": -22.887323943661954,
+     "Santa-Lucia-di-Mercurio": -100.0,
+     "Santa-Lucia-di-Moriani": -93.24382849718492,
+     "Santa-Maria-Poggio": -100.0,
+     "Santa-Maria-Siché": 68.099173553719,
+     "Santa-Reparata-di-Balagna": -8.042895442359253,
+     "Santo-Pietro-di-Tenda": 15.032679738562095,
+     "Santo-Pietro-di-Venaco": -99.99999999999999,
+     "Sari-Solenzara": -35.42749173358527,
+     "Sari-d'Orcino": -100.00000000000001,
+     "Sarrola-Carcopino": -35.5322862129145,
+     "Sartène": -51.920744035584306,
+     "Scolca": -99.99999999999999,
+     "Sermano": -100.00000000000001,
+     "Serra-di-Ferro": -92.28650137741049,
+     "Serra-di-Fiumorbo": -98.08306709265176,
+     "Serra-di-Scopamène": -13.580246913580254,
+     "Serriera": 11.84210526315789,
+     "Silvareccio": -100.0,
+     "Sisco": -75.7627118644068,
+     "Soccia": -100.0,
+     "Solaro": -97.32914375490967,
+     "Sollacaro": -99.99999999999999,
+     "Sorbo-Ocagnano": 48.700816629547134,
+     "Sorbollano": 96.22641509433963,
+     "Sotta": -70.17472572125153,
+     "Soveria": -41.02564102564102,
+     "Speloncato": 81.32118451025057,
+     "Taglio-Isolaccio": 0.6217616580310903,
+     "Talasani": -84.13793103448278,
+     "Tallone": -91.86295503211991,
+     "Tavaco": -99.6845425867508,
+     "Tavera": -76.07788595271211,
+     "Tomino": 7.462686567164184,
+     "Ucciani": 30.551989730423614,
+     "Urbalacone": -8.108108108108098,
+     "Urtaca": -20.10178117048349,
+     "Valle-di-Campoloro": -96.94656488549619,
+     "Valle-di-Mezzana": -100.00000000000001,
+     "Valle-di-Rostino": -99.99999999999999,
+     "Vallecalle": -100.0,
+     "Velone-Orneto": -100.0,
+     "Venaco": -12.53644314868805,
+     "Ventiseri": -77.38921516284036,
+     "Venzolasca": -70.86614173228348,
+     "Vero": -98.72476089266738,
+     "Vescovato": -35.32516891891893,
+     "Vico": -57.93871866295265,
+     "Viggianello": -100.0,
+     "Vignale": -100.00000000000001,
+     "Ville-di-Paraso": 68.76712328767123,
+     "Ville-di-Pietrabugno": -0.1306335728282022,
+     "Vivario": -65.95744680851062,
+     "Volpajola": -77.66798418972331,
+     "Zicavo": 81.45695364238411,
+     "Zigliara": -100.0,
+     "Zilia": -33.33333333333334,
+     "Zonza": -75.99254426840633,
+     "Zévaco": 97.2972972972973,
+     "Érone": 33.33333333333334,
+     "Évisa": 70.65637065637065,
+     "Île-Rousse": -100.13463480309659
+    }
+   },
+   "seuils_par_profil": false,
+   "seuils_mode": "constants",
+   "cho1": "terciles",
+   "noms_profils": [
+    "P20 national",
+    "Médiane nationale",
+    "P80 national"
+   ],
+   "noms_profils_courts": [
+    "P20",
+    "médiane",
+    "P80"
+   ],
+   "violations_separation": [
+    {
+     "cle": "Opp1",
+     "profil": 1,
+     "marge": -0.003512872570658354
+    },
+    {
+     "cle": "Opp2",
+     "profil": 2,
+     "marge": -0.014809970904891223
+    },
+    {
+     "cle": "Opp3",
+     "profil": 1,
+     "marge": -10.38583976210186
+    },
+    {
+     "cle": "Opp3",
+     "profil": 2,
+     "marge": -0.03250462719497449
+    },
+    {
+     "cle": "Opp4",
+     "profil": 2,
+     "marge": -1.4349799439951822
+    },
+    {
+     "cle": "Cho2",
+     "profil": 2,
+     "marge": -0.7941139946356486
+    },
+    {
+     "cle": "Vec1",
+     "profil": 1,
+     "marge": -577.5810893885741
+    },
+    {
+     "cle": "Vec2",
+     "profil": 2,
+     "marge": -0.010764692537464149
+    },
+    {
+     "cle": "Vec3",
+     "profil": 2,
+     "marge": -0.0035328546373716296
+    },
+    {
+     "cle": "Vec4",
+     "profil": 1,
+     "marge": -414.0
+    }
+   ],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.2217634081029165,
+     3.5311646033421376,
+     3.878055698179234
+    ],
+    "Opp2": [
+     0.6100146160572042,
+     0.7321296824630573,
+     0.816351016787083
+    ],
+    "Opp3": [
+     95.41222820729398,
+     134.16549774608896,
+     183.27210241979083
+    ],
+    "Opp4": [
+     90.83333333333333,
+     96.82056741143705,
+     98.92086330935251
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     96.51366872643895,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     25677.845641646487,
+     30522.67127071823,
+     37146.24135772335
+    ],
+    "Vec2": [
+     0.7416935612826725,
+     0.79157485154649,
+     0.8124403985478666
+    ],
+    "Vec3": [
+     0.828825646096533,
+     0.8698577819798038,
+     0.9005473851842566
+    ],
+    "Vec4": [
+     502.0,
+     1102.0,
+     2804.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 81.89851550149473,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.052152344634979864,
+     0.052152344634979864,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.016505217538152817,
+     0.016505217538152817
+    ],
+    "Opp3": [
+     8.189851550149474,
+     8.189851550149474,
+     8.189851550149474
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.5892126403184392,
+     0.5892126403184392
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.2782298654104892,
+     0.2782298654104892
+    ],
+    "Vec1": [
+     903.7344530767194,
+     903.7344530767194,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.005271706589806802,
+     0.005271706589806802
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.005703742973637405,
+     0.005703742973637405
+    ],
+    "Vec4": [
+     169.0,
+     169.0,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.1564570339049396,
+     0.1564570339049396,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04951565261445845,
+     0.04951565261445845
+    ],
+    "Opp3": [
+     24.569554650448417,
+     24.569554650448417,
+     24.569554650448417
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.7676379209553175,
+     1.7676379209553175
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.8346895962314675,
+     0.8346895962314675
+    ],
+    "Vec1": [
+     2711.203359230158,
+     2711.203359230158,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.015815119769420405,
+     0.015815119769420405
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.017111228920912214,
+     0.017111228920912214
+    ],
+    "Vec4": [
+     507.0,
+     507.0,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 245.69554650448418,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.65,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.55,
+     0.75
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       0.6,
+       21.5,
+       49.2,
+       28.6
+      ],
+      "optimiste": [
+       0.6,
+       21.5,
+       49.2,
+       28.6
+      ],
+      "incomparables": 0.0,
+      "effectifs_pessimiste": [
+       219,
+       7464,
+       17084,
+       9922
+      ],
+      "effectifs_optimiste": [
+       219,
+       7464,
+       17084,
+       9922
+      ],
+      "n_incomparables": 0
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       1.6,
+       30.1,
+       48.3,
+       20.1
+      ],
+      "optimiste": [
+       1.2,
+       28.5,
+       50.2,
+       20.1
+      ],
+      "incomparables": 2.2,
+      "effectifs_pessimiste": [
+       543,
+       10429,
+       16757,
+       6960
+      ],
+      "effectifs_optimiste": [
+       432,
+       9889,
+       17408,
+       6960
+      ],
+      "n_incomparables": 753
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       2.9,
+       36.5,
+       45.9,
+       14.7
+      ],
+      "optimiste": [
+       1.3,
+       29.2,
+       54.8,
+       14.7
+      ],
+      "incomparables": 10.2,
+      "effectifs_pessimiste": [
+       1006,
+       12663,
+       15917,
+       5103
+      ],
+      "effectifs_optimiste": [
+       447,
+       10123,
+       19009,
+       5110
+      ],
+      "n_incomparables": 3523
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       4.9,
+       43.0,
+       42.2,
+       9.9
+      ],
+      "optimiste": [
+       1.2,
+       26.7,
+       61.8,
+       10.3
+      ],
+      "incomparables": 22.8,
+      "effectifs_pessimiste": [
+       1701,
+       14918,
+       14629,
+       3441
+      ],
+      "effectifs_optimiste": [
+       422,
+       9263,
+       21438,
+       3566
+      ],
+      "n_incomparables": 7920
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       8.6,
+       48.8,
+       36.2,
+       6.4
+      ],
+      "optimiste": [
+       0.5,
+       18.9,
+       72.7,
+       7.9
+      ],
+      "incomparables": 42.9,
+      "effectifs_pessimiste": [
+       2982,
+       16944,
+       12556,
+       2207
+      ],
+      "effectifs_optimiste": [
+       167,
+       6566,
+       25206,
+       2750
+      ],
+      "n_incomparables": 14879
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       13.2,
+       53.3,
+       29.9,
+       3.6
+      ],
+      "optimiste": [
+       0.3,
+       13.1,
+       77.5,
+       9.2
+      ],
+      "incomparables": 60.7,
+      "effectifs_pessimiste": [
+       4590,
+       18495,
+       10362,
+       1242
+      ],
+      "effectifs_optimiste": [
+       90,
+       4547,
+       26868,
+       3184
+      ],
+      "n_incomparables": 21067
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       22.1,
+       54.6,
+       21.4,
+       1.9
+      ],
+      "optimiste": [
+       0.0,
+       4.1,
+       84.9,
+       10.9
+      ],
+      "incomparables": 78.2,
+      "effectifs_pessimiste": [
+       7660,
+       18948,
+       7432,
+       649
+      ],
+      "effectifs_optimiste": [
+       7,
+       1433,
+       29462,
+       3787
+      ],
+      "n_incomparables": 27132
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       29.3,
+       55.1,
+       14.9,
+       0.8
+      ],
+      "optimiste": [
+       0.0,
+       2.2,
+       79.5,
+       18.3
+      ],
+      "incomparables": 88.3,
+      "effectifs_pessimiste": [
+       10159,
+       19101,
+       5157,
+       272
+      ],
+      "effectifs_optimiste": [
+       5,
+       761,
+       27587,
+       6336
+      ],
+      "n_incomparables": 30622
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       16.1,
+       21.9,
+       40.7,
+       21.3
+      ],
+      "optimiste": [
+       0.1,
+       0.6,
+       73.5,
+       25.8
+      ],
+      "incomparables": 39.0,
+      "effectifs_pessimiste": [
+       5602,
+       7609,
+       14103,
+       7375
+      ],
+      "effectifs_optimiste": [
+       41,
+       206,
+       25506,
+       8936
+      ],
+      "n_incomparables": 13544
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       16.6,
+       26.8,
+       40.9,
+       15.7
+      ],
+      "optimiste": [
+       0.1,
+       0.6,
+       78.9,
+       20.4
+      ],
+      "incomparables": 44.5,
+      "effectifs_pessimiste": [
+       5755,
+       9295,
+       14199,
+       5440
+      ],
+      "effectifs_optimiste": [
+       32,
+       205,
+       27361,
+       7091
+      ],
+      "n_incomparables": 15445
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       17.0,
+       31.8,
+       39.4,
+       11.7
+      ],
+      "optimiste": [
+       0.0,
+       0.5,
+       82.6,
+       16.8
+      ],
+      "incomparables": 50.3,
+      "effectifs_pessimiste": [
+       5909,
+       11037,
+       13680,
+       4063
+      ],
+      "effectifs_optimiste": [
+       5,
+       188,
+       28652,
+       5844
+      ],
+      "n_incomparables": 17457
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       17.9,
+       37.1,
+       36.7,
+       8.4
+      ],
+      "optimiste": [
+       0.0,
+       0.5,
+       85.5,
+       14.0
+      ],
+      "incomparables": 56.8,
+      "effectifs_pessimiste": [
+       6215,
+       12859,
+       12717,
+       2898
+      ],
+      "effectifs_optimiste": [
+       2,
+       171,
+       29653,
+       4863
+      ],
+      "n_incomparables": 19704
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       19.9,
+       42.3,
+       32.2,
+       5.6
+      ],
+      "optimiste": [
+       0.0,
+       0.4,
+       87.3,
+       12.4
+      ],
+      "incomparables": 64.5,
+      "effectifs_pessimiste": [
+       6903,
+       14659,
+       11187,
+       1940
+      ],
+      "effectifs_optimiste": [
+       1,
+       128,
+       30275,
+       4285
+      ],
+      "n_incomparables": 22368
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       22.8,
+       46.7,
+       27.2,
+       3.3
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       87.3,
+       12.6
+      ],
+      "incomparables": 73.3,
+      "effectifs_pessimiste": [
+       7916,
+       16202,
+       9419,
+       1152
+      ],
+      "effectifs_optimiste": [
+       0,
+       36,
+       30280,
+       4373
+      ],
+      "n_incomparables": 25422
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       28.2,
+       49.8,
+       20.2,
+       1.8
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       86.0,
+       14.0
+      ],
+      "incomparables": 82.0,
+      "effectifs_pessimiste": [
+       9773,
+       17268,
+       7018,
+       630
+      ],
+      "effectifs_optimiste": [
+       0,
+       22,
+       29818,
+       4849
+      ],
+      "n_incomparables": 28435
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       33.9,
+       51.0,
+       14.4,
+       0.8
+      ],
+      "optimiste": [
+       0.0,
+       0.0,
+       80.0,
+       20.0
+      ],
+      "incomparables": 89.7,
+      "effectifs_pessimiste": [
+       11758,
+       17680,
+       4981,
+       270
+      ],
+      "effectifs_optimiste": [
+       0,
+       8,
+       27744,
+       6937
+      ],
+      "n_incomparables": 31114
+     }
+    ]
+   }
+  },
+  "p20_50_80_offre_1km": {
+   "libelle": "Percentiles 20-50-80, Opp3 : offre de transport (1 km, sensibilité)",
+   "description": "Profils = percentiles 20, 50 et 80 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). Certains profils violent encore la condition de séparation. Opp3 = part des ménages avec voiture + 100 x part de la population qui habite à moins de 1 km d'un lieu d'arrêt (sans le bonus « réseau de bus urbain »). Sensibilité au rayon. Poids égaux entre dimensions.",
+   "opp3": {
+    "variante": "offre_1km",
+    "libelle": "Opp3 : offre de transport (1 km, sensibilité)",
+    "description": "Comme « offre », avec un rayon de 1 km (variante de sensibilité).",
+    "delta": {
+     "Afa": -94.10572538422564,
+     "Aghione": -99.99999999999999,
+     "Aiti": -13.043478260869563,
+     "Ajaccio": -101.15410036097416,
+     "Alata": -98.85605338417541,
+     "Albertacce": -4.0,
+     "Albitreccia": -93.30218068535825,
+     "Altagène": 30.30303030303031,
+     "Altiani": -11.881188118811849,
+     "Aléria": -40.86905460951263,
+     "Appietto": -99.99999999999999,
+     "Aregno": 87.47474747474746,
+     "Arro": -100.00000000000001,
+     "Asco": 94.87179487179488,
+     "Aullène": -4.115226337448576,
+     "Avapessa": 96.25,
+     "Azilone-Ampaza": -100.0,
+     "Barbaggio": 91.41494435612083,
+     "Barrettali": 94.87179487179488,
+     "Bastelicaccia": -88.43577046315178,
+     "Bastia": -100.0,
+     "Belgodère": -24.478694469628266,
+     "Biguglia": -11.377828237774736,
+     "Bilia": -100.00000000000001,
+     "Bisinchi": -92.99363057324842,
+     "Bocognano": -19.720101781170456,
+     "Bonifacio": -35.337726523887966,
+     "Borgo": -34.81413686285552,
+     "Brando": -0.13860013860016807,
+     "Cagnano": 30.970149253731336,
+     "Calacuccia": -22.47706422018348,
+     "Calcatoggio": -17.775665399239557,
+     "Calenzana": -51.36094674556216,
+     "Calvi": -21.85620166141507,
+     "Campana": -100.0,
+     "Campi": -100.0,
+     "Campile": 14.754098360655732,
+     "Campo": 100.0,
+     "Canale-di-Verde": -95.01915708812261,
+     "Canari": -100.0,
+     "Carbuccia": -91.07142857142856,
+     "Cardo-Torgia": 61.764705882352956,
+     "Cargiaca": -100.0,
+     "Cargèse": -30.186410102224897,
+     "Casabianca": -100.0,
+     "Casaglione": -35.9011627906977,
+     "Casalabriva": -10.273972602739747,
+     "Casalta": -100.0,
+     "Casanova": 14.008941877794342,
+     "Castellare-di-Casinca": -100.0,
+     "Castello-di-Rostino": -16.235294117647044,
+     "Castifao": 3.41463414634147,
+     "Castineta": -100.0,
+     "Cateri": 100.0,
+     "Cauro": -20.38111019055509,
+     "Centuri": -100.00000000000001,
+     "Cervione": -70.36891679748824,
+     "Chiatra": -100.0,
+     "Ciamannacce": -100.0,
+     "Coggia": -68.808911739503,
+     "Cognocoli-Monticchi": 42.30769230769232,
+     "Conca": -91.42512077294684,
+     "Corrano": 99.99999999999999,
+     "Corte": -5.532427695004401,
+     "Costa": 99.99999999999999,
+     "Coti-Chiavari": -100.0,
+     "Cozzano": 98.94179894179895,
+     "Cristinacce": 99.99999999999999,
+     "Crocicchia": -100.0,
+     "Cuttoli-Corticchiato": -80.67834306366416,
+     "Eccica-Suarella": -80.36754818467055,
+     "Ersa": 2.9702970297029765,
+     "Farinole": -100.0,
+     "Feliceto": 88.0,
+     "Figari": -50.725190839694676,
+     "Foce": -91.07142857142857,
+     "Forciolo": -100.0,
+     "Furiani": -0.7866582756450669,
+     "Galéria": -92.44094488188976,
+     "Ghisonaccia": -40.585495675316025,
+     "Granace": -99.99999999999999,
+     "Grosseto-Prugna": -90.22270505160238,
+     "Guitera-les-Bains": 26.06635071090048,
+     "Isolaccio-di-Fiumorbo": -100.0,
+     "Lama": 95.47511312217195,
+     "Lavatoggio": 23.07692307692308,
+     "Lecci": -13.93379522709779,
+     "Lento": -100.00000000000001,
+     "Letia": -100.0,
+     "Levie": 76.70565302144252,
+     "Linguizzetta": -58.616010854816835,
+     "Loreto-di-Casinca": 0.743494423791816,
+     "Lozzi": 52.94117647058823,
+     "Lucciana": -26.24499141385232,
+     "Lumio": -18.091963902019785,
+     "Luri": -57.007738607050726,
+     "Manso": 22.680412371134025,
+     "Marignana": 91.46341463414635,
+     "Matra": -100.0,
+     "Mausoléo": 99.99999999999999,
+     "Meria": 27.972027972027973,
+     "Moca-Croce": -100.0,
+     "Moltifao": -100.0,
+     "Monacia-d'Aullène": 87.72563176895306,
+     "Moncale": -80.91872791519432,
+     "Monte": -31.32803632236096,
+     "Montegrosso": 33.923705722070835,
+     "Monticello": -0.5765199161425585,
+     "Morosaglia": -16.927083333333343,
+     "Murato": -99.99999999999999,
+     "Muro": 95.43378995433788,
+     "Nessa": 100.0,
+     "Nonza": -100.0,
+     "Novale": -99.99999999999999,
+     "Novella": -3.100775193798455,
+     "Ocana": -99.99999999999999,
+     "Occhiatana": -19.532908704883226,
+     "Oletta": -99.99999999999999,
+     "Olmeta-di-Tuda": -100.0,
+     "Olmeto": -42.224510813594236,
+     "Olmi-Cappella": 98.39357429718875,
+     "Olmiccia": -12.565445026178026,
+     "Olmo": -71.62162162162164,
+     "Omessa": -52.07226354941551,
+     "Osani": 28.33333333333333,
+     "Ota": 93.27731092436973,
+     "Palasca": -17.741935483870947,
+     "Palneca": -19.230769230769226,
+     "Pancheraccia": -100.00000000000001,
+     "Partinello": 89.79591836734693,
+     "Patrimonio": -5.271439811172286,
+     "Penta-di-Casinca": -32.16040888539416,
+     "Peri": -91.34734239802225,
+     "Petreto-Bicchisano": 81.14663726571115,
+     "Piana": -11.02362204724409,
+     "Pianottoli-Caldarello": 66.19047619047619,
+     "Piazzali": -100.0,
+     "Piedicorte-di-Gaggio": -100.00000000000001,
+     "Pietracorbara": -79.22705314009661,
+     "Pietralba": -1.8223234624145732,
+     "Pietrosella": -100.0,
+     "Pigna": 94.9685534591195,
+     "Pila-Canale": -10.256410256410248,
+     "Pino": 100.0,
+     "Piobetta": -100.00000000000001,
+     "Pioggiola": -11.570247933884332,
+     "Piève": -100.00000000000001,
+     "Poggio-Mezzana": -72.38372093023256,
+     "Poggio-d'Oletta": -100.00000000000001,
+     "Poggio-di-Venaco": -11.267605633802816,
+     "Poggiolo": -100.0,
+     "Porri": -99.99999999999999,
+     "Porto-Vecchio": -131.77520580324398,
+     "Propriano": -13.616071428571445,
+     "Prunelli-di-Casacconi": -99.99999999999999,
+     "Prunelli-di-Fiumorbo": -58.784123262435116,
+     "Pruno": -100.00000000000001,
+     "Quasquara": 5.555555555555557,
+     "Quenza": -6.647398843930631,
+     "Quercitello": -100.0,
+     "Rapale": -100.0,
+     "Renno": -33.333333333333314,
+     "Riventosa": 87.8048780487805,
+     "Rogliano": -2.555168408826944,
+     "Rusio": 30.95238095238095,
+     "Rutali": -99.99999999999999,
+     "Saint-Florent": -25.12162759840777,
+     "Sainte-Lucie-de-Tallano": -25.58139534883719,
+     "San-Damiano": -99.99999999999999,
+     "San-Gavino-di-Carbini": -71.83014354066987,
+     "San-Giuliano": -38.42645381984033,
+     "San-Nicolao": -27.958894401133932,
+     "Sant'Andréa-d'Orcino": 27.979274611398964,
+     "Sant'Andréa-di-Cotone": -100.00000000000001,
+     "Sant'Antonino": -12.32394366197181,
+     "Santa-Lucia-di-Mercurio": -100.0,
+     "Santa-Lucia-di-Moriani": -62.23473365093113,
+     "Santa-Maria-Poggio": -100.0,
+     "Santa-Maria-Siché": 98.67768595041323,
+     "Santa-Reparata-di-Balagna": -0.7506702412868549,
+     "Santo-Pietro-di-Tenda": 30.718954248366018,
+     "Santo-Pietro-di-Venaco": -84.74114441416893,
+     "Sari-Solenzara": -23.901747756258857,
+     "Sari-d'Orcino": -100.00000000000001,
+     "Sarrola-Carcopino": -25.00872600349041,
+     "Sartène": -29.09421754953499,
+     "Scolca": -99.99999999999999,
+     "Sermano": -100.00000000000001,
+     "Serra-di-Ferro": -86.77685950413225,
+     "Serra-di-Fiumorbo": -91.53354632587859,
+     "Serra-di-Scopamène": -1.2345679012345556,
+     "Serriera": 65.7894736842105,
+     "Silvareccio": -100.0,
+     "Sisco": -63.446327683615834,
+     "Soccia": -100.0,
+     "Solaro": -85.70306362922231,
+     "Sollacaro": -99.99999999999999,
+     "Sorbo-Ocagnano": 78.24795842613214,
+     "Sorbollano": 99.99999999999999,
+     "Sotta": -59.00040633888665,
+     "Soveria": -2.051282051282044,
+     "Speloncato": 94.98861047835992,
+     "Taglio-Isolaccio": 21.96891191709844,
+     "Talasani": -61.29310344827587,
+     "Tallone": -82.01284796573876,
+     "Tavaco": -74.60567823343848,
+     "Tavera": -17.246175243393623,
+     "Tomino": 20.14925373134328,
+     "Ucciani": 77.15019255455714,
+     "Urbalacone": -8.108108108108098,
+     "Urtaca": -17.55725190839695,
+     "Valle-di-Campoloro": -73.66412213740458,
+     "Valle-di-Mezzana": -100.00000000000001,
+     "Valle-di-Rostino": -99.99999999999999,
+     "Vallecalle": -100.0,
+     "Velone-Orneto": -100.0,
+     "Venaco": -4.373177842565582,
+     "Ventiseri": -55.499199145755455,
+     "Venzolasca": -24.03646912556985,
+     "Vero": -98.08714133900106,
+     "Vescovato": -12.880067567567579,
+     "Vico": -38.57938718662953,
+     "Viggianello": -99.85052316890882,
+     "Vignale": -100.00000000000001,
+     "Ville-di-Paraso": 79.72602739726027,
+     "Vivario": -2.659574468085111,
+     "Volpajola": -72.13438735177866,
+     "Zicavo": 97.35099337748345,
+     "Zigliara": -100.0,
+     "Zilia": -4.381846635367765,
+     "Zonza": -64.82758620689657,
+     "Zévaco": 100.00000000000001,
+     "Érone": 100.0,
+     "Évisa": 99.22779922779921,
+     "Île-Rousse": -100.0
+    }
+   },
+   "seuils_par_profil": false,
+   "seuils_mode": "constants",
+   "cho1": "terciles",
+   "noms_profils": [
+    "P20 national",
+    "Médiane nationale",
+    "P80 national"
+   ],
+   "noms_profils_courts": [
+    "P20",
+    "médiane",
+    "P80"
+   ],
+   "violations_separation": [
+    {
+     "cle": "Opp1",
+     "profil": 1,
+     "marge": -0.003512872570658354
+    },
+    {
+     "cle": "Opp2",
+     "profil": 2,
+     "marge": -0.014809970904891223
+    },
+    {
+     "cle": "Opp3",
+     "profil": 2,
+     "marge": -24.98572054180805
+    },
+    {
+     "cle": "Opp4",
+     "profil": 2,
+     "marge": -1.4349799439951822
+    },
+    {
+     "cle": "Cho2",
+     "profil": 2,
+     "marge": -0.7941139946356486
+    },
+    {
+     "cle": "Vec1",
+     "profil": 1,
+     "marge": -577.5810893885741
+    },
+    {
+     "cle": "Vec2",
+     "profil": 2,
+     "marge": -0.010764692537464149
+    },
+    {
+     "cle": "Vec3",
+     "profil": 2,
+     "marge": -0.0035328546373716296
+    },
+    {
+     "cle": "Vec4",
+     "profil": 1,
+     "marge": -414.0
+    }
+   ],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.2217634081029165,
+     3.5311646033421376,
+     3.878055698179234
+    ],
+    "Opp2": [
+     0.6100146160572042,
+     0.7321296824630573,
+     0.816351016787083
+    ],
+    "Opp3": [
+     95.77032213641102,
+     161.1234713605062,
+     192.2108332394812
+    ],
+    "Opp4": [
+     90.83333333333333,
+     96.82056741143705,
+     98.92086330935251
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     96.51366872643895,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     25677.845641646487,
+     30522.67127071823,
+     37146.24135772335
+    ],
+    "Vec2": [
+     0.7416935612826725,
+     0.79157485154649,
+     0.8124403985478666
+    ],
+    "Vec3": [
+     0.828825646096533,
+     0.8698577819798038,
+     0.9005473851842566
+    ],
+    "Vec4": [
+     502.0,
+     1102.0,
+     2804.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 93.45513736797173,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.052152344634979864,
+     0.052152344634979864,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.016505217538152817,
+     0.016505217538152817
+    ],
+    "Opp3": [
+     9.345513736797173,
+     9.345513736797173,
+     9.345513736797173
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.5892126403184392,
+     0.5892126403184392
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.2782298654104892,
+     0.2782298654104892
+    ],
+    "Vec1": [
+     903.7344530767194,
+     903.7344530767194,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.005271706589806802,
+     0.005271706589806802
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.005703742973637405,
+     0.005703742973637405
+    ],
+    "Vec4": [
+     169.0,
+     169.0,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.1564570339049396,
+     0.1564570339049396,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04951565261445845,
+     0.04951565261445845
+    ],
+    "Opp3": [
+     28.03654121039152,
+     28.03654121039152,
+     28.03654121039152
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.7676379209553175,
+     1.7676379209553175
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.8346895962314675,
+     0.8346895962314675
+    ],
+    "Vec1": [
+     2711.203359230158,
+     2711.203359230158,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.015815119769420405,
+     0.015815119769420405
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.017111228920912214,
+     0.017111228920912214
+    ],
+    "Vec4": [
+     507.0,
+     507.0,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 280.3654121039152,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.65,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.55,
+     0.75
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       1.3,
+       21.0,
+       43.2,
+       34.5
+      ],
+      "optimiste": [
+       1.1,
+       20.8,
+       43.5,
+       34.5
+      ],
+      "incomparables": 0.6,
+      "effectifs_pessimiste": [
+       453,
+       7300,
+       14969,
+       11967
+      ],
+      "effectifs_optimiste": [
+       391,
+       7228,
+       15103,
+       11967
+      ],
+      "n_incomparables": 196
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       1.9,
+       25.6,
+       45.3,
+       27.2
+      ],
+      "optimiste": [
+       1.5,
+       24.4,
+       46.9,
+       27.2
+      ],
+      "incomparables": 1.9,
+      "effectifs_pessimiste": [
+       666,
+       8875,
+       15726,
+       9422
+      ],
+      "effectifs_optimiste": [
+       535,
+       8460,
+       16272,
+       9422
+      ],
+      "n_incomparables": 676
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       3.4,
+       33.4,
+       45.3,
+       17.9
+      ],
+      "optimiste": [
+       1.3,
+       25.3,
+       55.6,
+       17.9
+      ],
+      "incomparables": 12.2,
+      "effectifs_pessimiste": [
+       1196,
+       11576,
+       15709,
+       6208
+      ],
+      "effectifs_optimiste": [
+       438,
+       8766,
+       19275,
+       6210
+      ],
+      "n_incomparables": 4234
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       4.9,
+       37.8,
+       43.9,
+       13.5
+      ],
+      "optimiste": [
+       1.2,
+       23.5,
+       61.9,
+       13.5
+      ],
+      "incomparables": 20.8,
+      "effectifs_pessimiste": [
+       1685,
+       13099,
+       15227,
+       4678
+      ],
+      "effectifs_optimiste": [
+       401,
+       8144,
+       21460,
+       4684
+      ],
+      "n_incomparables": 7218
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       9.2,
+       45.3,
+       37.7,
+       7.8
+      ],
+      "optimiste": [
+       0.3,
+       15.7,
+       75.2,
+       8.8
+      ],
+      "incomparables": 43.6,
+      "effectifs_pessimiste": [
+       3199,
+       15706,
+       13082,
+       2702
+      ],
+      "effectifs_optimiste": [
+       91,
+       5457,
+       26090,
+       3051
+      ],
+      "n_incomparables": 15110
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       12.1,
+       48.9,
+       33.7,
+       5.4
+      ],
+      "optimiste": [
+       0.2,
+       10.9,
+       81.2,
+       7.7
+      ],
+      "incomparables": 55.5,
+      "effectifs_pessimiste": [
+       4205,
+       16949,
+       11673,
+       1862
+      ],
+      "effectifs_optimiste": [
+       66,
+       3783,
+       28169,
+       2671
+      ],
+      "n_incomparables": 19240
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       20.2,
+       51.8,
+       25.1,
+       2.9
+      ],
+      "optimiste": [
+       0.0,
+       3.1,
+       86.5,
+       10.4
+      ],
+      "incomparables": 73.8,
+      "effectifs_pessimiste": [
+       7022,
+       17961,
+       8705,
+       1001
+      ],
+      "effectifs_optimiste": [
+       6,
+       1074,
+       30002,
+       3607
+      ],
+      "n_incomparables": 25597
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       30.7,
+       52.5,
+       15.6,
+       1.1
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       82.9,
+       17.1
+      ],
+      "incomparables": 87.4,
+      "effectifs_pessimiste": [
+       10661,
+       18227,
+       5415,
+       386
+      ],
+      "effectifs_optimiste": [
+       0,
+       26,
+       28745,
+       5918
+      ],
+      "n_incomparables": 30324
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       16.3,
+       20.5,
+       36.5,
+       26.7
+      ],
+      "optimiste": [
+       0.2,
+       0.6,
+       68.2,
+       31.0
+      ],
+      "incomparables": 37.6,
+      "effectifs_pessimiste": [
+       5671,
+       7120,
+       12649,
+       9249
+      ],
+      "effectifs_optimiste": [
+       64,
+       213,
+       23647,
+       10765
+      ],
+      "n_incomparables": 13051
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       16.7,
+       23.5,
+       38.4,
+       21.4
+      ],
+      "optimiste": [
+       0.1,
+       0.6,
+       73.2,
+       26.0
+      ],
+      "incomparables": 41.1,
+      "effectifs_pessimiste": [
+       5795,
+       8140,
+       13333,
+       7421
+      ],
+      "effectifs_optimiste": [
+       46,
+       221,
+       25409,
+       9013
+      ],
+      "n_incomparables": 14245
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       17.3,
+       28.9,
+       38.9,
+       14.9
+      ],
+      "optimiste": [
+       0.1,
+       0.6,
+       79.3,
+       19.9
+      ],
+      "incomparables": 47.4,
+      "effectifs_pessimiste": [
+       5999,
+       10012,
+       13497,
+       5181
+      ],
+      "effectifs_optimiste": [
+       27,
+       221,
+       27525,
+       6916
+      ],
+      "n_incomparables": 16430
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       18.0,
+       32.4,
+       38.0,
+       11.5
+      ],
+      "optimiste": [
+       0.1,
+       0.6,
+       82.4,
+       16.9
+      ],
+      "incomparables": 52.0,
+      "effectifs_pessimiste": [
+       6252,
+       11254,
+       13183,
+       4000
+      ],
+      "effectifs_optimiste": [
+       22,
+       200,
+       28600,
+       5867
+      ],
+      "n_incomparables": 18021
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       20.1,
+       39.0,
+       33.8,
+       7.1
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       86.0,
+       13.4
+      ],
+      "incomparables": 61.1,
+      "effectifs_pessimiste": [
+       6961,
+       13545,
+       11720,
+       2463
+      ],
+      "effectifs_optimiste": [
+       1,
+       196,
+       29833,
+       4659
+      ],
+      "n_incomparables": 21185
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       21.9,
+       42.7,
+       30.4,
+       5.0
+      ],
+      "optimiste": [
+       0.0,
+       0.4,
+       87.2,
+       12.3
+      ],
+      "incomparables": 67.1,
+      "effectifs_pessimiste": [
+       7583,
+       14816,
+       10559,
+       1731
+      ],
+      "effectifs_optimiste": [
+       1,
+       151,
+       30265,
+       4272
+      ],
+      "n_incomparables": 23261
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       26.8,
+       47.0,
+       23.4,
+       2.8
+      ],
+      "optimiste": [
+       0.0,
+       0.3,
+       86.2,
+       13.6
+      ],
+      "incomparables": 77.3,
+      "effectifs_pessimiste": [
+       9313,
+       16296,
+       8121,
+       959
+      ],
+      "effectifs_optimiste": [
+       0,
+       87,
+       29891,
+       4711
+      ],
+      "n_incomparables": 26828
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       35.2,
+       48.7,
+       15.0,
+       1.1
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       81.0,
+       19.0
+      ],
+      "incomparables": 88.1,
+      "effectifs_pessimiste": [
+       12194,
+       16908,
+       5204,
+       383
+      ],
+      "effectifs_optimiste": [
+       0,
+       24,
+       28082,
+       6583
+      ],
+      "n_incomparables": 30564
+     }
+    ]
+   }
+  },
+  "p20_50_80_offre_1km_betti_corse": {
+   "libelle": "Percentiles 20-50-80, Opp3 : offre de transport (1 km, sensibilité), poids de Betti calculés sur la Corse",
+   "description": "Profils = percentiles 20, 50 et 80 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). Certains profils violent encore la condition de séparation. Opp3 = part des ménages avec voiture + 100 x part de la population qui habite à moins de 1 km d'un lieu d'arrêt (sans le bonus « réseau de bus urbain »). Sensibilité au rayon. Poids entre dimensions : poids de Betti calculés sur les 360 communes corses (ceux de l'indice dans l'appli), recalculés avec cet Opp3.",
+   "poids_nom": "betti_corse",
+   "poids_libelle": "poids de Betti calculés sur la Corse",
+   "base": "p20_50_80",
+   "poids": {
+    "Opp1": 0.12227380647150848,
+    "Opp2": 0.12227380647150848,
+    "Opp3": 0.12227380647150848,
+    "Opp4": 0.12227380647150848,
+    "Cho1": 0.08514972002705913,
+    "Cho2": 0.08514972002705913,
+    "Vec1": 0.08515133351496194,
+    "Vec2": 0.08515133351496194,
+    "Vec3": 0.08515133351496194,
+    "Vec4": 0.08515133351496194
+   },
+   "opp3": {
+    "variante": "offre_1km",
+    "libelle": "Opp3 : offre de transport (1 km, sensibilité)",
+    "description": "Comme « offre », avec un rayon de 1 km (variante de sensibilité).",
+    "delta": {
+     "Afa": -94.10572538422564,
+     "Aghione": -99.99999999999999,
+     "Aiti": -13.043478260869563,
+     "Ajaccio": -101.15410036097416,
+     "Alata": -98.85605338417541,
+     "Albertacce": -4.0,
+     "Albitreccia": -93.30218068535825,
+     "Altagène": 30.30303030303031,
+     "Altiani": -11.881188118811849,
+     "Aléria": -40.86905460951263,
+     "Appietto": -99.99999999999999,
+     "Aregno": 87.47474747474746,
+     "Arro": -100.00000000000001,
+     "Asco": 94.87179487179488,
+     "Aullène": -4.115226337448576,
+     "Avapessa": 96.25,
+     "Azilone-Ampaza": -100.0,
+     "Barbaggio": 91.41494435612083,
+     "Barrettali": 94.87179487179488,
+     "Bastelicaccia": -88.43577046315178,
+     "Bastia": -100.0,
+     "Belgodère": -24.478694469628266,
+     "Biguglia": -11.377828237774736,
+     "Bilia": -100.00000000000001,
+     "Bisinchi": -92.99363057324842,
+     "Bocognano": -19.720101781170456,
+     "Bonifacio": -35.337726523887966,
+     "Borgo": -34.81413686285552,
+     "Brando": -0.13860013860016807,
+     "Cagnano": 30.970149253731336,
+     "Calacuccia": -22.47706422018348,
+     "Calcatoggio": -17.775665399239557,
+     "Calenzana": -51.36094674556216,
+     "Calvi": -21.85620166141507,
+     "Campana": -100.0,
+     "Campi": -100.0,
+     "Campile": 14.754098360655732,
+     "Campo": 100.0,
+     "Canale-di-Verde": -95.01915708812261,
+     "Canari": -100.0,
+     "Carbuccia": -91.07142857142856,
+     "Cardo-Torgia": 61.764705882352956,
+     "Cargiaca": -100.0,
+     "Cargèse": -30.186410102224897,
+     "Casabianca": -100.0,
+     "Casaglione": -35.9011627906977,
+     "Casalabriva": -10.273972602739747,
+     "Casalta": -100.0,
+     "Casanova": 14.008941877794342,
+     "Castellare-di-Casinca": -100.0,
+     "Castello-di-Rostino": -16.235294117647044,
+     "Castifao": 3.41463414634147,
+     "Castineta": -100.0,
+     "Cateri": 100.0,
+     "Cauro": -20.38111019055509,
+     "Centuri": -100.00000000000001,
+     "Cervione": -70.36891679748824,
+     "Chiatra": -100.0,
+     "Ciamannacce": -100.0,
+     "Coggia": -68.808911739503,
+     "Cognocoli-Monticchi": 42.30769230769232,
+     "Conca": -91.42512077294684,
+     "Corrano": 99.99999999999999,
+     "Corte": -5.532427695004401,
+     "Costa": 99.99999999999999,
+     "Coti-Chiavari": -100.0,
+     "Cozzano": 98.94179894179895,
+     "Cristinacce": 99.99999999999999,
+     "Crocicchia": -100.0,
+     "Cuttoli-Corticchiato": -80.67834306366416,
+     "Eccica-Suarella": -80.36754818467055,
+     "Ersa": 2.9702970297029765,
+     "Farinole": -100.0,
+     "Feliceto": 88.0,
+     "Figari": -50.725190839694676,
+     "Foce": -91.07142857142857,
+     "Forciolo": -100.0,
+     "Furiani": -0.7866582756450669,
+     "Galéria": -92.44094488188976,
+     "Ghisonaccia": -40.585495675316025,
+     "Granace": -99.99999999999999,
+     "Grosseto-Prugna": -90.22270505160238,
+     "Guitera-les-Bains": 26.06635071090048,
+     "Isolaccio-di-Fiumorbo": -100.0,
+     "Lama": 95.47511312217195,
+     "Lavatoggio": 23.07692307692308,
+     "Lecci": -13.93379522709779,
+     "Lento": -100.00000000000001,
+     "Letia": -100.0,
+     "Levie": 76.70565302144252,
+     "Linguizzetta": -58.616010854816835,
+     "Loreto-di-Casinca": 0.743494423791816,
+     "Lozzi": 52.94117647058823,
+     "Lucciana": -26.24499141385232,
+     "Lumio": -18.091963902019785,
+     "Luri": -57.007738607050726,
+     "Manso": 22.680412371134025,
+     "Marignana": 91.46341463414635,
+     "Matra": -100.0,
+     "Mausoléo": 99.99999999999999,
+     "Meria": 27.972027972027973,
+     "Moca-Croce": -100.0,
+     "Moltifao": -100.0,
+     "Monacia-d'Aullène": 87.72563176895306,
+     "Moncale": -80.91872791519432,
+     "Monte": -31.32803632236096,
+     "Montegrosso": 33.923705722070835,
+     "Monticello": -0.5765199161425585,
+     "Morosaglia": -16.927083333333343,
+     "Murato": -99.99999999999999,
+     "Muro": 95.43378995433788,
+     "Nessa": 100.0,
+     "Nonza": -100.0,
+     "Novale": -99.99999999999999,
+     "Novella": -3.100775193798455,
+     "Ocana": -99.99999999999999,
+     "Occhiatana": -19.532908704883226,
+     "Oletta": -99.99999999999999,
+     "Olmeta-di-Tuda": -100.0,
+     "Olmeto": -42.224510813594236,
+     "Olmi-Cappella": 98.39357429718875,
+     "Olmiccia": -12.565445026178026,
+     "Olmo": -71.62162162162164,
+     "Omessa": -52.07226354941551,
+     "Osani": 28.33333333333333,
+     "Ota": 93.27731092436973,
+     "Palasca": -17.741935483870947,
+     "Palneca": -19.230769230769226,
+     "Pancheraccia": -100.00000000000001,
+     "Partinello": 89.79591836734693,
+     "Patrimonio": -5.271439811172286,
+     "Penta-di-Casinca": -32.16040888539416,
+     "Peri": -91.34734239802225,
+     "Petreto-Bicchisano": 81.14663726571115,
+     "Piana": -11.02362204724409,
+     "Pianottoli-Caldarello": 66.19047619047619,
+     "Piazzali": -100.0,
+     "Piedicorte-di-Gaggio": -100.00000000000001,
+     "Pietracorbara": -79.22705314009661,
+     "Pietralba": -1.8223234624145732,
+     "Pietrosella": -100.0,
+     "Pigna": 94.9685534591195,
+     "Pila-Canale": -10.256410256410248,
+     "Pino": 100.0,
+     "Piobetta": -100.00000000000001,
+     "Pioggiola": -11.570247933884332,
+     "Piève": -100.00000000000001,
+     "Poggio-Mezzana": -72.38372093023256,
+     "Poggio-d'Oletta": -100.00000000000001,
+     "Poggio-di-Venaco": -11.267605633802816,
+     "Poggiolo": -100.0,
+     "Porri": -99.99999999999999,
+     "Porto-Vecchio": -131.77520580324398,
+     "Propriano": -13.616071428571445,
+     "Prunelli-di-Casacconi": -99.99999999999999,
+     "Prunelli-di-Fiumorbo": -58.784123262435116,
+     "Pruno": -100.00000000000001,
+     "Quasquara": 5.555555555555557,
+     "Quenza": -6.647398843930631,
+     "Quercitello": -100.0,
+     "Rapale": -100.0,
+     "Renno": -33.333333333333314,
+     "Riventosa": 87.8048780487805,
+     "Rogliano": -2.555168408826944,
+     "Rusio": 30.95238095238095,
+     "Rutali": -99.99999999999999,
+     "Saint-Florent": -25.12162759840777,
+     "Sainte-Lucie-de-Tallano": -25.58139534883719,
+     "San-Damiano": -99.99999999999999,
+     "San-Gavino-di-Carbini": -71.83014354066987,
+     "San-Giuliano": -38.42645381984033,
+     "San-Nicolao": -27.958894401133932,
+     "Sant'Andréa-d'Orcino": 27.979274611398964,
+     "Sant'Andréa-di-Cotone": -100.00000000000001,
+     "Sant'Antonino": -12.32394366197181,
+     "Santa-Lucia-di-Mercurio": -100.0,
+     "Santa-Lucia-di-Moriani": -62.23473365093113,
+     "Santa-Maria-Poggio": -100.0,
+     "Santa-Maria-Siché": 98.67768595041323,
+     "Santa-Reparata-di-Balagna": -0.7506702412868549,
+     "Santo-Pietro-di-Tenda": 30.718954248366018,
+     "Santo-Pietro-di-Venaco": -84.74114441416893,
+     "Sari-Solenzara": -23.901747756258857,
+     "Sari-d'Orcino": -100.00000000000001,
+     "Sarrola-Carcopino": -25.00872600349041,
+     "Sartène": -29.09421754953499,
+     "Scolca": -99.99999999999999,
+     "Sermano": -100.00000000000001,
+     "Serra-di-Ferro": -86.77685950413225,
+     "Serra-di-Fiumorbo": -91.53354632587859,
+     "Serra-di-Scopamène": -1.2345679012345556,
+     "Serriera": 65.7894736842105,
+     "Silvareccio": -100.0,
+     "Sisco": -63.446327683615834,
+     "Soccia": -100.0,
+     "Solaro": -85.70306362922231,
+     "Sollacaro": -99.99999999999999,
+     "Sorbo-Ocagnano": 78.24795842613214,
+     "Sorbollano": 99.99999999999999,
+     "Sotta": -59.00040633888665,
+     "Soveria": -2.051282051282044,
+     "Speloncato": 94.98861047835992,
+     "Taglio-Isolaccio": 21.96891191709844,
+     "Talasani": -61.29310344827587,
+     "Tallone": -82.01284796573876,
+     "Tavaco": -74.60567823343848,
+     "Tavera": -17.246175243393623,
+     "Tomino": 20.14925373134328,
+     "Ucciani": 77.15019255455714,
+     "Urbalacone": -8.108108108108098,
+     "Urtaca": -17.55725190839695,
+     "Valle-di-Campoloro": -73.66412213740458,
+     "Valle-di-Mezzana": -100.00000000000001,
+     "Valle-di-Rostino": -99.99999999999999,
+     "Vallecalle": -100.0,
+     "Velone-Orneto": -100.0,
+     "Venaco": -4.373177842565582,
+     "Ventiseri": -55.499199145755455,
+     "Venzolasca": -24.03646912556985,
+     "Vero": -98.08714133900106,
+     "Vescovato": -12.880067567567579,
+     "Vico": -38.57938718662953,
+     "Viggianello": -99.85052316890882,
+     "Vignale": -100.00000000000001,
+     "Ville-di-Paraso": 79.72602739726027,
+     "Vivario": -2.659574468085111,
+     "Volpajola": -72.13438735177866,
+     "Zicavo": 97.35099337748345,
+     "Zigliara": -100.0,
+     "Zilia": -4.381846635367765,
+     "Zonza": -64.82758620689657,
+     "Zévaco": 100.00000000000001,
+     "Érone": 100.0,
+     "Évisa": 99.22779922779921,
+     "Île-Rousse": -100.0
+    }
+   },
+   "seuils_par_profil": false,
+   "seuils_mode": "constants",
+   "cho1": "terciles",
+   "noms_profils": [
+    "P20 national",
+    "Médiane nationale",
+    "P80 national"
+   ],
+   "noms_profils_courts": [
+    "P20",
+    "médiane",
+    "P80"
+   ],
+   "violations_separation": [
+    {
+     "cle": "Opp1",
+     "profil": 1,
+     "marge": -0.003512872570658354
+    },
+    {
+     "cle": "Opp2",
+     "profil": 2,
+     "marge": -0.014809970904891223
+    },
+    {
+     "cle": "Opp3",
+     "profil": 2,
+     "marge": -24.98572054180805
+    },
+    {
+     "cle": "Opp4",
+     "profil": 2,
+     "marge": -1.4349799439951822
+    },
+    {
+     "cle": "Cho2",
+     "profil": 2,
+     "marge": -0.7941139946356486
+    },
+    {
+     "cle": "Vec1",
+     "profil": 1,
+     "marge": -577.5810893885741
+    },
+    {
+     "cle": "Vec2",
+     "profil": 2,
+     "marge": -0.010764692537464149
+    },
+    {
+     "cle": "Vec3",
+     "profil": 2,
+     "marge": -0.0035328546373716296
+    },
+    {
+     "cle": "Vec4",
+     "profil": 1,
+     "marge": -414.0
+    }
+   ],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.2217634081029165,
+     3.5311646033421376,
+     3.878055698179234
+    ],
+    "Opp2": [
+     0.6100146160572042,
+     0.7321296824630573,
+     0.816351016787083
+    ],
+    "Opp3": [
+     95.77032213641102,
+     161.1234713605062,
+     192.2108332394812
+    ],
+    "Opp4": [
+     90.83333333333333,
+     96.82056741143705,
+     98.92086330935251
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     96.51366872643895,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     25677.845641646487,
+     30522.67127071823,
+     37146.24135772335
+    ],
+    "Vec2": [
+     0.7416935612826725,
+     0.79157485154649,
+     0.8124403985478666
+    ],
+    "Vec3": [
+     0.828825646096533,
+     0.8698577819798038,
+     0.9005473851842566
+    ],
+    "Vec4": [
+     502.0,
+     1102.0,
+     2804.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 93.45513736797173,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.052152344634979864,
+     0.052152344634979864,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.016505217538152817,
+     0.016505217538152817
+    ],
+    "Opp3": [
+     9.345513736797173,
+     9.345513736797173,
+     9.345513736797173
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.5892126403184392,
+     0.5892126403184392
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.2782298654104892,
+     0.2782298654104892
+    ],
+    "Vec1": [
+     903.7344530767194,
+     903.7344530767194,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.005271706589806802,
+     0.005271706589806802
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.005703742973637405,
+     0.005703742973637405
+    ],
+    "Vec4": [
+     169.0,
+     169.0,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.1564570339049396,
+     0.1564570339049396,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04951565261445845,
+     0.04951565261445845
+    ],
+    "Opp3": [
+     28.03654121039152,
+     28.03654121039152,
+     28.03654121039152
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.7676379209553175,
+     1.7676379209553175
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.8346895962314675,
+     0.8346895962314675
+    ],
+    "Vec1": [
+     2711.203359230158,
+     2711.203359230158,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.015815119769420405,
+     0.015815119769420405
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.017111228920912214,
+     0.017111228920912214
+    ],
+    "Vec4": [
+     507.0,
+     507.0,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 280.3654121039152,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.65,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.55,
+     0.75
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       0.7,
+       25.4,
+       48.6,
+       25.3
+      ],
+      "optimiste": [
+       0.7,
+       25.4,
+       48.6,
+       25.3
+      ],
+      "incomparables": 0.0,
+      "effectifs_pessimiste": [
+       241,
+       8815,
+       16849,
+       8784
+      ],
+      "effectifs_optimiste": [
+       241,
+       8815,
+       16849,
+       8784
+      ],
+      "n_incomparables": 0
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       1.6,
+       33.1,
+       46.3,
+       19.0
+      ],
+      "optimiste": [
+       1.2,
+       32.0,
+       47.8,
+       19.0
+      ],
+      "incomparables": 2.0,
+      "effectifs_pessimiste": [
+       565,
+       11490,
+       16044,
+       6590
+      ],
+      "effectifs_optimiste": [
+       411,
+       11106,
+       16582,
+       6590
+      ],
+      "n_incomparables": 691
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       2.9,
+       39.7,
+       43.4,
+       14.0
+      ],
+      "optimiste": [
+       1.6,
+       34.4,
+       49.9,
+       14.1
+      ],
+      "incomparables": 7.9,
+      "effectifs_pessimiste": [
+       1021,
+       13771,
+       15045,
+       4852
+      ],
+      "effectifs_optimiste": [
+       554,
+       11950,
+       17311,
+       4874
+      ],
+      "n_incomparables": 2730
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       5.2,
+       45.8,
+       38.9,
+       10.1
+      ],
+      "optimiste": [
+       1.5,
+       32.2,
+       55.6,
+       10.7
+      ],
+      "incomparables": 20.7,
+      "effectifs_pessimiste": [
+       1804,
+       15881,
+       13496,
+       3508
+      ],
+      "effectifs_optimiste": [
+       527,
+       11156,
+       19291,
+       3715
+      ],
+      "n_incomparables": 7179
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       8.4,
+       50.6,
+       34.1,
+       6.9
+      ],
+      "optimiste": [
+       1.1,
+       27.0,
+       63.1,
+       8.8
+      ],
+      "incomparables": 37.0,
+      "effectifs_pessimiste": [
+       2931,
+       17569,
+       11812,
+       2377
+      ],
+      "effectifs_optimiste": [
+       397,
+       9356,
+       21885,
+       3051
+      ],
+      "n_incomparables": 12845
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       13.7,
+       54.0,
+       28.4,
+       3.8
+      ],
+      "optimiste": [
+       0.3,
+       17.2,
+       72.5,
+       10.0
+      ],
+      "incomparables": 59.4,
+      "effectifs_pessimiste": [
+       4768,
+       18749,
+       9855,
+       1317
+      ],
+      "effectifs_optimiste": [
+       102,
+       5980,
+       25150,
+       3457
+      ],
+      "n_incomparables": 20619
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       22.4,
+       56.1,
+       19.8,
+       1.8
+      ],
+      "optimiste": [
+       0.2,
+       9.9,
+       76.2,
+       13.8
+      ],
+      "incomparables": 78.0,
+      "effectifs_pessimiste": [
+       7777,
+       19448,
+       6852,
+       612
+      ],
+      "effectifs_optimiste": [
+       58,
+       3424,
+       26421,
+       4786
+      ],
+      "n_incomparables": 27063
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       29.7,
+       55.2,
+       14.3,
+       0.9
+      ],
+      "optimiste": [
+       0.0,
+       3.8,
+       77.1,
+       19.1
+      ],
+      "incomparables": 88.1,
+      "effectifs_pessimiste": [
+       10308,
+       19134,
+       4945,
+       302
+      ],
+      "effectifs_optimiste": [
+       6,
+       1312,
+       26755,
+       6616
+      ],
+      "n_incomparables": 30563
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       16.2,
+       24.8,
+       40.4,
+       18.7
+      ],
+      "optimiste": [
+       0.1,
+       0.7,
+       76.1,
+       23.2
+      ],
+      "incomparables": 41.9,
+      "effectifs_pessimiste": [
+       5604,
+       8591,
+       14022,
+       6472
+      ],
+      "effectifs_optimiste": [
+       32,
+       231,
+       26383,
+       8043
+      ],
+      "n_incomparables": 14541
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       16.6,
+       29.7,
+       39.0,
+       14.7
+      ],
+      "optimiste": [
+       0.0,
+       0.7,
+       79.8,
+       19.4
+      ],
+      "incomparables": 47.4,
+      "effectifs_pessimiste": [
+       5750,
+       10297,
+       13542,
+       5100
+      ],
+      "effectifs_optimiste": [
+       10,
+       238,
+       27695,
+       6746
+      ],
+      "n_incomparables": 16452
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       17.1,
+       34.6,
+       37.3,
+       11.0
+      ],
+      "optimiste": [
+       0.0,
+       0.7,
+       83.2,
+       16.2
+      ],
+      "incomparables": 53.1,
+      "effectifs_pessimiste": [
+       5943,
+       11997,
+       12922,
+       3827
+      ],
+      "effectifs_optimiste": [
+       3,
+       226,
+       28848,
+       5612
+      ],
+      "n_incomparables": 18435
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       18.3,
+       39.5,
+       33.9,
+       8.3
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       85.3,
+       14.1
+      ],
+      "incomparables": 59.7,
+      "effectifs_pessimiste": [
+       6359,
+       13706,
+       11746,
+       2878
+      ],
+      "effectifs_optimiste": [
+       1,
+       194,
+       29606,
+       4888
+      ],
+      "n_incomparables": 20697
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       20.1,
+       44.2,
+       29.9,
+       5.8
+      ],
+      "optimiste": [
+       0.0,
+       0.5,
+       86.8,
+       12.7
+      ],
+      "incomparables": 66.8,
+      "effectifs_pessimiste": [
+       6972,
+       15336,
+       10383,
+       1998
+      ],
+      "effectifs_optimiste": [
+       0,
+       161,
+       30127,
+       4401
+      ],
+      "n_incomparables": 23182
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       23.3,
+       47.5,
+       25.8,
+       3.5
+      ],
+      "optimiste": [
+       0.0,
+       0.2,
+       86.6,
+       13.2
+      ],
+      "incomparables": 74.7,
+      "effectifs_pessimiste": [
+       8071,
+       16469,
+       8943,
+       1206
+      ],
+      "effectifs_optimiste": [
+       0,
+       86,
+       30028,
+       4575
+      ],
+      "n_incomparables": 25912
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       29.3,
+       50.7,
+       18.3,
+       1.7
+      ],
+      "optimiste": [
+       0.0,
+       0.1,
+       83.8,
+       16.1
+      ],
+      "incomparables": 84.7,
+      "effectifs_pessimiste": [
+       10179,
+       17571,
+       6361,
+       578
+      ],
+      "effectifs_optimiste": [
+       0,
+       26,
+       29069,
+       5594
+      ],
+      "n_incomparables": 29378
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       34.3,
+       51.0,
+       13.8,
+       0.9
+      ],
+      "optimiste": [
+       0.0,
+       0.0,
+       79.2,
+       20.7
+      ],
+      "incomparables": 90.2,
+      "effectifs_pessimiste": [
+       11895,
+       17704,
+       4790,
+       300
+      ],
+      "effectifs_optimiste": [
+       0,
+       14,
+       27478,
+       7197
+      ],
+      "n_incomparables": 31286
+     }
+    ]
+   }
+  },
+  "p20_50_80_offre_1km_betti_france_p1p99": {
+   "libelle": "Percentiles 20-50-80, Opp3 : offre de transport (1 km, sensibilité), poids de Betti calculés sur la France, percentiles 1-99",
+   "description": "Profils = percentiles 20, 50 et 80 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). Certains profils violent encore la condition de séparation. Opp3 = part des ménages avec voiture + 100 x part de la population qui habite à moins de 1 km d'un lieu d'arrêt (sans le bonus « réseau de bus urbain »). Sensibilité au rayon. Poids entre dimensions : poids de Betti calculés sur la France, avec une normalisation entre les percentiles 1 et 99 de chaque indicateur, recalculés avec cet Opp3.",
+   "poids_nom": "betti_france_p1p99",
+   "poids_libelle": "poids de Betti calculés sur la France, percentiles 1-99",
+   "base": "p20_50_80",
+   "poids": {
+    "Opp1": 0.11125428097253909,
+    "Opp2": 0.11125428097253909,
+    "Opp3": 0.11125428097253909,
+    "Opp4": 0.11125428097253909,
+    "Cho1": 0.12230123167668307,
+    "Cho2": 0.12230123167668307,
+    "Vec1": 0.0775951031891194,
+    "Vec2": 0.0775951031891194,
+    "Vec3": 0.0775951031891194,
+    "Vec4": 0.0775951031891194
+   },
+   "opp3": {
+    "variante": "offre_1km",
+    "libelle": "Opp3 : offre de transport (1 km, sensibilité)",
+    "description": "Comme « offre », avec un rayon de 1 km (variante de sensibilité).",
+    "delta": {
+     "Afa": -94.10572538422564,
+     "Aghione": -99.99999999999999,
+     "Aiti": -13.043478260869563,
+     "Ajaccio": -101.15410036097416,
+     "Alata": -98.85605338417541,
+     "Albertacce": -4.0,
+     "Albitreccia": -93.30218068535825,
+     "Altagène": 30.30303030303031,
+     "Altiani": -11.881188118811849,
+     "Aléria": -40.86905460951263,
+     "Appietto": -99.99999999999999,
+     "Aregno": 87.47474747474746,
+     "Arro": -100.00000000000001,
+     "Asco": 94.87179487179488,
+     "Aullène": -4.115226337448576,
+     "Avapessa": 96.25,
+     "Azilone-Ampaza": -100.0,
+     "Barbaggio": 91.41494435612083,
+     "Barrettali": 94.87179487179488,
+     "Bastelicaccia": -88.43577046315178,
+     "Bastia": -100.0,
+     "Belgodère": -24.478694469628266,
+     "Biguglia": -11.377828237774736,
+     "Bilia": -100.00000000000001,
+     "Bisinchi": -92.99363057324842,
+     "Bocognano": -19.720101781170456,
+     "Bonifacio": -35.337726523887966,
+     "Borgo": -34.81413686285552,
+     "Brando": -0.13860013860016807,
+     "Cagnano": 30.970149253731336,
+     "Calacuccia": -22.47706422018348,
+     "Calcatoggio": -17.775665399239557,
+     "Calenzana": -51.36094674556216,
+     "Calvi": -21.85620166141507,
+     "Campana": -100.0,
+     "Campi": -100.0,
+     "Campile": 14.754098360655732,
+     "Campo": 100.0,
+     "Canale-di-Verde": -95.01915708812261,
+     "Canari": -100.0,
+     "Carbuccia": -91.07142857142856,
+     "Cardo-Torgia": 61.764705882352956,
+     "Cargiaca": -100.0,
+     "Cargèse": -30.186410102224897,
+     "Casabianca": -100.0,
+     "Casaglione": -35.9011627906977,
+     "Casalabriva": -10.273972602739747,
+     "Casalta": -100.0,
+     "Casanova": 14.008941877794342,
+     "Castellare-di-Casinca": -100.0,
+     "Castello-di-Rostino": -16.235294117647044,
+     "Castifao": 3.41463414634147,
+     "Castineta": -100.0,
+     "Cateri": 100.0,
+     "Cauro": -20.38111019055509,
+     "Centuri": -100.00000000000001,
+     "Cervione": -70.36891679748824,
+     "Chiatra": -100.0,
+     "Ciamannacce": -100.0,
+     "Coggia": -68.808911739503,
+     "Cognocoli-Monticchi": 42.30769230769232,
+     "Conca": -91.42512077294684,
+     "Corrano": 99.99999999999999,
+     "Corte": -5.532427695004401,
+     "Costa": 99.99999999999999,
+     "Coti-Chiavari": -100.0,
+     "Cozzano": 98.94179894179895,
+     "Cristinacce": 99.99999999999999,
+     "Crocicchia": -100.0,
+     "Cuttoli-Corticchiato": -80.67834306366416,
+     "Eccica-Suarella": -80.36754818467055,
+     "Ersa": 2.9702970297029765,
+     "Farinole": -100.0,
+     "Feliceto": 88.0,
+     "Figari": -50.725190839694676,
+     "Foce": -91.07142857142857,
+     "Forciolo": -100.0,
+     "Furiani": -0.7866582756450669,
+     "Galéria": -92.44094488188976,
+     "Ghisonaccia": -40.585495675316025,
+     "Granace": -99.99999999999999,
+     "Grosseto-Prugna": -90.22270505160238,
+     "Guitera-les-Bains": 26.06635071090048,
+     "Isolaccio-di-Fiumorbo": -100.0,
+     "Lama": 95.47511312217195,
+     "Lavatoggio": 23.07692307692308,
+     "Lecci": -13.93379522709779,
+     "Lento": -100.00000000000001,
+     "Letia": -100.0,
+     "Levie": 76.70565302144252,
+     "Linguizzetta": -58.616010854816835,
+     "Loreto-di-Casinca": 0.743494423791816,
+     "Lozzi": 52.94117647058823,
+     "Lucciana": -26.24499141385232,
+     "Lumio": -18.091963902019785,
+     "Luri": -57.007738607050726,
+     "Manso": 22.680412371134025,
+     "Marignana": 91.46341463414635,
+     "Matra": -100.0,
+     "Mausoléo": 99.99999999999999,
+     "Meria": 27.972027972027973,
+     "Moca-Croce": -100.0,
+     "Moltifao": -100.0,
+     "Monacia-d'Aullène": 87.72563176895306,
+     "Moncale": -80.91872791519432,
+     "Monte": -31.32803632236096,
+     "Montegrosso": 33.923705722070835,
+     "Monticello": -0.5765199161425585,
+     "Morosaglia": -16.927083333333343,
+     "Murato": -99.99999999999999,
+     "Muro": 95.43378995433788,
+     "Nessa": 100.0,
+     "Nonza": -100.0,
+     "Novale": -99.99999999999999,
+     "Novella": -3.100775193798455,
+     "Ocana": -99.99999999999999,
+     "Occhiatana": -19.532908704883226,
+     "Oletta": -99.99999999999999,
+     "Olmeta-di-Tuda": -100.0,
+     "Olmeto": -42.224510813594236,
+     "Olmi-Cappella": 98.39357429718875,
+     "Olmiccia": -12.565445026178026,
+     "Olmo": -71.62162162162164,
+     "Omessa": -52.07226354941551,
+     "Osani": 28.33333333333333,
+     "Ota": 93.27731092436973,
+     "Palasca": -17.741935483870947,
+     "Palneca": -19.230769230769226,
+     "Pancheraccia": -100.00000000000001,
+     "Partinello": 89.79591836734693,
+     "Patrimonio": -5.271439811172286,
+     "Penta-di-Casinca": -32.16040888539416,
+     "Peri": -91.34734239802225,
+     "Petreto-Bicchisano": 81.14663726571115,
+     "Piana": -11.02362204724409,
+     "Pianottoli-Caldarello": 66.19047619047619,
+     "Piazzali": -100.0,
+     "Piedicorte-di-Gaggio": -100.00000000000001,
+     "Pietracorbara": -79.22705314009661,
+     "Pietralba": -1.8223234624145732,
+     "Pietrosella": -100.0,
+     "Pigna": 94.9685534591195,
+     "Pila-Canale": -10.256410256410248,
+     "Pino": 100.0,
+     "Piobetta": -100.00000000000001,
+     "Pioggiola": -11.570247933884332,
+     "Piève": -100.00000000000001,
+     "Poggio-Mezzana": -72.38372093023256,
+     "Poggio-d'Oletta": -100.00000000000001,
+     "Poggio-di-Venaco": -11.267605633802816,
+     "Poggiolo": -100.0,
+     "Porri": -99.99999999999999,
+     "Porto-Vecchio": -131.77520580324398,
+     "Propriano": -13.616071428571445,
+     "Prunelli-di-Casacconi": -99.99999999999999,
+     "Prunelli-di-Fiumorbo": -58.784123262435116,
+     "Pruno": -100.00000000000001,
+     "Quasquara": 5.555555555555557,
+     "Quenza": -6.647398843930631,
+     "Quercitello": -100.0,
+     "Rapale": -100.0,
+     "Renno": -33.333333333333314,
+     "Riventosa": 87.8048780487805,
+     "Rogliano": -2.555168408826944,
+     "Rusio": 30.95238095238095,
+     "Rutali": -99.99999999999999,
+     "Saint-Florent": -25.12162759840777,
+     "Sainte-Lucie-de-Tallano": -25.58139534883719,
+     "San-Damiano": -99.99999999999999,
+     "San-Gavino-di-Carbini": -71.83014354066987,
+     "San-Giuliano": -38.42645381984033,
+     "San-Nicolao": -27.958894401133932,
+     "Sant'Andréa-d'Orcino": 27.979274611398964,
+     "Sant'Andréa-di-Cotone": -100.00000000000001,
+     "Sant'Antonino": -12.32394366197181,
+     "Santa-Lucia-di-Mercurio": -100.0,
+     "Santa-Lucia-di-Moriani": -62.23473365093113,
+     "Santa-Maria-Poggio": -100.0,
+     "Santa-Maria-Siché": 98.67768595041323,
+     "Santa-Reparata-di-Balagna": -0.7506702412868549,
+     "Santo-Pietro-di-Tenda": 30.718954248366018,
+     "Santo-Pietro-di-Venaco": -84.74114441416893,
+     "Sari-Solenzara": -23.901747756258857,
+     "Sari-d'Orcino": -100.00000000000001,
+     "Sarrola-Carcopino": -25.00872600349041,
+     "Sartène": -29.09421754953499,
+     "Scolca": -99.99999999999999,
+     "Sermano": -100.00000000000001,
+     "Serra-di-Ferro": -86.77685950413225,
+     "Serra-di-Fiumorbo": -91.53354632587859,
+     "Serra-di-Scopamène": -1.2345679012345556,
+     "Serriera": 65.7894736842105,
+     "Silvareccio": -100.0,
+     "Sisco": -63.446327683615834,
+     "Soccia": -100.0,
+     "Solaro": -85.70306362922231,
+     "Sollacaro": -99.99999999999999,
+     "Sorbo-Ocagnano": 78.24795842613214,
+     "Sorbollano": 99.99999999999999,
+     "Sotta": -59.00040633888665,
+     "Soveria": -2.051282051282044,
+     "Speloncato": 94.98861047835992,
+     "Taglio-Isolaccio": 21.96891191709844,
+     "Talasani": -61.29310344827587,
+     "Tallone": -82.01284796573876,
+     "Tavaco": -74.60567823343848,
+     "Tavera": -17.246175243393623,
+     "Tomino": 20.14925373134328,
+     "Ucciani": 77.15019255455714,
+     "Urbalacone": -8.108108108108098,
+     "Urtaca": -17.55725190839695,
+     "Valle-di-Campoloro": -73.66412213740458,
+     "Valle-di-Mezzana": -100.00000000000001,
+     "Valle-di-Rostino": -99.99999999999999,
+     "Vallecalle": -100.0,
+     "Velone-Orneto": -100.0,
+     "Venaco": -4.373177842565582,
+     "Ventiseri": -55.499199145755455,
+     "Venzolasca": -24.03646912556985,
+     "Vero": -98.08714133900106,
+     "Vescovato": -12.880067567567579,
+     "Vico": -38.57938718662953,
+     "Viggianello": -99.85052316890882,
+     "Vignale": -100.00000000000001,
+     "Ville-di-Paraso": 79.72602739726027,
+     "Vivario": -2.659574468085111,
+     "Volpajola": -72.13438735177866,
+     "Zicavo": 97.35099337748345,
+     "Zigliara": -100.0,
+     "Zilia": -4.381846635367765,
+     "Zonza": -64.82758620689657,
+     "Zévaco": 100.00000000000001,
+     "Érone": 100.0,
+     "Évisa": 99.22779922779921,
+     "Île-Rousse": -100.0
+    }
+   },
+   "seuils_par_profil": false,
+   "seuils_mode": "constants",
+   "cho1": "terciles",
+   "noms_profils": [
+    "P20 national",
+    "Médiane nationale",
+    "P80 national"
+   ],
+   "noms_profils_courts": [
+    "P20",
+    "médiane",
+    "P80"
+   ],
+   "violations_separation": [
+    {
+     "cle": "Opp1",
+     "profil": 1,
+     "marge": -0.003512872570658354
+    },
+    {
+     "cle": "Opp2",
+     "profil": 2,
+     "marge": -0.014809970904891223
+    },
+    {
+     "cle": "Opp3",
+     "profil": 2,
+     "marge": -24.98572054180805
+    },
+    {
+     "cle": "Opp4",
+     "profil": 2,
+     "marge": -1.4349799439951822
+    },
+    {
+     "cle": "Cho2",
+     "profil": 2,
+     "marge": -0.7941139946356486
+    },
+    {
+     "cle": "Vec1",
+     "profil": 1,
+     "marge": -577.5810893885741
+    },
+    {
+     "cle": "Vec2",
+     "profil": 2,
+     "marge": -0.010764692537464149
+    },
+    {
+     "cle": "Vec3",
+     "profil": 2,
+     "marge": -0.0035328546373716296
+    },
+    {
+     "cle": "Vec4",
+     "profil": 1,
+     "marge": -414.0
+    }
+   ],
+   "seuils": {
+    "q_frac": 0.1,
+    "p_frac": 0.3,
+    "v_frac": 3.0,
+    "iqr_cho1": 1.0
+   },
+   "profils": {
+    "Opp1": [
+     3.2217634081029165,
+     3.5311646033421376,
+     3.878055698179234
+    ],
+    "Opp2": [
+     0.6100146160572042,
+     0.7321296824630573,
+     0.816351016787083
+    ],
+    "Opp3": [
+     95.77032213641102,
+     161.1234713605062,
+     192.2108332394812
+    ],
+    "Opp4": [
+     90.83333333333333,
+     96.82056741143705,
+     98.92086330935251
+    ],
+    "Cho1": [
+     -8.49125976726608,
+     -7.521678339749625,
+     0.0
+    ],
+    "Cho2": [
+     96.51366872643895,
+     99.12473480217271,
+     100.0
+    ],
+    "Vec1": [
+     25677.845641646487,
+     30522.67127071823,
+     37146.24135772335
+    ],
+    "Vec2": [
+     0.7416935612826725,
+     0.79157485154649,
+     0.8124403985478666
+    ],
+    "Vec3": [
+     0.828825646096533,
+     0.8698577819798038,
+     0.9005473851842566
+    ],
+    "Vec4": [
+     502.0,
+     1102.0,
+     2804.0
+    ]
+   },
+   "iqr": {
+    "Opp1": 0.5215234463497986,
+    "Opp2": 0.16505217538152817,
+    "Opp3": 93.45513736797173,
+    "Opp4": 5.892126403184392,
+    "Cho1": 1.0,
+    "Cho2": 2.782298654104892,
+    "Vec1": 9037.344530767194,
+    "Vec2": 0.052717065898068016,
+    "Vec3": 0.057037429736374046,
+    "Vec4": 1690.0
+   },
+   "q": {
+    "Opp1": [
+     0.052152344634979864,
+     0.052152344634979864,
+     0.052152344634979864
+    ],
+    "Opp2": [
+     0.016505217538152817,
+     0.016505217538152817,
+     0.016505217538152817
+    ],
+    "Opp3": [
+     9.345513736797173,
+     9.345513736797173,
+     9.345513736797173
+    ],
+    "Opp4": [
+     0.5892126403184392,
+     0.5892126403184392,
+     0.5892126403184392
+    ],
+    "Cho1": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "Cho2": [
+     0.2782298654104892,
+     0.2782298654104892,
+     0.2782298654104892
+    ],
+    "Vec1": [
+     903.7344530767194,
+     903.7344530767194,
+     903.7344530767194
+    ],
+    "Vec2": [
+     0.005271706589806802,
+     0.005271706589806802,
+     0.005271706589806802
+    ],
+    "Vec3": [
+     0.005703742973637405,
+     0.005703742973637405,
+     0.005703742973637405
+    ],
+    "Vec4": [
+     169.0,
+     169.0,
+     169.0
+    ]
+   },
+   "p": {
+    "Opp1": [
+     0.1564570339049396,
+     0.1564570339049396,
+     0.1564570339049396
+    ],
+    "Opp2": [
+     0.04951565261445845,
+     0.04951565261445845,
+     0.04951565261445845
+    ],
+    "Opp3": [
+     28.03654121039152,
+     28.03654121039152,
+     28.03654121039152
+    ],
+    "Opp4": [
+     1.7676379209553175,
+     1.7676379209553175,
+     1.7676379209553175
+    ],
+    "Cho1": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "Cho2": [
+     0.8346895962314675,
+     0.8346895962314675,
+     0.8346895962314675
+    ],
+    "Vec1": [
+     2711.203359230158,
+     2711.203359230158,
+     2711.203359230158
+    ],
+    "Vec2": [
+     0.015815119769420405,
+     0.015815119769420405,
+     0.015815119769420405
+    ],
+    "Vec3": [
+     0.017111228920912214,
+     0.017111228920912214,
+     0.017111228920912214
+    ],
+    "Vec4": [
+     507.0,
+     507.0,
+     507.0
+    ]
+   },
+   "v": {
+    "Opp1": 1.564570339049396,
+    "Opp2": 0.4951565261445845,
+    "Opp3": 280.3654121039152,
+    "Opp4": 17.676379209553176,
+    "Cho1": 3.0,
+    "Cho2": 8.346895962314676,
+    "Vec1": 27112.03359230158,
+    "Vec2": 0.15815119769420405,
+    "Vec3": 0.17111228920912214,
+    "Vec4": 5070.0
+   },
+   "lambda": {
+    "defaut": 0.65,
+    "min": 0.5,
+    "max": 0.85,
+    "pas": 0.01
+   },
+   "robustesse": {
+    "tirages": 400,
+    "graine": 42,
+    "concentration_poids": 40,
+    "lambda": [
+     0.55,
+     0.75
+    ],
+    "q_frac": [
+     0.05,
+     0.2
+    ],
+    "p_sur_q": [
+     2.0,
+     4.0
+    ]
+   },
+   "calibrage_france": {
+    "communes": 34689,
+    "resultats": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       0.6,
+       21.6,
+       47.1,
+       30.7
+      ],
+      "optimiste": [
+       0.6,
+       21.6,
+       47.1,
+       30.7
+      ],
+      "incomparables": 0.0,
+      "effectifs_pessimiste": [
+       211,
+       7502,
+       16338,
+       10638
+      ],
+      "effectifs_optimiste": [
+       211,
+       7502,
+       16338,
+       10638
+      ],
+      "n_incomparables": 0
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       1.5,
+       30.2,
+       46.6,
+       21.6
+      ],
+      "optimiste": [
+       1.2,
+       29.0,
+       48.2,
+       21.6
+      ],
+      "incomparables": 1.9,
+      "effectifs_pessimiste": [
+       533,
+       10477,
+       16182,
+       7497
+      ],
+      "effectifs_optimiste": [
+       418,
+       10052,
+       16722,
+       7497
+      ],
+      "n_incomparables": 654
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       2.7,
+       36.6,
+       44.6,
+       16.1
+      ],
+      "optimiste": [
+       1.3,
+       30.7,
+       51.9,
+       16.1
+      ],
+      "incomparables": 8.6,
+      "effectifs_pessimiste": [
+       926,
+       12713,
+       15468,
+       5582
+      ],
+      "effectifs_optimiste": [
+       457,
+       10637,
+       18010,
+       5585
+      ],
+      "n_incomparables": 2976
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       4.9,
+       43.1,
+       41.0,
+       11.0
+      ],
+      "optimiste": [
+       1.2,
+       27.8,
+       59.7,
+       11.3
+      ],
+      "incomparables": 22.0,
+      "effectifs_pessimiste": [
+       1693,
+       14939,
+       14232,
+       3825
+      ],
+      "effectifs_optimiste": [
+       407,
+       9647,
+       20723,
+       3912
+      ],
+      "n_incomparables": 7641
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       9.0,
+       50.3,
+       34.1,
+       6.6
+      ],
+      "optimiste": [
+       0.5,
+       20.1,
+       71.1,
+       8.4
+      ],
+      "incomparables": 44.1,
+      "effectifs_pessimiste": [
+       3116,
+       17437,
+       11832,
+       2304
+      ],
+      "effectifs_optimiste": [
+       158,
+       6976,
+       24653,
+       2902
+      ],
+      "n_incomparables": 15305
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       13.2,
+       53.4,
+       29.4,
+       4.1
+      ],
+      "optimiste": [
+       0.3,
+       14.1,
+       76.3,
+       9.3
+      ],
+      "incomparables": 60.2,
+      "effectifs_pessimiste": [
+       4574,
+       18522,
+       10188,
+       1405
+      ],
+      "effectifs_optimiste": [
+       89,
+       4881,
+       26479,
+       3240
+      ],
+      "n_incomparables": 20876
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       19.6,
+       55.2,
+       22.9,
+       2.4
+      ],
+      "optimiste": [
+       0.1,
+       7.3,
+       81.8,
+       10.8
+      ],
+      "incomparables": 75.2,
+      "effectifs_pessimiste": [
+       6786,
+       19148,
+       7930,
+       825
+      ],
+      "effectifs_optimiste": [
+       40,
+       2549,
+       28370,
+       3730
+      ],
+      "n_incomparables": 26097
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       29.3,
+       55.0,
+       14.8,
+       0.9
+      ],
+      "optimiste": [
+       0.0,
+       2.4,
+       79.7,
+       17.9
+      ],
+      "incomparables": 87.9,
+      "effectifs_pessimiste": [
+       10156,
+       19081,
+       5126,
+       326
+      ],
+      "effectifs_optimiste": [
+       5,
+       834,
+       27644,
+       6206
+      ],
+      "n_incomparables": 30490
+     }
+    ],
+    "resultats_veto": [
+     {
+      "lambda": 0.5,
+      "pessimiste": [
+       16.1,
+       22.0,
+       39.1,
+       22.7
+      ],
+      "optimiste": [
+       0.1,
+       0.7,
+       72.1,
+       27.1
+      ],
+      "incomparables": 39.0,
+      "effectifs_pessimiste": [
+       5596,
+       7633,
+       13579,
+       7881
+      ],
+      "effectifs_optimiste": [
+       34,
+       235,
+       25009,
+       9411
+      ],
+      "n_incomparables": 13540
+     },
+     {
+      "lambda": 0.55,
+      "pessimiste": [
+       16.6,
+       26.9,
+       39.6,
+       16.9
+      ],
+      "optimiste": [
+       0.1,
+       0.7,
+       77.7,
+       21.6
+      ],
+      "incomparables": 44.6,
+      "effectifs_pessimiste": [
+       5747,
+       9338,
+       13733,
+       5871
+      ],
+      "effectifs_optimiste": [
+       28,
+       227,
+       26942,
+       7492
+      ],
+      "n_incomparables": 15456
+     },
+     {
+      "lambda": 0.6,
+      "pessimiste": [
+       17.0,
+       31.9,
+       38.2,
+       12.8
+      ],
+      "optimiste": [
+       0.0,
+       0.7,
+       81.5,
+       17.8
+      ],
+      "incomparables": 50.3,
+      "effectifs_pessimiste": [
+       5905,
+       11065,
+       13268,
+       4451
+      ],
+      "effectifs_optimiste": [
+       3,
+       230,
+       28272,
+       6184
+      ],
+      "n_incomparables": 17433
+     },
+     {
+      "lambda": 0.65,
+      "pessimiste": [
+       17.9,
+       37.2,
+       35.7,
+       9.3
+      ],
+      "optimiste": [
+       0.0,
+       0.6,
+       84.6,
+       14.8
+      ],
+      "incomparables": 56.7,
+      "effectifs_pessimiste": [
+       6213,
+       12894,
+       12368,
+       3214
+      ],
+      "effectifs_optimiste": [
+       1,
+       211,
+       29347,
+       5130
+      ],
+      "n_incomparables": 19686
+     },
+     {
+      "lambda": 0.7,
+      "pessimiste": [
+       20.2,
+       43.5,
+       30.5,
+       5.8
+      ],
+      "optimiste": [
+       0.0,
+       0.5,
+       86.9,
+       12.6
+      ],
+      "incomparables": 66.0,
+      "effectifs_pessimiste": [
+       6995,
+       15102,
+       10573,
+       2019
+      ],
+      "effectifs_optimiste": [
+       0,
+       163,
+       30149,
+       4377
+      ],
+      "n_incomparables": 22886
+     },
+     {
+      "lambda": 0.75,
+      "pessimiste": [
+       22.8,
+       46.8,
+       26.7,
+       3.7
+      ],
+      "optimiste": [
+       0.0,
+       0.4,
+       86.9,
+       12.7
+      ],
+      "incomparables": 73.1,
+      "effectifs_pessimiste": [
+       7903,
+       16230,
+       9256,
+       1300
+      ],
+      "effectifs_optimiste": [
+       0,
+       123,
+       30144,
+       4422
+      ],
+      "n_incomparables": 25355
+     },
+     {
+      "lambda": 0.8,
+      "pessimiste": [
+       27.1,
+       49.6,
+       21.1,
+       2.3
+      ],
+      "optimiste": [
+       0.0,
+       0.2,
+       86.0,
+       13.8
+      ],
+      "incomparables": 81.0,
+      "effectifs_pessimiste": [
+       9397,
+       17203,
+       7308,
+       781
+      ],
+      "effectifs_optimiste": [
+       0,
+       53,
+       29833,
+       4803
+      ],
+      "n_incomparables": 28093
+     },
+     {
+      "lambda": 0.85,
+      "pessimiste": [
+       33.9,
+       50.9,
+       14.3,
+       0.9
+      ],
+      "optimiste": [
+       0.0,
+       0.0,
+       80.3,
+       19.6
+      ],
+      "incomparables": 89.4,
+      "effectifs_pessimiste": [
+       11758,
+       17656,
+       4951,
+       324
+      ],
+      "effectifs_optimiste": [
+       0,
+       17,
+       27858,
+       6814
+      ],
+      "n_incomparables": 31010
+     }
+    ]
+   }
   }
  },
  "criteres": [

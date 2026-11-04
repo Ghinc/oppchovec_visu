@@ -1,5 +1,5 @@
 {
- "calcule_le": "2026-11-01",
+ "calcule_le": "2026-11-04",
  "communes": 34689,
  "communes_avec_qpv": 768,
  "configurations": {
@@ -288,6 +288,294 @@
      42.5,
      41.2,
      12.3
+    ]
+   }
+  },
+  "p20_50_80_offre": {
+   "opp3": "offre",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.9,
+    37.8,
+    44.8,
+    12.5
+   ],
+   "optimiste": [
+    1.2,
+    22.8,
+    63.5,
+    12.5
+   ],
+   "incomparables": 21.4,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     47.1,
+     41.3,
+     11.6,
+     0.0
+    ],
+    "optimiste": [
+     10.5,
+     49.1,
+     40.4,
+     0.0
+    ],
+    "incomparables": 57.8
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     3.9,
+     37.7,
+     45.6,
+     12.7
+    ]
+   }
+  },
+  "p20_50_80_offre_betti_corse": {
+   "opp3": "offre",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": null,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    5.2,
+    45.7,
+    40.0,
+    9.1
+   ],
+   "optimiste": [
+    1.6,
+    30.9,
+    57.8,
+    9.8
+   ],
+   "incomparables": 21.7,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     28.5,
+     48.6,
+     21.2,
+     1.7
+    ],
+    "optimiste": [
+     0.9,
+     34.9,
+     61.2,
+     3.0
+    ],
+    "incomparables": 59.0
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.7,
+     45.7,
+     40.4,
+     9.2
+    ]
+   }
+  },
+  "p20_50_80_offre_betti_france_p1p99": {
+   "opp3": "offre",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.9,
+    43.0,
+    42.2,
+    9.9
+   ],
+   "optimiste": [
+    1.2,
+    26.7,
+    61.8,
+    10.3
+   ],
+   "incomparables": 22.8,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     39.7,
+     46.4,
+     13.9,
+     0.0
+    ],
+    "optimiste": [
+     1.0,
+     39.5,
+     58.9,
+     0.7
+    ],
+    "incomparables": 68.8
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.1,
+     42.9,
+     42.8,
+     10.1
+    ]
+   }
+  },
+  "p20_50_80_offre_1km": {
+   "opp3": "offre_1km",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.9,
+    37.8,
+    43.9,
+    13.5
+   ],
+   "optimiste": [
+    1.2,
+    23.5,
+    61.9,
+    13.5
+   ],
+   "incomparables": 20.8,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     47.1,
+     41.3,
+     11.6,
+     0.0
+    ],
+    "optimiste": [
+     10.5,
+     57.0,
+     32.4,
+     0.0
+    ],
+    "incomparables": 53.8
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     3.9,
+     37.7,
+     44.6,
+     13.8
+    ]
+   }
+  },
+  "p20_50_80_offre_1km_betti_corse": {
+   "opp3": "offre_1km",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": null,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    5.2,
+    45.8,
+    38.9,
+    10.1
+   ],
+   "optimiste": [
+    1.5,
+    32.2,
+    55.6,
+    10.7
+   ],
+   "incomparables": 20.7,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     28.3,
+     48.8,
+     21.9,
+     1.0
+    ],
+    "optimiste": [
+     0.7,
+     50.5,
+     46.5,
+     2.3
+    ],
+    "incomparables": 49.5
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.7,
+     45.7,
+     39.3,
+     10.3
+    ]
+   }
+  },
+  "p20_50_80_offre_1km_betti_france_p1p99": {
+   "opp3": "offre_1km",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.9,
+    43.1,
+    41.0,
+    11.0
+   ],
+   "optimiste": [
+    1.2,
+    27.8,
+    59.7,
+    11.3
+   ],
+   "incomparables": 22.0,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     39.5,
+     46.2,
+     14.3,
+     0.0
+    ],
+    "optimiste": [
+     0.8,
+     57.6,
+     41.0,
+     0.7
+    ],
+    "incomparables": 60.7
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.1,
+     43.0,
+     41.6,
+     11.3
     ]
    }
   }

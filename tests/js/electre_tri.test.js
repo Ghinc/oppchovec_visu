@@ -19,8 +19,8 @@ const PRECEDENTES = ['v2', 'quartiles_bruts', 'cho1_haut_seul', 'cho1_seul', 'p2
 const POIDS_BETTI = ['betti_corse', 'betti_france', 'betti_france_p1p99'];
 const BETTI = ['cho1_seul', 'p20_50_80'].flatMap((b) => POIDS_BETTI.map((p) => `${b}_${p}`));
 // six configurations « Opp3 : usage / arrêt » (analyse de sensibilité) : p20_50_80 avec un autre Opp3 et trois jeux de poids (égaux, Betti Corse, Betti France P1-P99 recalculés avec cet Opp3)
-const OPP3 = ['usage', 'arret'].flatMap((v) => ['egaux', 'betti_corse', 'betti_france_p1p99'].map((p) => `p20_50_80_${v}${p === 'egaux' ? '' : `_${p}`}`));
-const OPP3_DE = Object.fromEntries(OPP3.map((c) => [c, c.includes('_usage') ? 'usage' : 'arret']));
+const OPP3 = ['usage', 'arret', 'offre', 'offre_1km'].flatMap((v) => ['egaux', 'betti_corse', 'betti_france_p1p99'].map((p) => `p20_50_80_${v}${p === 'egaux' ? '' : `_${p}`}`));
+const OPP3_DE = Object.fromEntries(OPP3.map((c) => [c, c.includes('_usage') ? 'usage' : c.includes('_offre_1km') ? 'offre_1km' : c.includes('_offre') ? 'offre' : 'arret']));
 const CONFIGS = [...PRECEDENTES, ...BETTI, ...OPP3];
 const PCT = { p20_50_80: [20, 80], p10_50_90: [10, 90], p20_50_80_hybride: [20, 80], p10_50_90_hybride: [10, 90], ...Object.fromEntries(POIDS_BETTI.map((p) => [`p20_50_80_${p}`, [20, 80]])), ...Object.fromEntries(OPP3.map((c) => [c, [20, 80]])) };
 const opp3Variantes = JSON.parse(fs.readFileSync(path.join(RACINE, 'stage_ambroise', 'Données', 'electre_tri', 'opp3_variantes.json'), 'utf8'));
