@@ -45,9 +45,9 @@ scores de dimension (mode « Betti », mode par défaut de l'appli).
 
 | Champ | Valeur dans `data_scores_0_10.json` | Recalcul indépendant (tests) | Différence |
 |------------|---------------|-------------|------------|
-| **OppChoVec** | 0.639863 | 0.639863 | **0.000000** |
+| **OppChoVec** | 0.593487 | 0.593487 | **0.000000** |
 | **Score_Opp** | 0.877489 | 0.877489 | **0.000000** |
-| **Score_Cho** | 0.430935 | 0.430935 | **0.000000** |
+| **Score_Cho** | 0.361791 | 0.361791 | **0.000000** |
 | **Score_Vec** | 0.519077 | 0.519077 | **0.000000** |
 
 ## Si vous observez des différences
@@ -100,7 +100,7 @@ L'indice courant a été **entièrement reconstruit** à partir de sources offic
 | Opp3 | % de ménages avec au moins une voiture + 100 si des actifs occupés vont travailler en transports en commun (au moins une personne) + 100 pour Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse (réseaux de bus, transport.data.gouv.fr) | INSEE, bases Logement et Caractéristiques de l'emploi | recensement 2023 |
 | Opp4 | (4G + débit ≥ 30 Mbit/s + fibre) / 3, en % ; 4G = population couverte par au moins un opérateur (cartes ARCEP × grille de population de 200 m) ; débit et fibre = locaux éligibles, offres filaires | ARCEP, couvertures théoriques et « Ma connexion internet » | T4 2024 |
 | Cho1 | −log(personnes vivant en quartier prioritaire), 0 sans quartier | INSEE, population communale en QPV 2024 | référence 1er janvier 2020, publiée en 2025 |
-| Cho2 | % de Français parmi les 18 ans et plus (proxy du droit de vote) | INSEE, tables NAT1 et POP1 | recensement 2023 |
+| Cho2 | % de Français de 18 ans et plus (proxy du droit de vote) parmi les 16 ans et plus (âge de travailler), guide BRRISE 2020 ; étrangers 18-24 ans estimés selon la structure d'âge de la commune (`cho2_droit_de_vote.py`) | INSEE, tables NAT1 et POP1 | recensement 2023 |
 | Vec1 | **revenu fiscal moyen par foyer fiscal** (revenu fiscal de référence total ÷ nombre de foyers fiscaux) ; 8 communes sous secret statistique : moyenne du département | DGFiP, IRCOM | revenus 2024 |
 | Vec2 | (exp(−personnes par pièce) + part de maisons) / 2 | INSEE, base Logement | recensement 2023 |
 | Vec3 | stabilité de l'emploi : chômeurs 0, autres contrats 0,5, CDI et non-salariés 1 | INSEE, bases Caractéristiques de l'emploi et Emploi - population active | recensement 2023 |
@@ -111,7 +111,8 @@ L'indice courant a été **entièrement reconstruit** à partir de sources offic
 - **Opp4** : la 4G et la fibre de la v1 n'avaient pas de source retrouvable (aucune carte ARCEP ne reproduisait la 4G ; la fibre était une classe de 0 à 80 %) ; elles sont recalculées depuis l'ARCEP. Avec « au moins un opérateur », la 4G est à 94,6 % ou plus partout (moyenne 99,9 %).
 - **Vec2** : le terme de confort (salle de bain + chauffage) disparaît : le chauffage valait 1 pour toutes les communes et la salle de bain n'est plus publiée par commune dans le recensement 2023 (« nd »). Ce terme étant constant, le retirer ne change pas les scores normalisés.
 - **Vec3** : le recensement 2023 ne distingue plus les CDD, l'intérim, les emplois aidés et les apprentis (une seule catégorie « autre contrat ») ; ils sont regroupés au poids moyen 0,5. Simulé sur 2021, ce regroupement donne une corrélation de 0,98 avec l'ancien calcul.
-- **Opp1, Opp2, Opp3, Cho2, Vec3** : même méthode, millésime 2023 au lieu de 2020-2022. **Cho1** : population officielle des quartiers prioritaires (5 778 / 1 127 / 11 027) au lieu de 62 à 69 % de celle-ci.
+- **Cho2** (novembre 2026) : la définition du guide BRRISE (Bourdeau-Lepage, 2020) remplace celle du script de 2025. Avant : 100 − étrangers de 18 ans et plus / population totale (les mineurs comptaient comme ayant le droit de vote) ; maintenant : Français de 18 ans et plus / population de 16 ans et plus. Le facteur 0,7 (Français 18-24 ≈ 0,7 × Français 15-24), qui sortait de l'encadrement exact dans 295 communes, est remplacé par la structure d'âge de la commune. L'ancienne version reste reconstructible (étiquette Git `indice-courant-v2-cho2-pop-totale`).
+- **Opp1, Opp2, Opp3, Vec3** : même méthode, millésime 2023 au lieu de 2020-2022. **Cho1** : population officielle des quartiers prioritaires (5 778 / 1 127 / 11 027) au lieu de 62 à 69 % de celle-ci.
 - **Opp3** : les quatre communes à réseau de bus urbain régulier (Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse) sont référencées sur transport.data.gouv.fr ; la sélection a été faite par la doctorante.
 
 **Contrôles faits :** les populations de la base sont celles du recensement 2023 ; pour Opp4, le débit 2021 du fichier ARCEP a été comparé à celui de la v1 (347 communes sur 360 à ±1 point) ; pour Vec1, le calcul est le même que dans la série temporelle (test automatique) ; chaque
@@ -130,7 +131,7 @@ recensement de l'INSEE (millésimes 2016 et 2021, qui ne se recouvrent pas : enq
 | Opp1 | niveau de diplôme moyen des 18 ans et plus non scolarisés, sur **4** niveaux (aucun diplôme ou brevet, CAP-BEP, bac, supérieur) : le millésime 2016 n'a pas le détail à 7 niveaux ; 15-17 ans non scolarisés retirés du niveau 1 | 0,91 (échelle différente) |
 | Opp2 | diversité sociale = ln 8 − indice de Theil des 8 catégories socioprofessionnelles des 15 ans et plus | 0,92 |
 | Opp3 | % de ménages avec au moins une voiture + 100 si des actifs occupés utilisent les transports en commun + 100 pour Ajaccio, Bastia, Porto-Vecchio et L'Île-Rousse | 0,99 |
-| Cho2 | % de Français parmi les **18 ans et plus**, utilisé comme **proxy du droit de vote** (il ne tient compte ni de l'inscription sur les listes électorales ni du vote des ressortissants européens aux municipales), par la méthode de `proportion_etrangers_18plus_final.py` (population de 18-24 ans en POP1B, Français 15-24 ans × 0,7 en NAT1, étrangers 25 ans et plus en NAT1) : appliquée aux deux dates, elle retrouve le fichier actuel (calculé en 2022) à 0,01 point près pour 357 communes sur 360 | 0,89 (millésimes 2021 et 2022) |
+| Cho2 | % de Français de **18 ans et plus** parmi la population de **16 ans et plus** (guide BRRISE 2020), utilisé comme **proxy du droit de vote** (il ne tient compte ni de l'inscription sur les listes électorales ni du vote des ressortissants européens aux municipales), même calcul que l'indice courant (`cho2_droit_de_vote.py` : étrangers 18-24 ans = étrangers 15-24 ans × part des 18-24 ans parmi les 15-24 ans de la commune) sur les tables POP1B et NAT1 de chaque année (`C:/These/Données2/serie_cho2_sources`, retéléchargées le 04/11/2026). Jusqu'en novembre 2026 : 100 − étrangers 18+ (facteur 0,7) / population totale | 0,89 (millésimes 2021 et 2023) |
 | Vec1 | **revenu fiscal moyen par foyer fiscal** (DGFiP, IRCOM : revenu fiscal de référence total ÷ nombre de foyers fiscaux, par commune) ; communes sous secret statistique : moyenne du département (11 en 2016, 12 en 2021) | 0,45 (concept différent de la médiane de l'appli) ; 2021 identique à la variante « revenu fiscal » |
 | Vec2 | (exp(-personnes par pièce) + part de maisons) / 2 : même définition que l'indice courant v2 (salle de bain et chauffage retirés) | 0,96 (avec la v1) |
 | Vec3 | stabilité de l'emploi : chômeurs 0, autres contrats (CDD, intérim, emplois aidés, apprentis) 0,5, CDI et non-salariés 1 : même définition que l'indice courant v2 | 0,98 (avec l'ancien calcul à 5 catégories) |
@@ -166,7 +167,7 @@ les tables NAT1 et POP1B et le fichier IRCOM (revenus) de l'année. 2016 : `base
 - **Opp3** : 0 à 300 (mobilité : % de ménages avec voiture, +100 si transports en commun, +100 si réseau de bus urbain)
 - **Opp4** : 0 à 100 (connectivité : moyenne de la 4G, du débit de 30 Mbit/s et de la fibre, en %)
 - **Cho1** : -10 à 0 (-log du nombre de personnes en quartier prioritaire ; 0 si aucune)
-- **Cho2** : 0 à 100 (proxy du droit de vote : part de Français parmi les 18 ans et plus, en %)
+- **Cho2** : 0 à 100 (proxy du droit de vote : part des Français de 18 ans et plus parmi les 16 ans et plus, en %)
 - **Vec1** : 10000 à 60000 (revenu fiscal moyen par foyer fiscal, en € ; observé 12 746 à 56 621)
 - **Vec2** : 0 à 1 (qualité du logement)
 - **Vec3** : 0 à 1 (stabilité de l'emploi : moyenne pondérée des parts d'actifs par type de contrat)

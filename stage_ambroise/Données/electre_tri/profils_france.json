@@ -1,6 +1,6 @@
 {
  "description": "Profils des classes d'ELECTRE TRI : quartiles (Q1, médiane, Q3) de chaque indicateur sur les communes de France métropolitaine, non pondérées par la population.",
- "calcule_le": "2026-10-29",
+ "calcule_le": "2026-11-04",
  "population_de_reference": "communes de France métropolitaine (codes hors 97x et 98x) ; les effectifs diffèrent légèrement d'un indicateur à l'autre (géographies de millésimes différents, moins de 1 %)",
  "scripts": "Code/Python/construire_electre_tri.py lit ce fichier ; les quartiles ont été calculés hors dépôt (fichiers nationaux INSEE, ARCEP, DGFiP, BPE : C:/These/Données2/medianes_france)",
  "profils": {
@@ -41,10 +41,10 @@
   },
   "Cho2": {
    "n": 34740,
-   "q1": 97.21770134589511,
-   "mediane": 99.12473480217271,
-   "q3": 100.0,
-   "provenance": "INSEE, recensement 2023, tables NAT1 et POP1 (part de Français parmi les 18 ans et plus)"
+   "q1": 92.48554913294798,
+   "mediane": 94.51583492778175,
+   "q3": 95.83761488575135,
+   "provenance": "INSEE, recensement 2023, tables NAT1 et POP1 (part des Français de 18 ans et plus parmi la population de 16 ans et plus, guide BRRISE 2020 ; étrangers de 18-24 ans selon la structure d'âge de la commune), recalculé le 2026-11-04"
   },
   "Vec1": {
    "n": 35025,

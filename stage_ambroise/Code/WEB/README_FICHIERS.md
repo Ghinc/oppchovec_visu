@@ -35,11 +35,11 @@ seuil appartient à la classe **inférieure** (`valeur <= seuil`). C'est ce que 
 
 **OppChoVec :**
 ```
-Classe 1 : 0.00 - 3.64
-Classe 2 : 3.64 - 4.85
-Classe 3 : 4.85 - 6.11
-Classe 4 : 6.11 - 7.62
-Classe 5 : 7.62 - 10.00
+Classe 1 : 0.00 - 3.30
+Classe 2 : 3.30 - 4.55
+Classe 3 : 4.55 - 5.75
+Classe 4 : 5.75 - 7.46
+Classe 5 : 7.46 - 10.00
 ```
 
 **Score_Opp :**
@@ -53,11 +53,11 @@ Classe 5 : 7.31 - 10.00
 
 **Score_Cho :**
 ```
-Classe 1 : 0.00 - 2.44
-Classe 2 : 2.44 - 6.37
-Classe 3 : 6.37 - 8.31
-Classe 4 : 8.31 - 9.32
-Classe 5 : 9.32 - 10.00
+Classe 1 : 0.00 - 1.20
+Classe 2 : 1.20 - 5.66
+Classe 3 : 5.66 - 7.86
+Classe 4 : 7.86 - 9.04
+Classe 5 : 9.04 - 10.00
 ```
 
 **Score_Vec :**
@@ -81,10 +81,10 @@ Voisinage = 5 plus proches voisins (KNN k = 5), 9999 permutations, graine 42.
 
 | Fichier | Constante JS | Indice | Seuil | Communes significatives |
 |---|---|---|---|---|
-| `lisa_data.js` | `LISA_DATA` | p_k égaux | 5 % | 100 communes (27,8 %) |
-| `lisa_data_1pct.js` | `LISA_DATA_1PCT` | p_k égaux | 1 % | 40 communes (11,1 %) |
-| `lisa_data_betti.js` | `LISA_DATA_BETTI` | p_k de Betti et al. | 5 % | 117 communes (32,5 %) |
-| `lisa_data_betti_1pct.js` | `LISA_DATA_BETTI_1PCT` | p_k de Betti et al. | 1 % | 54 communes (15,0 %) |
+| `lisa_data.js` | `LISA_DATA` | p_k égaux | 5 % | 84 communes (23,3 %) |
+| `lisa_data_1pct.js` | `LISA_DATA_1PCT` | p_k égaux | 1 % | 37 communes (10,3 %) |
+| `lisa_data_betti.js` | `LISA_DATA_BETTI` | p_k de Betti et al. | 5 % | 114 communes (31,7 %) |
+| `lisa_data_betti_1pct.js` | `LISA_DATA_BETTI_1PCT` | p_k de Betti et al. | 1 % | 47 communes (13,1 %) |
 
 Chaque fichier contient `metadata` (I de Moran global, poids p_k, seuil…), `statistiques` (effectif par type de cluster) et
 `clusters` : pour chaque commune `cluster` (`HH (High-High)`, `LL (Low-Low)`, `HL (High-Low)`, `LH (Low-High)` ou
@@ -123,7 +123,7 @@ Chaque fichier contient `metadata` (I de Moran global, poids p_k, seuil…), `st
   se recalcule quand on modifie une commune. Opp2 est compté « plus haut = mieux » comme dans l'indice ; une case permet de l'inverser (sens à confirmer : voir la définition d'origine d'Opp2, qui compte aussi une composante « jour »).
   `electre_tri_parametres.json` est produit par `Code/Python/construire_electre_tri.py`, qui contient l'implémentation numpy de référence (validée à 360 communes sur 360 contre py-mcda) et écrit `tests/fixtures/electre_tri_reference.json`.
   À l'échelle EPCI, l'onglet affiche un bandeau : la règle d'agrégation des classes à l'EPCI reste à décider.
-- **serie_temporelle.json** et **evolution.js** : indice OppChoVec comparable pour 2016 et 2021 (7 indicateurs sur 10 ; Vec1 = revenu fiscal moyen par foyer fiscal (DGFiP, IRCOM, par commune), Cho2 sur les 18 ans et plus) et onglet « Évolution » (deux cartes + carte d'évolution) ; voir
+- **serie_temporelle.json** et **evolution.js** : indice OppChoVec comparable pour 2016 et 2021 (7 indicateurs sur 10 ; Vec1 = revenu fiscal moyen par foyer fiscal (DGFiP, IRCOM, par commune), Cho2 = Français de 18 ans et plus parmi les 16 ans et plus, comme l'indice courant ; Cho2 seul se recalcule avec `recalculer_cho2_serie.py "C:/These/Données2/serie_cho2_sources"`) et onglet « Évolution » (deux cartes + carte d'évolution) ; voir
   `Code/VERIFICATION_COHERENCE_DONNEES.md`, section « Série temporelle ». Produit par `construire_serie_temporelle.py "<dossier>"` (sources INSEE et DGFiP décrites dans cette section).
 - **densite_entrepreneuriale.json**, **bien_etre_subjectif.json** : données de l'onglet Corrélation (le second ne couvre que
   les communes de l'enquête).

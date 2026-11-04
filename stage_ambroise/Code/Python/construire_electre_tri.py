@@ -37,7 +37,7 @@ Q_FRAC, P_FRAC, V_FRAC = 0.10, 0.30, 3.0
 NOMS = {
     "Opp1": ("Éducation", "Avoir une bonne éducation"), "Opp2": ("Diversité sociale", "Être inséré dans un environnement social diversifié"),
     "Opp3": ("Mobilité", "Avoir les moyens de la mobilité minimale"), "Opp4": ("Connectivité", "Avoir accès aux technologies de l'information (4G, débit, fibre)"),
-    "Cho1": ("Quartiers prioritaires", "Ne pas être discriminé (population vivant en quartier prioritaire)"), "Cho2": ("Droit de vote", "Avoir les moyens d'influencer les décisions politiques (part de Français parmi les 18 ans et plus)"),
+    "Cho1": ("Quartiers prioritaires", "Ne pas être discriminé (population vivant en quartier prioritaire)"), "Cho2": ("Droit de vote", "Avoir les moyens d'influencer les décisions politiques (part des Français de 18 ans et plus parmi les 16 ans et plus)"),
     "Vec1": ("Revenu", "Avoir un revenu décent"), "Vec2": ("Logement", "Avoir un logement décent"),
     "Vec3": ("Emploi stable", "Avoir un emploi stable"), "Vec4": ("Services", "Être proche des services de la vie courante (20 minutes en voiture)"),
 }

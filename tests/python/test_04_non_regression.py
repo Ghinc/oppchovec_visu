@@ -60,9 +60,10 @@ class PassageALaV2(unittest.TestCase):
             self.assertLess(self.v2[c]["Cho1"], self.v1[c]["Cho1"], c)
 
     def test_correlations_de_rang_entre_la_v1_et_la_v2(self):
-        """Corrélations de rang mesurées le 2026-10-19 (bornes basses avec marge) : même méthode et millésime plus récent pour Opp1, Opp2, Opp3, Cho2, Vec2, Vec3 ;
-        sources changées pour Opp4 (4G et fibre recalculées) et Vec1 (médiane remplacée par le revenu fiscal moyen)."""
-        bornes = {"Opp1": 0.7, "Opp2": 0.55, "Opp3": 0.7, "Cho1": 0.999, "Cho2": 0.9, "Vec2": 0.9, "Vec3": 0.55, "Vec4": 0.999, "Opp4": 0.25, "Vec1": 0.25}
+        """Corrélations de rang mesurées le 2026-10-19 (bornes basses avec marge) : même méthode et millésime plus récent pour Opp1, Opp2, Opp3, Vec2, Vec3 ;
+        sources changées pour Opp4 (4G et fibre recalculées) et Vec1 (médiane remplacée par le revenu fiscal moyen) ; définition changée pour Cho2 en novembre 2026
+        (Français 18+ / 16 ans et plus au lieu de 100 - étrangers 18+ / population totale, sans le facteur 0,7) : 0,768 mesuré le 2026-11-04."""
+        bornes = {"Opp1": 0.7, "Opp2": 0.55, "Opp3": 0.7, "Cho1": 0.999, "Cho2": 0.72, "Vec2": 0.9, "Vec3": 0.55, "Vec4": 0.999, "Opp4": 0.25, "Vec1": 0.25}
         for k, mini in bornes.items():
             with self.subTest(indicateur=k):
                 signe = -1 if k == "Opp2" else 1                      # la v1 donne le Theil brut ; la v2 le retourne (ln 8 - Theil, plus haut = plus diversifié)
@@ -75,7 +76,7 @@ class PassageALaV2(unittest.TestCase):
         self.assertLess(r, 0.95, "l'indice aurait dû changer avec le remplacement des sources")
 
     def test_les_dimensions_cho_et_vec_gardent_leur_classement(self):
-        for dim, mini in (("Score_Cho_0_10", 0.9), ("Score_Vec_0_10", 0.65)):
+        for dim, mini in (("Score_Cho_0_10", 0.72), ("Score_Vec_0_10", 0.65)):          # Cho : 0,769 depuis la nouvelle définition de Cho2 (2026-11-04)
             r = spearman([self.v1[c][dim] for c in self.v1], [self.v2[c][dim] for c in self.v1])
             self.assertGreater(r, mini, f"{dim} : {r:.3f}")
 

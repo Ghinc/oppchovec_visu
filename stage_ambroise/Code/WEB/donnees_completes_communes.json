@@ -3,7 +3,7 @@
     "scores_globaux": {
       "OppChoVec": 10.0,
       "Opportunités": 8.73,
-      "Choix": 9.28,
+      "Choix": 8.53,
       "Vécu": 10.0
     },
     "opportunites": {
@@ -14,7 +14,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.27
+      "Cho2_ParticipationElectorale": 93.68
     },
     "vecu": {
       "Vec1_NiveauVie": 35887,
@@ -25,9 +25,9 @@
   },
   "Ajaccio": {
     "scores_globaux": {
-      "OppChoVec": 4.13,
+      "OppChoVec": 3.95,
       "Opportunités": 10.0,
-      "Choix": 1.4,
+      "Choix": 1.2,
       "Vécu": 5.8
     },
     "opportunites": {
@@ -38,7 +38,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": -8.66,
-      "Cho2_ParticipationElectorale": 94.07
+      "Cho2_ParticipationElectorale": 89.73
     },
     "vecu": {
       "Vec1_NiveauVie": 30920,
@@ -49,9 +49,9 @@
   },
   "Alata": {
     "scores_globaux": {
-      "OppChoVec": 9.66,
+      "OppChoVec": 9.52,
       "Opportunités": 8.42,
-      "Choix": 9.47,
+      "Choix": 8.58,
       "Vécu": 9.65
     },
     "opportunites": {
@@ -62,7 +62,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.01
+      "Cho2_ParticipationElectorale": 93.88
     },
     "vecu": {
       "Vec1_NiveauVie": 37770,
@@ -73,9 +73,9 @@
   },
   "Albitreccia": {
     "scores_globaux": {
-      "OppChoVec": 7.55,
+      "OppChoVec": 7.41,
       "Opportunités": 8.42,
-      "Choix": 9.39,
+      "Choix": 8.64,
       "Vécu": 5.75
     },
     "opportunites": {
@@ -86,7 +86,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.71
+      "Cho2_ParticipationElectorale": 94.13
     },
     "vecu": {
       "Vec1_NiveauVie": 39031,
@@ -97,9 +97,9 @@
   },
   "Altagène": {
     "scores_globaux": {
-      "OppChoVec": 5.38,
+      "OppChoVec": 5.34,
       "Opportunités": 3.95,
-      "Choix": 10.0,
+      "Choix": 9.47,
       "Vécu": 6.8
     },
     "opportunites": {
@@ -110,7 +110,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 97.73
     },
     "vecu": {
       "Vec1_NiveauVie": 35403,
@@ -121,9 +121,9 @@
   },
   "Ambiegna": {
     "scores_globaux": {
-      "OppChoVec": 4.78,
+      "OppChoVec": 5.32,
       "Opportunités": 6.34,
-      "Choix": 8.63,
+      "Choix": 9.02,
       "Vécu": 4.04
     },
     "opportunites": {
@@ -134,7 +134,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.81
+      "Cho2_ParticipationElectorale": 95.77
     },
     "vecu": {
       "Vec1_NiveauVie": 22889,
@@ -145,9 +145,9 @@
   },
   "Appietto": {
     "scores_globaux": {
-      "OppChoVec": 9.17,
+      "OppChoVec": 8.88,
       "Opportunités": 7.96,
-      "Choix": 9.51,
+      "Choix": 8.49,
       "Vécu": 9.45
     },
     "opportunites": {
@@ -158,7 +158,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.16
+      "Cho2_ParticipationElectorale": 93.48
     },
     "vecu": {
       "Vec1_NiveauVie": 32421,
@@ -169,9 +169,9 @@
   },
   "Arbellara": {
     "scores_globaux": {
-      "OppChoVec": 4.69,
+      "OppChoVec": 3.63,
       "Opportunités": 6.35,
-      "Choix": 8.67,
+      "Choix": 6.8,
       "Vécu": 3.7
     },
     "opportunites": {
@@ -182,7 +182,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.98
+      "Cho2_ParticipationElectorale": 86.21
     },
     "vecu": {
       "Vec1_NiveauVie": 22219,
@@ -193,9 +193,9 @@
   },
   "Arbori": {
     "scores_globaux": {
-      "OppChoVec": 5.6,
+      "OppChoVec": 5.74,
       "Opportunités": 5.45,
-      "Choix": 9.86,
+      "Choix": 9.55,
       "Vécu": 5.48
     },
     "opportunites": {
@@ -206,7 +206,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.46
+      "Cho2_ParticipationElectorale": 98.08
     },
     "vecu": {
       "Vec1_NiveauVie": 21009,
@@ -217,9 +217,9 @@
   },
   "Argiusta-Moriccio": {
     "scores_globaux": {
-      "OppChoVec": 4.14,
+      "OppChoVec": 3.94,
       "Opportunités": 4.25,
-      "Choix": 10.0,
+      "Choix": 9.36,
       "Vécu": 3.09
     },
     "opportunites": {
@@ -230,7 +230,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 97.26
     },
     "vecu": {
       "Vec1_NiveauVie": 20830,
@@ -241,9 +241,9 @@
   },
   "Arro": {
     "scores_globaux": {
-      "OppChoVec": 3.98,
+      "OppChoVec": 4.38,
       "Opportunités": 3.71,
-      "Choix": 9.8,
+      "Choix": 10.0,
       "Vécu": 3.8
     },
     "opportunites": {
@@ -254,7 +254,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.26
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 23360,
@@ -265,9 +265,9 @@
   },
   "Aullène": {
     "scores_globaux": {
-      "OppChoVec": 2.62,
+      "OppChoVec": 2.41,
       "Opportunités": 4.87,
-      "Choix": 7.0,
+      "Choix": 6.67,
       "Vécu": 2.77
     },
     "opportunites": {
@@ -278,7 +278,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 88.65
+      "Cho2_ParticipationElectorale": 85.64
     },
     "vecu": {
       "Vec1_NiveauVie": 20749,
@@ -289,9 +289,9 @@
   },
   "Azilone-Ampaza": {
     "scores_globaux": {
-      "OppChoVec": 4.84,
+      "OppChoVec": 4.67,
       "Opportunités": 5.58,
-      "Choix": 9.43,
+      "Choix": 8.81,
       "Vécu": 4.08
     },
     "opportunites": {
@@ -302,7 +302,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.84
+      "Cho2_ParticipationElectorale": 94.89
     },
     "vecu": {
       "Vec1_NiveauVie": 22223,
@@ -313,7 +313,7 @@
   },
   "Azzana": {
     "scores_globaux": {
-      "OppChoVec": 3.92,
+      "OppChoVec": 4.18,
       "Opportunités": 2.46,
       "Choix": 10.0,
       "Vécu": 4.86
@@ -337,9 +337,9 @@
   },
   "Balogna": {
     "scores_globaux": {
-      "OppChoVec": 2.93,
+      "OppChoVec": 3.22,
       "Opportunités": 2.72,
-      "Choix": 8.58,
+      "Choix": 8.89,
       "Vécu": 4.13
     },
     "opportunites": {
@@ -350,7 +350,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.62
+      "Cho2_ParticipationElectorale": 95.2
     },
     "vecu": {
       "Vec1_NiveauVie": 19749,
@@ -361,9 +361,9 @@
   },
   "Bastelica": {
     "scores_globaux": {
-      "OppChoVec": 3.57,
+      "OppChoVec": 3.63,
       "Opportunités": 4.25,
-      "Choix": 8.4,
+      "Choix": 8.32,
       "Vécu": 4.32
     },
     "opportunites": {
@@ -374,7 +374,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 93.96
+      "Cho2_ParticipationElectorale": 92.75
     },
     "vecu": {
       "Vec1_NiveauVie": 24738,
@@ -385,9 +385,9 @@
   },
   "Bastelicaccia": {
     "scores_globaux": {
-      "OppChoVec": 9.75,
+      "OppChoVec": 9.47,
       "Opportunités": 8.91,
-      "Choix": 9.04,
+      "Choix": 8.03,
       "Vécu": 9.62
     },
     "opportunites": {
@@ -398,7 +398,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.38
+      "Cho2_ParticipationElectorale": 91.49
     },
     "vecu": {
       "Vec1_NiveauVie": 36170,
@@ -409,9 +409,9 @@
   },
   "Belvédère-Campomoro": {
     "scores_globaux": {
-      "OppChoVec": 6.14,
+      "OppChoVec": 6.15,
       "Opportunités": 7.59,
-      "Choix": 8.4,
+      "Choix": 8.0,
       "Vécu": 5.69
     },
     "opportunites": {
@@ -422,7 +422,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 93.94
+      "Cho2_ParticipationElectorale": 91.38
     },
     "vecu": {
       "Vec1_NiveauVie": 40412,
@@ -433,9 +433,9 @@
   },
   "Bilia": {
     "scores_globaux": {
-      "OppChoVec": 5.44,
+      "OppChoVec": 6.52,
       "Opportunités": 7.75,
-      "Choix": 9.08,
+      "Choix": 10.0,
       "Vécu": 2.3
     },
     "opportunites": {
@@ -446,7 +446,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.54
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 27905,
@@ -457,9 +457,9 @@
   },
   "Bocognano": {
     "scores_globaux": {
-      "OppChoVec": 4.82,
+      "OppChoVec": 4.58,
       "Opportunités": 5.54,
-      "Choix": 9.51,
+      "Choix": 8.81,
       "Vécu": 3.91
     },
     "opportunites": {
@@ -470,7 +470,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.16
+      "Cho2_ParticipationElectorale": 94.87
     },
     "vecu": {
       "Vec1_NiveauVie": 25853,
@@ -481,9 +481,9 @@
   },
   "Bonifacio": {
     "scores_globaux": {
-      "OppChoVec": 4.63,
+      "OppChoVec": 4.25,
       "Opportunités": 7.55,
-      "Choix": 7.21,
+      "Choix": 6.45,
       "Vécu": 3.84
     },
     "opportunites": {
@@ -494,7 +494,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 89.44
+      "Cho2_ParticipationElectorale": 84.69
     },
     "vecu": {
       "Vec1_NiveauVie": 35549,
@@ -505,9 +505,9 @@
   },
   "Calcatoggio": {
     "scores_globaux": {
-      "OppChoVec": 6.74,
+      "OppChoVec": 6.51,
       "Opportunités": 8.27,
-      "Choix": 8.59,
+      "Choix": 7.82,
       "Vécu": 5.54
     },
     "opportunites": {
@@ -518,7 +518,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.66
+      "Cho2_ParticipationElectorale": 90.62
     },
     "vecu": {
       "Vec1_NiveauVie": 37987,
@@ -529,9 +529,9 @@
   },
   "Campo": {
     "scores_globaux": {
-      "OppChoVec": 5.87,
+      "OppChoVec": 6.11,
       "Opportunités": 6.96,
-      "Choix": 9.95,
+      "Choix": 9.74,
       "Vécu": 3.44
     },
     "opportunites": {
@@ -542,7 +542,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.8
+      "Cho2_ParticipationElectorale": 98.88
     },
     "vecu": {
       "Vec1_NiveauVie": 21911,
@@ -553,9 +553,9 @@
   },
   "Cannelle": {
     "scores_globaux": {
-      "OppChoVec": 5.32,
+      "OppChoVec": 5.74,
       "Opportunités": 6.23,
-      "Choix": 9.51,
+      "Choix": 9.6,
       "Vécu": 4.12
     },
     "opportunites": {
@@ -566,7 +566,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.14
+      "Cho2_ParticipationElectorale": 98.28
     },
     "vecu": {
       "Vec1_NiveauVie": 21709,
@@ -577,9 +577,9 @@
   },
   "Carbini": {
     "scores_globaux": {
-      "OppChoVec": 4.71,
+      "OppChoVec": 4.85,
       "Opportunités": 4.72,
-      "Choix": 10.0,
+      "Choix": 9.77,
       "Vécu": 4.03
     },
     "opportunites": {
@@ -590,7 +590,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 99.02
     },
     "vecu": {
       "Vec1_NiveauVie": 22988,
@@ -601,9 +601,9 @@
   },
   "Carbuccia": {
     "scores_globaux": {
-      "OppChoVec": 6.11,
+      "OppChoVec": 5.75,
       "Opportunités": 7.49,
-      "Choix": 9.22,
+      "Choix": 8.28,
       "Vécu": 4.41
     },
     "opportunites": {
@@ -614,7 +614,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.04
+      "Cho2_ParticipationElectorale": 92.6
     },
     "vecu": {
       "Vec1_NiveauVie": 24198,
@@ -625,7 +625,7 @@
   },
   "Cardo-Torgia": {
     "scores_globaux": {
-      "OppChoVec": 3.44,
+      "OppChoVec": 3.65,
       "Opportunités": 2.79,
       "Choix": 10.0,
       "Vécu": 3.0
@@ -649,9 +649,9 @@
   },
   "Cargèse": {
     "scores_globaux": {
-      "OppChoVec": 5.37,
+      "OppChoVec": 5.31,
       "Opportunités": 8.02,
-      "Choix": 8.17,
+      "Choix": 7.75,
       "Vécu": 3.28
     },
     "opportunites": {
@@ -662,7 +662,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 93.07
+      "Cho2_ParticipationElectorale": 90.32
     },
     "vecu": {
       "Vec1_NiveauVie": 28000,
@@ -673,9 +673,9 @@
   },
   "Cargiaca": {
     "scores_globaux": {
-      "OppChoVec": 2.88,
+      "OppChoVec": 3.22,
       "Opportunités": 4.85,
-      "Choix": 6.91,
+      "Choix": 7.46,
       "Vécu": 3.85
     },
     "opportunites": {
@@ -686,7 +686,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 88.31
+      "Cho2_ParticipationElectorale": 89.06
     },
     "vecu": {
       "Vec1_NiveauVie": 15542,
@@ -697,9 +697,9 @@
   },
   "Casaglione": {
     "scores_globaux": {
-      "OppChoVec": 5.65,
+      "OppChoVec": 5.58,
       "Opportunités": 8.19,
-      "Choix": 7.94,
+      "Choix": 7.51,
       "Vécu": 4.11
     },
     "opportunites": {
@@ -710,7 +710,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.22
+      "Cho2_ParticipationElectorale": 89.27
     },
     "vecu": {
       "Vec1_NiveauVie": 26372,
@@ -721,9 +721,9 @@
   },
   "Casalabriva": {
     "scores_globaux": {
-      "OppChoVec": 4.01,
+      "OppChoVec": 3.76,
       "Opportunités": 7.31,
-      "Choix": 6.92,
+      "Choix": 6.42,
       "Vécu": 2.95
     },
     "opportunites": {
@@ -734,7 +734,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 88.36
+      "Cho2_ParticipationElectorale": 84.57
     },
     "vecu": {
       "Vec1_NiveauVie": 22952,
@@ -745,9 +745,9 @@
   },
   "Cauro": {
     "scores_globaux": {
-      "OppChoVec": 9.15,
+      "OppChoVec": 9.13,
       "Opportunités": 8.36,
-      "Choix": 9.51,
+      "Choix": 8.79,
       "Vécu": 8.8
     },
     "opportunites": {
@@ -758,7 +758,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.14
+      "Cho2_ParticipationElectorale": 94.77
     },
     "vecu": {
       "Vec1_NiveauVie": 33243,
@@ -769,9 +769,9 @@
   },
   "Ciamannacce": {
     "scores_globaux": {
-      "OppChoVec": 7.21,
+      "OppChoVec": 7.42,
       "Opportunités": 8.2,
-      "Choix": 9.98,
+      "Choix": 9.62,
       "Vécu": 4.37
     },
     "opportunites": {
@@ -782,7 +782,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.92
+      "Cho2_ParticipationElectorale": 98.35
     },
     "vecu": {
       "Vec1_NiveauVie": 21175,
@@ -793,9 +793,9 @@
   },
   "Coggia": {
     "scores_globaux": {
-      "OppChoVec": 6.22,
+      "OppChoVec": 6.18,
       "Opportunités": 8.19,
-      "Choix": 8.64,
+      "Choix": 8.15,
       "Vécu": 4.37
     },
     "opportunites": {
@@ -806,7 +806,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.85
+      "Cho2_ParticipationElectorale": 92.03
     },
     "vecu": {
       "Vec1_NiveauVie": 30987,
@@ -817,9 +817,9 @@
   },
   "Cognocoli-Monticchi": {
     "scores_globaux": {
-      "OppChoVec": 3.42,
+      "OppChoVec": 3.95,
       "Opportunités": 3.91,
-      "Choix": 8.13,
+      "Choix": 8.75,
       "Vécu": 4.86
     },
     "opportunites": {
@@ -830,7 +830,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.91
+      "Cho2_ParticipationElectorale": 94.6
     },
     "vecu": {
       "Vec1_NiveauVie": 27465,
@@ -841,9 +841,9 @@
   },
   "Conca": {
     "scores_globaux": {
-      "OppChoVec": 4.91,
+      "OppChoVec": 4.72,
       "Opportunités": 6.85,
-      "Choix": 7.07,
+      "Choix": 6.58,
       "Vécu": 6.02
     },
     "opportunites": {
@@ -854,7 +854,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 88.94
+      "Cho2_ParticipationElectorale": 85.27
     },
     "vecu": {
       "Vec1_NiveauVie": 46173,
@@ -867,7 +867,7 @@
     "scores_globaux": {
       "OppChoVec": 3.34,
       "Opportunités": 3.39,
-      "Choix": 9.23,
+      "Choix": 9.01,
       "Vécu": 3.35
     },
     "opportunites": {
@@ -878,7 +878,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.11
+      "Cho2_ParticipationElectorale": 95.71
     },
     "vecu": {
       "Vec1_NiveauVie": 21515,
@@ -889,9 +889,9 @@
   },
   "Coti-Chiavari": {
     "scores_globaux": {
-      "OppChoVec": 7.45,
+      "OppChoVec": 7.18,
       "Opportunités": 8.17,
-      "Choix": 9.36,
+      "Choix": 8.47,
       "Vécu": 6.03
     },
     "opportunites": {
@@ -902,7 +902,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.58
+      "Cho2_ParticipationElectorale": 93.42
     },
     "vecu": {
       "Vec1_NiveauVie": 40874,
@@ -913,9 +913,9 @@
   },
   "Cozzano": {
     "scores_globaux": {
-      "OppChoVec": 4.93,
+      "OppChoVec": 4.39,
       "Opportunités": 6.24,
-      "Choix": 9.28,
+      "Choix": 8.17,
       "Vécu": 3.45
     },
     "opportunites": {
@@ -926,7 +926,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.27
+      "Cho2_ParticipationElectorale": 92.13
     },
     "vecu": {
       "Vec1_NiveauVie": 23603,
@@ -937,7 +937,7 @@
   },
   "Cristinacce": {
     "scores_globaux": {
-      "OppChoVec": 4.52,
+      "OppChoVec": 4.83,
       "Opportunités": 3.79,
       "Choix": 10.0,
       "Vécu": 4.86
@@ -961,9 +961,9 @@
   },
   "Cuttoli-Corticchiato": {
     "scores_globaux": {
-      "OppChoVec": 7.62,
+      "OppChoVec": 7.25,
       "Opportunités": 7.92,
-      "Choix": 10.0,
+      "Choix": 8.95,
       "Vécu": 5.79
     },
     "opportunites": {
@@ -974,7 +974,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 95.46
     },
     "vecu": {
       "Vec1_NiveauVie": 31090,
@@ -985,9 +985,9 @@
   },
   "Eccica-Suarella": {
     "scores_globaux": {
-      "OppChoVec": 9.37,
+      "OppChoVec": 9.11,
       "Opportunités": 8.28,
-      "Choix": 9.14,
+      "Choix": 8.15,
       "Vécu": 9.83
     },
     "opportunites": {
@@ -998,7 +998,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.74
+      "Cho2_ParticipationElectorale": 92.03
     },
     "vecu": {
       "Vec1_NiveauVie": 35562,
@@ -1009,9 +1009,9 @@
   },
   "Évisa": {
     "scores_globaux": {
-      "OppChoVec": 3.4,
+      "OppChoVec": 3.11,
       "Opportunités": 4.28,
-      "Choix": 8.72,
+      "Choix": 8.09,
       "Vécu": 3.17
     },
     "opportunites": {
@@ -1022,7 +1022,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.15
+      "Cho2_ParticipationElectorale": 91.79
     },
     "vecu": {
       "Vec1_NiveauVie": 16544,
@@ -1033,9 +1033,9 @@
   },
   "Figari": {
     "scores_globaux": {
-      "OppChoVec": 5.5,
+      "OppChoVec": 5.03,
       "Opportunités": 8.48,
-      "Choix": 7.49,
+      "Choix": 6.52,
       "Vécu": 3.91
     },
     "opportunites": {
@@ -1046,7 +1046,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 90.51
+      "Cho2_ParticipationElectorale": 85.02
     },
     "vecu": {
       "Vec1_NiveauVie": 27296,
@@ -1057,9 +1057,9 @@
   },
   "Foce": {
     "scores_globaux": {
-      "OppChoVec": 6.89,
+      "OppChoVec": 7.19,
       "Opportunités": 8.27,
-      "Choix": 8.83,
+      "Choix": 8.69,
       "Vécu": 5.47
     },
     "opportunites": {
@@ -1070,7 +1070,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.59
+      "Cho2_ParticipationElectorale": 94.35
     },
     "vecu": {
       "Vec1_NiveauVie": 34701,
@@ -1081,9 +1081,9 @@
   },
   "Forciolo": {
     "scores_globaux": {
-      "OppChoVec": 6.28,
+      "OppChoVec": 6.53,
       "Opportunités": 6.24,
-      "Choix": 9.97,
+      "Choix": 9.73,
       "Vécu": 5.67
     },
     "opportunites": {
@@ -1094,7 +1094,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.89
+      "Cho2_ParticipationElectorale": 98.82
     },
     "vecu": {
       "Vec1_NiveauVie": 30858,
@@ -1105,9 +1105,9 @@
   },
   "Fozzano": {
     "scores_globaux": {
-      "OppChoVec": 4.69,
+      "OppChoVec": 4.07,
       "Opportunités": 6.06,
-      "Choix": 9.23,
+      "Choix": 8.02,
       "Vécu": 3.16
     },
     "opportunites": {
@@ -1118,7 +1118,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.1
+      "Cho2_ParticipationElectorale": 91.46
     },
     "vecu": {
       "Vec1_NiveauVie": 26946,
@@ -1129,9 +1129,9 @@
   },
   "Frasseto": {
     "scores_globaux": {
-      "OppChoVec": 6.33,
+      "OppChoVec": 6.51,
       "Opportunités": 7.5,
-      "Choix": 9.91,
+      "Choix": 9.59,
       "Vécu": 3.67
     },
     "opportunites": {
@@ -1142,7 +1142,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.66
+      "Cho2_ParticipationElectorale": 98.23
     },
     "vecu": {
       "Vec1_NiveauVie": 21901,
@@ -1153,9 +1153,9 @@
   },
   "Giuncheto": {
     "scores_globaux": {
-      "OppChoVec": 5.81,
+      "OppChoVec": 5.44,
       "Opportunités": 6.75,
-      "Choix": 9.65,
+      "Choix": 8.71,
       "Vécu": 4.23
     },
     "opportunites": {
@@ -1166,7 +1166,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.68
+      "Cho2_ParticipationElectorale": 94.44
     },
     "vecu": {
       "Vec1_NiveauVie": 28110,
@@ -1177,9 +1177,9 @@
   },
   "Granace": {
     "scores_globaux": {
-      "OppChoVec": 7.3,
+      "OppChoVec": 6.64,
       "Opportunités": 7.43,
-      "Choix": 10.0,
+      "Choix": 8.6,
       "Vécu": 5.96
     },
     "opportunites": {
@@ -1190,7 +1190,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 93.98
     },
     "vecu": {
       "Vec1_NiveauVie": 33315,
@@ -1201,9 +1201,9 @@
   },
   "Grossa": {
     "scores_globaux": {
-      "OppChoVec": 4.27,
+      "OppChoVec": 4.33,
       "Opportunités": 6.15,
-      "Choix": 9.2,
+      "Choix": 8.98,
       "Vécu": 1.69
     },
     "opportunites": {
@@ -1214,7 +1214,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.99
+      "Cho2_ParticipationElectorale": 95.59
     },
     "vecu": {
       "Vec1_NiveauVie": 28102,
@@ -1225,9 +1225,9 @@
   },
   "Grosseto-Prugna": {
     "scores_globaux": {
-      "OppChoVec": 7.9,
+      "OppChoVec": 8.38,
       "Opportunités": 8.93,
-      "Choix": 8.95,
+      "Choix": 8.91,
       "Vécu": 6.28
     },
     "opportunites": {
@@ -1238,7 +1238,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.01
+      "Cho2_ParticipationElectorale": 95.32
     },
     "vecu": {
       "Vec1_NiveauVie": 47702,
@@ -1249,9 +1249,9 @@
   },
   "Guagno": {
     "scores_globaux": {
-      "OppChoVec": 3.49,
+      "OppChoVec": 3.83,
       "Opportunités": 3.38,
-      "Choix": 8.71,
+      "Choix": 8.98,
       "Vécu": 4.78
     },
     "opportunites": {
@@ -1262,7 +1262,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.1
+      "Cho2_ParticipationElectorale": 95.62
     },
     "vecu": {
       "Vec1_NiveauVie": 18022,
@@ -1273,9 +1273,9 @@
   },
   "Guargualé": {
     "scores_globaux": {
-      "OppChoVec": 3.2,
+      "OppChoVec": 3.66,
       "Opportunités": 4.1,
-      "Choix": 8.61,
+      "Choix": 9.13,
       "Vécu": 3.02
     },
     "opportunites": {
@@ -1286,7 +1286,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.73
+      "Cho2_ParticipationElectorale": 96.24
     },
     "vecu": {
       "Vec1_NiveauVie": 20798,
@@ -1299,7 +1299,7 @@
     "scores_globaux": {
       "OppChoVec": 4.07,
       "Opportunités": 3.63,
-      "Choix": 9.8,
+      "Choix": 9.47,
       "Vécu": 4.17
     },
     "opportunites": {
@@ -1310,7 +1310,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.26
+      "Cho2_ParticipationElectorale": 97.71
     },
     "vecu": {
       "Vec1_NiveauVie": 23297,
@@ -1321,9 +1321,9 @@
   },
   "Lecci": {
     "scores_globaux": {
-      "OppChoVec": 6.66,
+      "OppChoVec": 6.07,
       "Opportunités": 8.91,
-      "Choix": 7.66,
+      "Choix": 6.46,
       "Vécu": 5.64
     },
     "opportunites": {
@@ -1334,7 +1334,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 91.14
+      "Cho2_ParticipationElectorale": 84.77
     },
     "vecu": {
       "Vec1_NiveauVie": 34773,
@@ -1345,9 +1345,9 @@
   },
   "Letia": {
     "scores_globaux": {
-      "OppChoVec": 5.12,
+      "OppChoVec": 5.65,
       "Opportunités": 6.27,
-      "Choix": 8.99,
+      "Choix": 9.29,
       "Vécu": 4.46
     },
     "opportunites": {
@@ -1358,7 +1358,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.18
+      "Cho2_ParticipationElectorale": 96.94
     },
     "vecu": {
       "Vec1_NiveauVie": 24280,
@@ -1369,9 +1369,9 @@
   },
   "Levie": {
     "scores_globaux": {
-      "OppChoVec": 4.48,
+      "OppChoVec": 4.24,
       "Opportunités": 6.54,
-      "Choix": 8.61,
+      "Choix": 7.99,
       "Vécu": 2.81
     },
     "opportunites": {
@@ -1382,7 +1382,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.73
+      "Cho2_ParticipationElectorale": 91.35
     },
     "vecu": {
       "Vec1_NiveauVie": 24776,
@@ -1393,9 +1393,9 @@
   },
   "Lopigna": {
     "scores_globaux": {
-      "OppChoVec": 4.68,
+      "OppChoVec": 5.2,
       "Opportunités": 4.47,
-      "Choix": 9.72,
+      "Choix": 10.0,
       "Vécu": 4.84
     },
     "opportunites": {
@@ -1406,7 +1406,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.94
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 21797,
@@ -1417,9 +1417,9 @@
   },
   "Loreto-di-Tallano": {
     "scores_globaux": {
-      "OppChoVec": 3.8,
+      "OppChoVec": 2.86,
       "Opportunités": 3.32,
-      "Choix": 9.49,
+      "Choix": 7.79,
       "Vécu": 4.38
     },
     "opportunites": {
@@ -1430,7 +1430,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.09
+      "Cho2_ParticipationElectorale": 90.48
     },
     "vecu": {
       "Vec1_NiveauVie": 24757,
@@ -1441,9 +1441,9 @@
   },
   "Marignana": {
     "scores_globaux": {
-      "OppChoVec": 3.47,
+      "OppChoVec": 3.4,
       "Opportunités": 3.76,
-      "Choix": 9.38,
+      "Choix": 9.02,
       "Vécu": 2.95
     },
     "opportunites": {
@@ -1454,7 +1454,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.64
+      "Cho2_ParticipationElectorale": 95.79
     },
     "vecu": {
       "Vec1_NiveauVie": 20608,
@@ -1465,9 +1465,9 @@
   },
   "Mela": {
     "scores_globaux": {
-      "OppChoVec": 3.39,
+      "OppChoVec": 3.62,
       "Opportunités": 1.16,
-      "Choix": 9.29,
+      "Choix": 9.37,
       "Vécu": 5.85
     },
     "opportunites": {
@@ -1489,9 +1489,9 @@
   },
   "Moca-Croce": {
     "scores_globaux": {
-      "OppChoVec": 6.14,
+      "OppChoVec": 6.97,
       "Opportunités": 7.95,
-      "Choix": 8.98,
+      "Choix": 9.53,
       "Vécu": 4.02
     },
     "opportunites": {
@@ -1502,7 +1502,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.15
+      "Cho2_ParticipationElectorale": 97.96
     },
     "vecu": {
       "Vec1_NiveauVie": 24788,
@@ -1513,9 +1513,9 @@
   },
   "Monacia-d'Aullène": {
     "scores_globaux": {
-      "OppChoVec": 5.01,
+      "OppChoVec": 5.03,
       "Opportunités": 6.49,
-      "Choix": 9.26,
+      "Choix": 8.91,
       "Vécu": 3.23
     },
     "opportunites": {
@@ -1526,7 +1526,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.22
+      "Cho2_ParticipationElectorale": 95.32
     },
     "vecu": {
       "Vec1_NiveauVie": 23405,
@@ -1537,9 +1537,9 @@
   },
   "Murzo": {
     "scores_globaux": {
-      "OppChoVec": 4.95,
+      "OppChoVec": 4.89,
       "Opportunités": 5.54,
-      "Choix": 9.45,
+      "Choix": 8.98,
       "Vécu": 4.4
     },
     "opportunites": {
@@ -1550,7 +1550,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.92
+      "Cho2_ParticipationElectorale": 95.6
     },
     "vecu": {
       "Vec1_NiveauVie": 22496,
@@ -1561,9 +1561,9 @@
   },
   "Ocana": {
     "scores_globaux": {
-      "OppChoVec": 6.61,
+      "OppChoVec": 6.48,
       "Opportunités": 8.16,
-      "Choix": 9.01,
+      "Choix": 8.36,
       "Vécu": 4.75
     },
     "opportunites": {
@@ -1574,7 +1574,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.25
+      "Cho2_ParticipationElectorale": 92.92
     },
     "vecu": {
       "Vec1_NiveauVie": 26996,
@@ -1585,9 +1585,9 @@
   },
   "Olivese": {
     "scores_globaux": {
-      "OppChoVec": 4.33,
+      "OppChoVec": 3.92,
       "Opportunités": 4.0,
-      "Choix": 10.0,
+      "Choix": 9.07,
       "Vécu": 4.03
     },
     "opportunites": {
@@ -1598,7 +1598,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 95.98
     },
     "vecu": {
       "Vec1_NiveauVie": 19537,
@@ -1609,9 +1609,9 @@
   },
   "Olmeto": {
     "scores_globaux": {
-      "OppChoVec": 6.34,
+      "OppChoVec": 6.33,
       "Opportunités": 7.97,
-      "Choix": 8.77,
+      "Choix": 8.29,
       "Vécu": 4.86
     },
     "opportunites": {
@@ -1622,7 +1622,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.35
+      "Cho2_ParticipationElectorale": 92.64
     },
     "vecu": {
       "Vec1_NiveauVie": 31282,
@@ -1633,9 +1633,9 @@
   },
   "Olmiccia": {
     "scores_globaux": {
-      "OppChoVec": 4.11,
+      "OppChoVec": 4.28,
       "Opportunités": 5.45,
-      "Choix": 8.43,
+      "Choix": 8.42,
       "Vécu": 4.03
     },
     "opportunites": {
@@ -1646,7 +1646,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.05
+      "Cho2_ParticipationElectorale": 93.2
     },
     "vecu": {
       "Vec1_NiveauVie": 27860,
@@ -1657,9 +1657,9 @@
   },
   "Orto": {
     "scores_globaux": {
-      "OppChoVec": 4.49,
+      "OppChoVec": 4.34,
       "Opportunités": 2.52,
-      "Choix": 10.0,
+      "Choix": 9.41,
       "Vécu": 6.28
     },
     "opportunites": {
@@ -1670,7 +1670,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 97.47
     },
     "vecu": {
       "Vec1_NiveauVie": 27487,
@@ -1681,9 +1681,9 @@
   },
   "Osani": {
     "scores_globaux": {
-      "OppChoVec": 3.98,
+      "OppChoVec": 3.72,
       "Opportunités": 4.67,
-      "Choix": 8.77,
+      "Choix": 8.15,
       "Vécu": 4.26
     },
     "opportunites": {
@@ -1694,7 +1694,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.36
+      "Cho2_ParticipationElectorale": 92.05
     },
     "vecu": {
       "Vec1_NiveauVie": 21519,
@@ -1705,9 +1705,9 @@
   },
   "Ota": {
     "scores_globaux": {
-      "OppChoVec": 2.0,
+      "OppChoVec": 2.06,
       "Opportunités": 3.92,
-      "Choix": 7.92,
+      "Choix": 8.06,
       "Vécu": 0.0
     },
     "opportunites": {
@@ -1718,7 +1718,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.14
+      "Cho2_ParticipationElectorale": 91.64
     },
     "vecu": {
       "Vec1_NiveauVie": 24854,
@@ -1729,9 +1729,9 @@
   },
   "Palneca": {
     "scores_globaux": {
-      "OppChoVec": 4.84,
+      "OppChoVec": 5.41,
       "Opportunités": 6.76,
-      "Choix": 9.47,
+      "Choix": 9.81,
       "Vécu": 1.75
     },
     "opportunites": {
@@ -1742,7 +1742,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.99
+      "Cho2_ParticipationElectorale": 99.19
     },
     "vecu": {
       "Vec1_NiveauVie": 17209,
@@ -1753,9 +1753,9 @@
   },
   "Partinello": {
     "scores_globaux": {
-      "OppChoVec": 2.57,
+      "OppChoVec": 2.5,
       "Opportunités": 2.94,
-      "Choix": 7.69,
+      "Choix": 7.55,
       "Vécu": 4.24
     },
     "opportunites": {
@@ -1766,7 +1766,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 91.26
+      "Cho2_ParticipationElectorale": 89.44
     },
     "vecu": {
       "Vec1_NiveauVie": 19158,
@@ -1777,9 +1777,9 @@
   },
   "Pastricciola": {
     "scores_globaux": {
-      "OppChoVec": 2.77,
+      "OppChoVec": 3.0,
       "Opportunités": 2.21,
-      "Choix": 9.04,
+      "Choix": 9.23,
       "Vécu": 3.38
     },
     "opportunites": {
@@ -1790,7 +1790,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.35
+      "Cho2_ParticipationElectorale": 96.7
     },
     "vecu": {
       "Vec1_NiveauVie": 18792,
@@ -1801,9 +1801,9 @@
   },
   "Peri": {
     "scores_globaux": {
-      "OppChoVec": 7.46,
+      "OppChoVec": 6.9,
       "Opportunités": 8.18,
-      "Choix": 9.45,
+      "Choix": 8.2,
       "Vécu": 5.89
     },
     "opportunites": {
@@ -1814,7 +1814,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.94
+      "Cho2_ParticipationElectorale": 92.26
     },
     "vecu": {
       "Vec1_NiveauVie": 30904,
@@ -1825,9 +1825,9 @@
   },
   "Petreto-Bicchisano": {
     "scores_globaux": {
-      "OppChoVec": 6.1,
+      "OppChoVec": 5.9,
       "Opportunités": 6.67,
-      "Choix": 9.8,
+      "Choix": 9.04,
       "Vécu": 4.83
     },
     "opportunites": {
@@ -1838,7 +1838,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.23
+      "Cho2_ParticipationElectorale": 95.86
     },
     "vecu": {
       "Vec1_NiveauVie": 24536,
@@ -1849,9 +1849,9 @@
   },
   "Piana": {
     "scores_globaux": {
-      "OppChoVec": 4.15,
+      "OppChoVec": 4.06,
       "Opportunités": 7.23,
-      "Choix": 7.12,
+      "Choix": 6.84,
       "Vécu": 3.2
     },
     "opportunites": {
@@ -1862,7 +1862,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 89.1
+      "Cho2_ParticipationElectorale": 86.37
     },
     "vecu": {
       "Vec1_NiveauVie": 30305,
@@ -1873,9 +1873,9 @@
   },
   "Pianottoli-Caldarello": {
     "scores_globaux": {
-      "OppChoVec": 5.75,
+      "OppChoVec": 5.32,
       "Opportunités": 6.88,
-      "Choix": 9.38,
+      "Choix": 8.38,
       "Vécu": 4.31
     },
     "opportunites": {
@@ -1886,7 +1886,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.65
+      "Cho2_ParticipationElectorale": 93.01
     },
     "vecu": {
       "Vec1_NiveauVie": 28730,
@@ -1897,9 +1897,9 @@
   },
   "Pietrosella": {
     "scores_globaux": {
-      "OppChoVec": 7.36,
+      "OppChoVec": 7.29,
       "Opportunités": 8.33,
-      "Choix": 9.27,
+      "Choix": 8.62,
       "Vécu": 5.69
     },
     "opportunites": {
@@ -1910,7 +1910,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.23
+      "Cho2_ParticipationElectorale": 94.07
     },
     "vecu": {
       "Vec1_NiveauVie": 44635,
@@ -1921,9 +1921,9 @@
   },
   "Pila-Canale": {
     "scores_globaux": {
-      "OppChoVec": 3.63,
+      "OppChoVec": 3.57,
       "Opportunités": 5.8,
-      "Choix": 7.37,
+      "Choix": 7.16,
       "Vécu": 3.84
     },
     "opportunites": {
@@ -1934,7 +1934,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 90.04
+      "Cho2_ParticipationElectorale": 87.75
     },
     "vecu": {
       "Vec1_NiveauVie": 22110,
@@ -1945,9 +1945,9 @@
   },
   "Poggiolo": {
     "scores_globaux": {
-      "OppChoVec": 3.64,
+      "OppChoVec": 4.25,
       "Opportunités": 4.44,
-      "Choix": 8.19,
+      "Choix": 8.89,
       "Vécu": 4.62
     },
     "opportunites": {
@@ -1958,7 +1958,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 93.17
+      "Cho2_ParticipationElectorale": 95.2
     },
     "vecu": {
       "Vec1_NiveauVie": 19727,
@@ -1969,9 +1969,9 @@
   },
   "Porto-Vecchio": {
     "scores_globaux": {
-      "OppChoVec": 3.68,
+      "OppChoVec": 3.37,
       "Opportunités": 9.84,
-      "Choix": 0.92,
+      "Choix": 0.47,
       "Vécu": 5.44
     },
     "opportunites": {
@@ -1982,7 +1982,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": -7.03,
-      "Cho2_ParticipationElectorale": 87.23
+      "Cho2_ParticipationElectorale": 81.37
     },
     "vecu": {
       "Vec1_NiveauVie": 33128,
@@ -1993,9 +1993,9 @@
   },
   "Propriano": {
     "scores_globaux": {
-      "OppChoVec": 3.87,
+      "OppChoVec": 3.43,
       "Opportunités": 8.02,
-      "Choix": 6.37,
+      "Choix": 5.59,
       "Vécu": 1.98
     },
     "opportunites": {
@@ -2006,7 +2006,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 86.28
+      "Cho2_ParticipationElectorale": 80.98
     },
     "vecu": {
       "Vec1_NiveauVie": 25783,
@@ -2017,9 +2017,9 @@
   },
   "Quasquara": {
     "scores_globaux": {
-      "OppChoVec": 3.52,
+      "OppChoVec": 2.99,
       "Opportunités": 3.0,
-      "Choix": 10.0,
+      "Choix": 8.93,
       "Vécu": 2.98
     },
     "opportunites": {
@@ -2030,7 +2030,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 95.38
     },
     "vecu": {
       "Vec1_NiveauVie": 18603,
@@ -2041,9 +2041,9 @@
   },
   "Quenza": {
     "scores_globaux": {
-      "OppChoVec": 3.83,
+      "OppChoVec": 3.71,
       "Opportunités": 5.54,
-      "Choix": 7.92,
+      "Choix": 7.57,
       "Vécu": 3.92
     },
     "opportunites": {
@@ -2054,7 +2054,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.15
+      "Cho2_ParticipationElectorale": 89.52
     },
     "vecu": {
       "Vec1_NiveauVie": 23129,
@@ -2065,9 +2065,9 @@
   },
   "Renno": {
     "scores_globaux": {
-      "OppChoVec": 4.7,
+      "OppChoVec": 5.08,
       "Opportunités": 4.96,
-      "Choix": 9.92,
+      "Choix": 10.0,
       "Vécu": 3.78
     },
     "opportunites": {
@@ -2078,7 +2078,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.68
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 18617,
@@ -2089,9 +2089,9 @@
   },
   "Rezza": {
     "scores_globaux": {
-      "OppChoVec": 3.5,
+      "OppChoVec": 3.44,
       "Opportunités": 2.74,
-      "Choix": 9.82,
+      "Choix": 9.45,
       "Vécu": 3.61
     },
     "opportunites": {
@@ -2102,7 +2102,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.32
+      "Cho2_ParticipationElectorale": 97.62
     },
     "vecu": {
       "Vec1_NiveauVie": 19159,
@@ -2113,9 +2113,9 @@
   },
   "Rosazia": {
     "scores_globaux": {
-      "OppChoVec": 3.83,
+      "OppChoVec": 3.7,
       "Opportunités": 3.47,
-      "Choix": 10.0,
+      "Choix": 9.5,
       "Vécu": 3.31
     },
     "opportunites": {
@@ -2126,7 +2126,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 97.83
     },
     "vecu": {
       "Vec1_NiveauVie": 17238,
@@ -2137,9 +2137,9 @@
   },
   "Salice": {
     "scores_globaux": {
-      "OppChoVec": 5.02,
+      "OppChoVec": 5.4,
       "Opportunités": 4.59,
-      "Choix": 9.96,
+      "Choix": 10.0,
       "Vécu": 5.12
     },
     "opportunites": {
@@ -2150,7 +2150,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.85
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 24360,
@@ -2161,9 +2161,9 @@
   },
   "Sampolo": {
     "scores_globaux": {
-      "OppChoVec": 5.29,
+      "OppChoVec": 5.74,
       "Opportunités": 5.53,
-      "Choix": 9.59,
+      "Choix": 9.72,
       "Vécu": 5.05
     },
     "opportunites": {
@@ -2174,7 +2174,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.44
+      "Cho2_ParticipationElectorale": 98.8
     },
     "vecu": {
       "Vec1_NiveauVie": 20982,
@@ -2185,9 +2185,9 @@
   },
   "Sari-Solenzara": {
     "scores_globaux": {
-      "OppChoVec": 5.79,
+      "OppChoVec": 5.46,
       "Opportunités": 8.34,
-      "Choix": 8.65,
+      "Choix": 7.81,
       "Vécu": 2.9
     },
     "opportunites": {
@@ -2198,7 +2198,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.89
+      "Cho2_ParticipationElectorale": 90.56
     },
     "vecu": {
       "Vec1_NiveauVie": 31846,
@@ -2209,9 +2209,9 @@
   },
   "Sari-d'Orcino": {
     "scores_globaux": {
-      "OppChoVec": 6.59,
+      "OppChoVec": 6.02,
       "Opportunités": 8.38,
-      "Choix": 9.26,
+      "Choix": 8.04,
       "Vécu": 3.82
     },
     "opportunites": {
@@ -2222,7 +2222,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.22
+      "Cho2_ParticipationElectorale": 91.55
     },
     "vecu": {
       "Vec1_NiveauVie": 25430,
@@ -2233,9 +2233,9 @@
   },
   "Sarrola-Carcopino": {
     "scores_globaux": {
-      "OppChoVec": 7.44,
+      "OppChoVec": 7.23,
       "Opportunités": 8.38,
-      "Choix": 8.71,
+      "Choix": 7.93,
       "Vécu": 6.68
     },
     "opportunites": {
@@ -2246,7 +2246,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.12
+      "Cho2_ParticipationElectorale": 91.08
     },
     "vecu": {
       "Vec1_NiveauVie": 25849,
@@ -2257,9 +2257,9 @@
   },
   "Sartène": {
     "scores_globaux": {
-      "OppChoVec": 4.71,
+      "OppChoVec": 4.35,
       "Opportunités": 8.3,
-      "Choix": 7.62,
+      "Choix": 6.86,
       "Vécu": 1.71
     },
     "opportunites": {
@@ -2270,7 +2270,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 91.02
+      "Cho2_ParticipationElectorale": 86.46
     },
     "vecu": {
       "Vec1_NiveauVie": 24927,
@@ -2281,9 +2281,9 @@
   },
   "Serra-di-Ferro": {
     "scores_globaux": {
-      "OppChoVec": 5.33,
+      "OppChoVec": 5.13,
       "Opportunités": 8.47,
-      "Choix": 7.12,
+      "Choix": 6.56,
       "Vécu": 4.11
     },
     "opportunites": {
@@ -2294,7 +2294,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 89.09
+      "Cho2_ParticipationElectorale": 85.2
     },
     "vecu": {
       "Vec1_NiveauVie": 30715,
@@ -2305,9 +2305,9 @@
   },
   "Serra-di-Scopamène": {
     "scores_globaux": {
-      "OppChoVec": 2.71,
+      "OppChoVec": 2.5,
       "Opportunités": 6.54,
-      "Choix": 4.75,
+      "Choix": 4.53,
       "Vécu": 3.87
     },
     "opportunites": {
@@ -2318,7 +2318,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 80.15
+      "Cho2_ParticipationElectorale": 76.44
     },
     "vecu": {
       "Vec1_NiveauVie": 27753,
@@ -2329,9 +2329,9 @@
   },
   "Serriera": {
     "scores_globaux": {
-      "OppChoVec": 2.99,
+      "OppChoVec": 2.83,
       "Opportunités": 3.5,
-      "Choix": 8.83,
+      "Choix": 8.44,
       "Vécu": 2.78
     },
     "opportunites": {
@@ -2342,7 +2342,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.58
+      "Cho2_ParticipationElectorale": 93.27
     },
     "vecu": {
       "Vec1_NiveauVie": 23341,
@@ -2353,9 +2353,9 @@
   },
   "Soccia": {
     "scores_globaux": {
-      "OppChoVec": 4.35,
+      "OppChoVec": 4.61,
       "Opportunités": 4.17,
-      "Choix": 9.54,
+      "Choix": 9.55,
       "Vécu": 4.66
     },
     "opportunites": {
@@ -2366,7 +2366,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.27
+      "Cho2_ParticipationElectorale": 98.08
     },
     "vecu": {
       "Vec1_NiveauVie": 24833,
@@ -2377,9 +2377,9 @@
   },
   "Sollacaro": {
     "scores_globaux": {
-      "OppChoVec": 4.93,
+      "OppChoVec": 4.82,
       "Opportunités": 7.03,
-      "Choix": 8.53,
+      "Choix": 8.06,
       "Vécu": 3.34
     },
     "opportunites": {
@@ -2390,7 +2390,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.43
+      "Cho2_ParticipationElectorale": 91.66
     },
     "vecu": {
       "Vec1_NiveauVie": 22971,
@@ -2401,9 +2401,9 @@
   },
   "Sorbollano": {
     "scores_globaux": {
-      "OppChoVec": 3.83,
+      "OppChoVec": 4.16,
       "Opportunités": 2.96,
-      "Choix": 9.88,
+      "Choix": 10.0,
       "Vécu": 4.23
     },
     "opportunites": {
@@ -2414,7 +2414,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.54
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 27001,
@@ -2425,9 +2425,9 @@
   },
   "Sotta": {
     "scores_globaux": {
-      "OppChoVec": 6.24,
+      "OppChoVec": 5.82,
       "Opportunités": 8.34,
-      "Choix": 8.01,
+      "Choix": 7.05,
       "Vécu": 5.19
     },
     "opportunites": {
@@ -2438,7 +2438,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.47
+      "Cho2_ParticipationElectorale": 87.3
     },
     "vecu": {
       "Vec1_NiveauVie": 31433,
@@ -2449,9 +2449,9 @@
   },
   "Sant'Andréa-d'Orcino": {
     "scores_globaux": {
-      "OppChoVec": 6.11,
+      "OppChoVec": 5.61,
       "Opportunités": 6.23,
-      "Choix": 9.49,
+      "Choix": 8.37,
       "Vécu": 6.09
     },
     "opportunites": {
@@ -2462,7 +2462,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.09
+      "Cho2_ParticipationElectorale": 92.97
     },
     "vecu": {
       "Vec1_NiveauVie": 34563,
@@ -2473,9 +2473,9 @@
   },
   "San-Gavino-di-Carbini": {
     "scores_globaux": {
-      "OppChoVec": 5.27,
+      "OppChoVec": 4.69,
       "Opportunités": 8.43,
-      "Choix": 6.27,
+      "Choix": 5.17,
       "Vécu": 5.37
     },
     "opportunites": {
@@ -2486,7 +2486,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 85.9
+      "Cho2_ParticipationElectorale": 79.21
     },
     "vecu": {
       "Vec1_NiveauVie": 35930,
@@ -2497,9 +2497,9 @@
   },
   "Sainte-Lucie-de-Tallano": {
     "scores_globaux": {
-      "OppChoVec": 4.26,
+      "OppChoVec": 4.47,
       "Opportunités": 5.35,
-      "Choix": 9.5,
+      "Choix": 9.44,
       "Vécu": 2.61
     },
     "opportunites": {
@@ -2510,7 +2510,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.11
+      "Cho2_ParticipationElectorale": 97.61
     },
     "vecu": {
       "Vec1_NiveauVie": 24347,
@@ -2521,9 +2521,9 @@
   },
   "Santa-Maria-Figaniella": {
     "scores_globaux": {
-      "OppChoVec": 3.08,
+      "OppChoVec": 3.1,
       "Opportunités": 5.08,
-      "Choix": 8.07,
+      "Choix": 7.98,
       "Vécu": 2.01
     },
     "opportunites": {
@@ -2534,7 +2534,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.7
+      "Cho2_ParticipationElectorale": 91.3
     },
     "vecu": {
       "Vec1_NiveauVie": 20093,
@@ -2545,9 +2545,9 @@
   },
   "Santa-Maria-Siché": {
     "scores_globaux": {
-      "OppChoVec": 5.83,
+      "OppChoVec": 5.82,
       "Opportunités": 6.73,
-      "Choix": 9.43,
+      "Choix": 8.96,
       "Vécu": 4.7
     },
     "opportunites": {
@@ -2558,7 +2558,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.83
+      "Cho2_ParticipationElectorale": 95.5
     },
     "vecu": {
       "Vec1_NiveauVie": 26273,
@@ -2569,9 +2569,9 @@
   },
   "Tasso": {
     "scores_globaux": {
-      "OppChoVec": 3.79,
+      "OppChoVec": 3.92,
       "Opportunités": 4.38,
-      "Choix": 9.85,
+      "Choix": 9.7,
       "Vécu": 2.07
     },
     "opportunites": {
@@ -2582,7 +2582,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.43
+      "Cho2_ParticipationElectorale": 98.72
     },
     "vecu": {
       "Vec1_NiveauVie": 17934,
@@ -2593,9 +2593,9 @@
   },
   "Tavaco": {
     "scores_globaux": {
-      "OppChoVec": 7.26,
+      "OppChoVec": 6.83,
       "Opportunités": 8.37,
-      "Choix": 9.42,
+      "Choix": 8.34,
       "Vécu": 5.14
     },
     "opportunites": {
@@ -2606,7 +2606,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.82
+      "Cho2_ParticipationElectorale": 92.83
     },
     "vecu": {
       "Vec1_NiveauVie": 27639,
@@ -2617,9 +2617,9 @@
   },
   "Tavera": {
     "scores_globaux": {
-      "OppChoVec": 5.05,
+      "OppChoVec": 4.35,
       "Opportunités": 5.5,
-      "Choix": 9.46,
+      "Choix": 8.12,
       "Vécu": 4.69
     },
     "opportunites": {
@@ -2630,7 +2630,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.97
+      "Cho2_ParticipationElectorale": 91.91
     },
     "vecu": {
       "Vec1_NiveauVie": 22591,
@@ -2641,9 +2641,9 @@
   },
   "Tolla": {
     "scores_globaux": {
-      "OppChoVec": 5.82,
+      "OppChoVec": 5.92,
       "Opportunités": 6.76,
-      "Choix": 9.54,
+      "Choix": 9.2,
       "Vécu": 4.42
     },
     "opportunites": {
@@ -2654,7 +2654,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.26
+      "Cho2_ParticipationElectorale": 96.55
     },
     "vecu": {
       "Vec1_NiveauVie": 22753,
@@ -2665,9 +2665,9 @@
   },
   "Ucciani": {
     "scores_globaux": {
-      "OppChoVec": 5.59,
+      "OppChoVec": 5.92,
       "Opportunités": 6.47,
-      "Choix": 9.39,
+      "Choix": 9.37,
       "Vécu": 4.61
     },
     "opportunites": {
@@ -2678,7 +2678,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.7
+      "Cho2_ParticipationElectorale": 97.27
     },
     "vecu": {
       "Vec1_NiveauVie": 23510,
@@ -2689,7 +2689,7 @@
   },
   "Urbalacone": {
     "scores_globaux": {
-      "OppChoVec": 5.18,
+      "OppChoVec": 5.54,
       "Opportunités": 6.35,
       "Choix": 10.0,
       "Vécu": 2.54
@@ -2713,9 +2713,9 @@
   },
   "Valle-di-Mezzana": {
     "scores_globaux": {
-      "OppChoVec": 7.34,
+      "OppChoVec": 6.38,
       "Opportunités": 7.98,
-      "Choix": 9.46,
+      "Choix": 7.72,
       "Vécu": 5.96
     },
     "opportunites": {
@@ -2726,7 +2726,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.97
+      "Cho2_ParticipationElectorale": 90.16
     },
     "vecu": {
       "Vec1_NiveauVie": 32817,
@@ -2737,9 +2737,9 @@
   },
   "Vero": {
     "scores_globaux": {
-      "OppChoVec": 5.41,
+      "OppChoVec": 5.22,
       "Opportunités": 5.46,
-      "Choix": 9.31,
+      "Choix": 8.65,
       "Vécu": 5.91
     },
     "opportunites": {
@@ -2750,7 +2750,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.38
+      "Cho2_ParticipationElectorale": 94.17
     },
     "vecu": {
       "Vec1_NiveauVie": 28893,
@@ -2761,9 +2761,9 @@
   },
   "Vico": {
     "scores_globaux": {
-      "OppChoVec": 6.14,
+      "OppChoVec": 5.98,
       "Opportunités": 7.88,
-      "Choix": 8.91,
+      "Choix": 8.26,
       "Vécu": 4.29
     },
     "opportunites": {
@@ -2774,7 +2774,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.86
+      "Cho2_ParticipationElectorale": 92.48
     },
     "vecu": {
       "Vec1_NiveauVie": 30172,
@@ -2785,9 +2785,9 @@
   },
   "Viggianello": {
     "scores_globaux": {
-      "OppChoVec": 7.41,
+      "OppChoVec": 7.22,
       "Opportunités": 8.6,
-      "Choix": 8.95,
+      "Choix": 8.17,
       "Vécu": 5.82
     },
     "opportunites": {
@@ -2798,7 +2798,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.02
+      "Cho2_ParticipationElectorale": 92.13
     },
     "vecu": {
       "Vec1_NiveauVie": 39419,
@@ -2809,9 +2809,9 @@
   },
   "Villanova": {
     "scores_globaux": {
-      "OppChoVec": 7.43,
+      "OppChoVec": 7.14,
       "Opportunités": 7.11,
-      "Choix": 9.79,
+      "Choix": 8.85,
       "Vécu": 7.08
     },
     "opportunites": {
@@ -2822,7 +2822,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.2
+      "Cho2_ParticipationElectorale": 95.06
     },
     "vecu": {
       "Vec1_NiveauVie": 40641,
@@ -2833,9 +2833,9 @@
   },
   "Zérubia": {
     "scores_globaux": {
-      "OppChoVec": 3.49,
+      "OppChoVec": 4.01,
       "Opportunités": 4.53,
-      "Choix": 8.93,
+      "Choix": 9.45,
       "Vécu": 2.69
     },
     "opportunites": {
@@ -2846,7 +2846,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.96
+      "Cho2_ParticipationElectorale": 97.62
     },
     "vecu": {
       "Vec1_NiveauVie": 22344,
@@ -2857,9 +2857,9 @@
   },
   "Zévaco": {
     "scores_globaux": {
-      "OppChoVec": 2.51,
+      "OppChoVec": 2.66,
       "Opportunités": 3.59,
-      "Choix": 7.3,
+      "Choix": 7.58,
       "Vécu": 3.82
     },
     "opportunites": {
@@ -2870,7 +2870,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 89.81
+      "Cho2_ParticipationElectorale": 89.58
     },
     "vecu": {
       "Vec1_NiveauVie": 22007,
@@ -2881,9 +2881,9 @@
   },
   "Zicavo": {
     "scores_globaux": {
-      "OppChoVec": 3.96,
+      "OppChoVec": 3.88,
       "Opportunités": 3.94,
-      "Choix": 9.86,
+      "Choix": 9.41,
       "Vécu": 3.31
     },
     "opportunites": {
@@ -2894,7 +2894,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.46
+      "Cho2_ParticipationElectorale": 97.46
     },
     "vecu": {
       "Vec1_NiveauVie": 17076,
@@ -2905,9 +2905,9 @@
   },
   "Zigliara": {
     "scores_globaux": {
-      "OppChoVec": 5.06,
+      "OppChoVec": 5.38,
       "Opportunités": 5.19,
-      "Choix": 9.63,
+      "Choix": 9.62,
       "Vécu": 4.92
     },
     "opportunites": {
@@ -2918,7 +2918,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.59
+      "Cho2_ParticipationElectorale": 98.35
     },
     "vecu": {
       "Vec1_NiveauVie": 25991,
@@ -2929,9 +2929,9 @@
   },
   "Zonza": {
     "scores_globaux": {
-      "OppChoVec": 5.78,
+      "OppChoVec": 5.29,
       "Opportunités": 8.09,
-      "Choix": 7.65,
+      "Choix": 6.64,
       "Vécu": 5.1
     },
     "opportunites": {
@@ -2942,7 +2942,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 91.12
+      "Cho2_ParticipationElectorale": 85.54
     },
     "vecu": {
       "Vec1_NiveauVie": 37286,
@@ -2953,7 +2953,7 @@
   },
   "Zoza": {
     "scores_globaux": {
-      "OppChoVec": 3.48,
+      "OppChoVec": 3.69,
       "Opportunités": 2.55,
       "Choix": 10.0,
       "Vécu": 3.42
@@ -2977,9 +2977,9 @@
   },
   "Aghione": {
     "scores_globaux": {
-      "OppChoVec": 1.53,
+      "OppChoVec": 1.22,
       "Opportunités": 6.22,
-      "Choix": 3.36,
+      "Choix": 3.11,
       "Vécu": 2.3
     },
     "opportunites": {
@@ -2990,7 +2990,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 74.89
+      "Cho2_ParticipationElectorale": 70.31
     },
     "vecu": {
       "Vec1_NiveauVie": 18864,
@@ -3001,9 +3001,9 @@
   },
   "Aiti": {
     "scores_globaux": {
-      "OppChoVec": 4.41,
+      "OppChoVec": 4.44,
       "Opportunités": 4.64,
-      "Choix": 7.6,
+      "Choix": 7.42,
       "Vécu": 7.3
     },
     "opportunites": {
@@ -3014,7 +3014,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 90.91
+      "Cho2_ParticipationElectorale": 88.89
     },
     "vecu": {
       "Vec1_NiveauVie": 41596,
@@ -3025,9 +3025,9 @@
   },
   "Alando": {
     "scores_globaux": {
-      "OppChoVec": 5.99,
+      "OppChoVec": 5.54,
       "Opportunités": 8.16,
-      "Choix": 9.74,
+      "Choix": 8.67,
       "Vécu": 1.67
     },
     "opportunites": {
@@ -3038,7 +3038,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.0
+      "Cho2_ParticipationElectorale": 94.29
     },
     "vecu": {
       "Vec1_NiveauVie": 22274,
@@ -3049,9 +3049,9 @@
   },
   "Albertacce": {
     "scores_globaux": {
-      "OppChoVec": 5.6,
+      "OppChoVec": 5.7,
       "Opportunités": 7.55,
-      "Choix": 9.05,
+      "Choix": 8.77,
       "Vécu": 3.24
     },
     "opportunites": {
@@ -3062,7 +3062,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.39
+      "Cho2_ParticipationElectorale": 94.68
     },
     "vecu": {
       "Vec1_NiveauVie": 25397,
@@ -3073,9 +3073,9 @@
   },
   "Aléria": {
     "scores_globaux": {
-      "OppChoVec": 4.3,
+      "OppChoVec": 3.77,
       "Opportunités": 7.86,
-      "Choix": 6.62,
+      "Choix": 5.66,
       "Vécu": 3.26
     },
     "opportunites": {
@@ -3086,7 +3086,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 87.23
+      "Cho2_ParticipationElectorale": 81.31
     },
     "vecu": {
       "Vec1_NiveauVie": 24387,
@@ -3097,9 +3097,9 @@
   },
   "Algajola": {
     "scores_globaux": {
-      "OppChoVec": 6.16,
+      "OppChoVec": 5.55,
       "Opportunités": 8.41,
-      "Choix": 8.42,
+      "Choix": 7.19,
       "Vécu": 4.16
     },
     "opportunites": {
@@ -3110,7 +3110,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.04
+      "Cho2_ParticipationElectorale": 87.91
     },
     "vecu": {
       "Vec1_NiveauVie": 34631,
@@ -3121,9 +3121,9 @@
   },
   "Altiani": {
     "scores_globaux": {
-      "OppChoVec": 6.29,
+      "OppChoVec": 6.34,
       "Opportunités": 6.65,
-      "Choix": 10.0,
+      "Choix": 9.53,
       "Vécu": 4.97
     },
     "opportunites": {
@@ -3134,7 +3134,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 97.96
     },
     "vecu": {
       "Vec1_NiveauVie": 23548,
@@ -3145,7 +3145,7 @@
   },
   "Alzi": {
     "scores_globaux": {
-      "OppChoVec": 5.55,
+      "OppChoVec": 5.95,
       "Opportunités": 6.18,
       "Choix": 10.0,
       "Vécu": 3.92
@@ -3169,9 +3169,9 @@
   },
   "Ampriani": {
     "scores_globaux": {
-      "OppChoVec": 5.27,
+      "OppChoVec": 5.5,
       "Opportunités": 6.56,
-      "Choix": 9.05,
+      "Choix": 8.94,
       "Vécu": 4.24
     },
     "opportunites": {
@@ -3182,7 +3182,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.4
+      "Cho2_ParticipationElectorale": 95.45
     },
     "vecu": {
       "Vec1_NiveauVie": 28218,
@@ -3193,9 +3193,9 @@
   },
   "Antisanti": {
     "scores_globaux": {
-      "OppChoVec": 2.03,
+      "OppChoVec": 1.75,
       "Opportunités": 5.53,
-      "Choix": 4.63,
+      "Choix": 4.36,
       "Vécu": 3.51
     },
     "opportunites": {
@@ -3206,7 +3206,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 79.71
+      "Cho2_ParticipationElectorale": 75.68
     },
     "vecu": {
       "Vec1_NiveauVie": 27970,
@@ -3217,9 +3217,9 @@
   },
   "Aregno": {
     "scores_globaux": {
-      "OppChoVec": 4.35,
+      "OppChoVec": 4.27,
       "Opportunités": 4.84,
-      "Choix": 9.45,
+      "Choix": 9.0,
       "Vécu": 3.84
     },
     "opportunites": {
@@ -3230,7 +3230,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.92
+      "Cho2_ParticipationElectorale": 95.7
     },
     "vecu": {
       "Vec1_NiveauVie": 27446,
@@ -3241,9 +3241,9 @@
   },
   "Asco": {
     "scores_globaux": {
-      "OppChoVec": 5.71,
+      "OppChoVec": 6.12,
       "Opportunités": 6.16,
-      "Choix": 9.55,
+      "Choix": 9.59,
       "Vécu": 5.16
     },
     "opportunites": {
@@ -3254,7 +3254,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.31
+      "Cho2_ParticipationElectorale": 98.23
     },
     "vecu": {
       "Vec1_NiveauVie": 21184,
@@ -3265,9 +3265,9 @@
   },
   "Avapessa": {
     "scores_globaux": {
-      "OppChoVec": 2.41,
+      "OppChoVec": 2.6,
       "Opportunités": 2.74,
-      "Choix": 7.72,
+      "Choix": 8.04,
       "Vécu": 3.89
     },
     "opportunites": {
@@ -3278,7 +3278,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 91.38
+      "Cho2_ParticipationElectorale": 91.55
     },
     "vecu": {
       "Vec1_NiveauVie": 19004,
@@ -3289,9 +3289,9 @@
   },
   "Barbaggio": {
     "scores_globaux": {
-      "OppChoVec": 6.68,
+      "OppChoVec": 6.26,
       "Opportunités": 7.15,
-      "Choix": 9.5,
+      "Choix": 8.46,
       "Vécu": 5.87
     },
     "opportunites": {
@@ -3302,7 +3302,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.12
+      "Cho2_ParticipationElectorale": 93.36
     },
     "vecu": {
       "Vec1_NiveauVie": 36023,
@@ -3313,9 +3313,9 @@
   },
   "Barrettali": {
     "scores_globaux": {
-      "OppChoVec": 4.43,
+      "OppChoVec": 4.39,
       "Opportunités": 3.93,
-      "Choix": 9.57,
+      "Choix": 9.16,
       "Vécu": 5.17
     },
     "opportunites": {
@@ -3326,7 +3326,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.39
+      "Cho2_ParticipationElectorale": 96.39
     },
     "vecu": {
       "Vec1_NiveauVie": 25976,
@@ -3337,7 +3337,7 @@
   },
   "Bastia": {
     "scores_globaux": {
-      "OppChoVec": 2.85,
+      "OppChoVec": 2.68,
       "Opportunités": 9.55,
       "Choix": 0.0,
       "Vécu": 4.57
@@ -3350,7 +3350,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": -9.31,
-      "Cho2_ParticipationElectorale": 90.76
+      "Cho2_ParticipationElectorale": 86.61
     },
     "vecu": {
       "Vec1_NiveauVie": 27282,
@@ -3361,9 +3361,9 @@
   },
   "Belgodère": {
     "scores_globaux": {
-      "OppChoVec": 6.58,
+      "OppChoVec": 5.67,
       "Opportunités": 8.62,
-      "Choix": 8.8,
+      "Choix": 7.14,
       "Vécu": 4.14
     },
     "opportunites": {
@@ -3374,7 +3374,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.45
+      "Cho2_ParticipationElectorale": 87.67
     },
     "vecu": {
       "Vec1_NiveauVie": 28768,
@@ -3385,9 +3385,9 @@
   },
   "Bigorno": {
     "scores_globaux": {
-      "OppChoVec": 3.63,
+      "OppChoVec": 3.67,
       "Opportunités": 2.93,
-      "Choix": 10.0,
+      "Choix": 9.75,
       "Vécu": 3.42
     },
     "opportunites": {
@@ -3398,7 +3398,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 98.91
     },
     "vecu": {
       "Vec1_NiveauVie": 23612,
@@ -3409,9 +3409,9 @@
   },
   "Biguglia": {
     "scores_globaux": {
-      "OppChoVec": 8.52,
+      "OppChoVec": 8.19,
       "Opportunités": 8.76,
-      "Choix": 8.75,
+      "Choix": 7.76,
       "Vécu": 8.1
     },
     "opportunites": {
@@ -3422,7 +3422,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.28
+      "Cho2_ParticipationElectorale": 90.33
     },
     "vecu": {
       "Vec1_NiveauVie": 31214,
@@ -3433,9 +3433,9 @@
   },
   "Bisinchi": {
     "scores_globaux": {
-      "OppChoVec": 4.79,
+      "OppChoVec": 4.43,
       "Opportunités": 4.31,
-      "Choix": 10.0,
+      "Choix": 9.11,
       "Vécu": 4.85
     },
     "opportunites": {
@@ -3446,7 +3446,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 96.18
     },
     "vecu": {
       "Vec1_NiveauVie": 20553,
@@ -3457,9 +3457,9 @@
   },
   "Borgo": {
     "scores_globaux": {
-      "OppChoVec": 7.19,
+      "OppChoVec": 6.74,
       "Opportunités": 8.47,
-      "Choix": 8.18,
+      "Choix": 7.13,
       "Vécu": 6.8
     },
     "opportunites": {
@@ -3470,7 +3470,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 93.12
+      "Cho2_ParticipationElectorale": 87.65
     },
     "vecu": {
       "Vec1_NiveauVie": 30183,
@@ -3481,9 +3481,9 @@
   },
   "Brando": {
     "scores_globaux": {
-      "OppChoVec": 8.13,
+      "OppChoVec": 8.25,
       "Opportunités": 8.59,
-      "Choix": 9.5,
+      "Choix": 9.0,
       "Vécu": 6.5
     },
     "opportunites": {
@@ -3494,7 +3494,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.12
+      "Cho2_ParticipationElectorale": 95.69
     },
     "vecu": {
       "Vec1_NiveauVie": 37398,
@@ -3505,9 +3505,9 @@
   },
   "Bustanico": {
     "scores_globaux": {
-      "OppChoVec": 4.03,
+      "OppChoVec": 4.12,
       "Opportunités": 4.74,
-      "Choix": 8.93,
+      "Choix": 8.78,
       "Vécu": 4.04
     },
     "opportunites": {
@@ -3518,7 +3518,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.94
+      "Cho2_ParticipationElectorale": 94.74
     },
     "vecu": {
       "Vec1_NiveauVie": 18438,
@@ -3529,9 +3529,9 @@
   },
   "Cagnano": {
     "scores_globaux": {
-      "OppChoVec": 5.42,
+      "OppChoVec": 5.38,
       "Opportunités": 6.5,
-      "Choix": 9.38,
+      "Choix": 8.9,
       "Vécu": 4.15
     },
     "opportunites": {
@@ -3542,7 +3542,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.66
+      "Cho2_ParticipationElectorale": 95.28
     },
     "vecu": {
       "Vec1_NiveauVie": 22608,
@@ -3553,9 +3553,9 @@
   },
   "Calacuccia": {
     "scores_globaux": {
-      "OppChoVec": 5.25,
+      "OppChoVec": 5.24,
       "Opportunités": 7.18,
-      "Choix": 9.21,
+      "Choix": 8.8,
       "Vécu": 2.68
     },
     "opportunites": {
@@ -3566,7 +3566,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.0
+      "Cho2_ParticipationElectorale": 94.81
     },
     "vecu": {
       "Vec1_NiveauVie": 22546,
@@ -3577,9 +3577,9 @@
   },
   "Calenzana": {
     "scores_globaux": {
-      "OppChoVec": 6.03,
+      "OppChoVec": 5.39,
       "Opportunités": 8.24,
-      "Choix": 8.22,
+      "Choix": 6.97,
       "Vécu": 4.5
     },
     "opportunites": {
@@ -3590,7 +3590,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 93.28
+      "Cho2_ParticipationElectorale": 86.96
     },
     "vecu": {
       "Vec1_NiveauVie": 28914,
@@ -3601,9 +3601,9 @@
   },
   "Calvi": {
     "scores_globaux": {
-      "OppChoVec": 2.63,
+      "OppChoVec": 2.14,
       "Opportunités": 7.95,
-      "Choix": 4.37,
+      "Choix": 3.61,
       "Vécu": 1.23
     },
     "opportunites": {
@@ -3614,7 +3614,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 78.73
+      "Cho2_ParticipationElectorale": 72.49
     },
     "vecu": {
       "Vec1_NiveauVie": 28256,
@@ -3625,9 +3625,9 @@
   },
   "Cambia": {
     "scores_globaux": {
-      "OppChoVec": 3.45,
+      "OppChoVec": 3.61,
       "Opportunités": 3.86,
-      "Choix": 7.68,
+      "Choix": 7.81,
       "Vécu": 5.71
     },
     "opportunites": {
@@ -3638,7 +3638,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 91.23
+      "Cho2_ParticipationElectorale": 90.57
     },
     "vecu": {
       "Vec1_NiveauVie": 22652,
@@ -3649,9 +3649,9 @@
   },
   "Campana": {
     "scores_globaux": {
-      "OppChoVec": 4.62,
+      "OppChoVec": 4.14,
       "Opportunités": 4.04,
-      "Choix": 10.0,
+      "Choix": 8.94,
       "Vécu": 4.8
     },
     "opportunites": {
@@ -3662,7 +3662,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 95.45
     },
     "vecu": {
       "Vec1_NiveauVie": 28633,
@@ -3673,7 +3673,7 @@
   },
   "Campi": {
     "scores_globaux": {
-      "OppChoVec": 6.95,
+      "OppChoVec": 7.46,
       "Opportunités": 7.16,
       "Choix": 10.0,
       "Vécu": 5.64
@@ -3697,9 +3697,9 @@
   },
   "Campile": {
     "scores_globaux": {
-      "OppChoVec": 4.64,
+      "OppChoVec": 4.71,
       "Opportunités": 5.8,
-      "Choix": 8.67,
+      "Choix": 8.46,
       "Vécu": 4.52
     },
     "opportunites": {
@@ -3710,7 +3710,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.97
+      "Cho2_ParticipationElectorale": 93.36
     },
     "vecu": {
       "Vec1_NiveauVie": 20672,
@@ -3721,9 +3721,9 @@
   },
   "Campitello": {
     "scores_globaux": {
-      "OppChoVec": 3.79,
+      "OppChoVec": 3.86,
       "Opportunités": 2.36,
-      "Choix": 10.0,
+      "Choix": 9.77,
       "Vécu": 4.58
     },
     "opportunites": {
@@ -3734,7 +3734,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 99.02
     },
     "vecu": {
       "Vec1_NiveauVie": 23890,
@@ -3745,9 +3745,9 @@
   },
   "Canale-di-Verde": {
     "scores_globaux": {
-      "OppChoVec": 5.36,
+      "OppChoVec": 5.24,
       "Opportunités": 7.21,
-      "Choix": 8.45,
+      "Choix": 7.93,
       "Vécu": 4.35
     },
     "opportunites": {
@@ -3758,7 +3758,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.14
+      "Cho2_ParticipationElectorale": 91.09
     },
     "vecu": {
       "Vec1_NiveauVie": 24668,
@@ -3771,7 +3771,7 @@
     "scores_globaux": {
       "OppChoVec": 4.79,
       "Opportunités": 6.91,
-      "Choix": 9.07,
+      "Choix": 8.72,
       "Vécu": 2.12
     },
     "opportunites": {
@@ -3782,7 +3782,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.46
+      "Cho2_ParticipationElectorale": 94.49
     },
     "vecu": {
       "Vec1_NiveauVie": 21053,
@@ -3793,9 +3793,9 @@
   },
   "Canavaggia": {
     "scores_globaux": {
-      "OppChoVec": 4.08,
+      "OppChoVec": 4.44,
       "Opportunités": 3.94,
-      "Choix": 8.9,
+      "Choix": 9.12,
       "Vécu": 5.35
     },
     "opportunites": {
@@ -3806,7 +3806,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.85
+      "Cho2_ParticipationElectorale": 96.23
     },
     "vecu": {
       "Vec1_NiveauVie": 25284,
@@ -3817,9 +3817,9 @@
   },
   "Carcheto-Brustico": {
     "scores_globaux": {
-      "OppChoVec": 4.94,
+      "OppChoVec": 4.85,
       "Opportunités": 5.7,
-      "Choix": 9.49,
+      "Choix": 8.99,
       "Vécu": 4.02
     },
     "opportunites": {
@@ -3830,7 +3830,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.07
+      "Cho2_ParticipationElectorale": 95.65
     },
     "vecu": {
       "Vec1_NiveauVie": 15199,
@@ -3841,9 +3841,9 @@
   },
   "Carpineto": {
     "scores_globaux": {
-      "OppChoVec": 3.94,
+      "OppChoVec": 4.48,
       "Opportunités": 3.0,
-      "Choix": 9.59,
+      "Choix": 10.0,
       "Vécu": 4.99
     },
     "opportunites": {
@@ -3854,7 +3854,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.46
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 20110,
@@ -3865,7 +3865,7 @@
   },
   "Carticasi": {
     "scores_globaux": {
-      "OppChoVec": 3.37,
+      "OppChoVec": 3.57,
       "Opportunités": 3.13,
       "Choix": 10.0,
       "Vécu": 2.27
@@ -3889,9 +3889,9 @@
   },
   "Casabianca": {
     "scores_globaux": {
-      "OppChoVec": 3.8,
+      "OppChoVec": 4.21,
       "Opportunités": 5.79,
-      "Choix": 8.59,
+      "Choix": 8.94,
       "Vécu": 2.15
     },
     "opportunites": {
@@ -3902,7 +3902,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.66
+      "Cho2_ParticipationElectorale": 95.41
     },
     "vecu": {
       "Vec1_NiveauVie": 20611,
@@ -3913,9 +3913,9 @@
   },
   "Casalta": {
     "scores_globaux": {
-      "OppChoVec": 5.95,
+      "OppChoVec": 6.06,
       "Opportunités": 6.46,
-      "Choix": 9.9,
+      "Choix": 9.52,
       "Vécu": 4.65
     },
     "opportunites": {
@@ -3926,7 +3926,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.61
+      "Cho2_ParticipationElectorale": 97.92
     },
     "vecu": {
       "Vec1_NiveauVie": 18228,
@@ -3937,9 +3937,9 @@
   },
   "Casamaccioli": {
     "scores_globaux": {
-      "OppChoVec": 4.6,
+      "OppChoVec": 4.77,
       "Opportunités": 4.85,
-      "Choix": 9.7,
+      "Choix": 9.54,
       "Vécu": 4.09
     },
     "opportunites": {
@@ -3950,7 +3950,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.86
+      "Cho2_ParticipationElectorale": 98.02
     },
     "vecu": {
       "Vec1_NiveauVie": 20927,
@@ -3961,9 +3961,9 @@
   },
   "Casanova": {
     "scores_globaux": {
-      "OppChoVec": 6.66,
+      "OppChoVec": 6.28,
       "Opportunités": 7.06,
-      "Choix": 9.59,
+      "Choix": 8.59,
       "Vécu": 5.83
     },
     "opportunites": {
@@ -3974,7 +3974,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.44
+      "Cho2_ParticipationElectorale": 93.93
     },
     "vecu": {
       "Vec1_NiveauVie": 34833,
@@ -3985,9 +3985,9 @@
   },
   "Casevecchie": {
     "scores_globaux": {
-      "OppChoVec": 3.93,
+      "OppChoVec": 3.66,
       "Opportunités": 3.31,
-      "Choix": 9.17,
+      "Choix": 8.5,
       "Vécu": 5.31
     },
     "opportunites": {
@@ -3998,7 +3998,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.87
+      "Cho2_ParticipationElectorale": 93.55
     },
     "vecu": {
       "Vec1_NiveauVie": 25803,
@@ -4009,9 +4009,9 @@
   },
   "Castellare-di-Casinca": {
     "scores_globaux": {
-      "OppChoVec": 7.17,
+      "OppChoVec": 6.72,
       "Opportunités": 8.06,
-      "Choix": 9.1,
+      "Choix": 8.01,
       "Vécu": 6.04
     },
     "opportunites": {
@@ -4022,7 +4022,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.59
+      "Cho2_ParticipationElectorale": 91.41
     },
     "vecu": {
       "Vec1_NiveauVie": 26392,
@@ -4033,9 +4033,9 @@
   },
   "Castellare-di-Mercurio": {
     "scores_globaux": {
-      "OppChoVec": 5.33,
+      "OppChoVec": 5.12,
       "Opportunités": 6.26,
-      "Choix": 10.0,
+      "Choix": 9.27,
       "Vécu": 3.15
     },
     "opportunites": {
@@ -4046,7 +4046,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 96.88
     },
     "vecu": {
       "Vec1_NiveauVie": 16725,
@@ -4057,9 +4057,9 @@
   },
   "Castello-di-Rostino": {
     "scores_globaux": {
-      "OppChoVec": 5.04,
+      "OppChoVec": 4.55,
       "Opportunités": 6.72,
-      "Choix": 8.93,
+      "Choix": 7.9,
       "Vécu": 3.52
     },
     "opportunites": {
@@ -4070,7 +4070,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.96
+      "Cho2_ParticipationElectorale": 90.97
     },
     "vecu": {
       "Vec1_NiveauVie": 26386,
@@ -4081,9 +4081,9 @@
   },
   "Castifao": {
     "scores_globaux": {
-      "OppChoVec": 4.71,
+      "OppChoVec": 4.77,
       "Opportunités": 6.48,
-      "Choix": 8.82,
+      "Choix": 8.58,
       "Vécu": 3.23
     },
     "opportunites": {
@@ -4094,7 +4094,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.56
+      "Cho2_ParticipationElectorale": 93.88
     },
     "vecu": {
       "Vec1_NiveauVie": 18956,
@@ -4105,9 +4105,9 @@
   },
   "Castiglione": {
     "scores_globaux": {
-      "OppChoVec": 4.83,
+      "OppChoVec": 5.46,
       "Opportunités": 5.38,
-      "Choix": 9.59,
+      "Choix": 10.0,
       "Vécu": 4.07
     },
     "opportunites": {
@@ -4118,7 +4118,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.46
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 25249,
@@ -4129,9 +4129,9 @@
   },
   "Castineta": {
     "scores_globaux": {
-      "OppChoVec": 3.23,
+      "OppChoVec": 2.96,
       "Opportunités": 2.57,
-      "Choix": 10.0,
+      "Choix": 9.34,
       "Vécu": 2.58
     },
     "opportunites": {
@@ -4142,7 +4142,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 97.14
     },
     "vecu": {
       "Vec1_NiveauVie": 22660,
@@ -4153,9 +4153,9 @@
   },
   "Castirla": {
     "scores_globaux": {
-      "OppChoVec": 5.61,
+      "OppChoVec": 5.57,
       "Opportunités": 6.6,
-      "Choix": 9.61,
+      "Choix": 9.1,
       "Vécu": 4.04
     },
     "opportunites": {
@@ -4166,7 +4166,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.51
+      "Cho2_ParticipationElectorale": 96.13
     },
     "vecu": {
       "Vec1_NiveauVie": 21340,
@@ -4177,9 +4177,9 @@
   },
   "Cateri": {
     "scores_globaux": {
-      "OppChoVec": 4.18,
+      "OppChoVec": 3.97,
       "Opportunités": 3.9,
-      "Choix": 9.67,
+      "Choix": 9.05,
       "Vécu": 4.33
     },
     "opportunites": {
@@ -4190,7 +4190,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.77
+      "Cho2_ParticipationElectorale": 95.92
     },
     "vecu": {
       "Vec1_NiveauVie": 24638,
@@ -4201,9 +4201,9 @@
   },
   "Centuri": {
     "scores_globaux": {
-      "OppChoVec": 4.76,
+      "OppChoVec": 4.64,
       "Opportunités": 5.22,
-      "Choix": 9.45,
+      "Choix": 8.92,
       "Vécu": 4.38
     },
     "opportunites": {
@@ -4214,7 +4214,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.93
+      "Cho2_ParticipationElectorale": 95.36
     },
     "vecu": {
       "Vec1_NiveauVie": 30520,
@@ -4225,9 +4225,9 @@
   },
   "Cervione": {
     "scores_globaux": {
-      "OppChoVec": 6.0,
+      "OppChoVec": 5.87,
       "Opportunités": 8.02,
-      "Choix": 9.02,
+      "Choix": 8.41,
       "Vécu": 3.45
     },
     "opportunites": {
@@ -4238,7 +4238,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.3
+      "Cho2_ParticipationElectorale": 93.14
     },
     "vecu": {
       "Vec1_NiveauVie": 24627,
@@ -4249,9 +4249,9 @@
   },
   "Chiatra": {
     "scores_globaux": {
-      "OppChoVec": 5.99,
+      "OppChoVec": 6.33,
       "Opportunités": 7.17,
-      "Choix": 7.59,
+      "Choix": 7.7,
       "Vécu": 7.25
     },
     "opportunites": {
@@ -4262,7 +4262,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 90.88
+      "Cho2_ParticipationElectorale": 90.08
     },
     "vecu": {
       "Vec1_NiveauVie": 56621,
@@ -4273,9 +4273,9 @@
   },
   "Corbara": {
     "scores_globaux": {
-      "OppChoVec": 8.21,
+      "OppChoVec": 8.09,
       "Opportunités": 8.87,
-      "Choix": 8.95,
+      "Choix": 8.21,
       "Vécu": 7.01
     },
     "opportunites": {
@@ -4286,7 +4286,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.03
+      "Cho2_ParticipationElectorale": 92.27
     },
     "vecu": {
       "Vec1_NiveauVie": 44883,
@@ -4297,9 +4297,9 @@
   },
   "Corscia": {
     "scores_globaux": {
-      "OppChoVec": 4.28,
+      "OppChoVec": 4.62,
       "Opportunités": 5.34,
-      "Choix": 9.08,
+      "Choix": 9.25,
       "Vécu": 3.49
     },
     "opportunites": {
@@ -4310,7 +4310,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.54
+      "Cho2_ParticipationElectorale": 96.75
     },
     "vecu": {
       "Vec1_NiveauVie": 18913,
@@ -4321,9 +4321,9 @@
   },
   "Corte": {
     "scores_globaux": {
-      "OppChoVec": 3.77,
+      "OppChoVec": 5.01,
       "Opportunités": 8.42,
-      "Choix": 6.03,
+      "Choix": 7.83,
       "Vécu": 1.37
     },
     "opportunites": {
@@ -4334,7 +4334,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 84.97
+      "Cho2_ParticipationElectorale": 90.65
     },
     "vecu": {
       "Vec1_NiveauVie": 25631,
@@ -4345,9 +4345,9 @@
   },
   "Costa": {
     "scores_globaux": {
-      "OppChoVec": 6.56,
+      "OppChoVec": 6.18,
       "Opportunités": 6.85,
-      "Choix": 10.0,
+      "Choix": 8.99,
       "Vécu": 5.27
     },
     "opportunites": {
@@ -4358,7 +4358,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 95.65
     },
     "vecu": {
       "Vec1_NiveauVie": 28764,
@@ -4369,9 +4369,9 @@
   },
   "Croce": {
     "scores_globaux": {
-      "OppChoVec": 3.46,
+      "OppChoVec": 3.83,
       "Opportunités": 3.02,
-      "Choix": 9.38,
+      "Choix": 9.66,
       "Vécu": 3.93
     },
     "opportunites": {
@@ -4382,7 +4382,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.66
+      "Cho2_ParticipationElectorale": 98.55
     },
     "vecu": {
       "Vec1_NiveauVie": 20569,
@@ -4393,9 +4393,9 @@
   },
   "Crocicchia": {
     "scores_globaux": {
-      "OppChoVec": 4.39,
+      "OppChoVec": 4.72,
       "Opportunités": 4.7,
-      "Choix": 8.94,
+      "Choix": 9.08,
       "Vécu": 5.06
     },
     "opportunites": {
@@ -4406,7 +4406,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.0
+      "Cho2_ParticipationElectorale": 96.06
     },
     "vecu": {
       "Vec1_NiveauVie": 33798,
@@ -4417,9 +4417,9 @@
   },
   "Erbajolo": {
     "scores_globaux": {
-      "OppChoVec": 5.07,
+      "OppChoVec": 5.75,
       "Opportunités": 4.74,
-      "Choix": 9.57,
+      "Choix": 10.0,
       "Vécu": 5.71
     },
     "opportunites": {
@@ -4430,7 +4430,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.37
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 20995,
@@ -4443,7 +4443,7 @@
     "scores_globaux": {
       "OppChoVec": 0.0,
       "Opportunités": 0.98,
-      "Choix": 2.44,
+      "Choix": 3.37,
       "Vécu": 4.34
     },
     "opportunites": {
@@ -4465,9 +4465,9 @@
   },
   "Ersa": {
     "scores_globaux": {
-      "OppChoVec": 3.7,
+      "OppChoVec": 4.02,
       "Opportunités": 3.51,
-      "Choix": 9.45,
+      "Choix": 9.62,
       "Vécu": 3.91
     },
     "opportunites": {
@@ -4478,7 +4478,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.94
+      "Cho2_ParticipationElectorale": 98.36
     },
     "vecu": {
       "Vec1_NiveauVie": 24624,
@@ -4489,9 +4489,9 @@
   },
   "Farinole": {
     "scores_globaux": {
-      "OppChoVec": 6.5,
+      "OppChoVec": 6.02,
       "Opportunités": 7.51,
-      "Choix": 8.99,
+      "Choix": 7.91,
       "Vécu": 5.68
     },
     "opportunites": {
@@ -4502,7 +4502,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.19
+      "Cho2_ParticipationElectorale": 91.0
     },
     "vecu": {
       "Vec1_NiveauVie": 35310,
@@ -4513,9 +4513,9 @@
   },
   "Favalello": {
     "scores_globaux": {
-      "OppChoVec": 5.39,
+      "OppChoVec": 6.31,
       "Opportunités": 6.74,
-      "Choix": 9.29,
+      "Choix": 10.0,
       "Vécu": 3.79
     },
     "opportunites": {
@@ -4526,7 +4526,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.31
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 26903,
@@ -4537,9 +4537,9 @@
   },
   "Felce": {
     "scores_globaux": {
-      "OppChoVec": 5.65,
+      "OppChoVec": 5.74,
       "Opportunités": 6.42,
-      "Choix": 9.43,
+      "Choix": 9.09,
       "Vécu": 4.79
     },
     "opportunites": {
@@ -4550,7 +4550,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.86
+      "Cho2_ParticipationElectorale": 96.08
     },
     "vecu": {
       "Vec1_NiveauVie": 27356,
@@ -4561,9 +4561,9 @@
   },
   "Feliceto": {
     "scores_globaux": {
-      "OppChoVec": 4.8,
+      "OppChoVec": 4.01,
       "Opportunités": 6.51,
-      "Choix": 9.07,
+      "Choix": 7.61,
       "Vécu": 2.97
     },
     "opportunites": {
@@ -4574,7 +4574,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.47
+      "Cho2_ParticipationElectorale": 89.69
     },
     "vecu": {
       "Vec1_NiveauVie": 24176,
@@ -4585,9 +4585,9 @@
   },
   "Ficaja": {
     "scores_globaux": {
-      "OppChoVec": 2.93,
+      "OppChoVec": 3.11,
       "Opportunités": 3.32,
-      "Choix": 8.82,
+      "Choix": 8.94,
       "Vécu": 2.87
     },
     "opportunites": {
@@ -4598,7 +4598,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.56
+      "Cho2_ParticipationElectorale": 95.45
     },
     "vecu": {
       "Vec1_NiveauVie": 18992,
@@ -4609,9 +4609,9 @@
   },
   "Focicchia": {
     "scores_globaux": {
-      "OppChoVec": 3.48,
+      "OppChoVec": 3.73,
       "Opportunités": 3.63,
-      "Choix": 9.94,
+      "Choix": 10.0,
       "Vécu": 2.01
     },
     "opportunites": {
@@ -4622,7 +4622,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.77
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 16384,
@@ -4633,9 +4633,9 @@
   },
   "Furiani": {
     "scores_globaux": {
-      "OppChoVec": 8.14,
+      "OppChoVec": 8.08,
       "Opportunités": 8.48,
-      "Choix": 8.65,
+      "Choix": 8.0,
       "Vécu": 7.98
     },
     "opportunites": {
@@ -4646,7 +4646,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.88
+      "Cho2_ParticipationElectorale": 91.38
     },
     "vecu": {
       "Vec1_NiveauVie": 30986,
@@ -4657,9 +4657,9 @@
   },
   "Galéria": {
     "scores_globaux": {
-      "OppChoVec": 5.86,
+      "OppChoVec": 6.01,
       "Opportunités": 7.97,
-      "Choix": 9.3,
+      "Choix": 9.04,
       "Vécu": 2.6
     },
     "opportunites": {
@@ -4670,7 +4670,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.37
+      "Cho2_ParticipationElectorale": 95.85
     },
     "vecu": {
       "Vec1_NiveauVie": 24963,
@@ -4681,9 +4681,9 @@
   },
   "Gavignano": {
     "scores_globaux": {
-      "OppChoVec": 3.33,
+      "OppChoVec": 3.18,
       "Opportunités": 3.85,
-      "Choix": 8.52,
+      "Choix": 8.14,
       "Vécu": 3.96
     },
     "opportunites": {
@@ -4694,7 +4694,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.41
+      "Cho2_ParticipationElectorale": 91.98
     },
     "vecu": {
       "Vec1_NiveauVie": 20805,
@@ -4705,9 +4705,9 @@
   },
   "Ghisonaccia": {
     "scores_globaux": {
-      "OppChoVec": 3.28,
+      "OppChoVec": 2.78,
       "Opportunités": 7.7,
-      "Choix": 4.85,
+      "Choix": 4.03,
       "Vécu": 3.36
     },
     "opportunites": {
@@ -4718,7 +4718,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 80.53
+      "Cho2_ParticipationElectorale": 74.29
     },
     "vecu": {
       "Vec1_NiveauVie": 28305,
@@ -4729,9 +4729,9 @@
   },
   "Ghisoni": {
     "scores_globaux": {
-      "OppChoVec": 4.17,
+      "OppChoVec": 4.46,
       "Opportunités": 5.36,
-      "Choix": 9.81,
+      "Choix": 9.86,
       "Vécu": 1.62
     },
     "opportunites": {
@@ -4742,7 +4742,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.29
+      "Cho2_ParticipationElectorale": 99.39
     },
     "vecu": {
       "Vec1_NiveauVie": 19389,
@@ -4753,9 +4753,9 @@
   },
   "Giocatojo": {
     "scores_globaux": {
-      "OppChoVec": 3.17,
+      "OppChoVec": 3.15,
       "Opportunités": 3.93,
-      "Choix": 8.97,
+      "Choix": 8.75,
       "Vécu": 2.49
     },
     "opportunites": {
@@ -4766,7 +4766,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.1
+      "Cho2_ParticipationElectorale": 94.59
     },
     "vecu": {
       "Vec1_NiveauVie": 16007,
@@ -4777,9 +4777,9 @@
   },
   "Giuncaggio": {
     "scores_globaux": {
-      "OppChoVec": 3.09,
+      "OppChoVec": 2.84,
       "Opportunités": 3.34,
-      "Choix": 8.7,
+      "Choix": 8.16,
       "Vécu": 3.6
     },
     "opportunites": {
@@ -4790,7 +4790,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.1
+      "Cho2_ParticipationElectorale": 92.09
     },
     "vecu": {
       "Vec1_NiveauVie": 22307,
@@ -4801,9 +4801,9 @@
   },
   "Isolaccio-di-Fiumorbo": {
     "scores_globaux": {
-      "OppChoVec": 4.17,
+      "OppChoVec": 4.74,
       "Opportunités": 5.32,
-      "Choix": 9.1,
+      "Choix": 9.57,
       "Vécu": 3.17
     },
     "opportunites": {
@@ -4814,7 +4814,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.61
+      "Cho2_ParticipationElectorale": 98.16
     },
     "vecu": {
       "Vec1_NiveauVie": 21415,
@@ -4825,9 +4825,9 @@
   },
   "Lama": {
     "scores_globaux": {
-      "OppChoVec": 4.37,
+      "OppChoVec": 4.78,
       "Opportunités": 6.56,
-      "Choix": 8.4,
+      "Choix": 8.69,
       "Vécu": 2.85
     },
     "opportunites": {
@@ -4838,7 +4838,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 93.95
+      "Cho2_ParticipationElectorale": 94.37
     },
     "vecu": {
       "Vec1_NiveauVie": 24367,
@@ -4849,7 +4849,7 @@
   },
   "Lano": {
     "scores_globaux": {
-      "OppChoVec": 4.39,
+      "OppChoVec": 4.69,
       "Opportunités": 3.0,
       "Choix": 10.0,
       "Vécu": 5.51
@@ -4873,9 +4873,9 @@
   },
   "Lavatoggio": {
     "scores_globaux": {
-      "OppChoVec": 3.38,
+      "OppChoVec": 2.9,
       "Opportunités": 3.96,
-      "Choix": 8.95,
+      "Choix": 8.01,
       "Vécu": 3.19
     },
     "opportunites": {
@@ -4886,7 +4886,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.04
+      "Cho2_ParticipationElectorale": 91.41
     },
     "vecu": {
       "Vec1_NiveauVie": 22693,
@@ -4897,9 +4897,9 @@
   },
   "Lento": {
     "scores_globaux": {
-      "OppChoVec": 5.61,
+      "OppChoVec": 6.05,
       "Opportunités": 6.69,
-      "Choix": 9.45,
+      "Choix": 9.54,
       "Vécu": 4.19
     },
     "opportunites": {
@@ -4910,7 +4910,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.91
+      "Cho2_ParticipationElectorale": 98.0
     },
     "vecu": {
       "Vec1_NiveauVie": 22076,
@@ -4921,9 +4921,9 @@
   },
   "Linguizzetta": {
     "scores_globaux": {
-      "OppChoVec": 3.04,
+      "OppChoVec": 2.58,
       "Opportunités": 7.7,
-      "Choix": 4.69,
+      "Choix": 3.96,
       "Vécu": 2.81
     },
     "opportunites": {
@@ -4934,7 +4934,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 79.92
+      "Cho2_ParticipationElectorale": 73.98
     },
     "vecu": {
       "Vec1_NiveauVie": 23304,
@@ -4945,9 +4945,9 @@
   },
   "Loreto-di-Casinca": {
     "scores_globaux": {
-      "OppChoVec": 5.3,
+      "OppChoVec": 5.82,
       "Opportunités": 6.13,
-      "Choix": 9.49,
+      "Choix": 9.72,
       "Vécu": 4.25
     },
     "opportunites": {
@@ -4958,7 +4958,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.09
+      "Cho2_ParticipationElectorale": 98.8
     },
     "vecu": {
       "Vec1_NiveauVie": 20413,
@@ -4969,9 +4969,9 @@
   },
   "Lozzi": {
     "scores_globaux": {
-      "OppChoVec": 5.66,
+      "OppChoVec": 6.3,
       "Opportunités": 7.16,
-      "Choix": 9.21,
+      "Choix": 9.57,
       "Vécu": 3.87
     },
     "opportunites": {
@@ -4982,7 +4982,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.0
+      "Cho2_ParticipationElectorale": 98.13
     },
     "vecu": {
       "Vec1_NiveauVie": 23922,
@@ -4993,9 +4993,9 @@
   },
   "Lucciana": {
     "scores_globaux": {
-      "OppChoVec": 6.43,
+      "OppChoVec": 5.84,
       "Opportunités": 8.39,
-      "Choix": 7.97,
+      "Choix": 6.77,
       "Vécu": 5.61
     },
     "opportunites": {
@@ -5006,7 +5006,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.32
+      "Cho2_ParticipationElectorale": 86.09
     },
     "vecu": {
       "Vec1_NiveauVie": 26976,
@@ -5017,9 +5017,9 @@
   },
   "Lugo-di-Nazza": {
     "scores_globaux": {
-      "OppChoVec": 4.22,
+      "OppChoVec": 3.84,
       "Opportunités": 4.38,
-      "Choix": 9.28,
+      "Choix": 8.43,
       "Vécu": 4.48
     },
     "opportunites": {
@@ -5030,7 +5030,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.26
+      "Cho2_ParticipationElectorale": 93.24
     },
     "vecu": {
       "Vec1_NiveauVie": 25385,
@@ -5041,9 +5041,9 @@
   },
   "Lumio": {
     "scores_globaux": {
-      "OppChoVec": 5.8,
+      "OppChoVec": 5.96,
       "Opportunités": 8.34,
-      "Choix": 7.31,
+      "Choix": 7.23,
       "Vécu": 5.21
     },
     "opportunites": {
@@ -5054,7 +5054,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 89.84
+      "Cho2_ParticipationElectorale": 88.05
     },
     "vecu": {
       "Vec1_NiveauVie": 34768,
@@ -5065,9 +5065,9 @@
   },
   "Luri": {
     "scores_globaux": {
-      "OppChoVec": 6.06,
+      "OppChoVec": 6.04,
       "Opportunités": 8.25,
-      "Choix": 9.03,
+      "Choix": 8.56,
       "Vécu": 3.1
     },
     "opportunites": {
@@ -5078,7 +5078,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.34
+      "Cho2_ParticipationElectorale": 93.81
     },
     "vecu": {
       "Vec1_NiveauVie": 25842,
@@ -5089,9 +5089,9 @@
   },
   "Manso": {
     "scores_globaux": {
-      "OppChoVec": 5.93,
+      "OppChoVec": 6.21,
       "Opportunités": 6.43,
-      "Choix": 9.95,
+      "Choix": 9.79,
       "Vécu": 4.54
     },
     "opportunites": {
@@ -5102,7 +5102,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.83
+      "Cho2_ParticipationElectorale": 99.08
     },
     "vecu": {
       "Vec1_NiveauVie": 27178,
@@ -5113,9 +5113,9 @@
   },
   "Matra": {
     "scores_globaux": {
-      "OppChoVec": 6.72,
+      "OppChoVec": 7.45,
       "Opportunités": 7.72,
-      "Choix": 9.72,
+      "Choix": 10.0,
       "Vécu": 4.6
     },
     "opportunites": {
@@ -5126,7 +5126,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.93
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 24788,
@@ -5137,9 +5137,9 @@
   },
   "Mausoléo": {
     "scores_globaux": {
-      "OppChoVec": 4.76,
+      "OppChoVec": 5.98,
       "Opportunités": 5.9,
-      "Choix": 7.76,
+      "Choix": 9.11,
       "Vécu": 6.12
     },
     "opportunites": {
@@ -5150,7 +5150,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 91.54
+      "Cho2_ParticipationElectorale": 96.15
     },
     "vecu": {
       "Vec1_NiveauVie": 28218,
@@ -5161,9 +5161,9 @@
   },
   "Mazzola": {
     "scores_globaux": {
-      "OppChoVec": 4.31,
+      "OppChoVec": 4.65,
       "Opportunités": 6.48,
-      "Choix": 7.6,
+      "Choix": 7.89,
       "Vécu": 4.25
     },
     "opportunites": {
@@ -5185,9 +5185,9 @@
   },
   "Meria": {
     "scores_globaux": {
-      "OppChoVec": 5.34,
+      "OppChoVec": 5.25,
       "Opportunités": 5.97,
-      "Choix": 10.0,
+      "Choix": 9.43,
       "Vécu": 3.69
     },
     "opportunites": {
@@ -5198,7 +5198,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 97.56
     },
     "vecu": {
       "Vec1_NiveauVie": 22897,
@@ -5209,9 +5209,9 @@
   },
   "Moïta": {
     "scores_globaux": {
-      "OppChoVec": 4.11,
+      "OppChoVec": 4.58,
       "Opportunités": 5.53,
-      "Choix": 9.7,
+      "Choix": 10.0,
       "Vécu": 1.33
     },
     "opportunites": {
@@ -5222,7 +5222,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.87
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 18556,
@@ -5233,9 +5233,9 @@
   },
   "Moltifao": {
     "scores_globaux": {
-      "OppChoVec": 6.96,
+      "OppChoVec": 7.3,
       "Opportunités": 8.46,
-      "Choix": 9.32,
+      "Choix": 9.17,
       "Vécu": 4.46
     },
     "opportunites": {
@@ -5246,7 +5246,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.43
+      "Cho2_ParticipationElectorale": 96.41
     },
     "vecu": {
       "Vec1_NiveauVie": 27154,
@@ -5257,9 +5257,9 @@
   },
   "Monacia-d'Orezza": {
     "scores_globaux": {
-      "OppChoVec": 3.48,
+      "OppChoVec": 2.86,
       "Opportunités": 4.24,
-      "Choix": 8.94,
+      "Choix": 7.79,
       "Vécu": 3.09
     },
     "opportunites": {
@@ -5270,7 +5270,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.0
+      "Cho2_ParticipationElectorale": 90.48
     },
     "vecu": {
       "Vec1_NiveauVie": 18708,
@@ -5281,9 +5281,9 @@
   },
   "Moncale": {
     "scores_globaux": {
-      "OppChoVec": 6.31,
+      "OppChoVec": 5.98,
       "Opportunités": 7.94,
-      "Choix": 9.16,
+      "Choix": 8.27,
       "Vécu": 4.16
     },
     "opportunites": {
@@ -5294,7 +5294,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.81
+      "Cho2_ParticipationElectorale": 92.53
     },
     "vecu": {
       "Vec1_NiveauVie": 26284,
@@ -5305,9 +5305,9 @@
   },
   "Monte": {
     "scores_globaux": {
-      "OppChoVec": 4.11,
+      "OppChoVec": 3.61,
       "Opportunités": 7.91,
-      "Choix": 6.13,
+      "Choix": 5.23,
       "Vécu": 3.43
     },
     "opportunites": {
@@ -5318,7 +5318,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 85.38
+      "Cho2_ParticipationElectorale": 79.44
     },
     "vecu": {
       "Vec1_NiveauVie": 24232,
@@ -5329,9 +5329,9 @@
   },
   "Montegrosso": {
     "scores_globaux": {
-      "OppChoVec": 5.88,
+      "OppChoVec": 5.66,
       "Opportunités": 6.66,
-      "Choix": 8.93,
+      "Choix": 8.21,
       "Vécu": 5.78
     },
     "opportunites": {
@@ -5342,7 +5342,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.95
+      "Cho2_ParticipationElectorale": 92.3
     },
     "vecu": {
       "Vec1_NiveauVie": 35569,
@@ -5353,9 +5353,9 @@
   },
   "Monticello": {
     "scores_globaux": {
-      "OppChoVec": 6.6,
+      "OppChoVec": 6.23,
       "Opportunités": 8.08,
-      "Choix": 8.89,
+      "Choix": 7.94,
       "Vécu": 5.07
     },
     "opportunites": {
@@ -5366,7 +5366,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.8
+      "Cho2_ParticipationElectorale": 91.11
     },
     "vecu": {
       "Vec1_NiveauVie": 36316,
@@ -5377,9 +5377,9 @@
   },
   "Morosaglia": {
     "scores_globaux": {
-      "OppChoVec": 5.31,
+      "OppChoVec": 5.06,
       "Opportunités": 7.44,
-      "Choix": 8.76,
+      "Choix": 8.06,
       "Vécu": 3.19
     },
     "opportunites": {
@@ -5390,7 +5390,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.32
+      "Cho2_ParticipationElectorale": 91.64
     },
     "vecu": {
       "Vec1_NiveauVie": 23640,
@@ -5401,9 +5401,9 @@
   },
   "Morsiglia": {
     "scores_globaux": {
-      "OppChoVec": 3.69,
+      "OppChoVec": 3.16,
       "Opportunités": 3.88,
-      "Choix": 9.69,
+      "Choix": 8.63,
       "Vécu": 2.87
     },
     "opportunites": {
@@ -5414,7 +5414,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.83
+      "Cho2_ParticipationElectorale": 94.12
     },
     "vecu": {
       "Vec1_NiveauVie": 25281,
@@ -5425,9 +5425,9 @@
   },
   "Muracciole": {
     "scores_globaux": {
-      "OppChoVec": 3.4,
+      "OppChoVec": 3.93,
       "Opportunités": 2.73,
-      "Choix": 8.68,
+      "Choix": 9.25,
       "Vécu": 5.34
     },
     "opportunites": {
@@ -5438,7 +5438,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.0
+      "Cho2_ParticipationElectorale": 96.77
     },
     "vecu": {
       "Vec1_NiveauVie": 20773,
@@ -5449,9 +5449,9 @@
   },
   "Murato": {
     "scores_globaux": {
-      "OppChoVec": 4.83,
+      "OppChoVec": 4.87,
       "Opportunités": 4.62,
-      "Choix": 9.5,
+      "Choix": 9.17,
       "Vécu": 5.38
     },
     "opportunites": {
@@ -5462,7 +5462,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.12
+      "Cho2_ParticipationElectorale": 96.41
     },
     "vecu": {
       "Vec1_NiveauVie": 27079,
@@ -5473,9 +5473,9 @@
   },
   "Muro": {
     "scores_globaux": {
-      "OppChoVec": 5.01,
+      "OppChoVec": 4.88,
       "Opportunités": 6.39,
-      "Choix": 9.28,
+      "Choix": 8.72,
       "Vécu": 3.38
     },
     "opportunites": {
@@ -5486,7 +5486,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.28
+      "Cho2_ParticipationElectorale": 94.5
     },
     "vecu": {
       "Vec1_NiveauVie": 22800,
@@ -5497,9 +5497,9 @@
   },
   "Nessa": {
     "scores_globaux": {
-      "OppChoVec": 5.57,
+      "OppChoVec": 5.54,
       "Opportunités": 6.77,
-      "Choix": 9.25,
+      "Choix": 8.78,
       "Vécu": 4.29
     },
     "opportunites": {
@@ -5510,7 +5510,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.18
+      "Cho2_ParticipationElectorale": 94.74
     },
     "vecu": {
       "Vec1_NiveauVie": 25432,
@@ -5523,7 +5523,7 @@
     "scores_globaux": {
       "OppChoVec": 3.3,
       "Opportunités": 2.52,
-      "Choix": 9.34,
+      "Choix": 9.1,
       "Vécu": 4.16
     },
     "opportunites": {
@@ -5534,7 +5534,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.5
+      "Cho2_ParticipationElectorale": 96.13
     },
     "vecu": {
       "Vec1_NiveauVie": 22564,
@@ -5545,9 +5545,9 @@
   },
   "Noceta": {
     "scores_globaux": {
-      "OppChoVec": 4.44,
+      "OppChoVec": 3.99,
       "Opportunités": 3.98,
-      "Choix": 10.0,
+      "Choix": 9.01,
       "Vécu": 4.37
     },
     "opportunites": {
@@ -5558,7 +5558,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 95.71
     },
     "vecu": {
       "Vec1_NiveauVie": 21479,
@@ -5569,9 +5569,9 @@
   },
   "Nonza": {
     "scores_globaux": {
-      "OppChoVec": 7.12,
+      "OppChoVec": 7.7,
       "Opportunités": 8.27,
-      "Choix": 9.45,
+      "Choix": 9.56,
       "Vécu": 4.96
     },
     "opportunites": {
@@ -5582,7 +5582,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.94
+      "Cho2_ParticipationElectorale": 98.11
     },
     "vecu": {
       "Vec1_NiveauVie": 32577,
@@ -5593,9 +5593,9 @@
   },
   "Novale": {
     "scores_globaux": {
-      "OppChoVec": 3.92,
+      "OppChoVec": 3.9,
       "Opportunités": 4.12,
-      "Choix": 9.41,
+      "Choix": 9.09,
       "Vécu": 3.77
     },
     "opportunites": {
@@ -5606,7 +5606,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.76
+      "Cho2_ParticipationElectorale": 96.08
     },
     "vecu": {
       "Vec1_NiveauVie": 19591,
@@ -5617,9 +5617,9 @@
   },
   "Novella": {
     "scores_globaux": {
-      "OppChoVec": 5.87,
+      "OppChoVec": 5.8,
       "Opportunités": 7.42,
-      "Choix": 9.39,
+      "Choix": 8.84,
       "Vécu": 3.61
     },
     "opportunites": {
@@ -5630,7 +5630,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.68
+      "Cho2_ParticipationElectorale": 95.0
     },
     "vecu": {
       "Vec1_NiveauVie": 21680,
@@ -5641,9 +5641,9 @@
   },
   "Occhiatana": {
     "scores_globaux": {
-      "OppChoVec": 6.83,
+      "OppChoVec": 7.13,
       "Opportunités": 7.58,
-      "Choix": 9.66,
+      "Choix": 9.46,
       "Vécu": 5.2
     },
     "opportunites": {
@@ -5654,7 +5654,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.72
+      "Cho2_ParticipationElectorale": 97.69
     },
     "vecu": {
       "Vec1_NiveauVie": 33346,
@@ -5665,9 +5665,9 @@
   },
   "Ogliastro": {
     "scores_globaux": {
-      "OppChoVec": 4.22,
+      "OppChoVec": 4.47,
       "Opportunités": 5.81,
-      "Choix": 9.41,
+      "Choix": 9.42,
       "Vécu": 1.78
     },
     "opportunites": {
@@ -5678,7 +5678,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.75
+      "Cho2_ParticipationElectorale": 97.5
     },
     "vecu": {
       "Vec1_NiveauVie": 21139,
@@ -5689,9 +5689,9 @@
   },
   "Olcani": {
     "scores_globaux": {
-      "OppChoVec": 3.89,
+      "OppChoVec": 4.22,
       "Opportunités": 4.94,
-      "Choix": 9.29,
+      "Choix": 9.47,
       "Vécu": 2.58
     },
     "opportunites": {
@@ -5702,7 +5702,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.31
+      "Cho2_ParticipationElectorale": 97.7
     },
     "vecu": {
       "Vec1_NiveauVie": 22762,
@@ -5713,9 +5713,9 @@
   },
   "Oletta": {
     "scores_globaux": {
-      "OppChoVec": 6.84,
+      "OppChoVec": 6.87,
       "Opportunités": 8.52,
-      "Choix": 9.06,
+      "Choix": 8.59,
       "Vécu": 4.51
     },
     "opportunites": {
@@ -5726,7 +5726,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.46
+      "Cho2_ParticipationElectorale": 93.91
     },
     "vecu": {
       "Vec1_NiveauVie": 32137,
@@ -5737,9 +5737,9 @@
   },
   "Olmeta-di-Capocorso": {
     "scores_globaux": {
-      "OppChoVec": 2.91,
+      "OppChoVec": 3.37,
       "Opportunités": 2.75,
-      "Choix": 8.81,
+      "Choix": 9.34,
       "Vécu": 3.62
     },
     "opportunites": {
@@ -5750,7 +5750,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.49
+      "Cho2_ParticipationElectorale": 97.17
     },
     "vecu": {
       "Vec1_NiveauVie": 21975,
@@ -5761,9 +5761,9 @@
   },
   "Olmeta-di-Tuda": {
     "scores_globaux": {
-      "OppChoVec": 6.1,
+      "OppChoVec": 6.04,
       "Opportunités": 5.87,
-      "Choix": 9.53,
+      "Choix": 8.97,
       "Vécu": 6.55
     },
     "opportunites": {
@@ -5774,7 +5774,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.24
+      "Cho2_ParticipationElectorale": 95.57
     },
     "vecu": {
       "Vec1_NiveauVie": 30483,
@@ -5785,9 +5785,9 @@
   },
   "Olmi-Cappella": {
     "scores_globaux": {
-      "OppChoVec": 4.64,
+      "OppChoVec": 4.89,
       "Opportunités": 6.46,
-      "Choix": 9.24,
+      "Choix": 9.22,
       "Vécu": 2.23
     },
     "opportunites": {
@@ -5798,7 +5798,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.12
+      "Cho2_ParticipationElectorale": 96.64
     },
     "vecu": {
       "Vec1_NiveauVie": 20555,
@@ -5809,9 +5809,9 @@
   },
   "Olmo": {
     "scores_globaux": {
-      "OppChoVec": 2.62,
+      "OppChoVec": 2.11,
       "Opportunités": 6.27,
-      "Choix": 4.48,
+      "Choix": 3.69,
       "Vécu": 4.45
     },
     "opportunites": {
@@ -5822,7 +5822,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 79.14
+      "Cho2_ParticipationElectorale": 72.82
     },
     "vecu": {
       "Vec1_NiveauVie": 23117,
@@ -5833,9 +5833,9 @@
   },
   "Omessa": {
     "scores_globaux": {
-      "OppChoVec": 5.27,
+      "OppChoVec": 5.19,
       "Opportunités": 7.8,
-      "Choix": 8.3,
+      "Choix": 7.85,
       "Vécu": 3.22
     },
     "opportunites": {
@@ -5846,7 +5846,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 93.57
+      "Cho2_ParticipationElectorale": 90.76
     },
     "vecu": {
       "Vec1_NiveauVie": 26784,
@@ -5857,9 +5857,9 @@
   },
   "Ortale": {
     "scores_globaux": {
-      "OppChoVec": 5.16,
+      "OppChoVec": 6.2,
       "Opportunités": 6.45,
-      "Choix": 9.08,
+      "Choix": 10.0,
       "Vécu": 4.06
     },
     "opportunites": {
@@ -5870,7 +5870,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.54
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 27196,
@@ -5881,9 +5881,9 @@
   },
   "Ortiporio": {
     "scores_globaux": {
-      "OppChoVec": 3.84,
+      "OppChoVec": 4.09,
       "Opportunités": 3.17,
-      "Choix": 9.79,
+      "Choix": 9.81,
       "Vécu": 4.15
     },
     "opportunites": {
@@ -5894,7 +5894,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.19
+      "Cho2_ParticipationElectorale": 99.18
     },
     "vecu": {
       "Vec1_NiveauVie": 21745,
@@ -5905,9 +5905,9 @@
   },
   "Palasca": {
     "scores_globaux": {
-      "OppChoVec": 5.37,
+      "OppChoVec": 4.42,
       "Opportunités": 7.55,
-      "Choix": 8.46,
+      "Choix": 6.78,
       "Vécu": 3.71
     },
     "opportunites": {
@@ -5918,7 +5918,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.19
+      "Cho2_ParticipationElectorale": 86.12
     },
     "vecu": {
       "Vec1_NiveauVie": 27940,
@@ -5929,9 +5929,9 @@
   },
   "Pancheraccia": {
     "scores_globaux": {
-      "OppChoVec": 3.11,
+      "OppChoVec": 3.01,
       "Opportunités": 4.58,
-      "Choix": 7.86,
+      "Choix": 7.61,
       "Vécu": 3.36
     },
     "opportunites": {
@@ -5942,7 +5942,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 91.89
+      "Cho2_ParticipationElectorale": 89.69
     },
     "vecu": {
       "Vec1_NiveauVie": 19121,
@@ -5953,9 +5953,9 @@
   },
   "Parata": {
     "scores_globaux": {
-      "OppChoVec": 2.9,
+      "OppChoVec": 3.42,
       "Opportunités": 1.62,
-      "Choix": 9.43,
+      "Choix": 10.0,
       "Vécu": 3.7
     },
     "opportunites": {
@@ -5966,7 +5966,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.86
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 28218,
@@ -5977,9 +5977,9 @@
   },
   "Patrimonio": {
     "scores_globaux": {
-      "OppChoVec": 6.08,
+      "OppChoVec": 5.6,
       "Opportunités": 8.14,
-      "Choix": 8.15,
+      "Choix": 7.11,
       "Vécu": 4.95
     },
     "opportunites": {
@@ -5990,7 +5990,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.99
+      "Cho2_ParticipationElectorale": 87.55
     },
     "vecu": {
       "Vec1_NiveauVie": 28352,
@@ -6001,7 +6001,7 @@
   },
   "Penta-Acquatella": {
     "scores_globaux": {
-      "OppChoVec": 4.32,
+      "OppChoVec": 4.61,
       "Opportunités": 3.46,
       "Choix": 10.0,
       "Vécu": 4.76
@@ -6025,9 +6025,9 @@
   },
   "Penta-di-Casinca": {
     "scores_globaux": {
-      "OppChoVec": 6.0,
+      "OppChoVec": 5.53,
       "Opportunités": 8.09,
-      "Choix": 8.53,
+      "Choix": 7.5,
       "Vécu": 4.17
     },
     "opportunites": {
@@ -6038,7 +6038,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.44
+      "Cho2_ParticipationElectorale": 89.24
     },
     "vecu": {
       "Vec1_NiveauVie": 25087,
@@ -6049,9 +6049,9 @@
   },
   "Perelli": {
     "scores_globaux": {
-      "OppChoVec": 2.87,
+      "OppChoVec": 2.93,
       "Opportunités": 2.99,
-      "Choix": 9.15,
+      "Choix": 9.08,
       "Vécu": 2.47
     },
     "opportunites": {
@@ -6062,7 +6062,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.79
+      "Cho2_ParticipationElectorale": 96.04
     },
     "vecu": {
       "Vec1_NiveauVie": 15841,
@@ -6073,9 +6073,9 @@
   },
   "Pero-Casevecchie": {
     "scores_globaux": {
-      "OppChoVec": 4.97,
+      "OppChoVec": 4.96,
       "Opportunités": 5.85,
-      "Choix": 10.0,
+      "Choix": 9.56,
       "Vécu": 2.87
     },
     "opportunites": {
@@ -6086,7 +6086,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 98.1
     },
     "vecu": {
       "Vec1_NiveauVie": 20958,
@@ -6097,9 +6097,9 @@
   },
   "Pianello": {
     "scores_globaux": {
-      "OppChoVec": 4.38,
+      "OppChoVec": 4.86,
       "Opportunités": 5.74,
-      "Choix": 9.73,
+      "Choix": 10.0,
       "Vécu": 1.77
     },
     "opportunites": {
@@ -6110,7 +6110,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.98
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 14938,
@@ -6121,7 +6121,7 @@
   },
   "Piano": {
     "scores_globaux": {
-      "OppChoVec": 5.77,
+      "OppChoVec": 6.18,
       "Opportunités": 5.37,
       "Choix": 10.0,
       "Vécu": 5.76
@@ -6145,9 +6145,9 @@
   },
   "Piazzali": {
     "scores_globaux": {
-      "OppChoVec": 4.01,
+      "OppChoVec": 4.6,
       "Opportunités": 5.79,
-      "Choix": 6.8,
+      "Choix": 7.56,
       "Vécu": 5.85
     },
     "opportunites": {
@@ -6158,7 +6158,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 87.89
+      "Cho2_ParticipationElectorale": 89.47
     },
     "vecu": {
       "Vec1_NiveauVie": 28218,
@@ -6169,9 +6169,9 @@
   },
   "Piazzole": {
     "scores_globaux": {
-      "OppChoVec": 5.56,
+      "OppChoVec": 6.56,
       "Opportunités": 5.7,
-      "Choix": 9.21,
+      "Choix": 10.0,
       "Vécu": 6.08
     },
     "opportunites": {
@@ -6182,7 +6182,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.0
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 34924,
@@ -6193,9 +6193,9 @@
   },
   "Piedicorte-di-Gaggio": {
     "scores_globaux": {
-      "OppChoVec": 2.72,
+      "OppChoVec": 2.09,
       "Opportunités": 4.74,
-      "Choix": 8.03,
+      "Choix": 6.91,
       "Vécu": 1.33
     },
     "opportunites": {
@@ -6206,7 +6206,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.54
+      "Cho2_ParticipationElectorale": 86.67
     },
     "vecu": {
       "Vec1_NiveauVie": 22061,
@@ -6217,9 +6217,9 @@
   },
   "Piedicroce": {
     "scores_globaux": {
-      "OppChoVec": 6.45,
+      "OppChoVec": 6.71,
       "Opportunités": 6.97,
-      "Choix": 9.94,
+      "Choix": 9.7,
       "Vécu": 4.91
     },
     "opportunites": {
@@ -6230,7 +6230,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.76
+      "Cho2_ParticipationElectorale": 98.7
     },
     "vecu": {
       "Vec1_NiveauVie": 24456,
@@ -6241,9 +6241,9 @@
   },
   "Piedigriggio": {
     "scores_globaux": {
-      "OppChoVec": 5.99,
+      "OppChoVec": 6.79,
       "Opportunités": 7.08,
-      "Choix": 8.98,
+      "Choix": 9.51,
       "Vécu": 5.24
     },
     "opportunites": {
@@ -6254,7 +6254,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.16
+      "Cho2_ParticipationElectorale": 97.89
     },
     "vecu": {
       "Vec1_NiveauVie": 23669,
@@ -6265,9 +6265,9 @@
   },
   "Piedipartino": {
     "scores_globaux": {
-      "OppChoVec": 3.47,
+      "OppChoVec": 4.21,
       "Opportunités": 5.19,
-      "Choix": 9.21,
+      "Choix": 10.0,
       "Vécu": 0.74
     },
     "opportunites": {
@@ -6278,7 +6278,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.0
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 20844,
@@ -6289,9 +6289,9 @@
   },
   "Pie-d'Orezza": {
     "scores_globaux": {
-      "OppChoVec": 2.72,
+      "OppChoVec": 2.86,
       "Opportunités": 6.31,
-      "Choix": 4.63,
+      "Choix": 5.08,
       "Vécu": 4.5
     },
     "opportunites": {
@@ -6302,7 +6302,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 79.71
+      "Cho2_ParticipationElectorale": 78.79
     },
     "vecu": {
       "Vec1_NiveauVie": 15511,
@@ -6313,9 +6313,9 @@
   },
   "Pietralba": {
     "scores_globaux": {
-      "OppChoVec": 6.35,
+      "OppChoVec": 6.3,
       "Opportunités": 7.2,
-      "Choix": 9.54,
+      "Choix": 8.97,
       "Vécu": 4.96
     },
     "opportunites": {
@@ -6326,7 +6326,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.24
+      "Cho2_ParticipationElectorale": 95.55
     },
     "vecu": {
       "Vec1_NiveauVie": 26981,
@@ -6337,9 +6337,9 @@
   },
   "Pietracorbara": {
     "scores_globaux": {
-      "OppChoVec": 6.56,
+      "OppChoVec": 6.7,
       "Opportunités": 8.15,
-      "Choix": 9.01,
+      "Choix": 8.7,
       "Vécu": 4.63
     },
     "opportunites": {
@@ -6350,7 +6350,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.25
+      "Cho2_ParticipationElectorale": 94.38
     },
     "vecu": {
       "Vec1_NiveauVie": 26138,
@@ -6361,9 +6361,9 @@
   },
   "Pietra-di-Verde": {
     "scores_globaux": {
-      "OppChoVec": 4.98,
+      "OppChoVec": 5.26,
       "Opportunités": 5.88,
-      "Choix": 9.81,
+      "Choix": 9.75,
       "Vécu": 3.21
     },
     "opportunites": {
@@ -6374,7 +6374,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.29
+      "Cho2_ParticipationElectorale": 98.92
     },
     "vecu": {
       "Vec1_NiveauVie": 21252,
@@ -6385,9 +6385,9 @@
   },
   "Pietraserena": {
     "scores_globaux": {
-      "OppChoVec": 2.33,
+      "OppChoVec": 2.7,
       "Opportunités": 4.77,
-      "Choix": 7.32,
+      "Choix": 7.98,
       "Vécu": 1.2
     },
     "opportunites": {
@@ -6398,7 +6398,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 89.86
+      "Cho2_ParticipationElectorale": 91.3
     },
     "vecu": {
       "Vec1_NiveauVie": 20915,
@@ -6409,9 +6409,9 @@
   },
   "Pietricaggio": {
     "scores_globaux": {
-      "OppChoVec": 2.47,
+      "OppChoVec": 2.12,
       "Opportunités": 3.08,
-      "Choix": 7.6,
+      "Choix": 7.01,
       "Vécu": 3.88
     },
     "opportunites": {
@@ -6422,7 +6422,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 90.91
+      "Cho2_ParticipationElectorale": 87.1
     },
     "vecu": {
       "Vec1_NiveauVie": 12794,
@@ -6433,9 +6433,9 @@
   },
   "Pietroso": {
     "scores_globaux": {
-      "OppChoVec": 3.86,
+      "OppChoVec": 3.72,
       "Opportunités": 5.05,
-      "Choix": 8.47,
+      "Choix": 8.04,
       "Vécu": 3.86
     },
     "opportunites": {
@@ -6446,7 +6446,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.2
+      "Cho2_ParticipationElectorale": 91.57
     },
     "vecu": {
       "Vec1_NiveauVie": 23649,
@@ -6457,9 +6457,9 @@
   },
   "Piève": {
     "scores_globaux": {
-      "OppChoVec": 4.26,
+      "OppChoVec": 4.66,
       "Opportunités": 4.84,
-      "Choix": 8.91,
+      "Choix": 9.16,
       "Vécu": 4.55
     },
     "opportunites": {
@@ -6470,7 +6470,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.86
+      "Cho2_ParticipationElectorale": 96.4
     },
     "vecu": {
       "Vec1_NiveauVie": 27697,
@@ -6481,9 +6481,9 @@
   },
   "Pigna": {
     "scores_globaux": {
-      "OppChoVec": 4.28,
+      "OppChoVec": 3.58,
       "Opportunités": 5.87,
-      "Choix": 8.72,
+      "Choix": 7.42,
       "Vécu": 3.25
     },
     "opportunites": {
@@ -6494,7 +6494,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.16
+      "Cho2_ParticipationElectorale": 88.89
     },
     "vecu": {
       "Vec1_NiveauVie": 22707,
@@ -6505,9 +6505,9 @@
   },
   "Pino": {
     "scores_globaux": {
-      "OppChoVec": 3.75,
+      "OppChoVec": 3.9,
       "Opportunités": 2.92,
-      "Choix": 9.59,
+      "Choix": 9.51,
       "Vécu": 4.57
     },
     "opportunites": {
@@ -6518,7 +6518,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.45
+      "Cho2_ParticipationElectorale": 97.87
     },
     "vecu": {
       "Vec1_NiveauVie": 26520,
@@ -6529,9 +6529,9 @@
   },
   "Piobetta": {
     "scores_globaux": {
-      "OppChoVec": 3.73,
+      "OppChoVec": 4.0,
       "Opportunités": 4.06,
-      "Choix": 8.8,
+      "Choix": 8.94,
       "Vécu": 4.39
     },
     "opportunites": {
@@ -6553,9 +6553,9 @@
   },
   "Pioggiola": {
     "scores_globaux": {
-      "OppChoVec": 7.45,
+      "OppChoVec": 7.58,
       "Opportunités": 9.15,
-      "Choix": 9.08,
+      "Choix": 8.68,
       "Vécu": 4.64
     },
     "opportunites": {
@@ -6566,7 +6566,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.53
+      "Cho2_ParticipationElectorale": 94.32
     },
     "vecu": {
       "Vec1_NiveauVie": 24501,
@@ -6577,9 +6577,9 @@
   },
   "Poggio-di-Nazza": {
     "scores_globaux": {
-      "OppChoVec": 2.66,
+      "OppChoVec": 2.42,
       "Opportunités": 2.86,
-      "Choix": 8.86,
+      "Choix": 8.35,
       "Vécu": 2.51
     },
     "opportunites": {
@@ -6590,7 +6590,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.68
+      "Cho2_ParticipationElectorale": 92.9
     },
     "vecu": {
       "Vec1_NiveauVie": 23630,
@@ -6601,9 +6601,9 @@
   },
   "Poggio-di-Venaco": {
     "scores_globaux": {
-      "OppChoVec": 4.05,
+      "OppChoVec": 3.9,
       "Opportunités": 5.96,
-      "Choix": 7.96,
+      "Choix": 7.54,
       "Vécu": 3.79
     },
     "opportunites": {
@@ -6614,7 +6614,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.29
+      "Cho2_ParticipationElectorale": 89.39
     },
     "vecu": {
       "Vec1_NiveauVie": 25630,
@@ -6625,9 +6625,9 @@
   },
   "Poggio-d'Oletta": {
     "scores_globaux": {
-      "OppChoVec": 8.34,
+      "OppChoVec": 8.65,
       "Opportunités": 8.72,
-      "Choix": 9.36,
+      "Choix": 9.06,
       "Vécu": 6.92
     },
     "opportunites": {
@@ -6638,7 +6638,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.57
+      "Cho2_ParticipationElectorale": 95.94
     },
     "vecu": {
       "Vec1_NiveauVie": 43528,
@@ -6649,9 +6649,9 @@
   },
   "Poggio-Marinaccio": {
     "scores_globaux": {
-      "OppChoVec": 4.25,
+      "OppChoVec": 4.62,
       "Opportunités": 3.25,
-      "Choix": 9.21,
+      "Choix": 9.4,
       "Vécu": 6.15
     },
     "opportunites": {
@@ -6662,7 +6662,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.0
+      "Cho2_ParticipationElectorale": 97.44
     },
     "vecu": {
       "Vec1_NiveauVie": 28218,
@@ -6673,9 +6673,9 @@
   },
   "Poggio-Mezzana": {
     "scores_globaux": {
-      "OppChoVec": 5.66,
+      "OppChoVec": 5.39,
       "Opportunités": 7.93,
-      "Choix": 8.0,
+      "Choix": 7.27,
       "Vécu": 4.55
     },
     "opportunites": {
@@ -6686,7 +6686,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.43
+      "Cho2_ParticipationElectorale": 88.25
     },
     "vecu": {
       "Vec1_NiveauVie": 25684,
@@ -6697,9 +6697,9 @@
   },
   "Polveroso": {
     "scores_globaux": {
-      "OppChoVec": 3.49,
+      "OppChoVec": 3.12,
       "Opportunités": 2.01,
-      "Choix": 10.0,
+      "Choix": 9.17,
       "Vécu": 4.09
     },
     "opportunites": {
@@ -6710,7 +6710,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 96.43
     },
     "vecu": {
       "Vec1_NiveauVie": 36363,
@@ -6721,7 +6721,7 @@
   },
   "Popolasca": {
     "scores_globaux": {
-      "OppChoVec": 5.63,
+      "OppChoVec": 6.03,
       "Opportunités": 5.3,
       "Choix": 10.0,
       "Vécu": 5.54
@@ -6745,9 +6745,9 @@
   },
   "Porri": {
     "scores_globaux": {
-      "OppChoVec": 7.15,
+      "OppChoVec": 7.19,
       "Opportunités": 7.68,
-      "Choix": 10.0,
+      "Choix": 9.45,
       "Vécu": 5.16
     },
     "opportunites": {
@@ -6758,7 +6758,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 97.62
     },
     "vecu": {
       "Vec1_NiveauVie": 24471,
@@ -6769,9 +6769,9 @@
   },
   "Prato-di-Giovellina": {
     "scores_globaux": {
-      "OppChoVec": 5.91,
+      "OppChoVec": 6.45,
       "Opportunités": 5.64,
-      "Choix": 9.84,
+      "Choix": 10.0,
       "Vécu": 5.95
     },
     "opportunites": {
@@ -6782,7 +6782,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.41
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 29453,
@@ -6793,9 +6793,9 @@
   },
   "Prunelli-di-Casacconi": {
     "scores_globaux": {
-      "OppChoVec": 5.75,
+      "OppChoVec": 5.96,
       "Opportunités": 7.02,
-      "Choix": 9.41,
+      "Choix": 9.21,
       "Vécu": 4.01
     },
     "opportunites": {
@@ -6806,7 +6806,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.76
+      "Cho2_ParticipationElectorale": 96.61
     },
     "vecu": {
       "Vec1_NiveauVie": 21072,
@@ -6817,9 +6817,9 @@
   },
   "Prunelli-di-Fiumorbo": {
     "scores_globaux": {
-      "OppChoVec": 5.27,
+      "OppChoVec": 4.84,
       "Opportunités": 8.11,
-      "Choix": 7.54,
+      "Choix": 6.64,
       "Vécu": 3.95
     },
     "opportunites": {
@@ -6830,7 +6830,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 90.68
+      "Cho2_ParticipationElectorale": 85.51
     },
     "vecu": {
       "Vec1_NiveauVie": 26374,
@@ -6841,9 +6841,9 @@
   },
   "Pruno": {
     "scores_globaux": {
-      "OppChoVec": 6.32,
+      "OppChoVec": 6.37,
       "Opportunités": 8.09,
-      "Choix": 9.61,
+      "Choix": 9.16,
       "Vécu": 3.03
     },
     "opportunites": {
@@ -6854,7 +6854,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.51
+      "Cho2_ParticipationElectorale": 96.39
     },
     "vecu": {
       "Vec1_NiveauVie": 20564,
@@ -6865,9 +6865,9 @@
   },
   "Quercitello": {
     "scores_globaux": {
-      "OppChoVec": 5.81,
+      "OppChoVec": 6.32,
       "Opportunités": 4.26,
-      "Choix": 9.87,
+      "Choix": 10.0,
       "Vécu": 7.56
     },
     "opportunites": {
@@ -6878,7 +6878,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.5
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 46305,
@@ -6889,9 +6889,9 @@
   },
   "Rapaggio": {
     "scores_globaux": {
-      "OppChoVec": 4.33,
+      "OppChoVec": 3.62,
       "Opportunités": 5.41,
-      "Choix": 9.49,
+      "Choix": 8.14,
       "Vécu": 2.75
     },
     "opportunites": {
@@ -6902,7 +6902,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.06
+      "Cho2_ParticipationElectorale": 92.0
     },
     "vecu": {
       "Vec1_NiveauVie": 26219,
@@ -6913,9 +6913,9 @@
   },
   "Rapale": {
     "scores_globaux": {
-      "OppChoVec": 4.45,
+      "OppChoVec": 5.09,
       "Opportunités": 5.78,
-      "Choix": 8.04,
+      "Choix": 8.67,
       "Vécu": 5.07
     },
     "opportunites": {
@@ -6926,7 +6926,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.59
+      "Cho2_ParticipationElectorale": 94.26
     },
     "vecu": {
       "Vec1_NiveauVie": 26055,
@@ -6937,9 +6937,9 @@
   },
   "Riventosa": {
     "scores_globaux": {
-      "OppChoVec": 5.35,
+      "OppChoVec": 5.55,
       "Opportunités": 5.85,
-      "Choix": 9.4,
+      "Choix": 9.23,
       "Vécu": 5.02
     },
     "opportunites": {
@@ -6950,7 +6950,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.74
+      "Cho2_ParticipationElectorale": 96.67
     },
     "vecu": {
       "Vec1_NiveauVie": 25268,
@@ -6961,9 +6961,9 @@
   },
   "Rogliano": {
     "scores_globaux": {
-      "OppChoVec": 5.35,
+      "OppChoVec": 5.18,
       "Opportunités": 8.01,
-      "Choix": 8.0,
+      "Choix": 7.44,
       "Vécu": 3.56
     },
     "opportunites": {
@@ -6974,7 +6974,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.45
+      "Cho2_ParticipationElectorale": 88.95
     },
     "vecu": {
       "Vec1_NiveauVie": 26342,
@@ -6985,9 +6985,9 @@
   },
   "Rospigliani": {
     "scores_globaux": {
-      "OppChoVec": 2.97,
+      "OppChoVec": 2.71,
       "Opportunités": 2.65,
-      "Choix": 8.09,
+      "Choix": 7.58,
       "Vécu": 5.15
     },
     "opportunites": {
@@ -6998,7 +6998,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.79
+      "Cho2_ParticipationElectorale": 89.55
     },
     "vecu": {
       "Vec1_NiveauVie": 27190,
@@ -7009,9 +7009,9 @@
   },
   "Rusio": {
     "scores_globaux": {
-      "OppChoVec": 3.76,
+      "OppChoVec": 4.33,
       "Opportunités": 3.2,
-      "Choix": 9.51,
+      "Choix": 10.0,
       "Vécu": 4.37
     },
     "opportunites": {
@@ -7022,7 +7022,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.15
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 24937,
@@ -7033,9 +7033,9 @@
   },
   "Rutali": {
     "scores_globaux": {
-      "OppChoVec": 6.21,
+      "OppChoVec": 6.18,
       "Opportunités": 6.75,
-      "Choix": 9.8,
+      "Choix": 9.25,
       "Vécu": 4.95
     },
     "opportunites": {
@@ -7046,7 +7046,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.26
+      "Cho2_ParticipationElectorale": 96.77
     },
     "vecu": {
       "Vec1_NiveauVie": 27751,
@@ -7057,9 +7057,9 @@
   },
   "Saliceto": {
     "scores_globaux": {
-      "OppChoVec": 5.42,
+      "OppChoVec": 5.4,
       "Opportunités": 5.33,
-      "Choix": 10.0,
+      "Choix": 9.5,
       "Vécu": 4.98
     },
     "opportunites": {
@@ -7070,7 +7070,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 97.83
     },
     "vecu": {
       "Vec1_NiveauVie": 28633,
@@ -7081,9 +7081,9 @@
   },
   "Scata": {
     "scores_globaux": {
-      "OppChoVec": 5.28,
+      "OppChoVec": 5.16,
       "Opportunités": 6.34,
-      "Choix": 10.0,
+      "Choix": 9.39,
       "Vécu": 2.85
     },
     "opportunites": {
@@ -7094,7 +7094,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 97.37
     },
     "vecu": {
       "Vec1_NiveauVie": 18522,
@@ -7105,9 +7105,9 @@
   },
   "Scolca": {
     "scores_globaux": {
-      "OppChoVec": 6.18,
+      "OppChoVec": 6.29,
       "Opportunités": 6.84,
-      "Choix": 9.93,
+      "Choix": 9.54,
       "Vécu": 4.49
     },
     "opportunites": {
@@ -7118,7 +7118,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.72
+      "Cho2_ParticipationElectorale": 98.02
     },
     "vecu": {
       "Vec1_NiveauVie": 25735,
@@ -7129,9 +7129,9 @@
   },
   "Sermano": {
     "scores_globaux": {
-      "OppChoVec": 6.87,
+      "OppChoVec": 7.04,
       "Opportunités": 7.86,
-      "Choix": 10.0,
+      "Choix": 9.62,
       "Vécu": 4.17
     },
     "opportunites": {
@@ -7142,7 +7142,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 98.36
     },
     "vecu": {
       "Vec1_NiveauVie": 23513,
@@ -7153,9 +7153,9 @@
   },
   "Serra-di-Fiumorbo": {
     "scores_globaux": {
-      "OppChoVec": 5.61,
+      "OppChoVec": 5.66,
       "Opportunités": 6.46,
-      "Choix": 9.26,
+      "Choix": 8.89,
       "Vécu": 4.91
     },
     "opportunites": {
@@ -7166,7 +7166,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.19
+      "Cho2_ParticipationElectorale": 95.22
     },
     "vecu": {
       "Vec1_NiveauVie": 25734,
@@ -7177,9 +7177,9 @@
   },
   "Silvareccio": {
     "scores_globaux": {
-      "OppChoVec": 5.82,
+      "OppChoVec": 6.29,
       "Opportunités": 7.85,
-      "Choix": 9.15,
+      "Choix": 9.29,
       "Vécu": 3.07
     },
     "opportunites": {
@@ -7190,7 +7190,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.79
+      "Cho2_ParticipationElectorale": 96.94
     },
     "vecu": {
       "Vec1_NiveauVie": 20382,
@@ -7201,9 +7201,9 @@
   },
   "Sisco": {
     "scores_globaux": {
-      "OppChoVec": 7.3,
+      "OppChoVec": 7.18,
       "Opportunités": 8.18,
-      "Choix": 9.4,
+      "Choix": 8.69,
       "Vécu": 5.62
     },
     "opportunites": {
@@ -7214,7 +7214,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.74
+      "Cho2_ParticipationElectorale": 94.37
     },
     "vecu": {
       "Vec1_NiveauVie": 39600,
@@ -7225,9 +7225,9 @@
   },
   "Solaro": {
     "scores_globaux": {
-      "OppChoVec": 6.48,
+      "OppChoVec": 5.93,
       "Opportunités": 7.16,
-      "Choix": 9.89,
+      "Choix": 8.66,
       "Vécu": 4.74
     },
     "opportunites": {
@@ -7238,7 +7238,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.57
+      "Cho2_ParticipationElectorale": 94.24
     },
     "vecu": {
       "Vec1_NiveauVie": 27665,
@@ -7249,9 +7249,9 @@
   },
   "Sorbo-Ocagnano": {
     "scores_globaux": {
-      "OppChoVec": 5.55,
+      "OppChoVec": 5.63,
       "Opportunités": 6.69,
-      "Choix": 8.1,
+      "Choix": 7.86,
       "Vécu": 6.27
     },
     "opportunites": {
@@ -7262,7 +7262,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.82
+      "Cho2_ParticipationElectorale": 90.78
     },
     "vecu": {
       "Vec1_NiveauVie": 25027,
@@ -7273,9 +7273,9 @@
   },
   "Sorio": {
     "scores_globaux": {
-      "OppChoVec": 3.68,
+      "OppChoVec": 4.01,
       "Opportunités": 2.98,
-      "Choix": 9.85,
+      "Choix": 10.0,
       "Vécu": 3.79
     },
     "opportunites": {
@@ -7286,7 +7286,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.44
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 17065,
@@ -7297,9 +7297,9 @@
   },
   "Soveria": {
     "scores_globaux": {
-      "OppChoVec": 6.23,
+      "OppChoVec": 6.1,
       "Opportunités": 8.44,
-      "Choix": 7.93,
+      "Choix": 7.38,
       "Vécu": 5.1
     },
     "opportunites": {
@@ -7310,7 +7310,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.19
+      "Cho2_ParticipationElectorale": 88.71
     },
     "vecu": {
       "Vec1_NiveauVie": 27576,
@@ -7321,9 +7321,9 @@
   },
   "Speloncato": {
     "scores_globaux": {
-      "OppChoVec": 5.13,
+      "OppChoVec": 5.09,
       "Opportunités": 6.8,
-      "Choix": 8.88,
+      "Choix": 8.46,
       "Vécu": 3.73
     },
     "opportunites": {
@@ -7334,7 +7334,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.77
+      "Cho2_ParticipationElectorale": 93.35
     },
     "vecu": {
       "Vec1_NiveauVie": 22419,
@@ -7345,9 +7345,9 @@
   },
   "Stazzona": {
     "scores_globaux": {
-      "OppChoVec": 4.97,
+      "OppChoVec": 4.7,
       "Opportunités": 6.08,
-      "Choix": 8.88,
+      "Choix": 8.17,
       "Vécu": 4.54
     },
     "opportunites": {
@@ -7358,7 +7358,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.78
+      "Cho2_ParticipationElectorale": 92.11
     },
     "vecu": {
       "Vec1_NiveauVie": 37846,
@@ -7369,7 +7369,7 @@
   },
   "Sant'Andréa-di-Bozio": {
     "scores_globaux": {
-      "OppChoVec": 4.66,
+      "OppChoVec": 4.98,
       "Opportunités": 4.05,
       "Choix": 10.0,
       "Vécu": 4.89
@@ -7393,9 +7393,9 @@
   },
   "Sant'Andréa-di-Cotone": {
     "scores_globaux": {
-      "OppChoVec": 5.47,
+      "OppChoVec": 5.21,
       "Opportunités": 7.49,
-      "Choix": 8.99,
+      "Choix": 8.24,
       "Vécu": 3.13
     },
     "opportunites": {
@@ -7406,7 +7406,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.16
+      "Cho2_ParticipationElectorale": 92.41
     },
     "vecu": {
       "Vec1_NiveauVie": 23270,
@@ -7417,9 +7417,9 @@
   },
   "Sant'Antonino": {
     "scores_globaux": {
-      "OppChoVec": 5.2,
+      "OppChoVec": 4.49,
       "Opportunités": 5.37,
-      "Choix": 10.0,
+      "Choix": 8.61,
       "Vécu": 4.34
     },
     "opportunites": {
@@ -7430,7 +7430,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 94.0
     },
     "vecu": {
       "Vec1_NiveauVie": 20325,
@@ -7441,9 +7441,9 @@
   },
   "San-Damiano": {
     "scores_globaux": {
-      "OppChoVec": 5.88,
+      "OppChoVec": 6.12,
       "Opportunités": 6.75,
-      "Choix": 9.76,
+      "Choix": 9.56,
       "Vécu": 4.2
     },
     "opportunites": {
@@ -7454,7 +7454,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.09
+      "Cho2_ParticipationElectorale": 98.11
     },
     "vecu": {
       "Vec1_NiveauVie": 17934,
@@ -7465,9 +7465,9 @@
   },
   "Saint-Florent": {
     "scores_globaux": {
-      "OppChoVec": 5.15,
+      "OppChoVec": 5.19,
       "Opportunités": 8.0,
-      "Choix": 8.35,
+      "Choix": 8.07,
       "Vécu": 2.34
     },
     "opportunites": {
@@ -7478,7 +7478,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 93.76
+      "Cho2_ParticipationElectorale": 91.67
     },
     "vecu": {
       "Vec1_NiveauVie": 27577,
@@ -7489,9 +7489,9 @@
   },
   "San-Gavino-d'Ampugnani": {
     "scores_globaux": {
-      "OppChoVec": 5.46,
+      "OppChoVec": 5.9,
       "Opportunités": 6.05,
-      "Choix": 9.4,
+      "Choix": 9.52,
       "Vécu": 4.98
     },
     "opportunites": {
@@ -7502,7 +7502,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.75
+      "Cho2_ParticipationElectorale": 97.94
     },
     "vecu": {
       "Vec1_NiveauVie": 22011,
@@ -7513,9 +7513,9 @@
   },
   "San-Gavino-di-Tenda": {
     "scores_globaux": {
-      "OppChoVec": 5.47,
+      "OppChoVec": 4.58,
       "Opportunités": 5.78,
-      "Choix": 10.0,
+      "Choix": 8.37,
       "Vécu": 4.38
     },
     "opportunites": {
@@ -7526,7 +7526,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 92.96
     },
     "vecu": {
       "Vec1_NiveauVie": 22052,
@@ -7537,9 +7537,9 @@
   },
   "San-Giovanni-di-Moriani": {
     "scores_globaux": {
-      "OppChoVec": 6.24,
+      "OppChoVec": 4.95,
       "Opportunités": 7.68,
-      "Choix": 10.0,
+      "Choix": 7.8,
       "Vécu": 2.91
     },
     "opportunites": {
@@ -7550,7 +7550,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 100.0
+      "Cho2_ParticipationElectorale": 90.53
     },
     "vecu": {
       "Vec1_NiveauVie": 18976,
@@ -7561,9 +7561,9 @@
   },
   "San-Giuliano": {
     "scores_globaux": {
-      "OppChoVec": 3.39,
+      "OppChoVec": 3.06,
       "Opportunités": 7.49,
-      "Choix": 4.99,
+      "Choix": 4.48,
       "Vécu": 3.89
     },
     "opportunites": {
@@ -7574,7 +7574,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 81.06
+      "Cho2_ParticipationElectorale": 76.23
     },
     "vecu": {
       "Vec1_NiveauVie": 28296,
@@ -7585,9 +7585,9 @@
   },
   "San-Lorenzo": {
     "scores_globaux": {
-      "OppChoVec": 4.64,
+      "OppChoVec": 3.97,
       "Opportunités": 4.77,
-      "Choix": 9.52,
+      "Choix": 8.23,
       "Vécu": 4.62
     },
     "opportunites": {
@@ -7598,7 +7598,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.2
+      "Cho2_ParticipationElectorale": 92.37
     },
     "vecu": {
       "Vec1_NiveauVie": 23728,
@@ -7609,9 +7609,9 @@
   },
   "San-Martino-di-Lota": {
     "scores_globaux": {
-      "OppChoVec": 8.36,
+      "OppChoVec": 8.44,
       "Opportunités": 8.41,
-      "Choix": 9.53,
+      "Choix": 8.97,
       "Vécu": 7.21
     },
     "opportunites": {
@@ -7622,7 +7622,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.23
+      "Cho2_ParticipationElectorale": 95.55
     },
     "vecu": {
       "Vec1_NiveauVie": 36568,
@@ -7633,9 +7633,9 @@
   },
   "Santa-Lucia-di-Mercurio": {
     "scores_globaux": {
-      "OppChoVec": 6.19,
+      "OppChoVec": 6.12,
       "Opportunités": 7.63,
-      "Choix": 8.9,
+      "Choix": 8.36,
       "Vécu": 4.9
     },
     "opportunites": {
@@ -7646,7 +7646,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.83
+      "Cho2_ParticipationElectorale": 92.93
     },
     "vecu": {
       "Vec1_NiveauVie": 24626,
@@ -7657,9 +7657,9 @@
   },
   "Santa-Lucia-di-Moriani": {
     "scores_globaux": {
-      "OppChoVec": 4.92,
+      "OppChoVec": 4.69,
       "Opportunités": 7.59,
-      "Choix": 7.92,
+      "Choix": 7.31,
       "Vécu": 3.33
     },
     "opportunites": {
@@ -7670,7 +7670,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.14
+      "Cho2_ParticipationElectorale": 88.41
     },
     "vecu": {
       "Vec1_NiveauVie": 23675,
@@ -7681,9 +7681,9 @@
   },
   "Santa-Maria-di-Lota": {
     "scores_globaux": {
-      "OppChoVec": 8.03,
+      "OppChoVec": 7.95,
       "Opportunités": 8.25,
-      "Choix": 9.67,
+      "Choix": 8.94,
       "Vécu": 6.61
     },
     "opportunites": {
@@ -7694,7 +7694,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.75
+      "Cho2_ParticipationElectorale": 95.43
     },
     "vecu": {
       "Vec1_NiveauVie": 36536,
@@ -7705,9 +7705,9 @@
   },
   "Santa-Maria-Poggio": {
     "scores_globaux": {
-      "OppChoVec": 6.04,
+      "OppChoVec": 5.48,
       "Opportunités": 7.59,
-      "Choix": 9.25,
+      "Choix": 8.06,
       "Vécu": 4.0
     },
     "opportunites": {
@@ -7718,7 +7718,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.15
+      "Cho2_ParticipationElectorale": 91.64
     },
     "vecu": {
       "Vec1_NiveauVie": 24342,
@@ -7729,9 +7729,9 @@
   },
   "San-Nicolao": {
     "scores_globaux": {
-      "OppChoVec": 4.35,
+      "OppChoVec": 4.1,
       "Opportunités": 7.63,
-      "Choix": 7.39,
+      "Choix": 6.84,
       "Vécu": 2.49
     },
     "opportunites": {
@@ -7742,7 +7742,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 90.14
+      "Cho2_ParticipationElectorale": 86.37
     },
     "vecu": {
       "Vec1_NiveauVie": 22708,
@@ -7753,9 +7753,9 @@
   },
   "Santo-Pietro-di-Tenda": {
     "scores_globaux": {
-      "OppChoVec": 4.38,
+      "OppChoVec": 4.19,
       "Opportunités": 3.65,
-      "Choix": 9.93,
+      "Choix": 9.3,
       "Vécu": 4.78
     },
     "opportunites": {
@@ -7766,7 +7766,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.73
+      "Cho2_ParticipationElectorale": 96.99
     },
     "vecu": {
       "Vec1_NiveauVie": 25314,
@@ -7777,9 +7777,9 @@
   },
   "Santo-Pietro-di-Venaco": {
     "scores_globaux": {
-      "OppChoVec": 6.03,
+      "OppChoVec": 6.01,
       "Opportunités": 8.27,
-      "Choix": 8.01,
+      "Choix": 7.6,
       "Vécu": 4.8
     },
     "opportunites": {
@@ -7790,7 +7790,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.49
+      "Cho2_ParticipationElectorale": 89.66
     },
     "vecu": {
       "Vec1_NiveauVie": 29264,
@@ -7801,9 +7801,9 @@
   },
   "Santa-Reparata-di-Balagna": {
     "scores_globaux": {
-      "OppChoVec": 7.05,
+      "OppChoVec": 7.02,
       "Opportunités": 8.08,
-      "Choix": 9.29,
+      "Choix": 8.71,
       "Vécu": 5.45
     },
     "opportunites": {
@@ -7814,7 +7814,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.3
+      "Cho2_ParticipationElectorale": 94.43
     },
     "vecu": {
       "Vec1_NiveauVie": 31013,
@@ -7825,9 +7825,9 @@
   },
   "Santa-Reparata-di-Moriani": {
     "scores_globaux": {
-      "OppChoVec": 4.56,
+      "OppChoVec": 4.97,
       "Opportunités": 5.49,
-      "Choix": 9.24,
+      "Choix": 9.43,
       "Vécu": 3.77
     },
     "opportunites": {
@@ -7838,7 +7838,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.11
+      "Cho2_ParticipationElectorale": 97.56
     },
     "vecu": {
       "Vec1_NiveauVie": 23142,
@@ -7849,9 +7849,9 @@
   },
   "Taglio-Isolaccio": {
     "scores_globaux": {
-      "OppChoVec": 5.25,
+      "OppChoVec": 4.95,
       "Opportunités": 6.0,
-      "Choix": 9.01,
+      "Choix": 8.22,
       "Vécu": 5.21
     },
     "opportunites": {
@@ -7862,7 +7862,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.24
+      "Cho2_ParticipationElectorale": 92.33
     },
     "vecu": {
       "Vec1_NiveauVie": 26896,
@@ -7873,9 +7873,9 @@
   },
   "Talasani": {
     "scores_globaux": {
-      "OppChoVec": 5.95,
+      "OppChoVec": 5.42,
       "Opportunités": 7.57,
-      "Choix": 8.63,
+      "Choix": 7.51,
       "Vécu": 4.9
     },
     "opportunites": {
@@ -7886,7 +7886,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.81
+      "Cho2_ParticipationElectorale": 89.26
     },
     "vecu": {
       "Vec1_NiveauVie": 24864,
@@ -7897,9 +7897,9 @@
   },
   "Tallone": {
     "scores_globaux": {
-      "OppChoVec": 4.27,
+      "OppChoVec": 4.46,
       "Opportunités": 7.5,
-      "Choix": 6.37,
+      "Choix": 6.56,
       "Vécu": 4.29
     },
     "opportunites": {
@@ -7910,7 +7910,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 86.28
+      "Cho2_ParticipationElectorale": 85.17
     },
     "vecu": {
       "Vec1_NiveauVie": 20897,
@@ -7921,7 +7921,7 @@
   },
   "Tarrano": {
     "scores_globaux": {
-      "OppChoVec": 4.16,
+      "OppChoVec": 4.44,
       "Opportunités": 2.95,
       "Choix": 10.0,
       "Vécu": 4.95
@@ -7945,9 +7945,9 @@
   },
   "Tomino": {
     "scores_globaux": {
-      "OppChoVec": 4.85,
+      "OppChoVec": 5.11,
       "Opportunités": 6.29,
-      "Choix": 8.66,
+      "Choix": 8.69,
       "Vécu": 4.26
     },
     "opportunites": {
@@ -7958,7 +7958,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.94
+      "Cho2_ParticipationElectorale": 94.35
     },
     "vecu": {
       "Vec1_NiveauVie": 26306,
@@ -7969,9 +7969,9 @@
   },
   "Tox": {
     "scores_globaux": {
-      "OppChoVec": 5.0,
+      "OppChoVec": 5.27,
       "Opportunités": 6.41,
-      "Choix": 9.19,
+      "Choix": 9.16,
       "Vécu": 3.51
     },
     "opportunites": {
@@ -7982,7 +7982,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.92
+      "Cho2_ParticipationElectorale": 96.39
     },
     "vecu": {
       "Vec1_NiveauVie": 18384,
@@ -7993,9 +7993,9 @@
   },
   "Tralonca": {
     "scores_globaux": {
-      "OppChoVec": 5.96,
+      "OppChoVec": 5.54,
       "Opportunités": 6.88,
-      "Choix": 9.35,
+      "Choix": 8.36,
       "Vécu": 4.89
     },
     "opportunites": {
@@ -8006,7 +8006,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.54
+      "Cho2_ParticipationElectorale": 92.92
     },
     "vecu": {
       "Vec1_NiveauVie": 26245,
@@ -8017,9 +8017,9 @@
   },
   "Urtaca": {
     "scores_globaux": {
-      "OppChoVec": 6.62,
+      "OppChoVec": 6.28,
       "Opportunités": 8.5,
-      "Choix": 8.72,
+      "Choix": 7.82,
       "Vécu": 4.59
     },
     "opportunites": {
@@ -8030,7 +8030,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.17
+      "Cho2_ParticipationElectorale": 90.61
     },
     "vecu": {
       "Vec1_NiveauVie": 32603,
@@ -8041,9 +8041,9 @@
   },
   "Vallecalle": {
     "scores_globaux": {
-      "OppChoVec": 5.6,
+      "OppChoVec": 5.87,
       "Opportunités": 5.52,
-      "Choix": 9.63,
+      "Choix": 9.5,
       "Vécu": 5.78
     },
     "opportunites": {
@@ -8054,7 +8054,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.59
+      "Cho2_ParticipationElectorale": 97.83
     },
     "vecu": {
       "Vec1_NiveauVie": 27992,
@@ -8065,9 +8065,9 @@
   },
   "Valle-d'Alesani": {
     "scores_globaux": {
-      "OppChoVec": 4.03,
+      "OppChoVec": 4.45,
       "Opportunités": 5.43,
-      "Choix": 8.89,
+      "Choix": 9.2,
       "Vécu": 2.96
     },
     "opportunites": {
@@ -8078,7 +8078,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.81
+      "Cho2_ParticipationElectorale": 96.55
     },
     "vecu": {
       "Vec1_NiveauVie": 18171,
@@ -8089,9 +8089,9 @@
   },
   "Valle-di-Campoloro": {
     "scores_globaux": {
-      "OppChoVec": 6.25,
+      "OppChoVec": 6.09,
       "Opportunités": 7.9,
-      "Choix": 8.69,
+      "Choix": 8.05,
       "Vécu": 4.91
     },
     "opportunites": {
@@ -8102,7 +8102,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 95.06
+      "Cho2_ParticipationElectorale": 91.58
     },
     "vecu": {
       "Vec1_NiveauVie": 27199,
@@ -8113,9 +8113,9 @@
   },
   "Valle-di-Rostino": {
     "scores_globaux": {
-      "OppChoVec": 4.53,
+      "OppChoVec": 4.54,
       "Opportunités": 4.6,
-      "Choix": 9.12,
+      "Choix": 8.8,
       "Vécu": 5.29
     },
     "opportunites": {
@@ -8126,7 +8126,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.67
+      "Cho2_ParticipationElectorale": 94.84
     },
     "vecu": {
       "Vec1_NiveauVie": 28149,
@@ -8137,7 +8137,7 @@
   },
   "Valle-d'Orezza": {
     "scores_globaux": {
-      "OppChoVec": 3.35,
+      "OppChoVec": 3.56,
       "Opportunités": 0.0,
       "Choix": 10.0,
       "Vécu": 5.3
@@ -8161,9 +8161,9 @@
   },
   "Vallica": {
     "scores_globaux": {
-      "OppChoVec": 3.61,
+      "OppChoVec": 4.61,
       "Opportunités": 6.22,
-      "Choix": 7.92,
+      "Choix": 9.17,
       "Vécu": 1.98
     },
     "opportunites": {
@@ -8174,7 +8174,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.14
+      "Cho2_ParticipationElectorale": 96.43
     },
     "vecu": {
       "Vec1_NiveauVie": 18157,
@@ -8185,9 +8185,9 @@
   },
   "Velone-Orneto": {
     "scores_globaux": {
-      "OppChoVec": 6.32,
+      "OppChoVec": 6.6,
       "Opportunités": 6.74,
-      "Choix": 9.95,
+      "Choix": 9.74,
       "Vécu": 4.98
     },
     "opportunites": {
@@ -8198,7 +8198,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.81
+      "Cho2_ParticipationElectorale": 98.89
     },
     "vecu": {
       "Vec1_NiveauVie": 20211,
@@ -8209,9 +8209,9 @@
   },
   "Venaco": {
     "scores_globaux": {
-      "OppChoVec": 5.48,
+      "OppChoVec": 5.89,
       "Opportunités": 8.26,
-      "Choix": 7.9,
+      "Choix": 8.13,
       "Vécu": 3.57
     },
     "opportunites": {
@@ -8222,7 +8222,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.07
+      "Cho2_ParticipationElectorale": 91.93
     },
     "vecu": {
       "Vec1_NiveauVie": 28255,
@@ -8233,9 +8233,9 @@
   },
   "Ventiseri": {
     "scores_globaux": {
-      "OppChoVec": 7.09,
+      "OppChoVec": 6.98,
       "Opportunités": 8.69,
-      "Choix": 9.25,
+      "Choix": 8.57,
       "Vécu": 4.42
     },
     "opportunites": {
@@ -8246,7 +8246,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.16
+      "Cho2_ParticipationElectorale": 93.86
     },
     "vecu": {
       "Vec1_NiveauVie": 29394,
@@ -8257,9 +8257,9 @@
   },
   "Venzolasca": {
     "scores_globaux": {
-      "OppChoVec": 5.8,
+      "OppChoVec": 5.28,
       "Opportunités": 7.55,
-      "Choix": 7.9,
+      "Choix": 6.83,
       "Vécu": 5.74
     },
     "opportunites": {
@@ -8270,7 +8270,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.07
+      "Cho2_ParticipationElectorale": 86.35
     },
     "vecu": {
       "Vec1_NiveauVie": 26586,
@@ -8281,9 +8281,9 @@
   },
   "Verdèse": {
     "scores_globaux": {
-      "OppChoVec": 2.62,
+      "OppChoVec": 2.72,
       "Opportunités": 3.38,
-      "Choix": 8.06,
+      "Choix": 8.17,
       "Vécu": 3.15
     },
     "opportunites": {
@@ -8294,7 +8294,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 92.68
+      "Cho2_ParticipationElectorale": 92.11
     },
     "vecu": {
       "Vec1_NiveauVie": 15291,
@@ -8305,9 +8305,9 @@
   },
   "Vescovato": {
     "scores_globaux": {
-      "OppChoVec": 5.97,
+      "OppChoVec": 5.43,
       "Opportunités": 8.11,
-      "Choix": 7.74,
+      "Choix": 6.64,
       "Vécu": 5.39
     },
     "opportunites": {
@@ -8318,7 +8318,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 91.45
+      "Cho2_ParticipationElectorale": 85.5
     },
     "vecu": {
       "Vec1_NiveauVie": 23680,
@@ -8329,9 +8329,9 @@
   },
   "Vezzani": {
     "scores_globaux": {
-      "OppChoVec": 2.6,
+      "OppChoVec": 2.66,
       "Opportunités": 4.39,
-      "Choix": 7.33,
+      "Choix": 7.43,
       "Vécu": 2.91
     },
     "opportunites": {
@@ -8342,7 +8342,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 89.89
+      "Cho2_ParticipationElectorale": 88.93
     },
     "vecu": {
       "Vec1_NiveauVie": 21478,
@@ -8353,9 +8353,9 @@
   },
   "Vignale": {
     "scores_globaux": {
-      "OppChoVec": 6.5,
+      "OppChoVec": 6.13,
       "Opportunités": 6.88,
-      "Choix": 9.63,
+      "Choix": 8.64,
       "Vécu": 5.71
     },
     "opportunites": {
@@ -8366,7 +8366,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.6
+      "Cho2_ParticipationElectorale": 94.15
     },
     "vecu": {
       "Vec1_NiveauVie": 28701,
@@ -8377,9 +8377,9 @@
   },
   "Ville-di-Paraso": {
     "scores_globaux": {
-      "OppChoVec": 5.51,
+      "OppChoVec": 5.48,
       "Opportunités": 6.32,
-      "Choix": 9.61,
+      "Choix": 9.13,
       "Vécu": 4.27
     },
     "opportunites": {
@@ -8390,7 +8390,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.51
+      "Cho2_ParticipationElectorale": 96.26
     },
     "vecu": {
       "Vec1_NiveauVie": 23977,
@@ -8401,9 +8401,9 @@
   },
   "Ville-di-Pietrabugno": {
     "scores_globaux": {
-      "OppChoVec": 8.72,
+      "OppChoVec": 8.81,
       "Opportunités": 8.72,
-      "Choix": 9.44,
+      "Choix": 8.87,
       "Vécu": 7.52
     },
     "opportunites": {
@@ -8414,7 +8414,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 97.88
+      "Cho2_ParticipationElectorale": 95.13
     },
     "vecu": {
       "Vec1_NiveauVie": 46582,
@@ -8425,9 +8425,9 @@
   },
   "Vivario": {
     "scores_globaux": {
-      "OppChoVec": 4.16,
+      "OppChoVec": 4.18,
       "Opportunités": 5.51,
-      "Choix": 8.96,
+      "Choix": 8.71,
       "Vécu": 3.07
     },
     "opportunites": {
@@ -8438,7 +8438,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.07
+      "Cho2_ParticipationElectorale": 94.43
     },
     "vecu": {
       "Vec1_NiveauVie": 20522,
@@ -8449,9 +8449,9 @@
   },
   "Volpajola": {
     "scores_globaux": {
-      "OppChoVec": 6.41,
+      "OppChoVec": 6.5,
       "Opportunités": 7.82,
-      "Choix": 9.6,
+      "Choix": 9.18,
       "Vécu": 3.84
     },
     "opportunites": {
@@ -8462,7 +8462,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.47
+      "Cho2_ParticipationElectorale": 96.47
     },
     "vecu": {
       "Vec1_NiveauVie": 20409,
@@ -8473,9 +8473,9 @@
   },
   "Zalana": {
     "scores_globaux": {
-      "OppChoVec": 4.23,
+      "OppChoVec": 4.97,
       "Opportunités": 5.03,
-      "Choix": 9.17,
+      "Choix": 9.84,
       "Vécu": 3.71
     },
     "opportunites": {
@@ -8486,7 +8486,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.85
+      "Cho2_ParticipationElectorale": 99.31
     },
     "vecu": {
       "Vec1_NiveauVie": 20323,
@@ -8497,9 +8497,9 @@
   },
   "Zilia": {
     "scores_globaux": {
-      "OppChoVec": 5.01,
+      "OppChoVec": 4.15,
       "Opportunités": 7.45,
-      "Choix": 8.48,
+      "Choix": 6.93,
       "Vécu": 2.84
     },
     "opportunites": {
@@ -8510,7 +8510,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 94.25
+      "Cho2_ParticipationElectorale": 86.77
     },
     "vecu": {
       "Vec1_NiveauVie": 25316,
@@ -8521,9 +8521,9 @@
   },
   "Zuani": {
     "scores_globaux": {
-      "OppChoVec": 3.99,
+      "OppChoVec": 4.43,
       "Opportunités": 5.88,
-      "Choix": 8.31,
+      "Choix": 8.71,
       "Vécu": 3.12
     },
     "opportunites": {
@@ -8534,7 +8534,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 93.61
+      "Cho2_ParticipationElectorale": 94.44
     },
     "vecu": {
       "Vec1_NiveauVie": 14016,
@@ -8545,9 +8545,9 @@
   },
   "San-Gavino-di-Fiumorbo": {
     "scores_globaux": {
-      "OppChoVec": 3.24,
+      "OppChoVec": 3.54,
       "Opportunités": 2.06,
-      "Choix": 9.84,
+      "Choix": 10.0,
       "Vécu": 3.57
     },
     "opportunites": {
@@ -8558,7 +8558,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 99.39
+      "Cho2_ParticipationElectorale": 100.0
     },
     "vecu": {
       "Vec1_NiveauVie": 20809,
@@ -8569,9 +8569,9 @@
   },
   "Chisa": {
     "scores_globaux": {
-      "OppChoVec": 4.49,
+      "OppChoVec": 4.71,
       "Opportunités": 4.64,
-      "Choix": 8.99,
+      "Choix": 8.97,
       "Vécu": 5.35
     },
     "opportunites": {
@@ -8582,7 +8582,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 96.18
+      "Cho2_ParticipationElectorale": 95.56
     },
     "vecu": {
       "Vec1_NiveauVie": 30461,
@@ -8593,9 +8593,9 @@
   },
   "Porta": {
     "scores_globaux": {
-      "OppChoVec": 3.44,
+      "OppChoVec": 3.54,
       "Opportunités": 4.31,
-      "Choix": 9.52,
+      "Choix": 9.41,
       "Vécu": 1.67
     },
     "opportunites": {
@@ -8606,7 +8606,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 98.19
+      "Cho2_ParticipationElectorale": 97.44
     },
     "vecu": {
       "Vec1_NiveauVie": 19162,
@@ -8617,9 +8617,9 @@
   },
   "Île-Rousse": {
     "scores_globaux": {
-      "OppChoVec": 4.14,
+      "OppChoVec": 3.56,
       "Opportunités": 8.91,
-      "Choix": 5.84,
+      "Choix": 4.82,
       "Vécu": 1.81
     },
     "opportunites": {
@@ -8630,7 +8630,7 @@
     },
     "choix": {
       "Cho1_QuartierPrioritaire": 0.0,
-      "Cho2_ParticipationElectorale": 84.27
+      "Cho2_ParticipationElectorale": 77.68
     },
     "vecu": {
       "Vec1_NiveauVie": 26813,

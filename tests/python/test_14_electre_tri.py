@@ -140,8 +140,8 @@ class ClassesElectreTri(unittest.TestCase):
         g = self.ref["grille"]["lambda=0.70;veto=aucun;opp2=normal"]
         effectifs = [g["pessimiste"].count(h) for h in range(4)]
         self.assertEqual(sum(effectifs), 360)
-        self.assertEqual(effectifs, [237, 112, 9, 2])           # résultat de la référence numpy (py-mcda, prototype validé le 2026-10-21), recalculé le 2026-10-29 avec le nouvel Opp2
-        self.assertEqual(sum(1 for p, o in zip(g["pessimiste"], g["optimiste"]) if p != o), 119)
+        self.assertEqual(effectifs, [222, 108, 27, 3])          # résultat de la référence numpy (py-mcda, prototype validé le 2026-10-21), recalculé le 2026-10-29 avec le nouvel Opp2, puis le 2026-11-04 avec Cho2 (Français 18+ / 16 ans et plus) : [237, 112, 9, 2] avant
+        self.assertEqual(sum(1 for p, o in zip(g["pessimiste"], g["optimiste"]) if p != o), 144)                      # 119 avant le nouveau Cho2
 
     @exige_libs("numpy")
     def test_la_reference_est_reproductible(self):

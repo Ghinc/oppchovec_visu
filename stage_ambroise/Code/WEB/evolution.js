@@ -10,7 +10,7 @@ const EVOLUTION_VARIABLES = {
 };
 const EVOLUTION_NOMS_INDICATEURS = {
     Opp1: 'Opp1 · niveau de diplôme (1-4)', Opp2: 'Opp2 · diversité sociale', Opp3: 'Opp3 · mobilité', Opp4: 'Opp4 · connectivité (4G, débit, fibre)',
-    Cho1: 'Cho1 · quartiers prioritaires (−log du nombre de personnes)', Cho2: 'Cho2 · droit de vote (proxy : part de Français, 18 ans et plus, %)', Vec1: 'Vec1 · revenu fiscal moyen par foyer (€)', Vec2: 'Vec2 · logement', Vec3: 'Vec3 · stabilité de l\'emploi', Vec4: 'Vec4 · services à 20 minutes (nombre)',
+    Cho1: 'Cho1 · quartiers prioritaires (−log du nombre de personnes)', Cho2: 'Cho2 · droit de vote (proxy : Français de 18 ans et plus parmi les 16 ans et plus, %)', Vec1: 'Vec1 · revenu fiscal moyen par foyer (€)', Vec2: 'Vec2 · logement', Vec3: 'Vec3 · stabilité de l\'emploi', Vec4: 'Vec4 · services à 20 minutes (nombre)',
 };
 // Carte d'évolution (points sur 10) : classes de Jenks (5) calculées sur les 360 variations de la variable affichée (seuils_jenks_variation dans serie_temporelle.json).
 // Couleurs : la classe qui contient 0 est neutre (blanc), les classes en dessous sont rouges (recul), celles au-dessus bleues (progression) : le signe reste lisible même si les classes ne sont pas centrées sur 0.
@@ -322,12 +322,14 @@ function evolutionComposantes(donnees, commune, cle) {
             ? 'Géographie des quartiers de 2015 aux deux dates (population de 2013 pour ' + a0 + ', de 2018 pour ' + a1 + ') : seule la population change, pas le périmètre. Ce n\'est pas la géographie 2024 de l\'appli.'
             : 'Aucun quartier prioritaire dans cette commune (Cho1 = 0 aux deux dates).';
     } else if (cle === 'Cho2') {
-        intro = 'Cho2 = part des Français parmi les 18 ans et plus = 100 − part des étrangers de 18 ans et plus (plafonné à 100). C\'est un proxy du droit de vote : il ne tient compte ni de l\'inscription sur les listes électorales ni du vote des ressortissants européens aux municipales.';
-        ligne('Population totale', k[0].population, k[1].population, 0, null);
-        ligne('Étrangers de 18 ans et plus (estimés)', k[0].etrangers_18p, k[1].etrangers_18p, 0, null);
-        const part = k.map(o => 100 * o.etrangers_18p / o.population);
-        ligne('Part d\'étrangers parmi la population (%)', part[0], part[1], 2, ind[1] - ind[0], 2, '%');
-        note = 'Étrangers de 18 ans et plus = population de 18 à 24 ans − 0,7 × Français de 15 à 24 ans + étrangers de 25 ans et plus (tables INSEE POP1B et NAT1). Une hausse de cette part fait baisser Cho2.';
+        intro = 'Cho2 = part des Français de 18 ans et plus (proxy des personnes ayant le droit de vote) parmi la population de 16 ans et plus (personnes en âge de travailler), définition du guide BRRISE (Bourdeau-Lepage, 2020). Il ne tient compte ni de l\'inscription sur les listes électorales ni du vote des ressortissants européens aux municipales.';
+        ligne('Personnes de 16 ans et plus', k[0].pop_16_plus, k[1].pop_16_plus, 0, null);
+        ligne('Personnes de 16 et 17 ans', k[0].pop_16_plus - k[0].pop_18_plus, k[1].pop_16_plus - k[1].pop_18_plus, 0, null);
+        ligne('Étrangers de 18 ans et plus (estimés)', k[0].etrangers_18_plus, k[1].etrangers_18_plus, 0, null);
+        ligne('Français de 18 ans et plus (estimés)', k[0].francais_18_plus, k[1].francais_18_plus, 0, null);
+        const part = k.map(o => 100 * o.francais_18_plus / o.pop_16_plus);
+        ligne('Part des Français de 18 ans et plus parmi les 16 ans et plus (%)', part[0], part[1], 2, ind[1] - ind[0], 2, '%');
+        note = 'Étrangers de 18 ans et plus = étrangers de 15 à 24 ans × part des 18-24 ans parmi les 15-24 ans de la commune + étrangers de 25 ans et plus (tables INSEE POP1B et NAT1). Cho2 baisse quand la part d\'étrangers adultes ou de jeunes de 16-17 ans augmente.';
     } else if (cle === 'Vec1') {
         intro = 'Vec1 = revenu fiscal moyen par foyer fiscal de la commune (DGFiP, IRCOM : revenu fiscal de référence total / nombre de foyers fiscaux), en euros courants (non corrigés de l\'inflation). C\'est un indicateur direct, calculé commune par commune.';
         if (k[0] && k[1] && k[0].nb_foyers > 0 && k[1].nb_foyers > 0) {
@@ -552,7 +554,7 @@ function evolutionDetailHtml(variable, nom) {
         `Contribution = écart du normalisé ÷ ${n}, en points sur 10 : leur somme est exactement l'évolution du score.</div>` +
         `<table class="evolution-table evolution-table-detail"><tr><th>Indicateur</th><th>Brut ${a0}</th><th>Brut ${a1}</th><th>Normalisé ${a0}</th><th>Normalisé ${a1}</th><th>Contribution (points)</th></tr>${lignes}` +
         `<tr class="evolution-total"><td>Score de la dimension (0-10)</td><td></td><td></td><td>${evolutionFmt(x.score0)}</td><td>${evolutionFmt(x.score1)}</td><td><strong>${evolutionSigne(x.score1 - x.score0, 2)}</strong></td></tr></table>` +
-        (variable === 'Cho' ? `<div class="evolution-petit">Cho2 est un proxy du droit de vote : la part de Français parmi les 18 ans et plus approche la part des personnes qui peuvent voter dans la commune (elle ne tient compte ni de l'inscription sur les listes électorales ni du vote des ressortissants européens aux municipales).</div>` : '');
+        (variable === 'Cho' ? `<div class="evolution-petit">Cho2 est un proxy du droit de vote : la part des Français de 18 ans et plus parmi les 16 ans et plus approche la part des personnes qui peuvent voter parmi celles en âge de travailler (elle ne tient compte ni de l'inscription sur les listes électorales ni du vote des ressortissants européens aux municipales).</div>` : '');
 }
 
 // Détail d'un indicateur brut : formule, valeur de chaque composante aux deux dates et contribution à l'écart
