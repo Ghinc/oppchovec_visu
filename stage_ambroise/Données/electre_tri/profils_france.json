@@ -74,5 +74,73 @@
    "q3": 2276.0,
    "provenance": "INSEE, base permanente des équipements 2025 (la 2024 n'est plus en ligne) : équipements géolocalisés à 20 minutes ou moins en voiture du centre de la commune (OSRM, réseau OpenStreetMap d'octobre 2026) ; même méthode que l'appli (validée à l'identique sur la Corse)"
   }
+ },
+ "cho1_v2": {
+  "calcule_le": "2026-11-04",
+  "provenance": "INSEE, population communale en quartier prioritaire 2024 (pop_reference_communales_QPV24, référence 1er janvier 2020), indicateur Cho1 = -ln(nombre de personnes), même formule que pour la Corse ; communes de France métropolitaine (hors 97x et 98x) qui ont au moins un quartier prioritaire (Cho1 < 0)",
+  "population_de_reference": "34746 communes de France métropolitaine avec une valeur de Cho1, dont 768 avec au moins un quartier prioritaire",
+  "communes_avec_qpv": 768,
+  "communes_total": 34746,
+  "tercile_bas": -8.49125976726608,
+  "tercile_haut": -7.521678339749625,
+  "pire_valeur_france": -11.359039750036672,
+  "meilleure_valeur_avec_qpv": -2.772588722239781,
+  "methode_terciles": "numpy.quantile aux probabilités 1/3 et 2/3, interpolation linéaire ; b1 = tercile bas (le plus négatif), b2 = tercile haut, b3 = 0 (pas de quartier prioritaire)",
+  "verification_corse": {
+   "Ajaccio": -8.661813,
+   "Bastia": -9.308102,
+   "Porto-Vecchio": -7.027315
+  }
+ },
+ "percentiles": {
+  "calcule_le": "2026-11-04",
+  "methode": "numpy.quantile (interpolation linéaire, type 7), sur les mêmes séries nationales que les quartiles de « profils » (communes de France métropolitaine, non pondérées, effectif n de chaque indicateur) ; le script retrouve d'abord ces quartiles à l'identique",
+  "provenance": "mêmes données nationales que les quartiles (INSEE, ARCEP, DGFiP, BPE : voir la provenance de chaque indicateur dans « profils ») ; Cho1 n'a pas de percentiles : ses profils sont les terciles du bloc « cho1_v2 »",
+  "p10": {
+   "Opp1": 3.0689430411346277,
+   "Opp2": 0.5309226045909803,
+   "Opp3": 94.73685175084806,
+   "Opp4": 78.83552271483306,
+   "Cho2": 89.17261672771545,
+   "Vec1": 23462.638589434166,
+   "Vec2": 0.6844153680347724,
+   "Vec3": 0.8009246401541246,
+   "Vec4": 327.0
+  },
+  "p20": {
+   "Opp1": 3.2217634081029165,
+   "Opp2": 0.6100146160572042,
+   "Opp3": 100.0,
+   "Opp4": 90.83333333333333,
+   "Cho2": 91.75608020061017,
+   "Vec1": 25677.845641646487,
+   "Vec2": 0.7416935612826725,
+   "Vec3": 0.828825646096533,
+   "Vec4": 502.0
+  },
+  "p80": {
+   "Opp1": 3.878055698179234,
+   "Opp2": 0.816351016787083,
+   "Opp3": 196.6442953020134,
+   "Opp4": 98.92086330935251,
+   "Cho2": 96.15160251945933,
+   "Vec1": 37146.24135772335,
+   "Vec2": 0.8124403985478666,
+   "Vec3": 0.9005473851842566,
+   "Vec4": 2804.0
+  },
+  "p90": {
+   "Opp1": 4.081176090985345,
+   "Opp2": 0.8459710569168668,
+   "Opp3": 197.58441392465326,
+   "Opp4": 99.48717948717949,
+   "Cho2": 96.94866591275579,
+   "Vec1": 41970.11636687119,
+   "Vec2": 0.8213584735958234,
+   "Vec3": 0.9146341058337576,
+   "Vec4": 4866.0
+  },
+  "profils_egaux_ou_presque": [],
+  "plafonds": []
  }
 }

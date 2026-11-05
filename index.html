@@ -437,7 +437,7 @@
                 <strong>En bref</strong>
                 <ul>
                   <li>Chaque commune est comparée, indicateur par indicateur, aux communes de France.</li>
-                  <li>Elle reçoit une classe, de « Bien en deçà » à « Quart supérieur » du niveau national.</li>
+                  <li>Elle reçoit une classe, de « Bien en deçà » à « Les mieux placées » du niveau national.</li>
                   <li><strong>Vue prudente</strong> : la classe qu'on peut affirmer. <strong>Vue favorable</strong> : la meilleure classe plausible. Si elles diffèrent, la commune a un profil contrasté.</li>
                   <li>Un point faible n'est pas entièrement compensé par un point fort.</li>
                 </ul>
@@ -454,19 +454,22 @@
             <details class="electre-reglages">
               <summary>Réglages</summary>
               <div class="electre-reglages-corps">
-                <label class="electre-choix" title="Niveau de coupe : part (pondérée) d'indicateurs qu'une commune doit passer pour dépasser un seuil. Entre 0,65 et 0,70, la répartition des communes de France métropolitaine est équilibrée ; au-delà de 0,80, la plupart des communes deviennent incomparables.">Exigence (λ)
-                  <input type="range" id="electre-lambda" min="0.55" max="0.85" step="0.01" value="0.70"> <output id="electre-lambda-val">0,70</output>
+                <label class="electre-choix" title="Niveau de coupe : part (pondérée) d'indicateurs qu'une commune doit passer pour dépasser un seuil. Plus il est élevé, plus les communes sont rangées bas (vue prudente) ou deviennent incomparables ; la valeur par défaut est calibrée sur toute la France (voir « Pour aller plus loin »).">Exigence (λ)
+                  <input type="range" id="electre-lambda" min="0.50" max="0.85" step="0.01" value="0.65"> <output id="electre-lambda-val">0,65</output>
+                </label>
+                <label class="electre-choix" title="Profils, poids et seuils : la configuration par défaut est celle du rapport de justification ; les autres sont des analyses de sensibilité.">Configuration
+                  <select id="electre-config"></select>
                 </label>
                 <label class="electre-option" title="Un indicateur à plus de 3 écarts interquartiles sous le seuil bloque le passage, quel que soit le reste"><input type="checkbox" id="electre-veto"> Veto : un point très faible bloque</label>
               </div>
             </details>
           </div>
           <details class="electre-explication" id="electre-explication" open>
-            <summary>Comment c'est calculé ? <span class="electre-petit">(cliquer pour masquer ou afficher)</span></summary>
+            <summary>Comment c'est calculé (configuration par défaut) ? <span class="electre-petit">(cliquer pour masquer ou afficher)</span></summary>
             <ol>
-              <li><strong>Des repères nationaux.</strong> Pour chaque indicateur, on prend le premier quartile, la médiane et le troisième quartile des communes de France métropolitaine. Ils découpent le niveau national en 4 classes, de « Bien en deçà » à « Quart supérieur ».</li>
+              <li><strong>Des repères nationaux.</strong> Pour chaque indicateur, on prend le percentile 20, la médiane et le percentile 80 des communes de France métropolitaine (quartiers prioritaires : terciles des communes qui en ont, puis 0). Ils découpent le niveau national en 4 classes, de « Bien en deçà » à « Les mieux placées ».</li>
               <li><strong>Un test indicateur par indicateur.</strong> Pour chaque repère, on regarde si la commune l'atteint. Un écart très faible ne compte presque pas contre elle, un écart net compte pleinement.</li>
-              <li><strong>Un vote pondéré.</strong> Les 10 indicateurs « votent » avec leurs poids, ceux de l'indice : chacune des trois dimensions (Opp, Cho, Vec) pèse un tiers. La commune dépasse un repère si le vote atteint le niveau d'exigence (λ, 0,70 par défaut, réglable dans « Réglages »).</li>
+              <li><strong>Un vote pondéré.</strong> Les 10 indicateurs « votent » avec les poids de Betti calculés sur la France : Opp 40 %, Cho 26 %, Vec 34 %. La commune dépasse un repère si le vote atteint le niveau d'exigence (λ, 0,65 par défaut, réglable dans « Réglages »).</li>
               <li><strong>Deux lectures.</strong> <em>Vue prudente</em> : la plus haute classe dont la commune dépasse clairement le repère de départ. <em>Vue favorable</em> : la meilleure classe qu'on ne peut pas écarter. Quand elles diffèrent, le profil de la commune est contrasté.</li>
               <li><strong>Pas de moyenne qui compense tout.</strong> Un très bon score ne rattrape pas entièrement un très mauvais. L'option « Veto » va plus loin : un indicateur très faible bloque le passage.</li>
             </ol>
@@ -535,7 +538,7 @@
   <script src="stage_ambroise/Code/WEB/epci.js?v=20261023a"></script>
   <script src="stage_ambroise/Code/WEB/rang_fourchette.js?v=20261102b"></script>
   <script src="stage_ambroise/Code/WEB/comparer.js?v=20261104b"></script>
-  <script src="stage_ambroise/Code/WEB/electre_tri.js?v=20261104a"></script>
+  <script src="stage_ambroise/Code/WEB/electre_tri.js?v=20261104c"></script>
   <script src="stage_ambroise/Code/WEB/site.js?v=20261104b"></script>
   <script src="stage_ambroise/Code/WEB/script.js?v=20261104b"></script>
 </body>

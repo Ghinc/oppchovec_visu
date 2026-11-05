@@ -1,0 +1,130 @@
+{
+ "calcule_le": "2026-11-04",
+ "communes": 34689,
+ "communes_avec_qpv": 768,
+ "configurations": {
+  "v2": {
+   "lambda": 0.55,
+   "pessimiste": [
+    5.4,
+    26.7,
+    42.5,
+    25.4
+   ],
+   "optimiste": [
+    4.3,
+    23.9,
+    46.4,
+    25.4
+   ],
+   "incomparables": 4.9,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     49.0,
+     38.4,
+     12.5,
+     0.1
+    ],
+    "optimiste": [
+     45.3,
+     39.7,
+     14.8,
+     0.1
+    ],
+    "incomparables": 5.9
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.4,
+     26.4,
+     43.2,
+     26.0
+    ]
+   }
+  },
+  "quartiles_bruts": {
+   "lambda": 0.7,
+   "pessimiste": [
+    17.5,
+    36.1,
+    36.0,
+    10.4
+   ],
+   "optimiste": [
+    7.0,
+    33.8,
+    44.6,
+    14.6
+   ],
+   "incomparables": 23.2,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     97.1,
+     2.7,
+     0.1,
+     0.0
+    ],
+    "optimiste": [
+     36.7,
+     43.2,
+     18.2,
+     1.8
+    ],
+    "incomparables": 61.8
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     15.7,
+     36.8,
+     36.8,
+     10.6
+    ]
+   }
+  },
+  "cho1_haut_seul": {
+   "lambda": 0.5,
+   "pessimiste": [
+    2.4,
+    18.4,
+    41.8,
+    37.3
+   ],
+   "optimiste": [
+    2.4,
+    18.4,
+    41.8,
+    37.3
+   ],
+   "incomparables": 0.0,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     17.4,
+     38.7,
+     43.8,
+     0.1
+    ],
+    "optimiste": [
+     17.4,
+     38.7,
+     43.8,
+     0.1
+    ],
+    "incomparables": 0.0
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     2.1,
+     18.0,
+     41.8,
+     38.2
+    ]
+   }
+  }
+ }
+}

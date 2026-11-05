@@ -2789,3 +2789,5 @@ body.mode-echelle-epci #electretab > :not(.epci-indisponible) { display: none !i
 .electre-explication ol { margin: 4px 0 4px 0; padding-left: 20px; max-width: 110ch; }
 .electre-explication li { margin: 3px 0; }
 .electre-explication p { margin: 4px 0 2px; }
+.electre-table-defile { overflow-x: auto; }
+.electre-provenance td, .electre-provenance th { font-size: 11px; font-variant-numeric: tabular-nums; }

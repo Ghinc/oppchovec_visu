@@ -1,0 +1,583 @@
+{
+ "calcule_le": "2026-11-04",
+ "communes": 34689,
+ "communes_avec_qpv": 768,
+ "configurations": {
+  "p20_50_80_usage": {
+   "opp3": "usage",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": null,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    5.7,
+    36.4,
+    47.6,
+    10.2
+   ],
+   "optimiste": [
+    1.0,
+    22.7,
+    65.9,
+    10.5
+   ],
+   "incomparables": 22.3,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     45.6,
+     50.7,
+     3.8,
+     0.0
+    ],
+    "optimiste": [
+     10.4,
+     68.1,
+     21.5,
+     0.0
+    ],
+    "incomparables": 52.0
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.8,
+     36.1,
+     48.6,
+     10.5
+    ]
+   }
+  },
+  "p20_50_80_usage_betti_corse": {
+   "opp3": "usage",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": null,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    7.6,
+    40.2,
+    43.2,
+    9.0
+   ],
+   "optimiste": [
+    1.2,
+    30.7,
+    58.3,
+    9.8
+   ],
+   "incomparables": 21.6,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     40.8,
+     55.3,
+     3.9,
+     0.0
+    ],
+    "optimiste": [
+     0.5,
+     69.9,
+     28.4,
+     1.2
+    ],
+    "incomparables": 62.8
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     6.9,
+     39.8,
+     44.0,
+     9.2
+    ]
+   }
+  },
+  "p20_50_80_usage_betti_france_p1p99": {
+   "opp3": "usage",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": null,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    7.0,
+    39.4,
+    44.4,
+    9.2
+   ],
+   "optimiste": [
+    1.0,
+    27.3,
+    61.9,
+    9.8
+   ],
+   "incomparables": 23.2,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     43.6,
+     52.6,
+     3.8,
+     0.0
+    ],
+    "optimiste": [
+     0.7,
+     71.9,
+     27.0,
+     0.5
+    ],
+    "incomparables": 64.1
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     6.2,
+     39.1,
+     45.4,
+     9.4
+    ]
+   }
+  },
+  "p20_50_80_arret": {
+   "opp3": "arret",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.2,
+    37.6,
+    47.4,
+    10.8
+   ],
+   "optimiste": [
+    1.0,
+    24.5,
+    63.6,
+    11.0
+   ],
+   "incomparables": 19.1,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     45.6,
+     41.7,
+     12.8,
+     0.0
+    ],
+    "optimiste": [
+     10.5,
+     65.2,
+     24.2,
+     0.0
+    ],
+    "incomparables": 45.6
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     3.3,
+     37.5,
+     48.2,
+     11.0
+    ]
+   }
+  },
+  "p20_50_80_arret_betti_corse": {
+   "opp3": "arret",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": 0.65,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    5.1,
+    44.2,
+    41.3,
+    9.3
+   ],
+   "optimiste": [
+    1.1,
+    34.1,
+    54.7,
+    10.0
+   ],
+   "incomparables": 18.1,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     39.8,
+     47.0,
+     13.2,
+     0.0
+    ],
+    "optimiste": [
+     0.5,
+     67.4,
+     30.6,
+     1.4
+    ],
+    "incomparables": 55.5
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.4,
+     44.1,
+     42.0,
+     9.5
+    ]
+   }
+  },
+  "p20_50_80_arret_betti_france_p1p99": {
+   "opp3": "arret",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.9,
+    43.2,
+    42.5,
+    9.5
+   ],
+   "optimiste": [
+    1.0,
+    31.7,
+    57.2,
+    10.0
+   ],
+   "incomparables": 18.9,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     41.4,
+     46.1,
+     12.5,
+     0.0
+    ],
+    "optimiste": [
+     0.7,
+     69.1,
+     29.4,
+     0.8
+    ],
+    "incomparables": 55.6
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.0,
+     43.1,
+     43.2,
+     9.7
+    ]
+   }
+  },
+  "p20_50_80_offre": {
+   "opp3": "offre",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.2,
+    38.2,
+    48.4,
+    9.1
+   ],
+   "optimiste": [
+    1.0,
+    20.9,
+    68.7,
+    9.4
+   ],
+   "incomparables": 23.0,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     45.6,
+     40.9,
+     13.5,
+     0.0
+    ],
+    "optimiste": [
+     10.5,
+     48.7,
+     40.8,
+     0.0
+    ],
+    "incomparables": 55.2
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     3.3,
+     38.1,
+     49.2,
+     9.3
+    ]
+   }
+  },
+  "p20_50_80_offre_betti_corse": {
+   "opp3": "offre",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": null,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    5.2,
+    44.7,
+    42.3,
+    7.8
+   ],
+   "optimiste": [
+    1.1,
+    28.5,
+    61.7,
+    8.7
+   ],
+   "incomparables": 23.6,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     41.1,
+     45.8,
+     13.0,
+     0.0
+    ],
+    "optimiste": [
+     1.3,
+     37.5,
+     59.9,
+     1.3
+    ],
+    "incomparables": 71.2
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.3,
+     44.7,
+     43.0,
+     8.0
+    ]
+   }
+  },
+  "p20_50_80_offre_betti_france_p1p99": {
+   "opp3": "offre",
+   "lambda": 0.6,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    2.6,
+    35.6,
+    49.3,
+    12.5
+   ],
+   "optimiste": [
+    1.2,
+    28.3,
+    57.9,
+    12.6
+   ],
+   "incomparables": 9.9,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     31.0,
+     46.2,
+     22.8,
+     0.0
+    ],
+    "optimiste": [
+     9.1,
+     50.0,
+     40.9,
+     0.0
+    ],
+    "incomparables": 36.5
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     1.9,
+     35.4,
+     49.9,
+     12.8
+    ]
+   }
+  },
+  "p20_50_80_offre_1km": {
+   "opp3": "offre_1km",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.2,
+    38.2,
+    47.6,
+    10.0
+   ],
+   "optimiste": [
+    1.0,
+    21.4,
+    67.4,
+    10.2
+   ],
+   "incomparables": 22.5,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     45.6,
+     40.9,
+     13.5,
+     0.0
+    ],
+    "optimiste": [
+     10.5,
+     56.2,
+     33.2,
+     0.0
+    ],
+    "incomparables": 51.3
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     3.3,
+     38.1,
+     48.3,
+     10.3
+    ]
+   }
+  },
+  "p20_50_80_offre_1km_betti_corse": {
+   "opp3": "offre_1km",
+   "lambda": 0.65,
+   "lambda_provisoire": false,
+   "regle_v4": {
+    "20": null,
+    "25": 0.65,
+    "30": 0.65
+   },
+   "pessimiste": [
+    5.2,
+    44.7,
+    41.5,
+    8.6
+   ],
+   "optimiste": [
+    1.1,
+    29.8,
+    59.8,
+    9.4
+   ],
+   "incomparables": 22.7,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     41.1,
+     45.7,
+     13.2,
+     0.0
+    ],
+    "optimiste": [
+     0.8,
+     55.6,
+     42.2,
+     1.4
+    ],
+    "incomparables": 64.7
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.3,
+     44.7,
+     42.2,
+     8.8
+    ]
+   }
+  },
+  "p20_50_80_offre_1km_betti_france_p1p99": {
+   "opp3": "offre_1km",
+   "lambda": 0.65,
+   "lambda_provisoire": true,
+   "regle_v4": {
+    "20": null,
+    "25": null,
+    "30": null
+   },
+   "pessimiste": [
+    4.9,
+    43.7,
+    42.7,
+    8.8
+   ],
+   "optimiste": [
+    1.0,
+    26.8,
+    62.8,
+    9.4
+   ],
+   "incomparables": 24.2,
+   "qpv": {
+    "n": 768,
+    "pessimiste": [
+     41.8,
+     45.2,
+     13.0,
+     0.0
+    ],
+    "optimiste": [
+     0.9,
+     58.1,
+     40.2,
+     0.8
+    ],
+    "incomparables": 63.4
+   },
+   "sans_qpv": {
+    "n": 33921,
+    "pessimiste": [
+     4.0,
+     43.7,
+     43.3,
+     9.0
+    ]
+   }
+  }
+ }
+}

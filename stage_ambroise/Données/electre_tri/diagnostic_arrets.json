@@ -1,0 +1,2748 @@
+{
+ "export": {
+  "fichier": "arrets_20260113.csv",
+  "date_export": "2026-01-13",
+  "telecharge_le": "2026-10-31",
+  "bilan": {
+   "lignes": 638000,
+   "par_location_type": {
+    "0": 457777,
+    "1": 175193,
+    "2": 5030
+   },
+   "gardees_type": 632970,
+   "dans_emprise_metropole": 605585,
+   "communes_metropole": 34941,
+   "hors_contours": 2170,
+   "rattaches_par_proximite": 351,
+   "ecartes_hors_france": 1819,
+   "groupes_30m": 196773
+  }
+ },
+ "univers": 34689,
+ "national": {
+  "toutes": {
+   "communes": 34689,
+   "avec_arret": 21478,
+   "part": 0.6191588111505089
+  },
+  "hors_flux_non_locaux": {
+   "communes": 34689,
+   "avec_arret": 20643,
+   "part": 0.5950877799878924
+  },
+  "arret_type_0_seulement": {
+   "communes": 34689,
+   "avec_arret": 21438,
+   "part": 0.6180057078612817
+  },
+  "groupes_30m": {
+   "1": 0.6191588111505089,
+   "2": 0.44302228372106434,
+   "3": 0.3377439534146271,
+   "5": 0.2201274179134596,
+   "10": 0.11136095015711032,
+   "20": 0.055262475136210326
+  },
+  "nb_groupes_median": 1.0,
+  "nb_groupes_moyen": 5.5637521981031455,
+  "nb_flux": {
+   "ressources": 459,
+   "jeux_de_donnees": 403
+  },
+  "flux_non_locaux_titres": [
+   "Navettes maritimes - UBA",
+   "Navettes saisonnières Bourg-Saint-Maurice",
+   "Navettes saisonnières Tignes",
+   "Navettes saisonnières Transaltitude - Isère",
+   "Navettes saisonnières Val d'Isère",
+   "Navettes saisonnières Valmobus",
+   "Navettes saisonnières de la CC du Guillestrois et du Queyras",
+   "Programme des vols Finist'Air",
+   "Réseau européen BlaBlaCar Bus",
+   "Réseau européen FlixBus et FlixTrain",
+   "Réseau interurbain BreizhGo Bateaux",
+   "Réseau maritime - Gironde (33)",
+   "Réseau maritime Bacs de Seine",
+   "Réseau maritime Brittany Ferries",
+   "Réseau maritime Corsica Ferries",
+   "Réseau maritime Yeu-Continent",
+   "Réseau maritime de Corse du Sud",
+   "Réseau scolaire REDON Agglomération",
+   "Réseau scolaire Scolaris",
+   "Réseau scolaire Start",
+   "Réseau scolaire Tempo Bus",
+   "Réseau scolaire Tiva",
+   "Réseau scolaire de Pas-de-Calais (62)",
+   "Réseau scolaire de l'Aisne (02)",
+   "Réseau scolaire de la Somme (80)",
+   "Réseau scolaire interurbain ZOU !",
+   "Réseau urbain estival Biscabus"
+  ]
+ },
+ "corse": {
+  "toutes": {
+   "communes": 360,
+   "avec_arret": 135,
+   "part": 0.375
+  },
+  "hors_flux_non_locaux": {
+   "communes": 360,
+   "avec_arret": 135,
+   "part": 0.375
+  },
+  "groupes_30m": {
+   "1": 0.375,
+   "2": 0.18888888888888888,
+   "3": 0.1111111111111111,
+   "5": 0.058333333333333334,
+   "10": 0.022222222222222223,
+   "20": 0.005555555555555556
+  }
+ },
+ "metropole_hors_corse": {
+  "toutes": {
+   "communes": 34329,
+   "avec_arret": 21343,
+   "part": 0.6217192461184421
+  }
+ },
+ "densite": {
+  "communes_sans_densite": 0,
+  "lignes": [
+   {
+    "niveau": 1,
+    "libelle": "Grands centres urbains",
+    "communes": 689,
+    "avec_arret": 679,
+    "part": 0.9854862119013063,
+    "dont_corse": 1,
+    "corse_avec_arret": 1,
+    "groupes_30m_median": 44.0,
+    "part_usager": 1.0,
+    "usager_sans_arret": 10,
+    "arret_sans_usager": 0
+   },
+   {
+    "niveau": 2,
+    "libelle": "Centres urbains intermédiaires",
+    "communes": 617,
+    "avec_arret": 606,
+    "part": 0.9821717990275527,
+    "dont_corse": 1,
+    "corse_avec_arret": 1,
+    "groupes_30m_median": 32.0,
+    "part_usager": 1.0,
+    "usager_sans_arret": 11,
+    "arret_sans_usager": 0
+   },
+   {
+    "niveau": 3,
+    "libelle": "Petites villes",
+    "communes": 932,
+    "avec_arret": 870,
+    "part": 0.9334763948497854,
+    "dont_corse": 6,
+    "corse_avec_arret": 5,
+    "groupes_30m_median": 6.0,
+    "part_usager": 0.9935622317596566,
+    "usager_sans_arret": 59,
+    "arret_sans_usager": 3
+   },
+   {
+    "niveau": 4,
+    "libelle": "Ceintures urbaines",
+    "communes": 1964,
+    "avec_arret": 1826,
+    "part": 0.929735234215886,
+    "dont_corse": 11,
+    "corse_avec_arret": 6,
+    "groupes_30m_median": 9.0,
+    "part_usager": 0.9984725050916496,
+    "usager_sans_arret": 138,
+    "arret_sans_usager": 3
+   },
+   {
+    "niveau": 5,
+    "libelle": "Bourgs ruraux",
+    "communes": 5036,
+    "avec_arret": 4483,
+    "part": 0.8901906274821286,
+    "dont_corse": 25,
+    "corse_avec_arret": 20,
+    "groupes_30m_median": 4.0,
+    "part_usager": 0.9894757744241461,
+    "usager_sans_arret": 537,
+    "arret_sans_usager": 37
+   },
+   {
+    "niveau": 6,
+    "libelle": "Rural à habitat dispersé",
+    "communes": 18256,
+    "avec_arret": 10998,
+    "part": 0.6024320771253286,
+    "dont_corse": 177,
+    "corse_avec_arret": 79,
+    "groupes_30m_median": 1.0,
+    "part_usager": 0.796286152497809,
+    "usager_sans_arret": 5245,
+    "arret_sans_usager": 1706
+   },
+   {
+    "niveau": 7,
+    "libelle": "Rural à habitat très dispersé",
+    "communes": 7195,
+    "avec_arret": 2016,
+    "part": 0.28019457956914523,
+    "dont_corse": 139,
+    "corse_avec_arret": 23,
+    "groupes_30m_median": 0.0,
+    "part_usager": 0.5342599027102154,
+    "usager_sans_arret": 2613,
+    "arret_sans_usager": 785
+   }
+  ],
+  "sans_classe": {
+   "communes": 0,
+   "avec_arret": 0
+  }
+ },
+ "densite3": [
+  {
+   "niveau": 1,
+   "libelle": "Urbain dense",
+   "communes": 689,
+   "avec_arret": 679,
+   "part": 0.9854862119013063
+  },
+  {
+   "niveau": 2,
+   "libelle": "Urbain intermédiaire",
+   "communes": 3513,
+   "avec_arret": 3302,
+   "part": 0.9399373754625676
+  },
+  {
+   "niveau": 3,
+   "libelle": "Rural",
+   "communes": 30487,
+   "avec_arret": 17497,
+   "part": 0.573916751402237
+  }
+ ],
+ "usage_national": {
+  "avec_usager": 27557,
+  "part": 0.7944016835308023,
+  "croisement": {
+   "usager_et_arret": 18944,
+   "usager_sans_arret": 8613,
+   "arret_sans_usager": 2534,
+   "ni_l_un_ni_l_autre": 4598
+  }
+ },
+ "flux_corse_export": [
+  {
+   "resource_id": 8645,
+   "reseau": "Réseau urbain Muvitarra",
+   "organisation": "Communauté d'Agglomération du Pays Ajaccien",
+   "exploitant": "muvitarra",
+   "fichier": "gtfs-capa.zip",
+   "arrets": 558,
+   "groupes_30m": 179,
+   "communes": 3,
+   "dans_pan_actuel": false,
+   "validite_pan_actuel": null,
+   "nom_evoque_scolaire_saisonnier": false
+  },
+  {
+   "resource_id": 83200,
+   "reseau": "Réseau interurbain - Corse du Sud (2A)",
+   "organisation": "Collectivité de Corse",
+   "exploitant": "Via Strada",
+   "fichier": "GTFS - Transport - Via Strada",
+   "arrets": 321,
+   "groupes_30m": 122,
+   "communes": 76,
+   "dans_pan_actuel": true,
+   "validite_pan_actuel": [
+    "2024-10-19",
+    "2030-12-31"
+   ],
+   "nom_evoque_scolaire_saisonnier": false
+  },
+  {
+   "resource_id": 82994,
+   "reseau": "Réseau interurbain - Haute Corse (2B)",
+   "organisation": "Collectivité de Corse",
+   "exploitant": "Lignes privées Corse",
+   "fichier": "lignes-privees-corse-lignes-privees-corse-v1-gtfs-2025-04-17-09-56-13.zip",
+   "arrets": 206,
+   "groupes_30m": 143,
+   "communes": 74,
+   "dans_pan_actuel": false,
+   "validite_pan_actuel": null,
+   "nom_evoque_scolaire_saisonnier": false
+  },
+  {
+   "resource_id": 82995,
+   "reseau": "Réseau urbain A Berlina",
+   "organisation": "Collectivité de Corse",
+   "exploitant": "A Berlina",
+   "fichier": "A-Berlina",
+   "arrets": 99,
+   "groupes_30m": 53,
+   "communes": 8,
+   "dans_pan_actuel": true,
+   "validite_pan_actuel": [
+    "2026-01-02",
+    "2030-12-31"
+   ],
+   "nom_evoque_scolaire_saisonnier": false
+  },
+  {
+   "resource_id": 82997,
+   "reseau": "Réseau urbain A Balanina",
+   "organisation": "Collectivité de Corse",
+   "exploitant": "A Balanina",
+   "fichier": "a-balanina-horaires.zip",
+   "arrets": 99,
+   "groupes_30m": 49,
+   "communes": 20,
+   "dans_pan_actuel": true,
+   "validite_pan_actuel": [
+    "2024-09-11",
+    "2030-09-22"
+   ],
+   "nom_evoque_scolaire_saisonnier": false
+  },
+  {
+   "resource_id": 81252,
+   "reseau": "Réseau urbain A Citadina",
+   "organisation": "Communauté de Communes du Sud Corse",
+   "exploitant": "Transports Urbains Porto Vecchiais",
+   "fichier": "Horaires du réseau de transport A Citadina au format GTFS",
+   "arrets": 51,
+   "groupes_30m": 41,
+   "communes": 1,
+   "dans_pan_actuel": true,
+   "validite_pan_actuel": [
+    "2026-10-01",
+    "2027-05-31"
+   ],
+   "nom_evoque_scolaire_saisonnier": false
+  },
+  {
+   "resource_id": 82305,
+   "reseau": "Réseau maritime de Corse du Sud",
+   "organisation": "Collectivité de Corse",
+   "exploitant": "Transport Maritime Vignola - Girolata",
+   "fichier": "lignes-maritimes-de-corse-du-sud-de-la-collectivite-de-corse.zip",
+   "arrets": 8,
+   "groupes_30m": 4,
+   "communes": 3,
+   "dans_pan_actuel": true,
+   "validite_pan_actuel": [
+    "2023-04-01",
+    "2026-09-30"
+   ],
+   "nom_evoque_scolaire_saisonnier": false
+  },
+  {
+   "resource_id": 52605,
+   "reseau": "Réseau européen BlaBlaCar Bus",
+   "organisation": "BlaBlaCar Bus",
+   "exploitant": "BlaBlaCar Bus",
+   "fichier": "GTFS BlaBlaCar Bus",
+   "arrets": 5,
+   "groupes_30m": 5,
+   "communes": 5,
+   "dans_pan_actuel": true,
+   "validite_pan_actuel": [
+    "2026-10-31",
+    "2027-01-06"
+   ],
+   "nom_evoque_scolaire_saisonnier": false
+  },
+  {
+   "resource_id": 81996,
+   "reseau": "Réseau maritime Corsica Ferries",
+   "organisation": "Corsica Ferries",
+   "exploitant": "Corsica Ferries",
+   "fichier": "gfts-CF.zip",
+   "arrets": 3,
+   "groupes_30m": 3,
+   "communes": 3,
+   "dans_pan_actuel": true,
+   "validite_pan_actuel": [
+    "2026-01-01",
+    "2026-12-30"
+   ],
+   "nom_evoque_scolaire_saisonnier": false
+  },
+  {
+   "resource_id": 79818,
+   "reseau": "Agrégat des réseaux urbains et interurbains des Pays de la Loire",
+   "organisation": "Région des Pays de la Loire",
+   "exploitant": "Impulsyon;SOVETOURS;SETRAM;Aléop en Sarthe;Aléop Yeu-Continent;Aléop en Vendée;Aléop Lignes Express régionales;Aléop en Mayenne;Aléop TER;Aléop en Loire-Atlantique;Aléop en Maine-et-Loire;Compagnie des Bacs de Loire;saumuragglobus;Aéroport Nantes Atlantique;SNCF VOYAGEURS;Lila Presqu'ile;Sté de Transport de l'Agglomération Nazairienne;OLEANE;illygo;Naolib;TUL;Réso;Choletbus;Brévibus;héoh;IRIGO",
+   "fichier": "GTFS Destineo Pays de la Loire",
+   "arrets": 2,
+   "groupes_30m": 1,
+   "communes": 1,
+   "dans_pan_actuel": true,
+   "validite_pan_actuel": [
+    "2026-10-29",
+    "2027-10-28"
+   ],
+   "nom_evoque_scolaire_saisonnier": false
+  }
+ ],
+ "communes_cles": {
+  "Ajaccio": {
+   "code": "2A004",
+   "arrets": 528,
+   "groupes_30m": 171,
+   "flux": {
+    "Réseau européen BlaBlaCar Bus": 1,
+    "Réseau interurbain - Corse du Sud (2A)": 2,
+    "Réseau interurbain - Haute Corse (2B)": 2,
+    "Réseau urbain Muvitarra": 523
+   }
+  },
+  "Bastia": {
+   "code": "2B033",
+   "arrets": 23,
+   "groupes_30m": 10,
+   "flux": {
+    "Réseau européen BlaBlaCar Bus": 1,
+    "Réseau interurbain - Corse du Sud (2A)": 14,
+    "Réseau interurbain - Haute Corse (2B)": 7,
+    "Réseau maritime Corsica Ferries": 1
+   }
+  },
+  "Porto-Vecchio": {
+   "code": "2A247",
+   "arrets": 108,
+   "groupes_30m": 61,
+   "flux": {
+    "Réseau européen BlaBlaCar Bus": 1,
+    "Réseau interurbain - Corse du Sud (2A)": 11,
+    "Réseau interurbain - Haute Corse (2B)": 11,
+    "Réseau maritime Corsica Ferries": 1,
+    "Réseau urbain A Berlina": 33,
+    "Réseau urbain A Citadina": 51
+   }
+  },
+  "L'Île-Rousse": {
+   "code": "2B134",
+   "arrets": 39,
+   "groupes_30m": 16,
+   "flux": {
+    "Réseau interurbain - Corse du Sud (2A)": 3,
+    "Réseau interurbain - Haute Corse (2B)": 8,
+    "Réseau urbain A Balanina": 28
+   }
+  },
+  "Corte": {
+   "code": "2B096",
+   "arrets": 13,
+   "groupes_30m": 5,
+   "flux": {
+    "Réseau interurbain - Corse du Sud (2A)": 12,
+    "Réseau interurbain - Haute Corse (2B)": 1
+   }
+  },
+  "Calvi": {
+   "code": "2B049",
+   "arrets": 8,
+   "groupes_30m": 5,
+   "flux": {
+    "Réseau interurbain - Haute Corse (2B)": 8
+   }
+  },
+  "Bonifacio": {
+   "code": "2A041",
+   "arrets": 31,
+   "groupes_30m": 12,
+   "flux": {
+    "Réseau européen BlaBlaCar Bus": 1,
+    "Réseau interurbain - Corse du Sud (2A)": 6,
+    "Réseau interurbain - Haute Corse (2B)": 3,
+    "Réseau urbain A Berlina": 21
+   }
+  }
+ },
+ "flux_corse_pan_absents_export": [
+  {
+   "reseau": "Réseau interurbain des Chemins de fer Corse",
+   "resource_id": 83882,
+   "fichier": "Chemin de fer de la Corse",
+   "validite": [
+    "2026-03-03",
+    "2026-03-09"
+   ],
+   "mis_a_jour": "2026-03-03T15:12:28.288000Z"
+  },
+  {
+   "reseau": "Réseau maritime Corsica Linea",
+   "resource_id": 83510,
+   "fichier": "2025-2026.zip",
+   "validite": [
+    "2026-10-31",
+    "2027-09-12"
+   ],
+   "mis_a_jour": "2026-01-27T13:29:30.718000Z"
+  },
+  {
+   "reseau": "Réseau urbain Via Bastia",
+   "resource_id": 83962,
+   "fichier": "VIABASTIA_VIABASTIA-V8-2_gtfs_2025-12-23_21-11-52.zip",
+   "validite": [
+    "2026-06-01",
+    "2027-01-07"
+   ],
+   "mis_a_jour": "2026-09-25T06:56:03.043000Z"
+  },
+  {
+   "reseau": "Navette estivale Corté - vallée de la Restonica",
+   "resource_id": 82998,
+   "fichier": "via-corsica-restonica-c13.zip",
+   "validite": [
+    "2026-05-01",
+    "2026-09-30"
+   ],
+   "mis_a_jour": "2026-07-27T12:08:08.945000Z"
+  }
+ ],
+ "gtfs_corse_telecharges": [
+  {
+   "flux": "a_balanina",
+   "debut": "2024-09-11",
+   "fin": "2030-09-22",
+   "courses": 107,
+   "routes": 11,
+   "types_routes": [
+    "3"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 1,
+     "courses": 4
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 3,
+     "courses": 68
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 1,
+     "courses": 4
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 3,
+     "courses": 68
+    }
+   },
+   "arrets_declares": 101,
+   "arrets_desservis": 87,
+   "arrets_en_corse": 99,
+   "communes_arrets": 20,
+   "communes_arrets_desservis": 20,
+   "lignes_evoquant_scolaire_ou_saisonnier": []
+  },
+  {
+   "flux": "a_berlina",
+   "debut": "2026-01-02",
+   "fin": "2030-12-31",
+   "courses": 28,
+   "routes": 3,
+   "types_routes": [
+    "3"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 3,
+     "courses": 12
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 3,
+     "courses": 20
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 3,
+     "courses": 12
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 3,
+     "courses": 20
+    }
+   },
+   "arrets_declares": 82,
+   "arrets_desservis": 72,
+   "arrets_en_corse": 82,
+   "communes_arrets": 8,
+   "communes_arrets_desservis": 8,
+   "lignes_evoquant_scolaire_ou_saisonnier": []
+  },
+  {
+   "flux": "a_citadina",
+   "debut": "2026-10-01",
+   "fin": "2027-05-31",
+   "courses": 72,
+   "routes": 4,
+   "types_routes": [
+    "3"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 0,
+     "courses": 0
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 1,
+     "courses": 48
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 0,
+     "courses": 0
+    }
+   },
+   "arrets_declares": 54,
+   "arrets_desservis": 54,
+   "arrets_en_corse": 54,
+   "communes_arrets": 1,
+   "communes_arrets_desservis": 1,
+   "lignes_evoquant_scolaire_ou_saisonnier": []
+  },
+  {
+   "flux": "chemins_de_fer_corse",
+   "debut": "2026-03-03",
+   "fin": "2026-03-09",
+   "courses": 629,
+   "routes": 6,
+   "types_routes": [
+    "2"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 0,
+     "courses": 0
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 0,
+     "courses": 0
+    }
+   },
+   "arrets_declares": 267,
+   "arrets_desservis": 265,
+   "arrets_en_corse": 267,
+   "communes_arrets": 33,
+   "communes_arrets_desservis": 33,
+   "lignes_evoquant_scolaire_ou_saisonnier": []
+  },
+  {
+   "flux": "corsica_ferries",
+   "debut": "2026-01-01",
+   "fin": "2026-12-30",
+   "courses": 5020,
+   "routes": 62,
+   "types_routes": [
+    "4"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 7,
+     "courses": 7
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 17,
+     "courses": 17
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 0,
+     "courses": 0
+    }
+   },
+   "arrets_declares": 18,
+   "arrets_desservis": 15,
+   "arrets_en_corse": 3,
+   "communes_arrets": 3,
+   "communes_arrets_desservis": 3,
+   "lignes_evoquant_scolaire_ou_saisonnier": [
+    "Alcudia - Sete                 Alcudia - Sete",
+    "Ile-Rousse - Sete              Ile-Rousse - Sete",
+    "Minorque - Sete                Minorque - Sete",
+    "Porto Torres - Sete            Porto Torres - Sete",
+    "Sete - Alcudia                 Sete - Alcudia",
+    "Sete - Ile-Rousse              Sete - Ile-Rousse",
+    "Sete - Minorque                Sete - Minorque",
+    "Sete - Porto Torres            Sete - Porto Torres"
+   ]
+  },
+  {
+   "flux": "corsica_linea",
+   "debut": "2026-10-31",
+   "fin": "2027-09-12",
+   "courses": 1595,
+   "routes": 3,
+   "types_routes": [
+    "4"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 0,
+     "courses": 0
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 5,
+     "courses": 5
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 5,
+     "courses": 5
+    }
+   },
+   "arrets_declares": 9,
+   "arrets_desservis": 9,
+   "arrets_en_corse": 2,
+   "communes_arrets": 2,
+   "communes_arrets_desservis": 2,
+   "lignes_evoquant_scolaire_ou_saisonnier": []
+  },
+  {
+   "flux": "muvitarra_capa",
+   "debut": "2025-12-01",
+   "fin": "2026-12-31",
+   "courses": 974,
+   "routes": 13,
+   "types_routes": [
+    "3"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 7,
+     "courses": 836
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 7,
+     "courses": 836
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 0,
+     "courses": 0
+    }
+   },
+   "arrets_declares": 554,
+   "arrets_desservis": 384,
+   "arrets_en_corse": 554,
+   "communes_arrets": 3,
+   "communes_arrets_desservis": 3,
+   "lignes_evoquant_scolaire_ou_saisonnier": []
+  },
+  {
+   "flux": "navette_corte_restonica",
+   "debut": "2026-05-01",
+   "fin": "2026-09-30",
+   "courses": 78,
+   "routes": 1,
+   "types_routes": [
+    "3"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 1,
+     "courses": 48
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 0,
+     "courses": 0
+    }
+   },
+   "arrets_declares": 17,
+   "arrets_desservis": 16,
+   "arrets_en_corse": 17,
+   "communes_arrets": 1,
+   "communes_arrets_desservis": 1,
+   "lignes_evoquant_scolaire_ou_saisonnier": []
+  },
+  {
+   "flux": "via_bastia",
+   "debut": "2026-06-01",
+   "fin": "2027-01-07",
+   "courses": 994,
+   "routes": 24,
+   "types_routes": [
+    "3"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 3,
+     "courses": 24
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 0,
+     "courses": 0
+    }
+   },
+   "arrets_declares": 324,
+   "arrets_desservis": 300,
+   "arrets_en_corse": 323,
+   "communes_arrets": 8,
+   "communes_arrets_desservis": 8,
+   "lignes_evoquant_scolaire_ou_saisonnier": [
+    "S1 Navette Mairie Santa Maria di Lota - Mandriale",
+    "S10 Navette Hôpital - Arinella Plage",
+    "S2 Navette Agliani",
+    "S3 Navette Mairie Bastia - A Rinella",
+    "S4 Navette Toga - Hauts de Toga",
+    "S5 Navette Furiani Village",
+    "S6 Navette Furiani Paterno",
+    "S7 Navette Furiani Les Collines",
+    "S9 Navette Furiani Plages",
+    "Scola_23 Scola_Ligne 23 :  Furiani Village > Collèges de Bastia",
+    "Scola_24 Scola_Ligne 24 : Collège de Montesoro > Furiani les Collines",
+    "Scola_51 Scola_Ligne 51 : San Martino di Lota > Lycée Giocante de Casabianca",
+    "Scola_71 Scola_Ligne 71 : Figarella > Lycées de Montesoro"
+   ]
+  },
+  {
+   "flux": "via_mare",
+   "debut": "2023-04-01",
+   "fin": "2026-09-30",
+   "courses": 24,
+   "routes": 4,
+   "types_routes": [
+    "4"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 2,
+     "courses": 11
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 6,
+     "courses": 20
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 0,
+     "courses": 0
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 0,
+     "courses": 0
+    }
+   },
+   "arrets_declares": 8,
+   "arrets_desservis": 8,
+   "arrets_en_corse": 8,
+   "communes_arrets": 3,
+   "communes_arrets_desservis": 3,
+   "lignes_evoquant_scolaire_ou_saisonnier": []
+  },
+  {
+   "flux": "via_strada",
+   "debut": "2024-10-19",
+   "fin": "2030-12-31",
+   "courses": 83,
+   "routes": 11,
+   "types_routes": [
+    "3"
+   ],
+   "jours": {
+    "mars 2026": {
+     "date": "2026-03-17",
+     "services": 9,
+     "courses": 18
+    },
+    "juillet 2026": {
+     "date": "2026-07-21",
+     "services": 9,
+     "courses": 30
+    },
+    "mars 2027": {
+     "date": "2027-03-16",
+     "services": 9,
+     "courses": 18
+    },
+    "juillet 2027": {
+     "date": "2027-07-20",
+     "services": 9,
+     "courses": 30
+    }
+   },
+   "arrets_declares": 320,
+   "arrets_desservis": 307,
+   "arrets_en_corse": 320,
+   "communes_arrets": 76,
+   "communes_arrets_desservis": 74,
+   "lignes_evoquant_scolaire_ou_saisonnier": []
+  }
+ ],
+ "usagers_tc": 181,
+ "croisement": {
+  "export": {
+   "effectifs": {
+    "usager_et_arret": 89,
+    "usager_sans_arret": 92,
+    "arret_sans_usager": 46,
+    "ni_l_un_ni_l_autre": 133
+   },
+   "communes": {
+    "usager_et_arret": [
+     "Afa",
+     "Aiti",
+     "Ajaccio",
+     "Albertacce",
+     "Albitreccia",
+     "Algajola",
+     "Altiani",
+     "Aléria",
+     "Aullène",
+     "Bastia",
+     "Belgodère",
+     "Biguglia",
+     "Bonifacio",
+     "Borgo",
+     "Brando",
+     "Calacuccia",
+     "Calcatoggio",
+     "Calenzana",
+     "Calvi",
+     "Cargèse",
+     "Casaglione",
+     "Casalabriva",
+     "Castello-di-Rostino",
+     "Cauro",
+     "Cervione",
+     "Coggia",
+     "Conca",
+     "Corbara",
+     "Corte",
+     "Figari",
+     "Frasseto",
+     "Furiani",
+     "Galéria",
+     "Ghisonaccia",
+     "Grosseto-Prugna",
+     "Lecci",
+     "Linguizzetta",
+     "Lucciana",
+     "Lumio",
+     "Luri",
+     "Monticello",
+     "Morosaglia",
+     "Novella",
+     "Occhiatana",
+     "Olmeto",
+     "Olmiccia",
+     "Omessa",
+     "Palasca",
+     "Palneca",
+     "Patrimonio",
+     "Penta-di-Casinca",
+     "Piana",
+     "Pietracorbara",
+     "Pietralba",
+     "Pila-Canale",
+     "Pioggiola",
+     "Porto-Vecchio",
+     "Propriano",
+     "Prunelli-di-Fiumorbo",
+     "Quenza",
+     "Renno",
+     "Rogliano",
+     "Saint-Florent",
+     "Sainte-Lucie-de-Tallano",
+     "San-Gavino-di-Carbini",
+     "San-Giuliano",
+     "San-Nicolao",
+     "Sant'Antonino",
+     "Santa-Reparata-di-Balagna",
+     "Sari-Solenzara",
+     "Sarrola-Carcopino",
+     "Sartène",
+     "Serra-di-Ferro",
+     "Serra-di-Fiumorbo",
+     "Serra-di-Scopamène",
+     "Sisco",
+     "Sotta",
+     "Talasani",
+     "Tallone",
+     "Urbalacone",
+     "Urtaca",
+     "Ventiseri",
+     "Venzolasca",
+     "Vescovato",
+     "Vico",
+     "Volpajola",
+     "Zilia",
+     "Zonza",
+     "Île-Rousse"
+    ],
+    "usager_sans_arret": [
+     "Aghione",
+     "Alata",
+     "Appietto",
+     "Arro",
+     "Azilone-Ampaza",
+     "Bastelicaccia",
+     "Bilia",
+     "Bisinchi",
+     "Bocognano",
+     "Campana",
+     "Campi",
+     "Canale-di-Verde",
+     "Canari",
+     "Carbuccia",
+     "Cargiaca",
+     "Casabianca",
+     "Casalta",
+     "Castellare-di-Casinca",
+     "Castineta",
+     "Centuri",
+     "Chiatra",
+     "Ciamannacce",
+     "Coti-Chiavari",
+     "Crocicchia",
+     "Cuttoli-Corticchiato",
+     "Eccica-Suarella",
+     "Farinole",
+     "Foce",
+     "Forciolo",
+     "Granace",
+     "Isolaccio-di-Fiumorbo",
+     "Lento",
+     "Letia",
+     "Matra",
+     "Moca-Croce",
+     "Moltifao",
+     "Moncale",
+     "Monte",
+     "Murato",
+     "Nonza",
+     "Novale",
+     "Ocana",
+     "Oletta",
+     "Olmeta-di-Tuda",
+     "Olmo",
+     "Pancheraccia",
+     "Peri",
+     "Piazzali",
+     "Piedicorte-di-Gaggio",
+     "Pietrosella",
+     "Piobetta",
+     "Piève",
+     "Poggio-Mezzana",
+     "Poggio-d'Oletta",
+     "Poggio-di-Venaco",
+     "Poggiolo",
+     "Porri",
+     "Prunelli-di-Casacconi",
+     "Pruno",
+     "Quercitello",
+     "Rapale",
+     "Rutali",
+     "San-Damiano",
+     "San-Martino-di-Lota",
+     "Sant'Andréa-di-Cotone",
+     "Santa-Lucia-di-Mercurio",
+     "Santa-Lucia-di-Moriani",
+     "Santa-Maria-Poggio",
+     "Santa-Maria-di-Lota",
+     "Santo-Pietro-di-Venaco",
+     "Sari-d'Orcino",
+     "Scolca",
+     "Sermano",
+     "Silvareccio",
+     "Soccia",
+     "Solaro",
+     "Sollacaro",
+     "Soveria",
+     "Tavaco",
+     "Tavera",
+     "Valle-di-Campoloro",
+     "Valle-di-Mezzana",
+     "Valle-di-Rostino",
+     "Vallecalle",
+     "Velone-Orneto",
+     "Venaco",
+     "Vero",
+     "Viggianello",
+     "Vignale",
+     "Ville-di-Pietrabugno",
+     "Vivario",
+     "Zigliara"
+    ],
+    "arret_sans_usager": [
+     "Aregno",
+     "Asco",
+     "Avapessa",
+     "Barbaggio",
+     "Barrettali",
+     "Cagnano",
+     "Campo",
+     "Cateri",
+     "Cognocoli-Monticchi",
+     "Corrano",
+     "Corscia",
+     "Costa",
+     "Cozzano",
+     "Cristinacce",
+     "Feliceto",
+     "Guitera-les-Bains",
+     "Lama",
+     "Levie",
+     "Manso",
+     "Marignana",
+     "Mausoléo",
+     "Meria",
+     "Monacia-d'Aullène",
+     "Montegrosso",
+     "Muro",
+     "Nessa",
+     "Olmi-Cappella",
+     "Osani",
+     "Ota",
+     "Partinello",
+     "Petreto-Bicchisano",
+     "Pianottoli-Caldarello",
+     "Pigna",
+     "Pino",
+     "San-Gavino-di-Fiumorbo",
+     "Santa-Maria-Siché",
+     "Santo-Pietro-di-Tenda",
+     "Serriera",
+     "Sorbo-Ocagnano",
+     "Sorbollano",
+     "Speloncato",
+     "Ville-di-Paraso",
+     "Zicavo",
+     "Zévaco",
+     "Érone",
+     "Évisa"
+    ],
+    "ni_l_un_ni_l_autre": [
+     "Alando",
+     "Altagène",
+     "Alzi",
+     "Ambiegna",
+     "Ampriani",
+     "Antisanti",
+     "Arbellara",
+     "Arbori",
+     "Argiusta-Moriccio",
+     "Azzana",
+     "Balogna",
+     "Bastelica",
+     "Belvédère-Campomoro",
+     "Bigorno",
+     "Bustanico",
+     "Cambia",
+     "Campile",
+     "Campitello",
+     "Canavaggia",
+     "Cannelle",
+     "Carbini",
+     "Carcheto-Brustico",
+     "Cardo-Torgia",
+     "Carpineto",
+     "Carticasi",
+     "Casamaccioli",
+     "Casanova",
+     "Casevecchie",
+     "Castellare-di-Mercurio",
+     "Castifao",
+     "Castiglione",
+     "Castirla",
+     "Chisa",
+     "Croce",
+     "Erbajolo",
+     "Ersa",
+     "Favalello",
+     "Felce",
+     "Ficaja",
+     "Focicchia",
+     "Fozzano",
+     "Gavignano",
+     "Ghisoni",
+     "Giocatojo",
+     "Giuncaggio",
+     "Giuncheto",
+     "Grossa",
+     "Guagno",
+     "Guargualé",
+     "Lano",
+     "Lavatoggio",
+     "Lopigna",
+     "Loreto-di-Casinca",
+     "Loreto-di-Tallano",
+     "Lozzi",
+     "Lugo-di-Nazza",
+     "Mazzola",
+     "Mela",
+     "Monacia-d'Orezza",
+     "Morsiglia",
+     "Moïta",
+     "Muracciole",
+     "Murzo",
+     "Nocario",
+     "Noceta",
+     "Ogliastro",
+     "Olcani",
+     "Olivese",
+     "Olmeta-di-Capocorso",
+     "Ortale",
+     "Ortiporio",
+     "Orto",
+     "Parata",
+     "Pastricciola",
+     "Penta-Acquatella",
+     "Perelli",
+     "Pero-Casevecchie",
+     "Pianello",
+     "Piano",
+     "Piazzole",
+     "Pie-d'Orezza",
+     "Piedicroce",
+     "Piedigriggio",
+     "Piedipartino",
+     "Pietra-di-Verde",
+     "Pietraserena",
+     "Pietricaggio",
+     "Pietroso",
+     "Poggio-Marinaccio",
+     "Poggio-di-Nazza",
+     "Polveroso",
+     "Popolasca",
+     "Porta",
+     "Prato-di-Giovellina",
+     "Quasquara",
+     "Rapaggio",
+     "Rezza",
+     "Riventosa",
+     "Rosazia",
+     "Rospigliani",
+     "Rusio",
+     "Salice",
+     "Saliceto",
+     "Sampolo",
+     "San-Gavino-d'Ampugnani",
+     "San-Gavino-di-Tenda",
+     "San-Giovanni-di-Moriani",
+     "San-Lorenzo",
+     "Sant'Andréa-d'Orcino",
+     "Sant'Andréa-di-Bozio",
+     "Santa-Maria-Figaniella",
+     "Santa-Reparata-di-Moriani",
+     "Scata",
+     "Sorio",
+     "Stazzona",
+     "Taglio-Isolaccio",
+     "Tarrano",
+     "Tasso",
+     "Tolla",
+     "Tomino",
+     "Tox",
+     "Tralonca",
+     "Ucciani",
+     "Valle-d'Alesani",
+     "Valle-d'Orezza",
+     "Vallica",
+     "Verdèse",
+     "Vezzani",
+     "Villanova",
+     "Zalana",
+     "Zoza",
+     "Zuani",
+     "Zérubia"
+    ]
+   },
+   "avec_arret": 135
+  },
+  "export_plus_flux_manquants": {
+   "effectifs": {
+    "usager_et_arret": 98,
+    "usager_sans_arret": 83,
+    "arret_sans_usager": 49,
+    "ni_l_un_ni_l_autre": 130
+   },
+   "communes": {
+    "usager_et_arret": [
+     "Afa",
+     "Aiti",
+     "Ajaccio",
+     "Albertacce",
+     "Albitreccia",
+     "Algajola",
+     "Altiani",
+     "Aléria",
+     "Aullène",
+     "Bastia",
+     "Belgodère",
+     "Biguglia",
+     "Bocognano",
+     "Bonifacio",
+     "Borgo",
+     "Brando",
+     "Calacuccia",
+     "Calcatoggio",
+     "Calenzana",
+     "Calvi",
+     "Carbuccia",
+     "Cargèse",
+     "Casaglione",
+     "Casalabriva",
+     "Castello-di-Rostino",
+     "Cauro",
+     "Cervione",
+     "Coggia",
+     "Conca",
+     "Corbara",
+     "Corte",
+     "Figari",
+     "Frasseto",
+     "Furiani",
+     "Galéria",
+     "Ghisonaccia",
+     "Grosseto-Prugna",
+     "Lecci",
+     "Linguizzetta",
+     "Lucciana",
+     "Lumio",
+     "Luri",
+     "Monticello",
+     "Morosaglia",
+     "Novella",
+     "Occhiatana",
+     "Olmeto",
+     "Olmiccia",
+     "Omessa",
+     "Palasca",
+     "Palneca",
+     "Patrimonio",
+     "Penta-di-Casinca",
+     "Piana",
+     "Pietracorbara",
+     "Pietralba",
+     "Pila-Canale",
+     "Pioggiola",
+     "Porto-Vecchio",
+     "Propriano",
+     "Prunelli-di-Fiumorbo",
+     "Quenza",
+     "Renno",
+     "Rogliano",
+     "Saint-Florent",
+     "Sainte-Lucie-de-Tallano",
+     "San-Gavino-di-Carbini",
+     "San-Giuliano",
+     "San-Martino-di-Lota",
+     "San-Nicolao",
+     "Sant'Antonino",
+     "Santa-Maria-di-Lota",
+     "Santa-Reparata-di-Balagna",
+     "Sari-Solenzara",
+     "Sarrola-Carcopino",
+     "Sartène",
+     "Serra-di-Ferro",
+     "Serra-di-Fiumorbo",
+     "Serra-di-Scopamène",
+     "Sisco",
+     "Sotta",
+     "Soveria",
+     "Talasani",
+     "Tallone",
+     "Tavera",
+     "Urbalacone",
+     "Urtaca",
+     "Venaco",
+     "Ventiseri",
+     "Venzolasca",
+     "Vescovato",
+     "Vico",
+     "Ville-di-Pietrabugno",
+     "Vivario",
+     "Volpajola",
+     "Zilia",
+     "Zonza",
+     "Île-Rousse"
+    ],
+    "usager_sans_arret": [
+     "Aghione",
+     "Alata",
+     "Appietto",
+     "Arro",
+     "Azilone-Ampaza",
+     "Bastelicaccia",
+     "Bilia",
+     "Bisinchi",
+     "Campana",
+     "Campi",
+     "Canale-di-Verde",
+     "Canari",
+     "Cargiaca",
+     "Casabianca",
+     "Casalta",
+     "Castellare-di-Casinca",
+     "Castineta",
+     "Centuri",
+     "Chiatra",
+     "Ciamannacce",
+     "Coti-Chiavari",
+     "Crocicchia",
+     "Cuttoli-Corticchiato",
+     "Eccica-Suarella",
+     "Farinole",
+     "Foce",
+     "Forciolo",
+     "Granace",
+     "Isolaccio-di-Fiumorbo",
+     "Lento",
+     "Letia",
+     "Matra",
+     "Moca-Croce",
+     "Moltifao",
+     "Moncale",
+     "Monte",
+     "Murato",
+     "Nonza",
+     "Novale",
+     "Ocana",
+     "Oletta",
+     "Olmeta-di-Tuda",
+     "Olmo",
+     "Pancheraccia",
+     "Peri",
+     "Piazzali",
+     "Piedicorte-di-Gaggio",
+     "Pietrosella",
+     "Piobetta",
+     "Piève",
+     "Poggio-Mezzana",
+     "Poggio-d'Oletta",
+     "Poggio-di-Venaco",
+     "Poggiolo",
+     "Porri",
+     "Prunelli-di-Casacconi",
+     "Pruno",
+     "Quercitello",
+     "Rapale",
+     "Rutali",
+     "San-Damiano",
+     "Sant'Andréa-di-Cotone",
+     "Santa-Lucia-di-Mercurio",
+     "Santa-Lucia-di-Moriani",
+     "Santa-Maria-Poggio",
+     "Santo-Pietro-di-Venaco",
+     "Sari-d'Orcino",
+     "Scolca",
+     "Sermano",
+     "Silvareccio",
+     "Soccia",
+     "Solaro",
+     "Sollacaro",
+     "Tavaco",
+     "Valle-di-Campoloro",
+     "Valle-di-Mezzana",
+     "Valle-di-Rostino",
+     "Vallecalle",
+     "Velone-Orneto",
+     "Vero",
+     "Viggianello",
+     "Vignale",
+     "Zigliara"
+    ],
+    "arret_sans_usager": [
+     "Aregno",
+     "Asco",
+     "Avapessa",
+     "Barbaggio",
+     "Barrettali",
+     "Cagnano",
+     "Campo",
+     "Castifao",
+     "Cateri",
+     "Cognocoli-Monticchi",
+     "Corrano",
+     "Corscia",
+     "Costa",
+     "Cozzano",
+     "Cristinacce",
+     "Feliceto",
+     "Guitera-les-Bains",
+     "Lama",
+     "Levie",
+     "Manso",
+     "Marignana",
+     "Mausoléo",
+     "Meria",
+     "Monacia-d'Aullène",
+     "Montegrosso",
+     "Muro",
+     "Nessa",
+     "Olmi-Cappella",
+     "Osani",
+     "Ota",
+     "Partinello",
+     "Petreto-Bicchisano",
+     "Pianottoli-Caldarello",
+     "Pigna",
+     "Pino",
+     "Riventosa",
+     "San-Gavino-di-Fiumorbo",
+     "Santa-Maria-Siché",
+     "Santo-Pietro-di-Tenda",
+     "Serriera",
+     "Sorbo-Ocagnano",
+     "Sorbollano",
+     "Speloncato",
+     "Ucciani",
+     "Ville-di-Paraso",
+     "Zicavo",
+     "Zévaco",
+     "Érone",
+     "Évisa"
+    ],
+    "ni_l_un_ni_l_autre": [
+     "Alando",
+     "Altagène",
+     "Alzi",
+     "Ambiegna",
+     "Ampriani",
+     "Antisanti",
+     "Arbellara",
+     "Arbori",
+     "Argiusta-Moriccio",
+     "Azzana",
+     "Balogna",
+     "Bastelica",
+     "Belvédère-Campomoro",
+     "Bigorno",
+     "Bustanico",
+     "Cambia",
+     "Campile",
+     "Campitello",
+     "Canavaggia",
+     "Cannelle",
+     "Carbini",
+     "Carcheto-Brustico",
+     "Cardo-Torgia",
+     "Carpineto",
+     "Carticasi",
+     "Casamaccioli",
+     "Casanova",
+     "Casevecchie",
+     "Castellare-di-Mercurio",
+     "Castiglione",
+     "Castirla",
+     "Chisa",
+     "Croce",
+     "Erbajolo",
+     "Ersa",
+     "Favalello",
+     "Felce",
+     "Ficaja",
+     "Focicchia",
+     "Fozzano",
+     "Gavignano",
+     "Ghisoni",
+     "Giocatojo",
+     "Giuncaggio",
+     "Giuncheto",
+     "Grossa",
+     "Guagno",
+     "Guargualé",
+     "Lano",
+     "Lavatoggio",
+     "Lopigna",
+     "Loreto-di-Casinca",
+     "Loreto-di-Tallano",
+     "Lozzi",
+     "Lugo-di-Nazza",
+     "Mazzola",
+     "Mela",
+     "Monacia-d'Orezza",
+     "Morsiglia",
+     "Moïta",
+     "Muracciole",
+     "Murzo",
+     "Nocario",
+     "Noceta",
+     "Ogliastro",
+     "Olcani",
+     "Olivese",
+     "Olmeta-di-Capocorso",
+     "Ortale",
+     "Ortiporio",
+     "Orto",
+     "Parata",
+     "Pastricciola",
+     "Penta-Acquatella",
+     "Perelli",
+     "Pero-Casevecchie",
+     "Pianello",
+     "Piano",
+     "Piazzole",
+     "Pie-d'Orezza",
+     "Piedicroce",
+     "Piedigriggio",
+     "Piedipartino",
+     "Pietra-di-Verde",
+     "Pietraserena",
+     "Pietricaggio",
+     "Pietroso",
+     "Poggio-Marinaccio",
+     "Poggio-di-Nazza",
+     "Polveroso",
+     "Popolasca",
+     "Porta",
+     "Prato-di-Giovellina",
+     "Quasquara",
+     "Rapaggio",
+     "Rezza",
+     "Rosazia",
+     "Rospigliani",
+     "Rusio",
+     "Salice",
+     "Saliceto",
+     "Sampolo",
+     "San-Gavino-d'Ampugnani",
+     "San-Gavino-di-Tenda",
+     "San-Giovanni-di-Moriani",
+     "San-Lorenzo",
+     "Sant'Andréa-d'Orcino",
+     "Sant'Andréa-di-Bozio",
+     "Santa-Maria-Figaniella",
+     "Santa-Reparata-di-Moriani",
+     "Scata",
+     "Sorio",
+     "Stazzona",
+     "Taglio-Isolaccio",
+     "Tarrano",
+     "Tasso",
+     "Tolla",
+     "Tomino",
+     "Tox",
+     "Tralonca",
+     "Valle-d'Alesani",
+     "Valle-d'Orezza",
+     "Vallica",
+     "Verdèse",
+     "Vezzani",
+     "Villanova",
+     "Zalana",
+     "Zoza",
+     "Zuani",
+     "Zérubia"
+    ]
+   },
+   "avec_arret": 147
+  },
+  "actuel_desservis": {
+   "effectifs": {
+    "usager_et_arret": 97,
+    "usager_sans_arret": 84,
+    "arret_sans_usager": 49,
+    "ni_l_un_ni_l_autre": 130
+   },
+   "communes": {
+    "usager_et_arret": [
+     "Afa",
+     "Aiti",
+     "Ajaccio",
+     "Albertacce",
+     "Albitreccia",
+     "Algajola",
+     "Altiani",
+     "Aléria",
+     "Aullène",
+     "Bastia",
+     "Belgodère",
+     "Biguglia",
+     "Bocognano",
+     "Bonifacio",
+     "Borgo",
+     "Brando",
+     "Calacuccia",
+     "Calcatoggio",
+     "Calenzana",
+     "Calvi",
+     "Carbuccia",
+     "Cargèse",
+     "Casaglione",
+     "Casalabriva",
+     "Castello-di-Rostino",
+     "Cauro",
+     "Cervione",
+     "Coggia",
+     "Conca",
+     "Corbara",
+     "Corte",
+     "Figari",
+     "Frasseto",
+     "Furiani",
+     "Galéria",
+     "Ghisonaccia",
+     "Grosseto-Prugna",
+     "Lecci",
+     "Linguizzetta",
+     "Lucciana",
+     "Lumio",
+     "Luri",
+     "Monticello",
+     "Morosaglia",
+     "Novella",
+     "Occhiatana",
+     "Olmeto",
+     "Omessa",
+     "Palasca",
+     "Palneca",
+     "Patrimonio",
+     "Penta-di-Casinca",
+     "Piana",
+     "Pietracorbara",
+     "Pietralba",
+     "Pila-Canale",
+     "Pioggiola",
+     "Porto-Vecchio",
+     "Propriano",
+     "Prunelli-di-Fiumorbo",
+     "Quenza",
+     "Renno",
+     "Rogliano",
+     "Saint-Florent",
+     "Sainte-Lucie-de-Tallano",
+     "San-Gavino-di-Carbini",
+     "San-Giuliano",
+     "San-Martino-di-Lota",
+     "San-Nicolao",
+     "Sant'Antonino",
+     "Santa-Maria-di-Lota",
+     "Santa-Reparata-di-Balagna",
+     "Sari-Solenzara",
+     "Sarrola-Carcopino",
+     "Sartène",
+     "Serra-di-Ferro",
+     "Serra-di-Fiumorbo",
+     "Serra-di-Scopamène",
+     "Sisco",
+     "Sotta",
+     "Soveria",
+     "Talasani",
+     "Tallone",
+     "Tavera",
+     "Urbalacone",
+     "Urtaca",
+     "Venaco",
+     "Ventiseri",
+     "Venzolasca",
+     "Vescovato",
+     "Vico",
+     "Ville-di-Pietrabugno",
+     "Vivario",
+     "Volpajola",
+     "Zilia",
+     "Zonza",
+     "Île-Rousse"
+    ],
+    "usager_sans_arret": [
+     "Aghione",
+     "Alata",
+     "Appietto",
+     "Arro",
+     "Azilone-Ampaza",
+     "Bastelicaccia",
+     "Bilia",
+     "Bisinchi",
+     "Campana",
+     "Campi",
+     "Canale-di-Verde",
+     "Canari",
+     "Cargiaca",
+     "Casabianca",
+     "Casalta",
+     "Castellare-di-Casinca",
+     "Castineta",
+     "Centuri",
+     "Chiatra",
+     "Ciamannacce",
+     "Coti-Chiavari",
+     "Crocicchia",
+     "Cuttoli-Corticchiato",
+     "Eccica-Suarella",
+     "Farinole",
+     "Foce",
+     "Forciolo",
+     "Granace",
+     "Isolaccio-di-Fiumorbo",
+     "Lento",
+     "Letia",
+     "Matra",
+     "Moca-Croce",
+     "Moltifao",
+     "Moncale",
+     "Monte",
+     "Murato",
+     "Nonza",
+     "Novale",
+     "Ocana",
+     "Oletta",
+     "Olmeta-di-Tuda",
+     "Olmiccia",
+     "Olmo",
+     "Pancheraccia",
+     "Peri",
+     "Piazzali",
+     "Piedicorte-di-Gaggio",
+     "Pietrosella",
+     "Piobetta",
+     "Piève",
+     "Poggio-Mezzana",
+     "Poggio-d'Oletta",
+     "Poggio-di-Venaco",
+     "Poggiolo",
+     "Porri",
+     "Prunelli-di-Casacconi",
+     "Pruno",
+     "Quercitello",
+     "Rapale",
+     "Rutali",
+     "San-Damiano",
+     "Sant'Andréa-di-Cotone",
+     "Santa-Lucia-di-Mercurio",
+     "Santa-Lucia-di-Moriani",
+     "Santa-Maria-Poggio",
+     "Santo-Pietro-di-Venaco",
+     "Sari-d'Orcino",
+     "Scolca",
+     "Sermano",
+     "Silvareccio",
+     "Soccia",
+     "Solaro",
+     "Sollacaro",
+     "Tavaco",
+     "Valle-di-Campoloro",
+     "Valle-di-Mezzana",
+     "Valle-di-Rostino",
+     "Vallecalle",
+     "Velone-Orneto",
+     "Vero",
+     "Viggianello",
+     "Vignale",
+     "Zigliara"
+    ],
+    "arret_sans_usager": [
+     "Aregno",
+     "Asco",
+     "Avapessa",
+     "Barbaggio",
+     "Barrettali",
+     "Cagnano",
+     "Campo",
+     "Castifao",
+     "Cateri",
+     "Cognocoli-Monticchi",
+     "Corrano",
+     "Corscia",
+     "Costa",
+     "Cozzano",
+     "Cristinacce",
+     "Feliceto",
+     "Guitera-les-Bains",
+     "Lama",
+     "Levie",
+     "Manso",
+     "Marignana",
+     "Mausoléo",
+     "Meria",
+     "Monacia-d'Aullène",
+     "Montegrosso",
+     "Muro",
+     "Nessa",
+     "Olmi-Cappella",
+     "Osani",
+     "Ota",
+     "Partinello",
+     "Petreto-Bicchisano",
+     "Pianottoli-Caldarello",
+     "Pigna",
+     "Pino",
+     "Riventosa",
+     "San-Gavino-di-Fiumorbo",
+     "Santa-Maria-Siché",
+     "Santo-Pietro-di-Tenda",
+     "Serriera",
+     "Sorbo-Ocagnano",
+     "Sorbollano",
+     "Speloncato",
+     "Ucciani",
+     "Ville-di-Paraso",
+     "Zicavo",
+     "Zévaco",
+     "Érone",
+     "Évisa"
+    ],
+    "ni_l_un_ni_l_autre": [
+     "Alando",
+     "Altagène",
+     "Alzi",
+     "Ambiegna",
+     "Ampriani",
+     "Antisanti",
+     "Arbellara",
+     "Arbori",
+     "Argiusta-Moriccio",
+     "Azzana",
+     "Balogna",
+     "Bastelica",
+     "Belvédère-Campomoro",
+     "Bigorno",
+     "Bustanico",
+     "Cambia",
+     "Campile",
+     "Campitello",
+     "Canavaggia",
+     "Cannelle",
+     "Carbini",
+     "Carcheto-Brustico",
+     "Cardo-Torgia",
+     "Carpineto",
+     "Carticasi",
+     "Casamaccioli",
+     "Casanova",
+     "Casevecchie",
+     "Castellare-di-Mercurio",
+     "Castiglione",
+     "Castirla",
+     "Chisa",
+     "Croce",
+     "Erbajolo",
+     "Ersa",
+     "Favalello",
+     "Felce",
+     "Ficaja",
+     "Focicchia",
+     "Fozzano",
+     "Gavignano",
+     "Ghisoni",
+     "Giocatojo",
+     "Giuncaggio",
+     "Giuncheto",
+     "Grossa",
+     "Guagno",
+     "Guargualé",
+     "Lano",
+     "Lavatoggio",
+     "Lopigna",
+     "Loreto-di-Casinca",
+     "Loreto-di-Tallano",
+     "Lozzi",
+     "Lugo-di-Nazza",
+     "Mazzola",
+     "Mela",
+     "Monacia-d'Orezza",
+     "Morsiglia",
+     "Moïta",
+     "Muracciole",
+     "Murzo",
+     "Nocario",
+     "Noceta",
+     "Ogliastro",
+     "Olcani",
+     "Olivese",
+     "Olmeta-di-Capocorso",
+     "Ortale",
+     "Ortiporio",
+     "Orto",
+     "Parata",
+     "Pastricciola",
+     "Penta-Acquatella",
+     "Perelli",
+     "Pero-Casevecchie",
+     "Pianello",
+     "Piano",
+     "Piazzole",
+     "Pie-d'Orezza",
+     "Piedicroce",
+     "Piedigriggio",
+     "Piedipartino",
+     "Pietra-di-Verde",
+     "Pietraserena",
+     "Pietricaggio",
+     "Pietroso",
+     "Poggio-Marinaccio",
+     "Poggio-di-Nazza",
+     "Polveroso",
+     "Popolasca",
+     "Porta",
+     "Prato-di-Giovellina",
+     "Quasquara",
+     "Rapaggio",
+     "Rezza",
+     "Rosazia",
+     "Rospigliani",
+     "Rusio",
+     "Salice",
+     "Saliceto",
+     "Sampolo",
+     "San-Gavino-d'Ampugnani",
+     "San-Gavino-di-Tenda",
+     "San-Giovanni-di-Moriani",
+     "San-Lorenzo",
+     "Sant'Andréa-d'Orcino",
+     "Sant'Andréa-di-Bozio",
+     "Santa-Maria-Figaniella",
+     "Santa-Reparata-di-Moriani",
+     "Scata",
+     "Sorio",
+     "Stazzona",
+     "Taglio-Isolaccio",
+     "Tarrano",
+     "Tasso",
+     "Tolla",
+     "Tomino",
+     "Tox",
+     "Tralonca",
+     "Valle-d'Alesani",
+     "Valle-d'Orezza",
+     "Vallica",
+     "Verdèse",
+     "Vezzani",
+     "Villanova",
+     "Zalana",
+     "Zoza",
+     "Zuani",
+     "Zérubia"
+    ]
+   },
+   "avec_arret": 146
+  }
+ },
+ "arret_sans_usager_flux": {
+  "Cristinacce": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Serriera": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Campo": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Cagnano": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Corscia": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Speloncato": [
+   "Réseau interurbain - Haute Corse (2B)",
+   "Réseau urbain A Balanina"
+  ],
+  "Cognocoli-Monticchi": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Mausoléo": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Osani": [
+   "Réseau interurbain - Haute Corse (2B)",
+   "Réseau maritime de Corse du Sud"
+  ],
+  "Sorbollano": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Aregno": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Santo-Pietro-di-Tenda": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Pino": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Petreto-Bicchisano": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Érone": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Ville-di-Paraso": [
+   "Réseau interurbain - Haute Corse (2B)",
+   "Réseau urbain A Balanina"
+  ],
+  "Marignana": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Nessa": [
+   "Réseau urbain A Balanina"
+  ],
+  "Levie": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Partinello": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Zicavo": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Feliceto": [
+   "Réseau urbain A Balanina"
+  ],
+  "Cateri": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Barbaggio": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Pianottoli-Caldarello": [
+   "Réseau interurbain - Corse du Sud (2A)",
+   "Réseau urbain A Berlina"
+  ],
+  "Manso": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Montegrosso": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "San-Gavino-di-Fiumorbo": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Monacia-d'Aullène": [
+   "Réseau interurbain - Corse du Sud (2A)",
+   "Réseau urbain A Berlina"
+  ],
+  "Cozzano": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Barrettali": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Ota": [
+   "Réseau interurbain - Corse du Sud (2A)",
+   "Réseau interurbain - Haute Corse (2B)",
+   "Réseau maritime de Corse du Sud"
+  ],
+  "Muro": [
+   "Réseau urbain A Balanina"
+  ],
+  "Zévaco": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Sorbo-Ocagnano": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Corrano": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Olmi-Cappella": [
+   "Réseau urbain A Balanina"
+  ],
+  "Guitera-les-Bains": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Santa-Maria-Siché": [
+   "Réseau interurbain - Corse du Sud (2A)"
+  ],
+  "Meria": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Pigna": [
+   "Réseau urbain A Balanina"
+  ],
+  "Asco": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Costa": [
+   "Réseau interurbain - Haute Corse (2B)",
+   "Réseau urbain A Balanina"
+  ],
+  "Lama": [
+   "Réseau interurbain - Corse du Sud (2A)",
+   "Réseau urbain A Balanina"
+  ],
+  "Avapessa": [
+   "Réseau interurbain - Haute Corse (2B)"
+  ],
+  "Évisa": [
+   "Réseau interurbain - Corse du Sud (2A)",
+   "Réseau interurbain - Haute Corse (2B)"
+  ]
+ },
+ "arret_sans_usager_nb_arrets_exports": {
+  "Cristinacce": 3,
+  "Serriera": 1,
+  "Campo": 3,
+  "Cagnano": 1,
+  "Corscia": 1,
+  "Speloncato": 3,
+  "Cognocoli-Monticchi": 6,
+  "Mausoléo": 1,
+  "Osani": 5,
+  "Sorbollano": 3,
+  "Aregno": 1,
+  "Santo-Pietro-di-Tenda": 6,
+  "Pino": 1,
+  "Petreto-Bicchisano": 6,
+  "Érone": 1,
+  "Ville-di-Paraso": 3,
+  "Marignana": 3,
+  "Nessa": 2,
+  "Levie": 3,
+  "Partinello": 1,
+  "Zicavo": 3,
+  "Feliceto": 2,
+  "Cateri": 1,
+  "Barbaggio": 3,
+  "Pianottoli-Caldarello": 5,
+  "Manso": 1,
+  "Montegrosso": 1,
+  "San-Gavino-di-Fiumorbo": 1,
+  "Monacia-d'Aullène": 5,
+  "Cozzano": 3,
+  "Barrettali": 3,
+  "Ota": 9,
+  "Muro": 2,
+  "Zévaco": 3,
+  "Sorbo-Ocagnano": 1,
+  "Corrano": 3,
+  "Olmi-Cappella": 2,
+  "Guitera-les-Bains": 3,
+  "Santa-Maria-Siché": 3,
+  "Meria": 1,
+  "Pigna": 2,
+  "Asco": 2,
+  "Costa": 3,
+  "Lama": 5,
+  "Avapessa": 1,
+  "Évisa": 4
+ },
+ "faisabilite": {
+  "ressources_gtfs": 562,
+  "ressources_gtfs_metropole": 561,
+  "jeux_de_donnees_metropole": 485,
+  "avec_taille_connue": 464,
+  "sans_taille": 97,
+  "taille_totale_connue_octets": 1746713947,
+  "taille_mediane_octets": 341583.0,
+  "taille_max_octets": 232845303,
+  "couverture_du_jour": {
+   "mardi 17 novembre 2026": 487,
+   "mardi 16 mars 2027": 295,
+   "mardi 20 juillet 2027": 182,
+   "aujourd'hui (2026-10-31)": 492
+  },
+  "stop_times_par_mo_zip_corse": 54406.594641452495,
+  "lecture_lignes_par_s": 1606147.1904366445,
+  "lignes_stop_times_corse": 67783,
+  "avec_validite": 539,
+  "modes": {
+   "rail": 20,
+   "bus": 502,
+   "tramway": 38,
+   "inconnu": 21,
+   "subway": 12,
+   "funicular": 7,
+   "gondola": 9,
+   "ferry": 37,
+   "coach": 30,
+   "air": 2,
+   "cable_car": 1
+  }
+ },
+ "versions_corse": {
+  "Muvitarra (Ajaccio)": {
+   "versions_historique": 7,
+   "premiere_version": "2022-01-27",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": "2026-02-10",
+     "version_qui_couvre": "2026-02-10",
+     "essais": [
+      {
+       "version": "2026-02-10",
+       "debut": "2025-12-01",
+       "fin": "2026-12-31",
+       "courses_ce_jour": 836
+      }
+     ]
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": "2026-02-10",
+     "version_qui_couvre": "2026-02-10",
+     "essais": [
+      {
+       "version": "2026-02-10",
+       "debut": "2025-12-01",
+       "fin": "2026-12-31",
+       "courses_ce_jour": 836
+      }
+     ]
+    }
+   }
+  },
+  "Via Strada (interurbain 2A)": {
+   "versions_historique": 18,
+   "premiere_version": "2023-03-30",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": "2025-06-21",
+     "version_qui_couvre": "2025-06-21",
+     "essais": [
+      {
+       "version": "2025-06-21",
+       "debut": "2024-07-01",
+       "fin": "2030-12-31",
+       "courses_ce_jour": 18
+      }
+     ]
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": "2026-07-07",
+     "version_qui_couvre": "2026-07-07",
+     "essais": [
+      {
+       "version": "2026-07-07",
+       "debut": "2024-10-19",
+       "fin": "2030-12-31",
+       "courses_ce_jour": 30
+      }
+     ]
+    }
+   }
+  },
+  "A Berlina": {
+   "versions_historique": 12,
+   "premiere_version": "2023-04-03",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": "2025-07-02",
+     "version_qui_couvre": "2025-07-02",
+     "essais": [
+      {
+       "version": "2025-07-02",
+       "debut": "2024-10-01",
+       "fin": "2030-12-31",
+       "courses_ce_jour": 12
+      }
+     ]
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": "2026-07-07",
+     "version_qui_couvre": "2026-07-07",
+     "essais": [
+      {
+       "version": "2026-07-07",
+       "debut": "2026-01-02",
+       "fin": "2030-12-31",
+       "courses_ce_jour": 20
+      }
+     ]
+    }
+   }
+  },
+  "A Balanina": {
+   "versions_historique": 13,
+   "premiere_version": "2023-03-30",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": "2025-06-27",
+     "version_qui_couvre": "2025-06-27",
+     "essais": [
+      {
+       "version": "2025-06-27",
+       "debut": "2024-09-11",
+       "fin": "2030-09-22",
+       "courses_ce_jour": 4
+      }
+     ]
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": "2025-06-27",
+     "version_qui_couvre": "2025-06-27",
+     "essais": [
+      {
+       "version": "2025-06-27",
+       "debut": "2024-09-11",
+       "fin": "2030-09-22",
+       "courses_ce_jour": 68
+      }
+     ]
+    }
+   }
+  },
+  "A Citadina (Porto-Vecchio)": {
+   "versions_historique": 25,
+   "premiere_version": "2026-01-03",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": "2026-03-16",
+     "version_qui_couvre": "2026-03-16",
+     "essais": [
+      {
+       "version": "2026-03-16",
+       "debut": "2026-01-02",
+       "fin": "2026-05-31",
+       "courses_ce_jour": 48
+      }
+     ]
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": "2026-07-14",
+     "version_qui_couvre": "2026-07-14",
+     "essais": [
+      {
+       "version": "2026-07-14",
+       "debut": "2026-06-01",
+       "fin": "2026-09-30",
+       "courses_ce_jour": 72
+      }
+     ]
+    }
+   }
+  },
+  "Via Bastia": {
+   "versions_historique": 7,
+   "premiere_version": "2022-10-21",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": "2024-10-15",
+     "version_qui_couvre": null,
+     "essais": [
+      {
+       "version": "2024-10-15",
+       "debut": "2024-07-01",
+       "fin": "2025-08-31",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2024-02-09",
+       "debut": "2023-07-01",
+       "fin": "2024-08-31",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2024-02-08",
+       "debut": "2023-07-01",
+       "fin": "2024-08-31",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2022-10-21",
+       "debut": "2021-12-31",
+       "fin": "2022-12-31",
+       "courses_ce_jour": 0
+      }
+     ]
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": "2026-05-27",
+     "version_qui_couvre": "2026-05-27",
+     "essais": [
+      {
+       "version": "2026-05-27",
+       "debut": "2025-12-01",
+       "fin": "2026-09-30",
+       "courses_ce_jour": 459
+      }
+     ]
+    }
+   }
+  },
+  "Chemins de fer de la Corse": {
+   "versions_historique": 25,
+   "premiere_version": "2023-07-12",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": "2026-03-04",
+     "version_qui_couvre": null,
+     "essais": [
+      {
+       "version": "2026-03-04",
+       "debut": "2026-03-03",
+       "fin": "2026-03-09",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2026-02-24",
+       "debut": "2026-02-25",
+       "fin": "2026-03-02",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2025-11-07",
+       "debut": "2025-11-04",
+       "fin": "2025-11-16",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2025-09-02",
+       "debut": "2025-09-01",
+       "fin": "2025-10-17",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2025-07-09",
+       "debut": "2025-06-30",
+       "fin": "2025-08-31",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2025-07-02",
+       "debut": "2025-06-30",
+       "fin": "2025-08-31",
+       "courses_ce_jour": 0
+      }
+     ]
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": "2026-03-04",
+     "version_qui_couvre": null,
+     "essais": [
+      {
+       "version": "2026-03-04",
+       "debut": "2026-03-03",
+       "fin": "2026-03-09",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2026-02-24",
+       "debut": "2026-02-25",
+       "fin": "2026-03-02",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2025-11-07",
+       "debut": "2025-11-04",
+       "fin": "2025-11-16",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2025-09-02",
+       "debut": "2025-09-01",
+       "fin": "2025-10-17",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2025-07-09",
+       "debut": "2025-06-30",
+       "fin": "2025-08-31",
+       "courses_ce_jour": 0
+      },
+      {
+       "version": "2025-07-02",
+       "debut": "2025-06-30",
+       "fin": "2025-08-31",
+       "courses_ce_jour": 0
+      }
+     ]
+    }
+   }
+  },
+  "Navette estivale Corte-Restonica": {
+   "versions_historique": 3,
+   "premiere_version": "2025-04-22",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": "2025-04-22",
+     "version_qui_couvre": null,
+     "essais": [
+      {
+       "version": "2025-04-22",
+       "debut": "2025-05-02",
+       "fin": "2025-09-30",
+       "courses_ce_jour": 0
+      }
+     ]
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": "2026-07-07",
+     "version_qui_couvre": "2026-07-07",
+     "essais": [
+      {
+       "version": "2026-07-07",
+       "debut": "2026-05-01",
+       "fin": "2026-09-30",
+       "courses_ce_jour": 48
+      }
+     ]
+    }
+   }
+  },
+  "Via Mare (maritime 2A)": {
+   "versions_historique": 5,
+   "premiere_version": "2023-08-07",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": "2024-10-02",
+     "version_qui_couvre": "2024-10-02",
+     "essais": [
+      {
+       "version": "2024-10-02",
+       "debut": "2023-04-01",
+       "fin": "2026-09-30",
+       "courses_ce_jour": 11
+      }
+     ]
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": "2026-07-07",
+     "version_qui_couvre": "2026-07-07",
+     "essais": [
+      {
+       "version": "2026-07-07",
+       "debut": "2023-04-01",
+       "fin": "2026-09-30",
+       "courses_ce_jour": 20
+      }
+     ]
+    }
+   }
+  },
+  "Corsica Ferries": {
+   "versions_historique": 5,
+   "premiere_version": "2024-08-02",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": "2025-12-26",
+     "version_qui_couvre": "2025-12-26",
+     "essais": [
+      {
+       "version": "2025-12-26",
+       "debut": "2026-01-01",
+       "fin": "2026-12-30",
+       "courses_ce_jour": 7
+      }
+     ]
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": "2025-12-26",
+     "version_qui_couvre": "2025-12-26",
+     "essais": [
+      {
+       "version": "2025-12-26",
+       "debut": "2026-01-01",
+       "fin": "2026-12-30",
+       "courses_ce_jour": 17
+      }
+     ]
+    }
+   }
+  },
+  "Corsica Linea": {
+   "versions_historique": 25,
+   "premiere_version": "2026-09-22",
+   "jours": {
+    "mars 2026": {
+     "jour": "2026-03-17",
+     "version_en_vigueur": null,
+     "version_qui_couvre": null,
+     "essais": []
+    },
+    "juillet 2026": {
+     "jour": "2026-07-21",
+     "version_en_vigueur": null,
+     "version_qui_couvre": null,
+     "essais": []
+    }
+   }
+  }
+ }
+}
