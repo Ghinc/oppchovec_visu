@@ -1,5 +1,7 @@
 # Rapport : données téléchargées pour la série temporelle, et comparaison avec celles de la version « actuelle »
 
+> Note du 6 novembre 2026 : ce rapport daté décrit l'ancienne définition de Cho2 (100 − étrangers de 18 ans et plus / population totale, facteur 0,7). Depuis le 4 novembre 2026, Cho2 = Français de 18 ans et plus / population de 16 ans et plus (guide BRRISE 2020) ; voir VERIFICATION_COHERENCE_DONNEES.md.
+
 Date : 2026-10-14, mis à jour le 2026-10-19. Rédigé pour la doctorante qui pilote le projet (pas pour des décideurs). Les chiffres viennent de calculs refaits dans la session
 (`construire_serie_temporelle.py`, scripts de recoupement) ; les tests du dépôt (`test_12_serie_temporelle.py`) vérifient les scores de la série et la cohérence de Vec1 et de Cho2 avec la version actuelle.
 Mise à jour du 2026-10-19 : la série compte maintenant les **10 indicateurs** (Opp4, Cho1 et Vec4 ajoutés) ; Vec1 est le **revenu fiscal moyen par foyer fiscal** (IRCOM, DGFiP) par commune et non plus la médiane Filosofi ; Cho2 porte sur les 18 ans et plus. Le détail variable par variable est dans `RAPPORT_SOURCES_2016_2021_PAR_INDICATEUR`.

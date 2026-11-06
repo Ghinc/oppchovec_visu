@@ -1,5 +1,7 @@
 # Audit des écarts aberrants de l'onglet Évolution (2016 → 2021)
 
+> Note du 6 novembre 2026 : ce rapport daté décrit l'ancienne définition de Cho2 (100 − étrangers de 18 ans et plus / population totale, facteur 0,7). Depuis le 4 novembre 2026, Cho2 = Français de 18 ans et plus / population de 16 ans et plus (guide BRRISE 2020) ; voir VERIFICATION_COHERENCE_DONNEES.md.
+
 Rapport du 19 octobre 2026 (mis à jour pour la série à 10 indicateurs ; la version du 17 octobre portait sur 7 indicateurs). Objet : vérifier les données de la série temporelle, en particulier les communes dont l'évolution est très forte (grand écart entre 2016 et 2021), et dire si ce sont des erreurs ou autre chose.
 
 ## En bref

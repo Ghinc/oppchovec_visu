@@ -1,7 +1,7 @@
 {
   "metadata": {
     "description": "Seuils de Jenks avec 5 classes fixées",
-    "date": "2025-11-13",
+    "date": "2026-11-04",
     "methode": "Jenks Natural Breaks",
     "nb_classes": 5,
     "note": "Tous les seuils sont garantis <= 10"
