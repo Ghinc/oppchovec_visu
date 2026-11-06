@@ -38,7 +38,7 @@ let data_indicateursOriginaux = {}
         departementales: null,
         communales: null,
         toutes: null
-    }  // Données GeoJSON du réseau routier par type
+    }  // Données GeoJSON du réseau routier par type, remplies à la demande
     let routesLayers = {}  // Couches de routes pour chaque carte et type
     let langueFrancais = true  // Langue par défaut : français, donc OppChoVec et Vec (case « English labels » décochée ; cochée : OppChoLiv et Liv)
 
@@ -971,53 +971,104 @@ async function telechargerCarte(carte, mapType) {
     }
 }
 
-// Fonction pour charger le réseau routier depuis les fichiers GeoJSON
-async function chargerReseauRoutier() {
-    // Vérifier si déjà chargé
-    if (routesGeojson.nationales && routesGeojson.departementales &&
-        routesGeojson.communales && routesGeojson.toutes) {
-        console.log('ℹ️ Réseau routier déjà en cache');
-        return routesGeojson;
+// Réseau routier : chaque fichier n'est chargé que lorsque sa case est cochée (seules les nationales le sont à l'ouverture, dans leur version allégée).
+const ROUTES_FICHIERS = {
+    nationales: 'routes_nationales_legeres.geojson',
+    departementales: 'routes_departementales.geojson',
+    communales: 'routes_communales.geojson',
+    toutes: 'routes_toutes.geojson'
+};
+const routesChargements = {};  // chargements en cours, par type : une seule requête même si plusieurs cartes le demandent
+
+function signalerEtatRoutes(type, texte) {
+    const checkbox = document.getElementById(`checkbox-${type}`);
+    const label = checkbox && checkbox.parentElement;
+    if (!label || !label.querySelector) return;
+    let etat = label.querySelector('.route-etat');
+    if (!texte) {
+        if (etat) etat.remove();
+        return;
     }
+    if (!etat) {
+        etat = document.createElement('small');
+        etat.className = 'route-etat';
+        etat.style.marginLeft = '0.5em';
+        etat.style.color = '#666';
+        label.appendChild(etat);
+    }
+    etat.textContent = texte;
+}
 
-    console.log('📡 Chargement des réseaux routiers...');
-
-    const fichiers = {
-        nationales: BASE_PATH + 'routes_nationales.geojson',
-        departementales: BASE_PATH + 'routes_departementales.geojson',
-        communales: BASE_PATH + 'routes_communales.geojson',
-        toutes: BASE_PATH + 'routes_toutes.geojson'
-    };
-
-    try {
-        const promises = Object.entries(fichiers).map(async ([type, fichier]) => {
-            const response = await fetch(fichier);
-            if (!response.ok) {
-                throw new Error(`Erreur HTTP pour ${fichier}: ${response.status}`);
-            }
-            const data = await response.json();
+// Charge un type de routes une seule fois, puis met à jour toutes les cartes
+function chargerRoutesType(type) {
+    if (routesGeojson[type]) return Promise.resolve(routesGeojson[type]);
+    if (routesChargements[type]) return routesChargements[type];
+    signalerEtatRoutes(type, langueFrancais ? 'chargement…' : 'loading…');
+    routesChargements[type] = fetch(BASE_PATH + ROUTES_FICHIERS[type])
+        .then(response => {
+            if (!response.ok) throw new Error(`Erreur HTTP pour ${ROUTES_FICHIERS[type]}: ${response.status}`);
+            return response.json();
+        })
+        .then(data => {
             routesGeojson[type] = data;
+            delete routesChargements[type];
+            signalerEtatRoutes(type, null);
             console.log(`✅ Routes ${type} chargées: ${data.features.length} routes`);
+            Object.keys(cartes).forEach(mapType => {
+                if (cartes[mapType]) mettreAJourAffichageRoutes(cartes[mapType], mapType);
+            });
+            return data;
+        })
+        .catch(error => {
+            console.warn('Réseau routier non chargé :', error);
+            delete routesChargements[type];
+            const checkbox = document.getElementById(`checkbox-${type}`);
+            if (checkbox) checkbox.checked = false;
+            signalerEtatRoutes(type, langueFrancais ? 'non chargé' : 'not loaded');
+            return null;
         });
+    return routesChargements[type];
+}
 
-        await Promise.all(promises);
-        console.log('✅ Tous les réseaux routiers chargés');
-        return routesGeojson;
-    } catch (error) {
-        console.error('❌ Erreur lors du chargement du réseau routier:', error);
-        return null;
-    }
+// Lance le chargement des routes cochées, sans retarder le reste de l'appli
+function chargerReseauRoutier() {
+    return Promise.all(Object.keys(ROUTES_FICHIERS).filter(type => {
+        const checkbox = document.getElementById(`checkbox-${type}`);
+        return checkbox && checkbox.checked;
+    }).map(chargerRoutesType));
+}
+
+function creerCoucheRoute(geojsonData) {
+    return L.geoJSON(geojsonData, {
+        pane: 'routesPane',
+        style: {
+            color: '#ff0000',  // Rouge pour les routes
+            weight: 2,
+            opacity: 0.7
+        },
+        onEachFeature: (feature, layer) => {
+            if (feature.properties) {
+                let popupContent = '<div style="font-family: Arial, sans-serif;">';
+
+                if (feature.properties.num_route) {
+                    popupContent += `<strong>Route:</strong> ${feature.properties.num_route}<br>`;
+                }
+                if (feature.properties.class_adm) {
+                    popupContent += `<strong>Classification:</strong> ${feature.properties.class_adm}<br>`;
+                }
+                if (feature.properties.toponyme) {
+                    popupContent += `<strong>Nom:</strong> ${feature.properties.toponyme}<br>`;
+                }
+
+                popupContent += '</div>';
+                layer.bindPopup(popupContent);
+            }
+        }
+    });
 }
 
 // Fonction pour ajouter le réseau routier sur une carte
 function ajouterReseauRoutier(carte, mapType) {
-    if (!routesGeojson.nationales || !routesGeojson.departementales ||
-        !routesGeojson.communales || !routesGeojson.toutes) {
-        console.warn('Réseau routier non chargé');
-        return;
-    }
-
-    // Initialiser les layers pour cette carte si nécessaire
     if (!routesLayers[mapType]) {
         routesLayers[mapType] = {};
     }
@@ -1030,73 +1081,29 @@ function ajouterReseauRoutier(carte, mapType) {
         pane.style.pointerEvents = 'auto';
     }
 
-    // Fonction helper pour créer une couche de routes
-    const creerCoucheRoute = (geojsonData) => {
-        if (!geojsonData) return null;
-
-        return L.geoJSON(geojsonData, {
-            pane: paneName,
-            style: {
-                color: '#ff0000',  // Rouge pour les routes
-                weight: 2,
-                opacity: 0.7
-            },
-            onEachFeature: (feature, layer) => {
-                if (feature.properties) {
-                    let popupContent = '<div style="font-family: Arial, sans-serif;">';
-
-                    if (feature.properties.num_route) {
-                        popupContent += `<strong>Route:</strong> ${feature.properties.num_route}<br>`;
-                    }
-                    if (feature.properties.class_adm) {
-                        popupContent += `<strong>Classification:</strong> ${feature.properties.class_adm}<br>`;
-                    }
-                    if (feature.properties.toponyme) {
-                        popupContent += `<strong>Nom:</strong> ${feature.properties.toponyme}<br>`;
-                    }
-
-                    popupContent += '</div>';
-                    layer.bindPopup(popupContent);
-                }
-            }
-        });
-    };
-
-    // Créer les couches pour chaque type
-    routesLayers[mapType] = {
-        nationales: creerCoucheRoute(routesGeojson.nationales),
-        departementales: creerCoucheRoute(routesGeojson.departementales),
-        communales: creerCoucheRoute(routesGeojson.communales),
-        toutes: creerCoucheRoute(routesGeojson.toutes)
-    };
-
-    // Ajouter les couches cochées par défaut (nationales et départementales)
     mettreAJourAffichageRoutes(carte, mapType);
-
-    console.log(`✅ Réseau routier ajouté sur la carte ${mapType}`);
 }
 
-// Fonction pour mettre à jour l'affichage des routes selon les checkboxes
+// Met à jour les routes d'une carte selon les cases : charge ce qui manque, crée chaque couche une seule fois par carte
 function mettreAJourAffichageRoutes(carte, mapType) {
     if (!routesLayers[mapType]) return;
 
-    const types = ['nationales', 'departementales', 'communales', 'toutes'];
-
-    types.forEach(type => {
+    Object.keys(ROUTES_FICHIERS).forEach(type => {
         const checkbox = document.getElementById(`checkbox-${type}`);
-        const layer = routesLayers[mapType][type];
+        let layer = routesLayers[mapType][type];
 
-        if (!layer) return;
-
-        // Retirer la couche si elle existe
-        if (carte.hasLayer(layer)) {
-            carte.removeLayer(layer);
+        if (!checkbox || !checkbox.checked) {
+            if (layer && carte.hasLayer(layer)) carte.removeLayer(layer);
+            return;
         }
-
-        // L'ajouter si la checkbox est cochée
-        if (checkbox && checkbox.checked) {
-            layer.addTo(carte);
+        if (!routesGeojson[type]) {
+            chargerRoutesType(type);        // la fin du chargement rappelle cette fonction
+            return;
         }
+        if (!layer) {
+            layer = routesLayers[mapType][type] = creerCoucheRoute(routesGeojson[type]);
+        }
+        if (!carte.hasLayer(layer)) layer.addTo(carte);
     });
 }
 
@@ -2073,11 +2080,9 @@ async function chargerFichiersAutomatiquement() {
   try {
     console.log("🔄 Chargement automatique des fichiers...");
 
-    // 1. Charger les seuils Jenks et le réseau routier en parallèle
-    await Promise.all([
-      chargerSeuilsJenks(),
-      chargerReseauRoutier()
-    ]);
+    // 1. Charger les seuils Jenks ; les routes cochées se chargent à part, sans retarder la carte
+    await chargerSeuilsJenks();
+    chargerReseauRoutier();
 
     // 2. Chargement en parallèle des fichiers JSON et GeoJSON
     const geojsonPath = BASE_PATH.replace('Code/WEB/', 'Données/');
@@ -2152,11 +2157,9 @@ if (validateBtn) {
   try {
     console.log("Chargement manuel des fichiers...");
 
-    // 1. Charger les seuils Jenks et le réseau routier en parallèle
-    await Promise.all([
-      chargerSeuilsJenks(),
-      chargerReseauRoutier()
-    ]);
+    // 1. Charger les seuils Jenks ; les routes cochées se chargent à part, sans retarder la carte
+    await chargerSeuilsJenks();
+    chargerReseauRoutier();
 
     // 2. Lecture en parallèle des fichiers
     const [textJson, textGeo] = await Promise.all([
