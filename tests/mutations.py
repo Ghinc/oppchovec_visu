@@ -27,7 +27,7 @@ WEB = "stage_ambroise/Code/WEB"
 PY = "stage_ambroise/Code/Python"
 A_COPIER = ["tests", "index.html", "chemins.py", "gen_lisa_knn5.py", "gen_lisa_betti.py", "gen_excel_010.py", "gen_comparaison.py",
             "gen_top5_betti.py", "gen_appendix2.py", "downloads", WEB, PY, "stage_ambroise/Données",
-            "stage_ambroise/Code/VERIFICATION_COHERENCE_DONNEES.md"]
+            "stage_ambroise/Code/VERIFICATION_COHERENCE_DONNEES.md", "stage_ambroise/Code/PROVENANCES_RETROUVEES.md"]
 IGNORER = shutil.ignore_patterns("__pycache__", "*.pyc", "captures")
 
 
@@ -144,6 +144,22 @@ MUTATIONS = [
              remplacer("if '--ancienne-methode' not in sys.argv:", "if False:")),
     Mutation("correlation_r_biaisee", "coefficient de corrélation faussé", f"{WEB}/script.js",
              remplacer("const r = ss_xy / Math.sqrt(ss_xx * ss_yy);", "const r = 0.97 * ss_xy / Math.sqrt(ss_xx * ss_yy);"), suites=("e2e",), attendu=("e2e",)),
+    Mutation("langue_anglais_par_defaut", "l'interface revient en anglais à l'ouverture (OppChoLiv, Liv)", f"{WEB}/script.js",
+             remplacer("let langueFrancais = true", "let langueFrancais = false"), suites=("e2e",)),
+    Mutation("onglet_evolution_masque", "l'onglet Évolution n'est plus proposé", f"{WEB}/site.js",
+             remplacer(", 'evolutiontab'", ""), suites=("e2e",)),
+    Mutation("leaflet_non_fige", "l'adresse de Leaflet ne donne plus de version", "index.html",
+             remplacer("leaflet@1.9.4/dist/leaflet.js", "leaflet/dist/leaflet.js")),
+    Mutation("requirements_non_fige", "une version de requirements.txt n'est plus exacte", f"{PY}/requirements.txt",
+             remplacer("jenkspy==0.4.1", "jenkspy>=0.4")),
+    Mutation("routes_toutes_chargees", "tous les fichiers de routes sont de nouveau chargés à l'ouverture", f"{WEB}/script.js",
+             remplacer("return checkbox && checkbox.checked;", "return true;"), suites=("e2e",)),
+    Mutation("routes_legeres_tronquees", "un tronçon manque au fichier allégé des nationales", f"{WEB}/routes_nationales_legeres.geojson",
+             json_modifie(lambda d: d["features"].pop())),
+    Mutation("petites_communes_actif_par_defaut", "le marquage des petites communes est coché à l'ouverture", "index.html",
+             remplacer('id="checkbox-petites-communes">', 'id="checkbox-petites-communes" checked>'), suites=("e2e",)),
+    Mutation("petites_communes_seuil", "le seuil des petites communes passe à 50 habitants", f"{WEB}/petites_communes.js",
+             remplacer("PETITES_COMMUNES_SEUIL = 100", "PETITES_COMMUNES_SEUIL = 50"), suites=("e2e",)),
 ]
 
 

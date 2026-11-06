@@ -1,5 +1,6 @@
 """Routes nationales allégées (seul fichier de routes chargé à l'ouverture) : mêmes tronçons et mêmes sommets que le fichier complet, à l'arrondi près."""
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -35,6 +36,22 @@ class RoutesLegeres(unittest.TestCase):
 
     def test_gain_de_poids(self):
         self.assertLess((WEB / "routes_nationales_legeres.geojson").stat().st_size, 250_000)
+
+
+class VersionsFigees(unittest.TestCase):
+    def test_bibliotheques_du_navigateur_a_version_exacte(self):
+        html = (RACINE / "index.html").read_text(encoding="utf-8")
+        for adresse in ("unpkg.com/leaflet@1.9.4/dist/leaflet.js", "unpkg.com/leaflet@1.9.4/dist/leaflet.css", "npm/chart.js@4.4.0/", "dom-to-image/2.6.0/"):
+            self.assertIn(adresse, html)
+        for url in re.findall(r"""(?:src|href)="(https://[^"]+)""", html):
+            self.assertRegex(url, r"@\d+\.\d+\.\d+|/\d+\.\d+\.\d+/", url)
+
+    def test_requirements_a_version_exacte(self):
+        lignes = [l.strip() for l in (RACINE / "stage_ambroise/Code/Python/requirements.txt").read_text(encoding="utf-8").splitlines()]
+        paquets = [l for l in lignes if l and not l.startswith("#")]
+        self.assertGreaterEqual(len(paquets), 10)
+        for l in paquets:
+            self.assertRegex(l, r"^[A-Za-z0-9_-]+==[\w.]+$")
 
 
 if __name__ == "__main__":
