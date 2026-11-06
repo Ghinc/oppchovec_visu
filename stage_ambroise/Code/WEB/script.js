@@ -70,6 +70,7 @@ const traductions = {
             "routes-departmental": "Routes départementales (2654)",
             "routes-municipal": "Routes communales (3686)",
             "routes-all": "Toutes les routes (7002)",
+            "petites-communes": "Hachurer les communes de moins de 100 habitants",
             "language-title": "4. Langue / Language",
             "language-english": "Libellés en anglais"
         },
@@ -112,6 +113,7 @@ const traductions = {
             "routes-departmental": "Departmental roads (2654)",
             "routes-municipal": "Municipal roads (3686)",
             "routes-all": "All roads (7002)",
+            "petites-communes": "Hatch municipalities under 100 inhabitants",
             "language-title": "4. Language / Langue",
             "language-english": "English labels"
         },
@@ -527,6 +529,11 @@ function mettreAJourLegendes() {
     document.querySelectorAll('.legende-routes').forEach(el => {
         el.textContent = traductions[lang].routesPrincipales;
     });
+    if (typeof petitesCommunesTexte === 'function') {
+        document.querySelectorAll('.legende-petites-communes-texte').forEach(el => {
+            el.textContent = petitesCommunesTexte();
+        });
+    }
 
     // Mettre à jour les titres des onglets
     const tabOppChovec = document.getElementById('tab-oppchovec');
@@ -1351,6 +1358,7 @@ function afficherCarteUnique(mapId, type, geojsonData, indicateursDict, titre) {
     if (type === 'oppchovec') ajouterMillesime(cartes[type]);          // carte principale seulement
     ajouterCopyright(cartes[type]);
     ajouterBoutonTelechargement(cartes[type], type);
+    if (typeof mettreAJourPetitesCommunes === 'function') mettreAJourPetitesCommunes(type);
 }
 
 // Fonction principale pour afficher toutes les cartes
@@ -5028,6 +5036,12 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     });
+
+    // Case de signalement des petites communes (désactivée par défaut)
+    const casePetitesCommunes = document.getElementById('checkbox-petites-communes');
+    if (casePetitesCommunes && typeof mettreAJourPetitesCommunes === 'function') {
+        casePetitesCommunes.addEventListener('change', () => mettreAJourPetitesCommunes());
+    }
 
     // Fonction pour mettre à jour les traductions de l'interface
     function mettreAJourTraductionsUI() {
