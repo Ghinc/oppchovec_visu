@@ -40,7 +40,7 @@ let data_indicateursOriginaux = {}
         toutes: null
     }  // Données GeoJSON du réseau routier par type
     let routesLayers = {}  // Couches de routes pour chaque carte et type
-    let langueFrancais = false  // Langue par défaut : anglais (checkbox cochée)
+    let langueFrancais = true  // Langue par défaut : français, donc OppChoVec et Vec (case « English labels » décochée ; cochée : OppChoLiv et Liv)
 
 // Traductions
 const traductions = {

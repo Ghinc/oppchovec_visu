@@ -158,16 +158,36 @@ test('langue : les descriptions des indicateurs sont décrites en français et e
       await page.click('.info-button[data-indicator="Indicateur_Cho1"]');
       return normaliser(await page.locator('#info-Indicateur_Cho1 p[data-indicator-desc]').innerText());
     };
-    const anglais = await lireDescription();
-    await page.uncheck('#checkbox-english');
+    const francais = await lireDescription();
+    await page.check('#checkbox-english');
     await page.click('#validerCommune');
     await page.waitForSelector('#resultCommune .indicateur-row');
-    const francais = await lireDescription();
+    const anglais = await lireDescription();
     assert.notEqual(anglais, francais);
     for (const t of [anglais, francais]) {
       assert.match(t, /log\(/);
       assert.doesNotMatch(t, /exp\(/);
     }
+  });
+});
+
+test('langue : français par défaut (OppChoVec, Vec), la case « English labels » reste disponible (OppChoLiv, Liv) et le retour est exact', { skip: sauter }, async () => {
+  await avecAppli(async ({ page }) => {
+    const etat = () => page.evaluate(() => ({
+      coche: document.getElementById('checkbox-english').checked, langue: langueFrancais,
+      indice: document.getElementById('tab-oppchovec').textContent, vec: document.getElementById('tab-vec').textContent,
+      legende: document.querySelector('#map-oppchovec .legend strong:not(.legende-titre-principal)').textContent,
+    }));
+    assert.deepEqual(await etat(), { coche: false, langue: true, indice: 'OppChoVec', vec: 'Vec', legende: 'Score OppChoVec · 2024' });
+    await page.check('#checkbox-english');
+    let e = await etat();
+    assert.equal(e.indice, 'OppChoLiv');
+    assert.equal(e.vec, 'Liv');
+    assert.equal(e.coche, true);
+    assert.equal(e.legende, 'OppChoLiv score · 2024');
+    await page.uncheck('#checkbox-english');
+    e = await etat();
+    assert.deepEqual([e.indice, e.vec, e.legende], ['OppChoVec', 'Vec', 'Score OppChoVec · 2024']);
   });
 });
 

@@ -213,14 +213,17 @@ test('Comparer ma commune : avec les poids de Betti, le classement des cases sui
   });
 });
 
-test('Version thèse : six onglets proposés, les autres masqués ; Comparer et ELECTRE TRI ouverts, Bastia choisie par défaut', { skip: sauter }, async () => {
+test('Version thèse : sept onglets proposés, les autres masqués ; Comparer, ELECTRE TRI et Évolution ouverts, Bastia choisie par défaut', { skip: sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     const visibles = await page.$$eval('.tab-button[data-tab]', (b) => b.filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.dataset.tab));
-    assert.deepEqual(visibles, ['oppchovectab', 'opptab', 'chotab', 'vectab', 'comparertab', 'electretab']);
+    assert.deepEqual(visibles, ['oppchovectab', 'opptab', 'chotab', 'vectab', 'comparertab', 'evolutiontab', 'electretab']);
     await ouvrirOnglet(page);
     assert.equal(await page.$eval('#communeSelect', (e) => e.value), 'Bastia');
     await page.click('.tab-button[data-tab="electretab"]');
     await page.waitForSelector('#electretab.active', { state: 'visible' });
+    await page.click('.tab-button[data-tab="evolutiontab"]');
+    await page.waitForSelector('#evolutiontab.active', { state: 'visible' });
+    await page.waitForFunction(() => document.querySelectorAll('#map-evolution-a0 .leaflet-interactive').length === 360, null, { timeout: 30000 });
     assert.deepEqual(nouvellesErreurs(), []);
   }, { siteThese: true });
 });
