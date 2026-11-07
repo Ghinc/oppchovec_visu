@@ -43,8 +43,11 @@ class Mutation:
 
 def remplacer(ancien, nouveau, nb=1):
     def f(texte):
-        assert ancien in texte, f"motif introuvable : {ancien[:70]!r}"
-        return texte.replace(ancien, nouveau, nb)
+        a, n = ancien, nouveau
+        if a not in texte and "\r\n" in a:   # fichier en fins de ligne LF : même motif sans retour chariot
+            a, n = a.replace("\r\n", "\n"), n.replace("\r\n", "\n")
+        assert a in texte, f"motif introuvable : {ancien[:70]!r}"
+        return texte.replace(a, n, nb)
     return f
 
 
@@ -90,8 +93,8 @@ MUTATIONS = [
     Mutation("sous_composantes_absentes", "fichier sous_composantes.json supprimé", f"{WEB}/sous_composantes.json", None),
     # ---- formules et constantes dans script.js ---------------------------------------------------------------------
     Mutation("alpha_js", "α = 2,0 au lieu de 2,5 dans l'appli", f"{WEB}/script.js", remplacer("const alpha = 2.5;", "const alpha = 2.0;")),
-    Mutation("poids_vec3_js_inverses", "poids Vec3 chômeur/aidé inversés dans l'appli (ancien défaut)", f"{WEB}/script.js",
-             remplacer("c.chomeur * 0 + c.aide * 0.25", "c.chomeur * 0.25 + c.aide * 0")),
+    Mutation("poids_vec3_js_inverses", "poids Vec3 autres contrats/chômeurs inversés dans l'appli", f"{WEB}/script.js",
+             remplacer("c.autres * 0.5 + c.chomeur * 0", "c.autres * 0 + c.chomeur * 0.5")),
     Mutation("opp4_diviseur_2", "Opp4 = (4G + débit + fibre) / 2", f"{WEB}/script.js", remplacer("(c.g4 + c.debit + c.fibre) / 3", "(c.g4 + c.debit + c.fibre) / 2")),
     Mutation("pk_betti_sans_valeur_absolue", "p_k de Betti sans |corrélation|", f"{WEB}/script.js",
              remplacer("Math.abs(pearsonCorr(a, b))", "pearsonCorr(a, b)")),
@@ -105,16 +108,16 @@ MUTATIONS = [
     Mutation("parts_vec3_non_couplees", "les parts d'emploi ne sont plus couplées", f"{WEB}/script.js", remplacer("if (def.parts) redistribuerParts", "if (false) redistribuerParts")),
     Mutation("mode_par_defaut_egal", "mode p_k par défaut = égal au lieu de Betti", f"{WEB}/script.js", remplacer("let modeCalculPk = 'betti';", "let modeCalculPk = 'egal';")),
     Mutation("description_cho1_exp", "description de Cho1 redevenue exp(-...)", f"{WEB}/script.js", remplacer("−log(nombre de personnes vivant", "exp(−nombre de personnes vivant")),
-    Mutation("seuil_de_repli_perime", "seuil de repli codé en dur périmé", f"{WEB}/script.js", remplacer("oppchovec: [0, 2.28,", "oppchovec: [0, 2.30,")),
+    Mutation("seuil_de_repli_perime", "seuil de repli codé en dur périmé", f"{WEB}/script.js", remplacer("oppchovec: [0, 3.30,", "oppchovec: [0, 3.40,")),
     Mutation("identifiant_dom_inexistant", "script.js lit un id absent de index.html", f"{WEB}/script.js", lambda t: t + "\r\ndocument.getElementById('id-qui-nexiste-pas');\r\n"),
     Mutation("syntaxe_cassee", "erreur de syntaxe JavaScript", f"{WEB}/script.js", lambda t: t + "\r\n}}}\r\n", suites=("python", "js", "e2e"), attendu=("python", "js", "e2e")),
     # ---- scripts Python ------------------------------------------------------------------------------------------
-    Mutation("poids_vec3_exporteur_anciens", "ancien poids Vec3 dans exporter_sous_composantes.py", f"{PY}/exporter_sous_composantes.py",
-             lambda t: remplacer('"chomeur": ("Chomeur (1)", 0)', '"chomeur": ("Chomeur (1)", 0.25)')(remplacer('"aide": ("Emploi aidé (2)", 0.25)', '"aide": ("Emploi aidé (2)", 0)')(t))),
+    Mutation("poids_vec3_exporteur_anciens", "poids Vec3 inversés dans exporter_sous_composantes.py", f"{PY}/exporter_sous_composantes.py",
+             lambda t: remplacer('"chomeur": ("Chômeurs", 0)', '"chomeur": ("Chômeurs", 0.5)')(remplacer('apprentis)", 0.5)', 'apprentis)", 0)')(t))),
     Mutation("poids_vec3_oppchovec_anciens", "ancien POND_VEC3 dans oppchovec.py", f"{PY}/oppchovec.py", remplacer("POND_VEC3 = [1, 0.75, 0.5, 0, 0.25]", "POND_VEC3 = [1, 0.75, 0.5, 0.25, 0]")),
     Mutation("alpha_regeneration", "α modifié dans regenerer_data_scores.py", f"{PY}/regenerer_data_scores.py", remplacer("ALPHA, BETA = 2.5, 1.5", "ALPHA, BETA = 2.0, 1.5")),
     # ---- documentation ------------------------------------------------------------------------------------------
-    Mutation("doc_seuil_perime", "un seuil du README_FICHIERS.md ne correspond plus aux données", f"{WEB}/README_FICHIERS.md", remplacer("Classe 2 : 2.28 - 3.94", "Classe 2 : 2.41 - 3.94")),
+    Mutation("doc_seuil_perime", "un seuil du README_FICHIERS.md ne correspond plus aux données", f"{WEB}/README_FICHIERS.md", remplacer("Classe 2 : 3.30 - 4.55", "Classe 2 : 3.41 - 4.55")),
     Mutation("doc_fichier_inexistant", "le README cite un fichier qui n'existe pas", f"{WEB}/README_FICHIERS.md", remplacer("**sous_composantes.json**", "**sous_composantes_v2.json**")),
     Mutation("doc_echelle_trop_etroite", "une échelle documentée plus étroite que les données", "stage_ambroise/Code/VERIFICATION_COHERENCE_DONNEES.md", remplacer("**Vec4** : 0 à 5300", "**Vec4** : 0 à 5000")),
     # ---- comportements visibles dans le navigateur -------------------------------------------------------------------
