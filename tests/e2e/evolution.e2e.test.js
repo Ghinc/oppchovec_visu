@@ -261,3 +261,38 @@ test('Évolution : fenêtre « Toute la Corse » (tableau des variables, courbes
     assert.deepEqual(nouvellesErreurs(), []);
   });
 });
+
+test('Évolution : ⓘ de source à chaque ligne (Opp2 : Mobilités professionnelles pour le jour ; Cho2 : POP1B et NAT1, 16 ans et plus) ; un clic sur ⓘ ne replie pas la ligne', { skip: sauter }, async () => {
+  await avecAppli(async ({ page, nouvellesErreurs }) => {
+    await page.click('.tab-button[data-tab="evolutiontab"]');
+    await page.waitForFunction(() => typeof evolutionCouches !== 'undefined' && evolutionCouches.variation && document.querySelector('#evolution-legende-annees strong'));
+    await page.evaluate(() => evolutionFiche('Bastia'));
+    const sources = () => page.$$eval('#evolution-fiche .evolution-src', (e) => e.map((x) => x.dataset.src));
+    const s0 = await sources();
+    assert.ok(s0.length >= 14, `ⓘ des 4 scores et des 10 indicateurs : ${s0.length}`);
+    assert.ok(s0.some((t) => /^Opp2 · Diversité sociale/.test(t) && /Mobilités professionnelles/.test(t)));
+    assert.ok(s0.some((t) => /^Cho2 · Influence politique/.test(t) && /POP1B/.test(t) && /16 ans et plus/.test(t)));
+    assert.ok(!s0.some((t) => /catégories socioprofessionnelles\)$/m.test(t) && /^Opp2/.test(t) && !/Mobilités/.test(t)));
+
+    await page.click('.evolution-ligne-score[data-variable="Opp2"]');
+    const s1 = await sources();
+    const jour = s1.filter((t) => /^Présents de jour/.test(t));
+    assert.equal(jour.length, 7);
+    assert.ok(jour.filter((t) => /Mobilités professionnelles/.test(t)).length === 6 && jour.filter((t) => /Retraités/.test(t) && /commune de résidence/.test(t)).length === 1);
+    assert.equal(s1.filter((t) => /^Habitants/.test(t)).length, 8);
+
+    await page.click('.evolution-ligne-score[data-variable="Cho2"]');
+    const s2 = await sources();
+    assert.ok(s2.some((t) => /^Personnes de 16 ans et plus\n/.test(t) && /POP1B/.test(t)));
+    assert.ok(s2.some((t) => /^Étrangers de 18 ans et plus/.test(t) && /NAT1/.test(t)));
+
+    // survol : info-bulle flottante ; clic sur ⓘ : la ligne reste dépliée
+    const badge = page.locator('.evolution-ligne-score[data-variable="Cho2"] .evolution-src');
+    await badge.hover();
+    await page.waitForSelector('#evolution-src-tip:not([hidden])');
+    assert.match(await page.locator('#evolution-src-tip').innerText(), /Cho2/);
+    await badge.click();
+    assert.equal(await page.getAttribute('.evolution-ligne-score[data-variable="Cho2"]', 'aria-expanded'), 'true');
+    assert.deepEqual(nouvellesErreurs(), []);
+  });
+});
