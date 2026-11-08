@@ -227,3 +227,35 @@ test('Version thèse : sept onglets proposés, les autres masqués ; Comparer, E
     assert.deepEqual(nouvellesErreurs(), []);
   }, { siteThese: true });
 });
+
+test('Comparer ma commune : comparaison optimale, curseurs placés, toutes les communes reclassées avec ces poids, texte retiré si on change', { skip: sauter }, async () => {
+  await avecAppli(async ({ page, nouvellesErreurs }) => {
+    await choisir(page, 'Bastia');
+    await ouvrirOnglet(page);
+    await page.click('#comparer-poids-optimale');
+    await page.waitForSelector('#comparer-poids-retour', { state: 'visible' });
+    const v = await page.evaluate(() => ['comparer-p-opp', 'comparer-p-cho', 'comparer-p-vec'].map((id) => Number(document.getElementById(id).value)));
+    assert.equal(v[0] + v[1] + v[2], 1000);
+    assert.ok(v.every((x) => x >= 1));
+    const p = v.map((x) => x / 1000);
+    const idx = await page.evaluate((poids) => calculerIndiceBienEtre(scoresParCommuneRaw01, poids), p);
+    const rang = 1 + communes.filter((c) => idx[c] > idx.Bastia).length;
+    const resume = (await page.$eval('#comparer-resume', (e) => e.innerText)).replace(/\s+/g, ' ');
+    assert.ok(resume.includes('Comparaison optimale'), resume);
+    assert.ok(resume.includes(`Bastia est ${R.ordinalFr(rang)}`), resume);
+    // toutes les communes sont reclassées avec ces poids, pas seulement la commune choisie
+    const c = await couleursComparer(page);
+    for (const nom of communes) if (nom !== 'Bastia') assert.equal(c[nom], idx[nom] > idx.Bastia ? COULEURS.mieux : COULEURS.moins, nom);
+    // aucun tirage de poids ne fait mieux
+    for (const q of [[0.98, 0.01, 0.01], [0.01, 0.98, 0.01], [0.01, 0.01, 0.98], [1 / 3, 1 / 3, 1 / 3], [0.5, 0.25, 0.25]]) {
+      const i2 = await page.evaluate((poids) => calculerIndiceBienEtre(scoresParCommuneRaw01, poids), q);
+      assert.ok(1 + communes.filter((k) => i2[k] > i2.Bastia).length >= rang, String(q));
+    }
+    // toucher à la pondération ou changer de commune retire l'explication
+    await choisir(page, 'Corte');
+    assert.ok(!(await page.$eval('#comparer-resume', (e) => e.innerText)).includes('Comparaison optimale'));
+    await page.click('#comparer-poids-retour');
+    assert.ok(await page.isHidden('#comparer-poids-retour'));
+    assert.deepEqual(nouvellesErreurs(), []);
+  });
+});
