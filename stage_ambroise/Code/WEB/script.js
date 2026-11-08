@@ -534,6 +534,7 @@ function mettreAJourLegendes() {
             el.textContent = petitesCommunesTexte();
         });
     }
+    if (typeof petiteCommuneMentionTraduire === 'function') petiteCommuneMentionTraduire();
 
     // Mettre à jour les titres des onglets
     const tabOppChovec = document.getElementById('tab-oppchovec');
@@ -2736,6 +2737,7 @@ function afficherCommune(communeNom) {
                     : valeurIndice < 0 ? ' <em>(en deçà de la plus faible commune corse)</em>' : '';
   let indicateursHTML = `
     <p><strong>Commune :</strong> ${communeNom}</p>
+    ${typeof htmlMentionPetiteCommune === 'function' ? htmlMentionPetiteCommune(communeNom) : ''}
     <p><strong>OppChoVec :</strong> ${valeurIndice.toFixed(2)}/10${horsEchelle}</p>
     ${typeof htmlFourchetteRang === 'function' ? htmlFourchetteRang(communeNom) : ''}
     <h4>Indicateurs :</h4>
@@ -2808,6 +2810,7 @@ function afficherCommune(communeNom) {
 `;
 
   resultDiv.innerHTML = indicateursHTML;
+  if (typeof petiteCommuneMentionCompleter === 'function') petiteCommuneMentionCompleter(communeNom);
 
   // Debug: vérifier que les boutons sont bien dans le DOM
   console.log('🔍 Nombre de boutons .info-button créés:', document.querySelectorAll('.info-button').length);

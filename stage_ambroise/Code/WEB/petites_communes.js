@@ -97,3 +97,43 @@ async function mettreAJourPetitesCommunes(type) {
     const noms = petitesCommunesNoms();
     types.forEach(t => { if (PETITES_COMMUNES_CARTES.includes(t)) petitesCommunesDessiner(t, noms); });
 }
+
+// Mention toujours visible dans la fiche d'une commune de moins de 100 habitants (indépendante de la case des hachures).
+// La population est lue dans epci_agregation.json : si le fichier n'est pas encore chargé, la mention apparaît dès qu'il l'est.
+function petiteCommuneMentionTexte() {
+    return langueFrancais ? 'Petite commune : valeurs à lire avec prudence' : 'Small municipality: read the values with caution';
+}
+
+function petiteCommunePopulation(nom) {
+    if (typeof epciDonnees === 'undefined' || !epciDonnees) return undefined;
+    for (const e of epciDonnees.epci) if (e.communes[nom]) return e.communes[nom].pop_annee['2023'];
+    return undefined;
+}
+
+function petiteCommuneMentionRemplir(el, nom) {
+    const pop = petiteCommunePopulation(nom);
+    if (pop === undefined || !(pop < PETITES_COMMUNES_SEUIL)) { el.hidden = true; return; }
+    el.querySelector('.mention-petite-commune-texte').textContent = petiteCommuneMentionTexte();
+    el.title = langueFrancais
+        ? `Population municipale 2023 (INSEE) : ${pop} habitants. Sous ${PETITES_COMMUNES_SEUIL} habitants, les indicateurs reposent sur de très petits effectifs.`
+        : `Municipal population 2023 (INSEE): ${pop} inhabitants. Below ${PETITES_COMMUNES_SEUIL} inhabitants, indicators rest on very small counts.`;
+    el.hidden = false;
+}
+
+// À insérer dans la fiche ; appeler ensuite petiteCommuneMentionCompleter(nom)
+function htmlMentionPetiteCommune(nom) {
+    return `<p class="mention-petite-commune" data-commune="${nom.replace(/"/g, '&quot;')}" hidden style="margin: 4px 0 8px; padding: 4px 8px; border-left: 3px solid #b07a00; background: #fff6e0; color: #5a3d00; font-size: 0.9em;">⚠ <span class="mention-petite-commune-texte">${petiteCommuneMentionTexte()}</span></p>`;
+}
+
+async function petiteCommuneMentionCompleter(nom) {
+    const trouver = () => [...document.querySelectorAll('.mention-petite-commune')].filter(el => el.dataset.commune === nom);
+    if (!(typeof epciDonnees !== 'undefined' && epciDonnees)) {
+        if (typeof epciChargerDonnees !== 'function' || !await epciChargerDonnees()) return;
+    }
+    trouver().forEach(el => petiteCommuneMentionRemplir(el, nom));
+}
+
+// Changement de langue
+function petiteCommuneMentionTraduire() {
+    document.querySelectorAll('.mention-petite-commune').forEach(el => { if (!el.hidden) petiteCommuneMentionRemplir(el, el.dataset.commune); });
+}

@@ -60,3 +60,27 @@ test('petites communes : à l\'échelle EPCI rien n\'est signalé, au retour aux
     assert.deepEqual(nouvellesErreurs(), []);
   });
 });
+
+test('petites communes : mention « valeurs à lire avec prudence » toujours visible dans la fiche (case décochée), absente pour une grande commune, traduite', { skip: sauter }, async () => {
+  await avecAppli(async ({ page, nouvellesErreurs }) => {
+    assert.equal(await page.isChecked('#checkbox-petites-communes'), false);
+    const mention = '#resultCommune .mention-petite-commune';
+    await page.evaluate((n) => afficherCommune(n), attendues[0]);
+    await page.waitForSelector(`${mention}:not([hidden])`);
+    assert.equal((await page.locator(mention).innerText()).trim(), '⚠ Petite commune : valeurs à lire avec prudence');
+    assert.match(await page.locator(mention).getAttribute('title'), /Population municipale 2023 \(INSEE\) : \d+ habitants/);
+    await page.check('#checkbox-english');
+    assert.match(await page.locator(mention).innerText(), /Small municipality/);
+    await page.uncheck('#checkbox-english');
+
+    await page.evaluate(() => afficherCommune('Ajaccio'));
+    await page.waitForFunction(() => /Ajaccio/.test(document.getElementById('resultCommune').textContent));
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator(`${mention}:not([hidden])`).count(), 0);
+
+    // toutes les petites communes ont la mention, aucune autre
+    const r = await page.evaluate(() => Object.keys(indicateursCommune).filter((n) => petiteCommunePopulation(n) < 100).sort());
+    assert.deepEqual(r, attendues);
+    assert.deepEqual(nouvellesErreurs(), []);
+  });
+});
