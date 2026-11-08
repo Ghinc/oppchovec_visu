@@ -32,4 +32,4 @@ Trois données de l'outil n'avaient pas de source consignée. Ce document dit ce
 | Numérateur | `entreprises_par_commune.csv` (`C:/Users/comiti_g/Downloads`, 18/05/2026), en-tête « Insee - Statistiques locales », colonne « Unités légales (en nombre) 2023 ». | Élevée. |
 | Dénominateur | Population municipale 2023 (`pop_annee.2023` de `WEB/epci_agregation.json`). Le script qui a produit le JSON n'a pas été retrouvé. | Élevée sur la valeur, le fichier lu à l'époque reste inconnu. |
 
-**Ne pas écrire « entreprises »** sans préciser : une unité légale n'est pas exactement une entreprise, et le libellé de l'appli dit « entr./1000 hab. ». L'onglet Corrélation qui lit ce fichier est masqué dans la version de la thèse.
+**Ne pas écrire « entreprises »** sans préciser : une unité légale n'est pas exactement une entreprise, et l'appli l'écrit désormais « unités légales pour 1 000 habitants » (décision du 8 novembre 2026 ; auparavant « entr./1000 hab. »). L'onglet Corrélation qui lit ce fichier est masqué dans la version de la thèse.

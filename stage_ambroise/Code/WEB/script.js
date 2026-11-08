@@ -3778,7 +3778,7 @@ async function initialiserOngletCorrelation() {
                     }
                 },
                 scales: {
-                    x: { title: { display: true, text: 'Densité entrepreneuriale (entr./1000 hab.)' } },
+                    x: { title: { display: true, text: 'Densité entrepreneuriale (unités légales pour 1 000 habitants)' } },
                     y: { title: { display: true, text: 'OppChoVec (0–10)' } }
                 }
             }
@@ -3822,7 +3822,7 @@ async function initialiserOngletCorrelation() {
             const dens = _densiteEntrepreneuriale[nom];
             layer.bindPopup(`<strong>${nom}</strong><br>
                 OppChoVec : ${occ !== undefined ? occ.toFixed(2) : 'N/A'}<br>
-                Densité : ${dens !== undefined ? dens.toFixed(1) + ' entr./1000 hab.' : 'N/A'}<br>
+                Densité : ${dens !== undefined ? dens.toFixed(1) + ' unités légales pour 1 000 habitants' : 'N/A'}<br>
                 Résidu : <strong>${res !== undefined ? (res > 0 ? '+' : '') + res.toFixed(2) : 'N/A'}</strong>`);
         }
     }).addTo(carte);
@@ -3950,7 +3950,7 @@ async function initialiserCorrInverse() {
                 },
                 scales: {
                     x: { title: { display: true, text: 'OppChoVec (0–10)' } },
-                    y: { title: { display: true, text: 'Densité entrepreneuriale (entr./1000 hab.)' } }
+                    y: { title: { display: true, text: 'Densité entrepreneuriale (unités légales pour 1 000 habitants)' } }
                 }
             }
         });
@@ -3993,8 +3993,8 @@ async function initialiserCorrInverse() {
             const dens = _densiteEntrepreneuriale[nom];
             layer.bindPopup(`<strong>${nom}</strong><br>
                 OppChoVec : ${occ !== undefined ? occ.toFixed(2) : 'N/A'}<br>
-                Densité observée : ${dens !== undefined ? dens.toFixed(1) + ' entr./1000 hab.' : 'N/A'}<br>
-                Densité attendue : ${occ !== undefined ? (slope * occ + intercept).toFixed(1) + ' entr./1000 hab.' : 'N/A'}<br>
+                Densité observée : ${dens !== undefined ? dens.toFixed(1) + ' unités légales pour 1 000 habitants' : 'N/A'}<br>
+                Densité attendue : ${occ !== undefined ? (slope * occ + intercept).toFixed(1) + ' unités légales pour 1 000 habitants' : 'N/A'}<br>
                 Résidu : <strong>${res !== undefined ? (res > 0 ? '+' : '') + res.toFixed(2) : 'N/A'}</strong>`);
         }
     }).addTo(carte2);
@@ -4322,7 +4322,7 @@ async function initialiserCorrSubjectifDens() {
                     }}}
                 },
                 scales: {
-                    x: { title: { display: true, text: 'Densité entrepreneuriale (entr./1000 hab.)' } },
+                    x: { title: { display: true, text: 'Densité entrepreneuriale (unités légales pour 1 000 habitants)' } },
                     y: { title: { display: true, text: 'Score bien-être subjectif (1–5)' }, min: 1, max: 5 }
                 }
             }
@@ -4386,13 +4386,13 @@ async function initialiserCorrSubjectifDens() {
                     ? `Résidu : <strong>${(p.residual > 0 ? '+' : '') + p.residual.toFixed(3)}</strong><br>`
                     : '';
                 layer.bindPopup(`<strong>${nom}</strong><br>
-                    Densité : ${p.dens.toFixed(1)} entr./1000 hab.<br>
+                    Densité : ${p.dens.toFixed(1)} unités légales pour 1 000 habitants<br>
                     B-E subjectif : <strong>${p.subjScore.toFixed(3)}</strong> (n=${p.n})<br>
                     B-E attendu : ${attendu}<br>
                     ${residuTxt}`);
             } else {
                 layer.bindPopup(`<strong>${nom}</strong><br>
-                    Densité : ${dens !== undefined ? dens.toFixed(1) + ' entr./1000 hab.' : 'N/A'}<br>
+                    Densité : ${dens !== undefined ? dens.toFixed(1) + ' unités légales pour 1 000 habitants' : 'N/A'}<br>
                     <em style="color:#888;">Pas de données bien-être subjectif</em>`);
             }
         }
@@ -4496,7 +4496,7 @@ async function initialiserOngletEntreprises() {
         onEachFeature: (feature, l) => {
             const nom = feature.properties.nom;
             const val = _densiteEntrepreneuriale[nom];
-            l.bindPopup(`<strong>${nom}</strong><br>Densité : ${val !== undefined ? val.toFixed(1) + ' entr./1000 hab.' : 'N/A'}`);
+            l.bindPopup(`<strong>${nom}</strong><br>Densité : ${val !== undefined ? val.toFixed(1) + ' unités légales pour 1 000 habitants' : 'N/A'}`);
         }
     }).addTo(carte);
 

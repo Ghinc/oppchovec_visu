@@ -54,5 +54,18 @@ class VersionsFigees(unittest.TestCase):
             self.assertRegex(l, r"^[A-Za-z0-9_-]+==[\w.]+$")
 
 
+class LibellesDecides(unittest.TestCase):
+    """Libellés décidés le 8 novembre 2026."""
+    def test_densite_en_unites_legales(self):
+        js = (WEB / "script.js").read_text(encoding="utf-8")
+        self.assertNotIn("entr./1000", js)
+        self.assertGreaterEqual(js.count("unités légales pour 1 000 habitants"), 9)
+
+    def test_citation_du_reseau_routier(self):
+        citation = "IGN, BD Corse, diffusé par data.corsica, mise à jour du 13 février 2008 ; fond de carte uniquement"
+        for f in (RACINE / "index.html", WEB / "script.js", WEB / "README_FICHIERS.md", RACINE / "stage_ambroise/Code/PROVENANCES_RETROUVEES.md"):
+            self.assertIn(citation, f.read_text(encoding="utf-8"), f.name)
+
+
 if __name__ == "__main__":
     unittest.main()
