@@ -422,7 +422,7 @@ function ajouterLegendeTraits(carte) {
                     <svg width="30" height="3" style="margin-right: 8px;">
                         <line x1="0" y1="1.5" x2="30" y2="1.5" stroke="#ff0000" stroke-width="2" opacity="0.7" />
                     </svg>
-                    <span class="legende-routes">${traductions[lang].routesPrincipales}</span>
+                    <span class="legende-routes" title="${sourceRoutes()}">${traductions[lang].routesPrincipales}</span>
                 </div>
 
                 <div style="display: flex; align-items: center;">
@@ -528,6 +528,7 @@ function mettreAJourLegendes() {
     });
     document.querySelectorAll('.legende-routes').forEach(el => {
         el.textContent = traductions[lang].routesPrincipales;
+        el.title = sourceRoutes();
     });
     if (typeof petitesCommunesTexte === 'function') {
         document.querySelectorAll('.legende-petites-communes-texte').forEach(el => {
@@ -535,6 +536,8 @@ function mettreAJourLegendes() {
         });
     }
     if (typeof petiteCommuneMentionTraduire === 'function') petiteCommuneMentionTraduire();
+    const infoRoutes = document.getElementById('info-source-routes');
+    if (infoRoutes) infoRoutes.title = sourceRoutes();
 
     // Mettre à jour les titres des onglets
     const tabOppChovec = document.getElementById('tab-oppchovec');
@@ -979,6 +982,10 @@ async function telechargerCarte(carte, mapType) {
     }
 }
 
+// Source du réseau routier (infobulles du titre de la section et des légendes)
+const SOURCE_ROUTES = { fr: 'Réseau routier : IGN, BD Corse, diffusé par data.corsica, mise à jour du 13 février 2008 ; fond de carte uniquement.', en: 'Road network: IGN, BD Corse, distributed by data.corsica, updated 13 February 2008; base map only.' };
+function sourceRoutes() { return SOURCE_ROUTES[langueFrancais ? 'fr' : 'en']; }
+
 // Réseau routier : chaque fichier n'est chargé que lorsque sa case est cochée (seules les nationales le sont à l'ouverture, dans leur version allégée).
 const ROUTES_FICHIERS = {
     nationales: 'routes_nationales_legeres.geojson',
@@ -1333,7 +1340,7 @@ function afficherCarteUnique(mapId, type, geojsonData, indicateursDict, titre) {
                 <svg width="30" height="3" style="margin-right: 8px;">
                     <line x1="0" y1="1.5" x2="30" y2="1.5" stroke="#ff0000" stroke-width="2" opacity="0.7" />
                 </svg>
-                <span class="legende-routes" style="font-size: 11px;">${traductions[lang].routesPrincipales}</span>
+                <span class="legende-routes" title="${sourceRoutes()}" style="font-size: 11px;">${traductions[lang].routesPrincipales}</span>
             </div>
         `;
 
@@ -1624,7 +1631,7 @@ function ajouterLegendeLISA(carte, seuil) {
                     <svg width="26" height="3" style="margin-right: 6px;">
                         <line x1="0" y1="1.5" x2="26" y2="1.5" stroke="#ff0000" stroke-width="2" opacity="0.7" />
                     </svg>
-                    <span class="legende-routes" style="font-size: 10px;">${traductions[lang].routesPrincipales}</span>
+                    <span class="legende-routes" title="${sourceRoutes()}" style="font-size: 10px;">${traductions[lang].routesPrincipales}</span>
                 </div>
 
                 <div style="display: flex; align-items: center; margin: 4px 0;">
@@ -1927,7 +1934,7 @@ function ajouterLegendeCAH(carte, nClusters, cahData) {
                     <svg width="30" height="3" style="margin-right: 8px;">
                         <line x1="0" y1="1.5" x2="30" y2="1.5" stroke="#ff0000" stroke-width="2" opacity="0.7" />
                     </svg>
-                    <span class="legende-routes" style="font-size: 11px;">${traductions[lang].routesPrincipales}</span>
+                    <span class="legende-routes" title="${sourceRoutes()}" style="font-size: 11px;">${traductions[lang].routesPrincipales}</span>
                 </div>
 
                 <div style="display: flex; align-items: center; margin: 5px 0;">

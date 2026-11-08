@@ -62,3 +62,21 @@ test('routes à la demande : si un fichier ne se charge pas, la case se décoche
     assert.equal(await nbSegments(page), 647);
   });
 });
+
+test('routes : la source du réseau (IGN, BD Corse, data.corsica, 2008, fond de carte) figure dans l\'infobulle du titre et des légendes, dans les deux langues', { skip: sauter }, async () => {
+  await avecContexte(async (contexte, url) => {
+    const { page, nouvellesErreurs } = await ouvrirAppli(contexte, url);
+    await page.waitForFunction(() => document.querySelectorAll('.legende-routes').length >= 4, null, { timeout: 30000 });
+    const attendu = 'Réseau routier : IGN, BD Corse, diffusé par data.corsica, mise à jour du 13 février 2008 ; fond de carte uniquement.';
+    assert.equal(await page.getAttribute('#info-source-routes', 'title'), attendu);
+    assert.match(await page.locator('[data-translate="routes-title"]').innerText(), /Affichage des routes/);
+    const titres = await page.$$eval('.legende-routes', (e) => e.map((x) => x.title));
+    assert.ok(titres.length >= 4);
+    for (const t of titres) assert.equal(t, attendu);
+    await page.check('#checkbox-english');
+    assert.match(await page.getAttribute('#info-source-routes', 'title'), /^Road network: IGN, BD Corse/);
+    assert.equal(await page.locator('#info-source-routes').count(), 1);
+    await page.uncheck('#checkbox-english');
+    assert.deepEqual(nouvellesErreurs(), []);
+  });
+});

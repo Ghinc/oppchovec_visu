@@ -13,7 +13,7 @@ Trois données de l'outil n'avaient pas de source consignée. Ce document dit ce
 
 **Conséquence** : ce réseau peut dater de 2008 ou d'avant. Il ne sert que de fond de carte et n'entre dans aucun calcul : Vec4 utilise un réseau OpenStreetMap distinct.
 
-**Citation possible** : « Réseau routier de Corse, IGN, BD Corse, via data.corsica (mise à jour indiquée : 13/02/2008) ».
+**Citation retenue (décision du 8 novembre 2026)** : « IGN, BD Corse, diffusé par data.corsica, mise à jour du 13 février 2008 ; fond de carte uniquement ». Elle figure dans l'infobulle ⓘ de la section « Affichage des routes » et sur la ligne « routes » des légendes.
 
 ## Points de départ de Vec4 (`communes_corse_coordonnees.csv`)
 
