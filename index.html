@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <title>Interactive OppChoVec</title>
-  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"></script>
-  <link rel="stylesheet" href="stage_ambroise/Code/WEB/dashboard.css?v=20261017a">
+  <link rel="stylesheet" href="stage_ambroise/Code/WEB/dashboard.css?v=20261108a">
 </head>
 <body>
   <div id="app">
@@ -36,7 +36,7 @@
 
       <!-- Contrôle du réseau routier -->
       <div class="section">
-        <h2 data-translate="routes-title">3. Affichage des routes</h2>
+        <h2><span data-translate="routes-title">3. Affichage des routes</span> <span id="info-source-routes" class="info-source-routes" tabindex="0" style="cursor: help; font-size: 0.8em; font-weight: normal;" title="Réseau routier : IGN, BD Corse, diffusé par data.corsica, mise à jour du 13 février 2008 ; fond de carte uniquement.">ⓘ</span></h2>
         <div style="display: flex; flex-direction: column; gap: 0.5em;">
           <label style="display: flex; align-items: center; cursor: pointer;">
             <input type="checkbox" id="checkbox-nationales" class="route-checkbox" checked>
@@ -54,6 +54,10 @@
             <input type="checkbox" id="checkbox-toutes" class="route-checkbox">
             <span style="margin-left: 0.5em;" data-translate="routes-all">Toutes les routes (7002)</span>
           </label>
+          <label style="display: flex; align-items: center; cursor: pointer; margin-top: 0.5em;" title="Cartes OppChoVec, Opp, Cho et Vec. Population municipale 2023 (INSEE). Même seuil que l'onglet Évolution : sous 100 habitants, les indicateurs reposent sur de très petits effectifs.">
+            <input type="checkbox" id="checkbox-petites-communes">
+            <span style="margin-left: 0.5em;" data-translate="petites-communes">Hachurer les communes de moins de 100 habitants</span>
+          </label>
         </div>
       </div>
 
@@ -61,7 +65,7 @@
       <div class="section">
         <h2>4. Language</h2>
         <label style="display: flex; align-items: center; cursor: pointer;">
-          <input type="checkbox" id="checkbox-english" checked>
+          <input type="checkbox" id="checkbox-english">
           <span style="margin-left: 0.5em;">English labels</span>
         </label>
         <label style="display: flex; align-items: center; cursor: pointer; margin-top: 0.5em;">
@@ -142,6 +146,7 @@
             <button type="button" id="comparer-recalculer">Recalculer</button>
             <button type="button" id="comparer-poids-betti" title="Poids de Betti et al. (2008)">Poids de Betti</button>
             <button type="button" id="comparer-poids-egaux">Poids égaux</button>
+            <button type="button" id="comparer-poids-optimale" title="Cherche les poids qui donnent le meilleur rang à la commune choisie et recalcule la carte">Comparaison optimale</button>
             <button type="button" id="comparer-poids-retour" hidden>Revenir à la carte d'origine</button>
           </div>
           <div id="comparer-resume" class="comparer-resume"></div>
@@ -534,12 +539,13 @@
   <script src="stage_ambroise/Code/WEB/lisa_data_betti.js?v=20261017a"></script>
   <script src="stage_ambroise/Code/WEB/lisa_data_betti_1pct.js?v=20261017a"></script>
   <script src="stage_ambroise/Code/WEB/cah_data.js?v=20261017a"></script>
-  <script src="stage_ambroise/Code/WEB/evolution.js?v=20261023a"></script>
+  <script src="stage_ambroise/Code/WEB/evolution.js?v=20261108a"></script>
   <script src="stage_ambroise/Code/WEB/epci.js?v=20261023a"></script>
-  <script src="stage_ambroise/Code/WEB/rang_fourchette.js?v=20261102b"></script>
-  <script src="stage_ambroise/Code/WEB/comparer.js?v=20261104b"></script>
+  <script src="stage_ambroise/Code/WEB/petites_communes.js?v=20261108a"></script>
+  <script src="stage_ambroise/Code/WEB/rang_fourchette.js?v=20261106a"></script>
+  <script src="stage_ambroise/Code/WEB/comparer.js?v=20261106a"></script>
   <script src="stage_ambroise/Code/WEB/electre_tri.js?v=20261104c"></script>
-  <script src="stage_ambroise/Code/WEB/site.js?v=20261104b"></script>
-  <script src="stage_ambroise/Code/WEB/script.js?v=20261104b"></script>
+  <script src="stage_ambroise/Code/WEB/site.js?v=20261106a"></script>
+  <script src="stage_ambroise/Code/WEB/script.js?v=20261108c"></script>
 </body>
 </html>

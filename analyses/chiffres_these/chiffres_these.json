@@ -1,0 +1,581 @@
+{
+ "communes": 360,
+ "betti": {
+  "Opp": {
+   "moyenne": 0.5506441606960405,
+   "ecart_type": 0.15970474079268715,
+   "cv": 0.29003256947429124,
+   "correlations": {
+    "Opp": 1.0,
+    "Cho": -0.37944567752456393,
+    "Vec": 0.2226419771434703
+   },
+   "moyenne_abs_rho": 0.5340292182226781,
+   "p_brut": 0.5431024363040642,
+   "p_k": 0.4414437692522905
+  },
+  "Cho": {
+   "moyenne": 0.8887532777144714,
+   "ecart_type": 0.10467001580114212,
+   "cv": 0.11777173533504459,
+   "correlations": {
+    "Opp": -0.37944567752456393,
+    "Cho": 1.0,
+    "Vec": 0.027487993856611104
+   },
+   "moyenne_abs_rho": 0.4689778904603917,
+   "p_brut": 0.25112428054855435,
+   "p_k": 0.20411848952571882
+  },
+  "Vec": {
+   "moyenne": 0.4380893217247097,
+   "ecart_type": 0.07960546799178594,
+   "cv": 0.18171058741716856,
+   "correlations": {
+    "Opp": 0.2226419771434703,
+    "Cho": 0.027487993856611104,
+    "Vec": 1.0
+   },
+   "moyenne_abs_rho": 0.4167099903333605,
+   "p_brut": 0.436060069670524,
+   "p_k": 0.3544377412219906
+  }
+ },
+ "indice_fichier_correspond_a": {
+  "betti": 2.024981605694127,
+  "egaux": 0.0
+ },
+ "extremes": {
+  "indice_betti": {
+   "a_0": [
+    "Érone"
+   ],
+   "a_10": [
+    "Afa"
+   ]
+  },
+  "indice_egaux": {
+   "a_0": [
+    "Érone"
+   ],
+   "a_10": [
+    "Afa"
+   ]
+  },
+  "Opp": {
+   "a_0": [
+    "Valle-d'Orezza"
+   ],
+   "a_10": [
+    "Ajaccio"
+   ]
+  },
+  "Cho": {
+   "a_0": [
+    "Bastia"
+   ],
+   "a_10": [
+    "Alzi",
+    "Arro",
+    "Azzana",
+    "Bilia",
+    "Campi",
+    "Cardo-Torgia",
+    "Carpineto",
+    "Carticasi",
+    "Castiglione",
+    "Cristinacce",
+    "Erbajolo",
+    "Favalello",
+    "Focicchia",
+    "Lano",
+    "Lopigna",
+    "Matra",
+    "Moïta",
+    "Ortale",
+    "Parata",
+    "Penta-Acquatella",
+    "Pianello",
+    "Piano",
+    "Piazzole",
+    "Piedipartino",
+    "Popolasca",
+    "Prato-di-Giovellina",
+    "Quercitello",
+    "Renno",
+    "Rusio",
+    "Salice",
+    "San-Gavino-di-Fiumorbo",
+    "Sant'Andréa-di-Bozio",
+    "Sorbollano",
+    "Sorio",
+    "Tarrano",
+    "Urbalacone",
+    "Valle-d'Orezza",
+    "Zoza"
+   ]
+  },
+  "Vec": {
+   "a_0": [
+    "Ota"
+   ],
+   "a_10": [
+    "Afa"
+   ]
+  }
+ },
+ "spearman_betti_egaux": 0.9265205235637106,
+ "deplacement_de_rang": {
+  "median": 21.0,
+  "max": 219,
+  "communes_qui_bougent_de_plus_de_10": 255
+ },
+ "suivies_ponderations": {
+  "Ajaccio": {
+   "betti": [
+    5.963332143333179,
+    58
+   ],
+   "egaux": [
+    3.9487089712618664,
+    273
+   ]
+  },
+  "Bastia": {
+   "betti": [
+    4.593840382164374,
+    163
+   ],
+   "egaux": [
+    2.676803345501958,
+    344
+   ]
+  },
+  "Porto-Vecchio": {
+   "betti": [
+    5.39916376779175,
+    97
+   ],
+   "egaux": [
+    3.3741821620976227,
+    316
+   ]
+  },
+  "Afa": {
+   "betti": [
+    10.0,
+    1
+   ],
+   "egaux": [
+    10.0,
+    1
+   ]
+  },
+  "Érone": {
+   "betti": [
+    0.0,
+    360
+   ],
+   "egaux": [
+    0.0,
+    360
+   ]
+  }
+ },
+ "jenks": {
+  "indice_betti": {
+   "seuils": [
+    2.9372855479039512,
+    4.32814199354917,
+    5.614403446119189,
+    7.234026287638887
+   ],
+   "effectifs": [
+    88,
+    94,
+    98,
+    64,
+    16
+   ],
+   "ecart_au_fichier": 0.3602643355576043
+  },
+  "indice_egaux": {
+   "seuils": [
+    3.2975498834615555,
+    4.553412431616662,
+    5.747460444193996,
+    7.463514233537021
+   ],
+   "effectifs": [
+    43,
+    97,
+    108,
+    95,
+    17
+   ],
+   "ecart_au_fichier": 0.0
+  },
+  "Opp": {
+   "seuils": [
+    3.4686988766670543,
+    4.866335100099387,
+    6.079619263329883,
+    7.310451823940015
+   ],
+   "effectifs": [
+    46,
+    61,
+    57,
+    79,
+    117
+   ],
+   "ecart_au_fichier": 0.0
+  },
+  "Cho": {
+   "seuils": [
+    1.2034040808481166,
+    5.661520698610722,
+    7.859482338247389,
+    9.039052573352885
+   ],
+   "effectifs": [
+    3,
+    15,
+    63,
+    141,
+    138
+   ],
+   "ecart_au_fichier": 0.0
+  },
+  "Vec": {
+   "seuils": [
+    2.6138274287272116,
+    3.9649625263632315,
+    5.242951071721757,
+    7.300938274686807
+   ],
+   "effectifs": [
+    37,
+    108,
+    138,
+    67,
+    10
+   ],
+   "ecart_au_fichier": 0.0
+  },
+  "fichier_date": "2026-11-04"
+ },
+ "fourchettes": {
+  "largeur_min": 135,
+  "largeur_mediane": 289.0,
+  "largeur_max": 357,
+  "communes_largeur_min": [
+   "Piedicorte-di-Gaggio"
+  ],
+  "communes_largeur_max": [
+   "Ajaccio",
+   "Bastia",
+   "Porto-Vecchio"
+  ],
+  "fixes": 0,
+  "suivies": {
+   "Ajaccio": {
+    "meilleur": 1,
+    "pire": 358,
+    "largeur": 357,
+    "effectifs": {
+     "mieux": 0,
+     "moins": 2,
+     "identiques": 0,
+     "depend": 357
+    },
+    "rang_betti": 58,
+    "rang_egaux": 273
+   },
+   "Bastia": {
+    "meilleur": 3,
+    "pire": 360,
+    "largeur": 357,
+    "effectifs": {
+     "mieux": 2,
+     "moins": 0,
+     "identiques": 0,
+     "depend": 357
+    },
+    "rang_betti": 163,
+    "rang_egaux": 344
+   },
+   "Porto-Vecchio": {
+    "meilleur": 2,
+    "pire": 359,
+    "largeur": 357,
+    "effectifs": {
+     "mieux": 1,
+     "moins": 1,
+     "identiques": 0,
+     "depend": 357
+    },
+    "rang_betti": 97,
+    "rang_egaux": 316
+   },
+   "Afa": {
+    "meilleur": 1,
+    "pire": 221,
+    "largeur": 220,
+    "effectifs": {
+     "mieux": 0,
+     "moins": 139,
+     "identiques": 0,
+     "depend": 220
+    },
+    "rang_betti": 1,
+    "rang_egaux": 1
+   },
+   "Érone": {
+    "meilleur": 166,
+    "pire": 360,
+    "largeur": 194,
+    "effectifs": {
+     "mieux": 165,
+     "moins": 0,
+     "identiques": 0,
+     "depend": 194
+    },
+    "rang_betti": 360,
+    "rang_egaux": 360
+   }
+  },
+  "controle_rangs_dans_fourchette": true
+ },
+ "serie": {
+  "moyenne": [
+   2.536898475165706,
+   3.396860569179126
+  ],
+  "progression_stable_recul_seuil_0_5": [
+   223,
+   117,
+   20
+  ],
+  "ecart_type_variation_par_taille": {
+   "moins de 100": {
+    "communes": 121,
+    "ecart_type": 1.0268161753448393
+   },
+   "100 à 999": {
+    "communes": 183,
+    "ecart_type": 0.9331370071175832
+   },
+   "1 000 et plus": {
+    "communes": 56,
+    "ecart_type": 0.8057888794635261
+   }
+  },
+  "p_k_betti": {
+   "Opp": 0.4369737176256307,
+   "Cho": 0.22519201446926068,
+   "Vec": 0.33783426790510845
+  }
+ },
+ "effectifs": {
+  "opp1_moins_de_100_personnes_18_plus_non_scolarisees": 142,
+  "vec3_moins_de_50_actifs": 148,
+  "opp2_moins_de_10_actifs_occupes_de_jour": 83,
+  "opp4_4g_100_pct": 331,
+  "vec4_mediane": 153.0,
+  "vec4_max": 5278.0,
+  "vec4_commune_max": "Afa",
+  "vec4_a_zero": 1,
+  "vec1_secret_statistique": [
+   "Alzi",
+   "Ampriani",
+   "Lano",
+   "Mausoléo",
+   "Parata",
+   "Piazzali",
+   "Poggio-Marinaccio",
+   "Érone"
+  ]
+ },
+ "vec4_depart": {
+  "fichier": "C:\\These\\outil_visu_lebon\\Stage Ambroise\\Code\\Python\\communes_corse_coordonnees.csv",
+  "communes": 360,
+  "mairies_trouvees": 360,
+  "ecart_median_km": 1.4599962647726406,
+  "ecart_max_km": 9.42304619009842,
+  "commune_ecart_max": "San-Gavino-di-Tenda",
+  "plus_de_3_km": 57,
+  "plus_de_5_km": 19,
+  "les_plus_decalees": [
+   {
+    "commune": "San-Gavino-di-Tenda",
+    "ecart_km": 9.42304619009842,
+    "vec4": 47.0,
+    "code": "2B301",
+    "depart": [
+     9.1688,
+     42.6448
+    ],
+    "mairie": [
+     9.2649,
+     42.5981
+    ]
+   },
+   {
+    "commune": "Zonza",
+    "ecart_km": 9.18611074096781,
+    "vec4": 424.0,
+    "code": "2A362",
+    "depart": [
+     9.2719,
+     41.7145
+    ],
+    "mairie": [
+     9.1715,
+     41.7493
+    ]
+   },
+   {
+    "commune": "Santo-Pietro-di-Tenda",
+    "ecart_km": 8.470543044299363,
+    "vec4": 15.0,
+    "code": "2B314",
+    "depart": [
+     9.1995,
+     42.6676
+    ],
+    "mairie": [
+     9.2587,
+     42.6051
+    ]
+   },
+   {
+    "commune": "San-Gavino-di-Carbini",
+    "ecart_km": 7.8364596397624355,
+    "vec4": 94.0,
+    "code": "2A300",
+    "depart": [
+     9.2298,
+     41.686
+    ],
+    "mairie": [
+     9.1481,
+     41.7213
+    ]
+   },
+   {
+    "commune": "Corte",
+    "ecart_km": 7.704826060324153,
+    "vec4": 500.0,
+    "code": "2B096",
+    "depart": [
+     9.0691,
+     42.2737
+    ],
+    "mairie": [
+     9.1493,
+     42.3095
+    ]
+   },
+   {
+    "commune": "Grosseto-Prugna",
+    "ecart_km": 7.59118299531707,
+    "vec4": 848.0,
+    "code": "2A130",
+    "depart": [
+     8.8755,
+     41.8856
+    ],
+    "mairie": [
+     8.9643,
+     41.8686
+    ]
+   },
+   {
+    "commune": "Marignana",
+    "ecart_km": 7.240434035955273,
+    "vec4": 199.0,
+    "code": "2A154",
+    "depart": [
+     8.7193,
+     42.209
+    ],
+    "mairie": [
+     8.8006,
+     42.2338
+    ]
+   },
+   {
+    "commune": "Quenza",
+    "ecart_km": 7.239917636433983,
+    "vec4": 143.0,
+    "code": "2A254",
+    "depart": [
+     9.2156,
+     41.7948
+    ],
+    "mairie": [
+     9.1379,
+     41.7651
+    ]
+   },
+   {
+    "commune": "Calenzana",
+    "ecart_km": 6.792190376584772,
+    "vec4": 808.0,
+    "code": "2B049",
+    "depart": [
+     8.7864,
+     42.4736
+    ],
+    "mairie": [
+     8.8554,
+     42.5074
+    ]
+   },
+   {
+    "commune": "Sari-Solenzara",
+    "ecart_km": 6.68895542190436,
+    "vec4": 221.0,
+    "code": "2A269",
+    "depart": [
+     9.3395,
+     41.8163
+    ],
+    "mairie": [
+     9.3961,
+     41.8592
+    ]
+   },
+   {
+    "commune": "Tallone",
+    "ecart_km": 6.528446865599069,
+    "vec4": 233.0,
+    "code": "2B320",
+    "depart": [
+     9.4697,
+     42.1897
+    ],
+    "mairie": [
+     9.4139,
+     42.2314
+    ]
+   },
+   {
+    "commune": "Sartène",
+    "ecart_km": 6.060428950719686,
+    "vec4": 390.0,
+    "code": "2A272",
+    "depart": [
+     8.9326,
+     41.5752
+    ],
+    "mairie": [
+     8.9719,
+     41.6211
+    ]
+   }
+  ],
+  "date_lecture": "2026-11-08"
+ }
+}

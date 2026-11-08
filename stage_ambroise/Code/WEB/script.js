@@ -38,9 +38,9 @@ let data_indicateursOriginaux = {}
         departementales: null,
         communales: null,
         toutes: null
-    }  // Données GeoJSON du réseau routier par type
+    }  // Données GeoJSON du réseau routier par type, remplies à la demande
     let routesLayers = {}  // Couches de routes pour chaque carte et type
-    let langueFrancais = false  // Langue par défaut : anglais (checkbox cochée)
+    let langueFrancais = true  // Langue par défaut : français, donc OppChoVec et Vec (case « English labels » décochée ; cochée : OppChoLiv et Liv)
 
 // Traductions
 const traductions = {
@@ -70,6 +70,7 @@ const traductions = {
             "routes-departmental": "Routes départementales (2654)",
             "routes-municipal": "Routes communales (3686)",
             "routes-all": "Toutes les routes (7002)",
+            "petites-communes": "Hachurer les communes de moins de 100 habitants",
             "language-title": "4. Langue / Language",
             "language-english": "Libellés en anglais"
         },
@@ -112,6 +113,7 @@ const traductions = {
             "routes-departmental": "Departmental roads (2654)",
             "routes-municipal": "Municipal roads (3686)",
             "routes-all": "All roads (7002)",
+            "petites-communes": "Hatch municipalities under 100 inhabitants",
             "language-title": "4. Language / Langue",
             "language-english": "English labels"
         },
@@ -420,7 +422,7 @@ function ajouterLegendeTraits(carte) {
                     <svg width="30" height="3" style="margin-right: 8px;">
                         <line x1="0" y1="1.5" x2="30" y2="1.5" stroke="#ff0000" stroke-width="2" opacity="0.7" />
                     </svg>
-                    <span class="legende-routes">${traductions[lang].routesPrincipales}</span>
+                    <span class="legende-routes" title="${sourceRoutes()}">${traductions[lang].routesPrincipales}</span>
                 </div>
 
                 <div style="display: flex; align-items: center;">
@@ -526,7 +528,16 @@ function mettreAJourLegendes() {
     });
     document.querySelectorAll('.legende-routes').forEach(el => {
         el.textContent = traductions[lang].routesPrincipales;
+        el.title = sourceRoutes();
     });
+    if (typeof petitesCommunesTexte === 'function') {
+        document.querySelectorAll('.legende-petites-communes-texte').forEach(el => {
+            el.textContent = petitesCommunesTexte();
+        });
+    }
+    if (typeof petiteCommuneMentionTraduire === 'function') petiteCommuneMentionTraduire();
+    const infoRoutes = document.getElementById('info-source-routes');
+    if (infoRoutes) infoRoutes.title = sourceRoutes();
 
     // Mettre à jour les titres des onglets
     const tabOppChovec = document.getElementById('tab-oppchovec');
@@ -971,53 +982,108 @@ async function telechargerCarte(carte, mapType) {
     }
 }
 
-// Fonction pour charger le réseau routier depuis les fichiers GeoJSON
-async function chargerReseauRoutier() {
-    // Vérifier si déjà chargé
-    if (routesGeojson.nationales && routesGeojson.departementales &&
-        routesGeojson.communales && routesGeojson.toutes) {
-        console.log('ℹ️ Réseau routier déjà en cache');
-        return routesGeojson;
+// Source du réseau routier (infobulles du titre de la section et des légendes)
+const SOURCE_ROUTES = { fr: 'Réseau routier : IGN, BD Corse, diffusé par data.corsica, mise à jour du 13 février 2008 ; fond de carte uniquement.', en: 'Road network: IGN, BD Corse, distributed by data.corsica, updated 13 February 2008; base map only.' };
+function sourceRoutes() { return SOURCE_ROUTES[langueFrancais ? 'fr' : 'en']; }
+
+// Réseau routier : chaque fichier n'est chargé que lorsque sa case est cochée (seules les nationales le sont à l'ouverture, dans leur version allégée).
+const ROUTES_FICHIERS = {
+    nationales: 'routes_nationales_legeres.geojson',
+    departementales: 'routes_departementales.geojson',
+    communales: 'routes_communales.geojson',
+    toutes: 'routes_toutes.geojson'
+};
+const routesChargements = {};  // chargements en cours, par type : une seule requête même si plusieurs cartes le demandent
+
+function signalerEtatRoutes(type, texte) {
+    const checkbox = document.getElementById(`checkbox-${type}`);
+    const label = checkbox && checkbox.parentElement;
+    if (!label || !label.querySelector) return;
+    let etat = label.querySelector('.route-etat');
+    if (!texte) {
+        if (etat) etat.remove();
+        return;
     }
+    if (!etat) {
+        etat = document.createElement('small');
+        etat.className = 'route-etat';
+        etat.style.marginLeft = '0.5em';
+        etat.style.color = '#666';
+        label.appendChild(etat);
+    }
+    etat.textContent = texte;
+}
 
-    console.log('📡 Chargement des réseaux routiers...');
-
-    const fichiers = {
-        nationales: BASE_PATH + 'routes_nationales.geojson',
-        departementales: BASE_PATH + 'routes_departementales.geojson',
-        communales: BASE_PATH + 'routes_communales.geojson',
-        toutes: BASE_PATH + 'routes_toutes.geojson'
-    };
-
-    try {
-        const promises = Object.entries(fichiers).map(async ([type, fichier]) => {
-            const response = await fetch(fichier);
-            if (!response.ok) {
-                throw new Error(`Erreur HTTP pour ${fichier}: ${response.status}`);
-            }
-            const data = await response.json();
+// Charge un type de routes une seule fois, puis met à jour toutes les cartes
+function chargerRoutesType(type) {
+    if (routesGeojson[type]) return Promise.resolve(routesGeojson[type]);
+    if (routesChargements[type]) return routesChargements[type];
+    signalerEtatRoutes(type, langueFrancais ? 'chargement…' : 'loading…');
+    routesChargements[type] = fetch(BASE_PATH + ROUTES_FICHIERS[type])
+        .then(response => {
+            if (!response.ok) throw new Error(`Erreur HTTP pour ${ROUTES_FICHIERS[type]}: ${response.status}`);
+            return response.json();
+        })
+        .then(data => {
             routesGeojson[type] = data;
+            delete routesChargements[type];
+            signalerEtatRoutes(type, null);
             console.log(`✅ Routes ${type} chargées: ${data.features.length} routes`);
+            Object.keys(cartes).forEach(mapType => {
+                if (cartes[mapType]) mettreAJourAffichageRoutes(cartes[mapType], mapType);
+            });
+            return data;
+        })
+        .catch(error => {
+            console.warn('Réseau routier non chargé :', error);
+            delete routesChargements[type];
+            const checkbox = document.getElementById(`checkbox-${type}`);
+            if (checkbox) checkbox.checked = false;
+            signalerEtatRoutes(type, langueFrancais ? 'non chargé' : 'not loaded');
+            return null;
         });
+    return routesChargements[type];
+}
 
-        await Promise.all(promises);
-        console.log('✅ Tous les réseaux routiers chargés');
-        return routesGeojson;
-    } catch (error) {
-        console.error('❌ Erreur lors du chargement du réseau routier:', error);
-        return null;
-    }
+// Lance le chargement des routes cochées, sans retarder le reste de l'appli
+function chargerReseauRoutier() {
+    return Promise.all(Object.keys(ROUTES_FICHIERS).filter(type => {
+        const checkbox = document.getElementById(`checkbox-${type}`);
+        return checkbox && checkbox.checked;
+    }).map(chargerRoutesType));
+}
+
+function creerCoucheRoute(geojsonData) {
+    return L.geoJSON(geojsonData, {
+        pane: 'routesPane',
+        style: {
+            color: '#ff0000',  // Rouge pour les routes
+            weight: 2,
+            opacity: 0.7
+        },
+        onEachFeature: (feature, layer) => {
+            if (feature.properties) {
+                let popupContent = '<div style="font-family: Arial, sans-serif;">';
+
+                if (feature.properties.num_route) {
+                    popupContent += `<strong>Route:</strong> ${feature.properties.num_route}<br>`;
+                }
+                if (feature.properties.class_adm) {
+                    popupContent += `<strong>Classification:</strong> ${feature.properties.class_adm}<br>`;
+                }
+                if (feature.properties.toponyme) {
+                    popupContent += `<strong>Nom:</strong> ${feature.properties.toponyme}<br>`;
+                }
+
+                popupContent += '</div>';
+                layer.bindPopup(popupContent);
+            }
+        }
+    });
 }
 
 // Fonction pour ajouter le réseau routier sur une carte
 function ajouterReseauRoutier(carte, mapType) {
-    if (!routesGeojson.nationales || !routesGeojson.departementales ||
-        !routesGeojson.communales || !routesGeojson.toutes) {
-        console.warn('Réseau routier non chargé');
-        return;
-    }
-
-    // Initialiser les layers pour cette carte si nécessaire
     if (!routesLayers[mapType]) {
         routesLayers[mapType] = {};
     }
@@ -1030,73 +1096,29 @@ function ajouterReseauRoutier(carte, mapType) {
         pane.style.pointerEvents = 'auto';
     }
 
-    // Fonction helper pour créer une couche de routes
-    const creerCoucheRoute = (geojsonData) => {
-        if (!geojsonData) return null;
-
-        return L.geoJSON(geojsonData, {
-            pane: paneName,
-            style: {
-                color: '#ff0000',  // Rouge pour les routes
-                weight: 2,
-                opacity: 0.7
-            },
-            onEachFeature: (feature, layer) => {
-                if (feature.properties) {
-                    let popupContent = '<div style="font-family: Arial, sans-serif;">';
-
-                    if (feature.properties.num_route) {
-                        popupContent += `<strong>Route:</strong> ${feature.properties.num_route}<br>`;
-                    }
-                    if (feature.properties.class_adm) {
-                        popupContent += `<strong>Classification:</strong> ${feature.properties.class_adm}<br>`;
-                    }
-                    if (feature.properties.toponyme) {
-                        popupContent += `<strong>Nom:</strong> ${feature.properties.toponyme}<br>`;
-                    }
-
-                    popupContent += '</div>';
-                    layer.bindPopup(popupContent);
-                }
-            }
-        });
-    };
-
-    // Créer les couches pour chaque type
-    routesLayers[mapType] = {
-        nationales: creerCoucheRoute(routesGeojson.nationales),
-        departementales: creerCoucheRoute(routesGeojson.departementales),
-        communales: creerCoucheRoute(routesGeojson.communales),
-        toutes: creerCoucheRoute(routesGeojson.toutes)
-    };
-
-    // Ajouter les couches cochées par défaut (nationales et départementales)
     mettreAJourAffichageRoutes(carte, mapType);
-
-    console.log(`✅ Réseau routier ajouté sur la carte ${mapType}`);
 }
 
-// Fonction pour mettre à jour l'affichage des routes selon les checkboxes
+// Met à jour les routes d'une carte selon les cases : charge ce qui manque, crée chaque couche une seule fois par carte
 function mettreAJourAffichageRoutes(carte, mapType) {
     if (!routesLayers[mapType]) return;
 
-    const types = ['nationales', 'departementales', 'communales', 'toutes'];
-
-    types.forEach(type => {
+    Object.keys(ROUTES_FICHIERS).forEach(type => {
         const checkbox = document.getElementById(`checkbox-${type}`);
-        const layer = routesLayers[mapType][type];
+        let layer = routesLayers[mapType][type];
 
-        if (!layer) return;
-
-        // Retirer la couche si elle existe
-        if (carte.hasLayer(layer)) {
-            carte.removeLayer(layer);
+        if (!checkbox || !checkbox.checked) {
+            if (layer && carte.hasLayer(layer)) carte.removeLayer(layer);
+            return;
         }
-
-        // L'ajouter si la checkbox est cochée
-        if (checkbox && checkbox.checked) {
-            layer.addTo(carte);
+        if (!routesGeojson[type]) {
+            chargerRoutesType(type);        // la fin du chargement rappelle cette fonction
+            return;
         }
+        if (!layer) {
+            layer = routesLayers[mapType][type] = creerCoucheRoute(routesGeojson[type]);
+        }
+        if (!carte.hasLayer(layer)) layer.addTo(carte);
     });
 }
 
@@ -1318,7 +1340,7 @@ function afficherCarteUnique(mapId, type, geojsonData, indicateursDict, titre) {
                 <svg width="30" height="3" style="margin-right: 8px;">
                     <line x1="0" y1="1.5" x2="30" y2="1.5" stroke="#ff0000" stroke-width="2" opacity="0.7" />
                 </svg>
-                <span class="legende-routes" style="font-size: 11px;">${traductions[lang].routesPrincipales}</span>
+                <span class="legende-routes" title="${sourceRoutes()}" style="font-size: 11px;">${traductions[lang].routesPrincipales}</span>
             </div>
         `;
 
@@ -1344,6 +1366,7 @@ function afficherCarteUnique(mapId, type, geojsonData, indicateursDict, titre) {
     if (type === 'oppchovec') ajouterMillesime(cartes[type]);          // carte principale seulement
     ajouterCopyright(cartes[type]);
     ajouterBoutonTelechargement(cartes[type], type);
+    if (typeof mettreAJourPetitesCommunes === 'function') mettreAJourPetitesCommunes(type);
 }
 
 // Fonction principale pour afficher toutes les cartes
@@ -1608,7 +1631,7 @@ function ajouterLegendeLISA(carte, seuil) {
                     <svg width="26" height="3" style="margin-right: 6px;">
                         <line x1="0" y1="1.5" x2="26" y2="1.5" stroke="#ff0000" stroke-width="2" opacity="0.7" />
                     </svg>
-                    <span class="legende-routes" style="font-size: 10px;">${traductions[lang].routesPrincipales}</span>
+                    <span class="legende-routes" title="${sourceRoutes()}" style="font-size: 10px;">${traductions[lang].routesPrincipales}</span>
                 </div>
 
                 <div style="display: flex; align-items: center; margin: 4px 0;">
@@ -1911,7 +1934,7 @@ function ajouterLegendeCAH(carte, nClusters, cahData) {
                     <svg width="30" height="3" style="margin-right: 8px;">
                         <line x1="0" y1="1.5" x2="30" y2="1.5" stroke="#ff0000" stroke-width="2" opacity="0.7" />
                     </svg>
-                    <span class="legende-routes" style="font-size: 11px;">${traductions[lang].routesPrincipales}</span>
+                    <span class="legende-routes" title="${sourceRoutes()}" style="font-size: 11px;">${traductions[lang].routesPrincipales}</span>
                 </div>
 
                 <div style="display: flex; align-items: center; margin: 5px 0;">
@@ -2073,11 +2096,9 @@ async function chargerFichiersAutomatiquement() {
   try {
     console.log("🔄 Chargement automatique des fichiers...");
 
-    // 1. Charger les seuils Jenks et le réseau routier en parallèle
-    await Promise.all([
-      chargerSeuilsJenks(),
-      chargerReseauRoutier()
-    ]);
+    // 1. Charger les seuils Jenks ; les routes cochées se chargent à part, sans retarder la carte
+    await chargerSeuilsJenks();
+    chargerReseauRoutier();
 
     // 2. Chargement en parallèle des fichiers JSON et GeoJSON
     const geojsonPath = BASE_PATH.replace('Code/WEB/', 'Données/');
@@ -2152,11 +2173,9 @@ if (validateBtn) {
   try {
     console.log("Chargement manuel des fichiers...");
 
-    // 1. Charger les seuils Jenks et le réseau routier en parallèle
-    await Promise.all([
-      chargerSeuilsJenks(),
-      chargerReseauRoutier()
-    ]);
+    // 1. Charger les seuils Jenks ; les routes cochées se chargent à part, sans retarder la carte
+    await chargerSeuilsJenks();
+    chargerReseauRoutier();
 
     // 2. Lecture en parallèle des fichiers
     const [textJson, textGeo] = await Promise.all([
@@ -2725,6 +2744,7 @@ function afficherCommune(communeNom) {
                     : valeurIndice < 0 ? ' <em>(en deçà de la plus faible commune corse)</em>' : '';
   let indicateursHTML = `
     <p><strong>Commune :</strong> ${communeNom}</p>
+    ${typeof htmlMentionPetiteCommune === 'function' ? htmlMentionPetiteCommune(communeNom) : ''}
     <p><strong>OppChoVec :</strong> ${valeurIndice.toFixed(2)}/10${horsEchelle}</p>
     ${typeof htmlFourchetteRang === 'function' ? htmlFourchetteRang(communeNom) : ''}
     <h4>Indicateurs :</h4>
@@ -2797,6 +2817,7 @@ function afficherCommune(communeNom) {
 `;
 
   resultDiv.innerHTML = indicateursHTML;
+  if (typeof petiteCommuneMentionCompleter === 'function') petiteCommuneMentionCompleter(communeNom);
 
   // Debug: vérifier que les boutons sont bien dans le DOM
   console.log('🔍 Nombre de boutons .info-button créés:', document.querySelectorAll('.info-button').length);
@@ -3757,7 +3778,7 @@ async function initialiserOngletCorrelation() {
                     }
                 },
                 scales: {
-                    x: { title: { display: true, text: 'Densité entrepreneuriale (entr./1000 hab.)' } },
+                    x: { title: { display: true, text: 'Densité entrepreneuriale (unités légales pour 1 000 habitants)' } },
                     y: { title: { display: true, text: 'OppChoVec (0–10)' } }
                 }
             }
@@ -3801,7 +3822,7 @@ async function initialiserOngletCorrelation() {
             const dens = _densiteEntrepreneuriale[nom];
             layer.bindPopup(`<strong>${nom}</strong><br>
                 OppChoVec : ${occ !== undefined ? occ.toFixed(2) : 'N/A'}<br>
-                Densité : ${dens !== undefined ? dens.toFixed(1) + ' entr./1000 hab.' : 'N/A'}<br>
+                Densité : ${dens !== undefined ? dens.toFixed(1) + ' unités légales pour 1 000 habitants' : 'N/A'}<br>
                 Résidu : <strong>${res !== undefined ? (res > 0 ? '+' : '') + res.toFixed(2) : 'N/A'}</strong>`);
         }
     }).addTo(carte);
@@ -3929,7 +3950,7 @@ async function initialiserCorrInverse() {
                 },
                 scales: {
                     x: { title: { display: true, text: 'OppChoVec (0–10)' } },
-                    y: { title: { display: true, text: 'Densité entrepreneuriale (entr./1000 hab.)' } }
+                    y: { title: { display: true, text: 'Densité entrepreneuriale (unités légales pour 1 000 habitants)' } }
                 }
             }
         });
@@ -3972,8 +3993,8 @@ async function initialiserCorrInverse() {
             const dens = _densiteEntrepreneuriale[nom];
             layer.bindPopup(`<strong>${nom}</strong><br>
                 OppChoVec : ${occ !== undefined ? occ.toFixed(2) : 'N/A'}<br>
-                Densité observée : ${dens !== undefined ? dens.toFixed(1) + ' entr./1000 hab.' : 'N/A'}<br>
-                Densité attendue : ${occ !== undefined ? (slope * occ + intercept).toFixed(1) + ' entr./1000 hab.' : 'N/A'}<br>
+                Densité observée : ${dens !== undefined ? dens.toFixed(1) + ' unités légales pour 1 000 habitants' : 'N/A'}<br>
+                Densité attendue : ${occ !== undefined ? (slope * occ + intercept).toFixed(1) + ' unités légales pour 1 000 habitants' : 'N/A'}<br>
                 Résidu : <strong>${res !== undefined ? (res > 0 ? '+' : '') + res.toFixed(2) : 'N/A'}</strong>`);
         }
     }).addTo(carte2);
@@ -4301,7 +4322,7 @@ async function initialiserCorrSubjectifDens() {
                     }}}
                 },
                 scales: {
-                    x: { title: { display: true, text: 'Densité entrepreneuriale (entr./1000 hab.)' } },
+                    x: { title: { display: true, text: 'Densité entrepreneuriale (unités légales pour 1 000 habitants)' } },
                     y: { title: { display: true, text: 'Score bien-être subjectif (1–5)' }, min: 1, max: 5 }
                 }
             }
@@ -4365,13 +4386,13 @@ async function initialiserCorrSubjectifDens() {
                     ? `Résidu : <strong>${(p.residual > 0 ? '+' : '') + p.residual.toFixed(3)}</strong><br>`
                     : '';
                 layer.bindPopup(`<strong>${nom}</strong><br>
-                    Densité : ${p.dens.toFixed(1)} entr./1000 hab.<br>
+                    Densité : ${p.dens.toFixed(1)} unités légales pour 1 000 habitants<br>
                     B-E subjectif : <strong>${p.subjScore.toFixed(3)}</strong> (n=${p.n})<br>
                     B-E attendu : ${attendu}<br>
                     ${residuTxt}`);
             } else {
                 layer.bindPopup(`<strong>${nom}</strong><br>
-                    Densité : ${dens !== undefined ? dens.toFixed(1) + ' entr./1000 hab.' : 'N/A'}<br>
+                    Densité : ${dens !== undefined ? dens.toFixed(1) + ' unités légales pour 1 000 habitants' : 'N/A'}<br>
                     <em style="color:#888;">Pas de données bien-être subjectif</em>`);
             }
         }
@@ -4475,7 +4496,7 @@ async function initialiserOngletEntreprises() {
         onEachFeature: (feature, l) => {
             const nom = feature.properties.nom;
             const val = _densiteEntrepreneuriale[nom];
-            l.bindPopup(`<strong>${nom}</strong><br>Densité : ${val !== undefined ? val.toFixed(1) + ' entr./1000 hab.' : 'N/A'}`);
+            l.bindPopup(`<strong>${nom}</strong><br>Densité : ${val !== undefined ? val.toFixed(1) + ' unités légales pour 1 000 habitants' : 'N/A'}`);
         }
     }).addTo(carte);
 
@@ -5025,6 +5046,12 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     });
+
+    // Case de signalement des petites communes (désactivée par défaut)
+    const casePetitesCommunes = document.getElementById('checkbox-petites-communes');
+    if (casePetitesCommunes && typeof mettreAJourPetitesCommunes === 'function') {
+        casePetitesCommunes.addEventListener('change', () => mettreAJourPetitesCommunes());
+    }
 
     // Fonction pour mettre à jour les traductions de l'interface
     function mettreAJourTraductionsUI() {

@@ -160,3 +160,31 @@ test('échelle EPCI : 19 EPCI, bornes 1 et 19, rang actuel dans la fourchette, e
     assert.ok(String(app.elements.get('resultCommune').innerHTML).includes('quelle que soit la pondération'), `${mode} : ligne de rang dans la fiche EPCI`);
   }
 });
+
+test('pondération optimale : cas à la main, jamais battue par la grille ni par des tirages, jamais sous la borne de la fourchette', () => {
+  // A est 3e à poids égaux, mais passe 1re si Opp pèse presque tout ; D la domine toujours sur rien
+  const main = { A: sc(1, 0.1, 0.1), B: sc(0.5, 0.5, 0.5), C: sc(0.4, 0.6, 0.6), D: sc(0.1, 0.1, 0.1) };
+  const m = R.meilleurePonderation(main, 'A', { pas: 100 });
+  assert.equal(m.rang, 1);
+  assert.ok(Math.abs(m.poids.reduce((s, x) => s + x, 0) - 1) < 1e-12);
+  assert.ok(m.poids.every((x) => x > 0), 'poids strictement positifs');
+  assert.ok(m.part > 0 && m.part < 1);
+  // une unité qui fait mieux partout reste devant
+  assert.equal(R.meilleurePonderation({ A: sc(1, 1, 1), B: sc(0.5, 0.5, 0.5) }, 'B', { pas: 50 }).rang, 2);
+  assert.equal(R.meilleurePonderation({ A: sc(1, 1, NaN), B: sc(0.5, 0.5, 0.5) }, 'A', { pas: 50 }), null);
+
+  const cmp = R.comparerUnites(scores01);
+  const vecteurs = cmp.noms.map((c) => [scores01[c].Score_Opp, scores01[c].Score_Cho, scores01[c].Score_Vec]);
+  const rangAvec = (p, nom) => R.rangsIndice(Object.fromEntries(cmp.noms.map((c, i) => [c, indiceFormule(vecteurs[i], p, 1.5, 2.5)])), cmp.noms)[nom];
+  const alea = prng(20261106);
+  for (const nom of communes.filter((_, i) => i % 40 === 0)) {
+    const o = R.meilleurePonderation(scores01, nom, { pas: 200 });
+    assert.equal(rangAvec(o.poids, nom), o.rang, `${nom} : rang annoncé = rang de la formule de l'indice`);
+    assert.ok(o.rang >= R.fourchetteRang(cmp, nom).meilleur, `${nom} : pas mieux que la borne`);
+    for (let k = 1; k < 200; k += 9) for (let l = 1; l < 200 - k; l += 9) assert.ok(rangAvec([k / 200, l / 200, (200 - k - l) / 200], nom) >= o.rang, `${nom} : grille`);
+    for (let k = 0; k < 40; k++) {
+      const a = 1 + Math.floor(alea() * 197), b = 1 + Math.floor(alea() * (198 - a));
+      assert.ok(rangAvec([a / 200, b / 200, (200 - a - b) / 200], nom) >= o.rang, `${nom} : tirage ${a}, ${b}`);
+    }
+  }
+});

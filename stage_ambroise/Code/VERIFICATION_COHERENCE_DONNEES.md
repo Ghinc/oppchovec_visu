@@ -96,7 +96,7 @@ L'indice courant a été **entièrement reconstruit** à partir de sources offic
 | Indicateur | Définition | Source | Millésime |
 |---|---|---|---|
 | Opp1 | niveau de diplôme moyen (1 à 7) des 18 ans et plus non scolarisés ; les 15-17 ans non scolarisés sont retirés du niveau 1 | INSEE, base communale Diplômes - Formation | recensement 2023 |
-| Opp2 | diversité sociale = ln 8 − indice de Theil des 8 catégories socioprofessionnelles des 15 ans et plus (plus haut = plus diversifié) | INSEE, base Évolution et structure de la population | recensement 2023 |
+| Opp2 | diversité sociale = (diversité de nuit + diversité de jour) ÷ 2, chacune = 1 − indice de Theil ÷ ln n (plus haut = plus diversifié, maximum 1) ; nuit : 8 catégories socioprofessionnelles des habitants de 15 ans et plus ; jour : 6 groupes d'actifs occupés à leur commune de travail + retraités | INSEE, base Évolution et structure de la population ; fichier détail Mobilités professionnelles | recensement 2023 |
 | Opp3 | % de ménages avec au moins une voiture + 100 si des actifs occupés vont travailler en transports en commun (au moins une personne) + 100 pour Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse (réseaux de bus, transport.data.gouv.fr) | INSEE, bases Logement et Caractéristiques de l'emploi | recensement 2023 |
 | Opp4 | (4G + débit ≥ 30 Mbit/s + fibre) / 3, en % ; 4G = population couverte par au moins un opérateur (cartes ARCEP × grille de population de 200 m) ; débit et fibre = locaux éligibles, offres filaires | ARCEP, couvertures théoriques et « Ma connexion internet » | T4 2024 |
 | Cho1 | −log(personnes vivant en quartier prioritaire), 0 sans quartier | INSEE, population communale en QPV 2024 | référence 1er janvier 2020, publiée en 2025 |
@@ -120,39 +120,38 @@ recomposition des sous-composantes redonne l'indicateur. Les corrélations v1 �
 
 ## Série temporelle 2016 → 2021 (onglet « Évolution »)
 
-**But.** Comparer deux années. L'indice de l'appli mélange des sources de 2020 à 2022 et ne peut pas servir de point de départ : il faut les mêmes sources, les
+**But.** Comparer deux années. L'indice courant (sources de 2023 à 2025) ne peut pas servir de point de départ : il faut les mêmes sources, les
 mêmes définitions et la même échelle aux deux dates. `Code/Python/construire_serie_temporelle.py` produit `Code/WEB/serie_temporelle.json` (360 communes, 2016 et 2021).
 
 **Un indice comparable, avec les 10 indicateurs (mis à jour le 2026-10-19).** Opp4 (4G, haut débit, fibre), Cho1 (quartiers prioritaires) et Vec4 (services à 20 minutes), d'abord exclus faute de source homogène pour 2016, sont maintenant recalculés aux deux dates (sources dans `RAPPORT_SOURCES_2016_2021_PAR_INDICATEUR`). Les sept autres sont recalculés de la même façon aux deux dates, depuis les bases communales du
 recensement de l'INSEE (millésimes 2016 et 2021, qui ne se recouvrent pas : enquêtes 2014-2018 et 2019-2023) :
 
-| Indicateur | Définition (identique aux deux dates) | Ressemblance avec l'indicateur actuel (corrélation, 2021) |
+| Indicateur | Définition (identique aux deux dates) | Ressemblance avec l'indicateur courant (corrélation entre la valeur de 2021 et celle de l'indice courant, recalculée le 2026-11-06) |
 |---|---|---|
-| Opp1 | niveau de diplôme moyen des 18 ans et plus non scolarisés, sur **4** niveaux (aucun diplôme ou brevet, CAP-BEP, bac, supérieur) : le millésime 2016 n'a pas le détail à 7 niveaux ; 15-17 ans non scolarisés retirés du niveau 1 | 0,91 (échelle différente) |
-| Opp2 | diversité sociale = ln 8 − indice de Theil des 8 catégories socioprofessionnelles des 15 ans et plus | 0,92 |
-| Opp3 | % de ménages avec au moins une voiture + 100 si des actifs occupés utilisent les transports en commun + 100 pour Ajaccio, Bastia, Porto-Vecchio et L'Île-Rousse | 0,99 |
+| Opp1 | niveau de diplôme moyen des 18 ans et plus non scolarisés, sur **4** niveaux (aucun diplôme ou brevet, CAP-BEP, bac, supérieur) : le millésime 2016 n'a pas le détail à 7 niveaux ; 15-17 ans non scolarisés retirés du niveau 1 | 0,79 (échelle différente) |
+| Opp2 | diversité sociale = (diversité de nuit + diversité de jour) ÷ 2, chacune = 1 − indice de Theil ÷ ln n ; nuit : 8 catégories des habitants de 15 ans et plus ; jour : actifs occupés à leur commune de travail (CS1, 6 groupes, MOBPRO 2016 et 2021) + retraités | 0,89 |
+| Opp3 | % de ménages avec au moins une voiture + 100 si des actifs occupés utilisent les transports en commun + 100 pour Ajaccio, Bastia et Porto-Vecchio (A Balanina, à L'Île-Rousse, n'existe que depuis mai 2022) | 0,76 |
 | Cho2 | % de Français de **18 ans et plus** parmi la population de **16 ans et plus** (guide BRRISE 2020), utilisé comme **proxy du droit de vote** (il ne tient compte ni de l'inscription sur les listes électorales ni du vote des ressortissants européens aux municipales), même calcul que l'indice courant (`cho2_droit_de_vote.py` : étrangers 18-24 ans = étrangers 15-24 ans × part des 18-24 ans parmi les 15-24 ans de la commune) sur les tables POP1B et NAT1 de chaque année (`C:/These/Données2/serie_cho2_sources`, retéléchargées le 04/11/2026). Jusqu'en novembre 2026 : 100 − étrangers 18+ (facteur 0,7) / population totale | 0,89 (millésimes 2021 et 2023) |
-| Vec1 | **revenu fiscal moyen par foyer fiscal** (DGFiP, IRCOM : revenu fiscal de référence total ÷ nombre de foyers fiscaux, par commune) ; communes sous secret statistique : moyenne du département (11 en 2016, 12 en 2021) | 0,45 (concept différent de la médiane de l'appli) ; 2021 identique à la variante « revenu fiscal » |
-| Vec2 | (exp(-personnes par pièce) + part de maisons) / 2 : même définition que l'indice courant v2 (salle de bain et chauffage retirés) | 0,96 (avec la v1) |
-| Vec3 | stabilité de l'emploi : chômeurs 0, autres contrats (CDD, intérim, emplois aidés, apprentis) 0,5, CDI et non-salariés 1 : même définition que l'indice courant v2 | 0,98 (avec l'ancien calcul à 5 catégories) |
-| Opp4 | (4G + débit ≥ 30 Mbit/s + fibre) ÷ 3 : 4G = population couverte par au moins un opérateur (cartes ARCEP mars 2017 et décembre 2021 × grille de population INSEE de 200 m) ; débit et fibre = locaux éligibles (Observatoire France Très Haut Débit T4 2016 ; ARCEP « Ma connexion internet » T4 2021) | 0,71 (débit : 0,97 ; 4G : 0,03, non reproductible ; fibre : classes de l'appli) |
+| Vec1 | **revenu fiscal moyen par foyer fiscal** (DGFiP, IRCOM : revenu fiscal de référence total ÷ nombre de foyers fiscaux, par commune) ; communes sous secret statistique : moyenne du département (11 en 2016, 12 en 2021) | 0,80 |
+| Vec2 | (exp(-personnes par pièce) + part de maisons) / 2 : même définition que l'indice courant v2 (salle de bain et chauffage retirés) | 0,95 |
+| Vec3 | stabilité de l'emploi : chômeurs 0, autres contrats (CDD, intérim, emplois aidés, apprentis) 0,5, CDI et non-salariés 1 : même définition que l'indice courant v2 | 0,57 |
+| Opp4 | (4G + débit ≥ 30 Mbit/s + fibre) ÷ 3 : 4G = population couverte par au moins un opérateur (cartes ARCEP mars 2017 et décembre 2021 × grille de population INSEE de 200 m) ; débit et fibre = locaux éligibles (Observatoire France Très Haut Débit T4 2016 ; ARCEP « Ma connexion internet » T4 2021) | 0,40 |
 | Cho1 | −log(personnes en quartier prioritaire), géographie 2015 aux deux dates, populations 2013 et 2018 | 0,999 |
 | Vec4 | nombre d'équipements de la BPE accessibles en 20 minutes (OSRM, même réseau routier), 147 types présents et géolocalisés en 2016 et 2021 (pharmacies et gynécologues recodés rapprochés) | 0,996 |
 
 Pour Opp2, Opp3 (voiture), Vec3, les effectifs retrouvent ceux des fichiers actuels (arrondis à l'entier près) ; la correspondance exacte des définitions a été vérifiée commune par commune
 (Afa : 119 chômeurs, 4 emplois aidés, 21 ponctuels, 98 CDD, 1 472 stables, 1 714 actifs ; regroupés en 3 catégories dans la version actuelle de la série).
 
-**Euros courants.** Vec1 est en euros de chaque année, sans correction de l'inflation (environ +6 % entre les moyennes annuelles de 2016 et 2021 d'après mes souvenirs, **non vérifié** : à confirmer sur la série INSEE de l'indice des prix). La hausse de Vec (288 communes en progression sur 360) est donc en partie nominale.
+**Euros courants.** Vec1 est en euros de chaque année, sans correction de l'inflation (environ +6 % entre les moyennes annuelles de 2016 et 2021 d'après mes souvenirs, **non vérifié** : à confirmer sur la série INSEE de l'indice des prix). La hausse de Vec (278 communes en progression sur 360) est donc en partie nominale.
 
 **Vec4 (services à 20 minutes).** `Code/Python/calculer_vec4_serie.py serie2021` refait le calcul de Vec4 avec le serveur OSRM local (même fichier OSM que le Vec4 actuel ; Docker avec `MSYS_NO_PATHCONV=1` sous Git Bash). Contrôle : avec la BPE 2024 complète, il retrouve **exactement** le Vec4 actuel pour les 360 communes. Pour la série, il compte, aux deux dates, uniquement les types d'équipements présents **et géolocalisés** aux deux dates : 160 types communs aux BPE 2016 (168 types) et 2021 (174), moins 15 non géolocalisés en 2016 (artisans du bâtiment, garages, gendarmerie, police, Pôle emploi, accueil du jeune enfant), plus deux regroupements de types recodés (pharmacie D301 → D307, gynécologie D204 et D205 → D214), soit **147 types**. Le réseau routier est le même (seuls les équipements changent). Résultat dans `Données/vec4_serie_2016_2021.json` : 13 616 équipements retenus en 2016, 13 320 en 2021, 304 puis 303 services accessibles en moyenne ; corrélation de 0,999 entre les deux dates et de 0,996 avec le Vec4 actuel. Les tribunaux, gares et équipements culturels recodés ne sont pas rapprochés (correspondance incertaine, équipements peu quotidiens).
 
 **Calcul.** Normalisation min-max de chaque indicateur sur les **deux années ensemble** (échelle commune), dimension = moyenne des indicateurs disponibles, p_k de Betti sur les deux années
-ensemble (Opp 0,462 ; Cho 0,240 ; Vec 0,298), indice `(1/3)(Σ p_k d_k^1,5)^(2,5/1,5)` ramené à 0-10 sur les deux années ensemble. Seuils de couleur : Jenks à
+ensemble (Opp 0,437 ; Cho 0,225 ; Vec 0,338), indice `(1/3)(Σ p_k d_k^1,5)^(2,5/1,5)` ramené à 0-10 sur les deux années ensemble. Seuils de couleur : Jenks à
 5 classes sur les deux années ensemble (mêmes seuils pour les deux cartes). Carte d'évolution : 2021 moins 2016, **Jenks à 5 classes calculé sur les 360 variations** de chaque variable (`seuils_jenks_variation`). Comme les classes ne sont pas centrées sur 0, la classe qui contient 0 est en blanc, les classes en dessous en rouge (recul) et celles au-dessus en bleu (progression) : le signe reste lisible. Le résumé chiffré garde un seuil de ±0,5 point pour compter les communes en progression, stables ou en recul.
 
-**Résultats (indice comparable).** Moyenne 3,39 en 2016, 4,17 en 2021 (+0,79) ; 222 communes en progression de plus de 0,5 point, 106 stables, 32 en recul. Les deux tiers de la hausse viennent d'Opp4 (progrès de la 4G, du débit et de la fibre). Les corrélations entre 2016 et 2021, par indicateur, vont de 0,26 (Opp4) et 0,33
-(Vec3) à 1,00 (Cho1 et Vec4, presque constants) : **les petites communes bougent beaucoup d'une année à l'autre** (quelques personnes de plus ou de moins), et une partie de l'« évolution » est du bruit. L'indice comparable 2021 et l'indice actuel
-ont une corrélation de 0,88 : mêmes dix indicateurs, mais des sources et définitions qui diffèrent sur Opp1 (4 niveaux), Opp4, Cho1, Vec1 et Vec4. Voir `RAPPORT_VARIATIONS_EVOLUTION` et `RAPPORT_AUDIT_EVOLUTION`.
+**Résultats (indice comparable).** Moyenne 2,54 en 2016, 3,40 en 2021 (+0,86) ; 223 communes en progression de plus de 0,5 point, 117 stables, 20 en recul. Environ 60 % de la hausse vient d'Opp4 (progrès de la 4G, du débit et de la fibre). Les corrélations entre 2016 et 2021, par indicateur, vont de 0,26 (Opp4) et 0,33
+(Vec3) à 1,00 (Cho1 et Vec4, presque constants) : **les petites communes bougent beaucoup d'une année à l'autre** (quelques personnes de plus ou de moins), et une partie de l'« évolution » est du bruit. L'indice comparable 2021 et l'indice courant (poids de Betti de chacun) ont une corrélation de 0,79 : mêmes dix indicateurs, mais des sources et définitions qui diffèrent sur Opp1 (4 niveaux), Opp4, Cho1, Vec1 et Vec4. Voir `RAPPORT_VARIATIONS_EVOLUTION` et `RAPPORT_AUDIT_EVOLUTION`.
 
 **Fichiers à fournir** à `construire_serie_temporelle.py <dossier>` : deux sous-dossiers `2016` et `2021`, chacun avec, sous leurs noms d'origine, les fichiers CSV du recensement (INSEE, « base des principaux indicateurs » communale),
 les tables NAT1 et POP1B et le fichier IRCOM (revenus) de l'année. 2016 : `base-cc-evol-struct-pop-2016`, `base_cc_logement-2016`, `base-cc-carac-emploi-2016`, `base-cc-emploi-pop-active-2016`, `base-cc-diplomes-formation-2016`, `BTT_TD_NAT1_2016.txt`,
@@ -162,8 +161,8 @@ les tables NAT1 et POP1B et le fichier IRCOM (revenus) de l'année. 2016 : `base
 ## Échelles utilisées
 
 ### Indicateurs bruts (NON normalisés)
-- **Opp1** : 1 à 7 (niveau de diplôme moyen des 18 ans ou plus non scolarisés, recensement INSEE 2020 ; observé 2,00 à 4,57 : voir la section « Opp1 » ci-dessous)
-- **Opp2** : 0 à 2,08 (ln 8 − indice de Theil, plus haut = plus diversifié ; observé de 0,64 à 1,96)
+- **Opp1** : 1 à 7 (niveau de diplôme moyen des 18 ans ou plus non scolarisés, recensement INSEE 2023 ; observé 2,13 à 4,67)
+- **Opp2** : 0 à 1 (moyenne des diversités de nuit et de jour, chacune = 1 − indice de Theil ÷ ln n ; plus haut = plus diversifié ; observé de 0,19 à 0,91)
 - **Opp3** : 0 à 300 (mobilité : % de ménages avec voiture, +100 si transports en commun, +100 si réseau de bus urbain)
 - **Opp4** : 0 à 100 (connectivité : moyenne de la 4G, du débit de 30 Mbit/s et de la fibre, en %)
 - **Cho1** : -10 à 0 (-log du nombre de personnes en quartier prioritaire ; 0 si aucune)

@@ -1,5 +1,7 @@
 # Audit des sources de l'indice courant : ce qui est sourcé, ce qui ne l'est pas, et comment homogénéiser sur 2023-2025
 
+> Note du 6 novembre 2026 : ce rapport daté décrit l'ancienne définition de Cho2 (100 − étrangers de 18 ans et plus / population totale, facteur 0,7). Depuis le 4 novembre 2026, Cho2 = Français de 18 ans et plus / population de 16 ans et plus (guide BRRISE 2020) ; voir VERIFICATION_COHERENCE_DONNEES.md.
+
 Rapport du 19 octobre 2026. Rédigé pour la doctorante qui pilote le projet. Objet : pour l'onglet principal (l'indice « courant »), lister toutes les données utilisées, dire lesquelles n'ont pas de source connue, et proposer pour chacune un remplacement dont la source est connue, avec un millésime homogène (2024, à plus ou moins un an). **Rien n'est modifié dans l'indice** : c'est un audit et un plan, à valider avant tout changement.
 
 ## En bref

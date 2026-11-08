@@ -82,6 +82,42 @@ function rangsIndice(indice, noms) {
     return rangs;
 }
 
+// Pondération la plus favorable à `nom` : parmi toutes les pondérations (p_Opp, p_Cho, p_Vec) par pas de 1/pas, toutes strictement positives (comme la fourchette),
+// celle qui lui donne le meilleur rang. L'indice est croissant en somme(p_k x score_k^beta) : seul ce terme compte pour le rang, et alpha n'intervient pas.
+// Plusieurs pondérations donnent souvent ce rang : on garde la plus proche des poids égaux. scores : valeurs de l'indice (0-1).
+// Renvoie { poids, rang, part } (part : proportion des pondérations de la grille qui donnent ce rang), ou null si l'unité n'a pas de score complet.
+function meilleurePonderation(scores, nom, options = {}) {
+    const dimensions = options.dimensions || RANG_DIMENSIONS, beta = options.beta ?? 1.5, pas = options.pas ?? 1000;
+    const vecteur = (s) => (s && dimensions.every(d => rangValeurValide(s[d])) ? dimensions.map(d => Math.pow(s[d], beta)) : null);
+    const ref = vecteur(scores[nom]);
+    if (!ref) return null;
+    let devant = 0;                                    // unités qui font mieux partout : devant, quels que soient les poids
+    const d0 = [], d1 = [], d2 = [];                   // écarts à `nom` des unités dont la place dépend des poids
+    for (const autre of Object.keys(scores)) {
+        const v = autre === nom ? null : vecteur(scores[autre]);
+        if (!v) continue;
+        const e = v.map((x, k) => x - ref[k]);
+        if (e.every(x => x >= 0) && e.some(x => x > 0)) devant++;
+        else if (e.some(x => x > 0)) { d0.push(e[0]); d1.push(e[1]); d2.push(e[2]); }
+    }
+    const m = d0.length;
+    let mini = Infinity, nbMini = 0, total = 0, a0 = 0, b0 = 0, distance = Infinity;
+    for (let a = 1; a <= pas - 2; a++) {
+        for (let b = 1; b <= pas - a - 1; b++) {
+            const c = pas - a - b;
+            total++;
+            let compte = 0;
+            for (let i = 0; i < m && compte <= mini; i++) if (a * d0[i] + b * d1[i] + c * d2[i] > 0) compte++;
+            if (compte > mini) continue;
+            const dist = (3 * a - pas) ** 2 + (3 * b - pas) ** 2 + (3 * c - pas) ** 2;
+            if (compte < mini) { mini = compte; nbMini = 0; distance = Infinity; }
+            nbMini++;
+            if (dist < distance) { distance = dist; a0 = a; b0 = b; }
+        }
+    }
+    return { poids: [a0 / pas, b0 / pas, (pas - a0 - b0) / pas], rang: 1 + devant + mini, part: nbMini / total };
+}
+
 // 1 -> « 1re », 47 -> « 47e »
 function ordinalFr(k) { return k === 1 ? '1re' : k + 'e'; }
 
@@ -93,5 +129,5 @@ function texteFourchette(rang, f) {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { comparerUnites, effectifsUnite, categoriesUnite, fourchetteRang, rangsIndice, ordinalFr, texteFourchette, RANG_DIMENSIONS };
+    module.exports = { comparerUnites, effectifsUnite, categoriesUnite, fourchetteRang, rangsIndice, meilleurePonderation, ordinalFr, texteFourchette, RANG_DIMENSIONS };
 }

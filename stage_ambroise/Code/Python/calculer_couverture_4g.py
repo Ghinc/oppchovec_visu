@@ -171,7 +171,7 @@ def main():
     parquet, dossier, sortie, libelle = sys.argv[1:5]
     d = calculer(parquet, dossier, int(sys.argv[5]) if len(sys.argv) == 6 else None)
     d["libelle"] = libelle
-    d["methode"] = ("part de la population (carreaux de 200 m, Filosofi) dont le centre de carreau est dans la carte de couverture 4G théorique de l'ARCEP ; "
+    d["methode"] = ("part de la population (carreaux de 200 m, Filosofi, chaque carreau réparti entre les communes qu'il recoupe au prorata des surfaces) dont le point représentatif de chaque morceau de carreau est dans la carte de couverture 4G théorique de l'ARCEP ; "
                     "au_moins_un = couvert par au moins un des 4 opérateurs, tous = par les 4, moyenne = moyenne des 4 opérateurs")
     Path(sortie).write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     v = [c["part_population_couverte_4g_pct"] for c in d["communes"].values() if c["part_population_couverte_4g_pct"]["moyenne"] is not None]

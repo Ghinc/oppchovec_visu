@@ -1,0 +1,102 @@
+{
+ "equipements_geolocalises": 22715,
+ "bpe": "C:\\These\\outil_visu_lebon\\Stage Ambroise\\Code\\Python\\bpe_corse.csv",
+ "communes": [
+  {
+   "commune": "San-Gavino-di-Tenda",
+   "ecart_km": 9.42304619009842,
+   "vec4_application": 47.0,
+   "recalcul_depuis_le_depart": 47,
+   "depuis_la_mairie": 38,
+   "difference": -9
+  },
+  {
+   "commune": "Zonza",
+   "ecart_km": 9.18611074096781,
+   "vec4_application": 424.0,
+   "recalcul_depuis_le_depart": 424,
+   "depuis_la_mairie": 172,
+   "difference": -252
+  },
+  {
+   "commune": "Santo-Pietro-di-Tenda",
+   "ecart_km": 8.470543044299363,
+   "vec4_application": 15.0,
+   "recalcul_depuis_le_depart": 15,
+   "depuis_la_mairie": 72,
+   "difference": 57
+  },
+  {
+   "commune": "San-Gavino-di-Carbini",
+   "ecart_km": 7.8364596397624355,
+   "vec4_application": 94.0,
+   "recalcul_depuis_le_depart": 94,
+   "depuis_la_mairie": 191,
+   "difference": 97
+  },
+  {
+   "commune": "Corte",
+   "ecart_km": 7.704826060324153,
+   "vec4_application": 500.0,
+   "recalcul_depuis_le_depart": 500,
+   "depuis_la_mairie": 649,
+   "difference": 149
+  },
+  {
+   "commune": "Grosseto-Prugna",
+   "ecart_km": 7.59118299531707,
+   "vec4_application": 848.0,
+   "recalcul_depuis_le_depart": 848,
+   "depuis_la_mairie": 255,
+   "difference": -593
+  },
+  {
+   "commune": "Marignana",
+   "ecart_km": 7.240434035955273,
+   "vec4_application": 199.0,
+   "recalcul_depuis_le_depart": 199,
+   "depuis_la_mairie": 112,
+   "difference": -87
+  },
+  {
+   "commune": "Quenza",
+   "ecart_km": 7.239917636433983,
+   "vec4_application": 143.0,
+   "recalcul_depuis_le_depart": 143,
+   "depuis_la_mairie": 174,
+   "difference": 31
+  },
+  {
+   "commune": "Calenzana",
+   "ecart_km": 6.792190376584772,
+   "vec4_application": 808.0,
+   "recalcul_depuis_le_depart": 808,
+   "depuis_la_mairie": 830,
+   "difference": 22
+  },
+  {
+   "commune": "Sari-Solenzara",
+   "ecart_km": 6.68895542190436,
+   "vec4_application": 221.0,
+   "recalcul_depuis_le_depart": 221,
+   "depuis_la_mairie": 574,
+   "difference": 353
+  },
+  {
+   "commune": "Tallone",
+   "ecart_km": 6.528446865599069,
+   "vec4_application": 233.0,
+   "recalcul_depuis_le_depart": 233,
+   "depuis_la_mairie": 10,
+   "difference": -223
+  },
+  {
+   "commune": "Sartène",
+   "ecart_km": 6.060428950719686,
+   "vec4_application": 390.0,
+   "recalcul_depuis_le_depart": 390,
+   "depuis_la_mairie": 758,
+   "difference": 368
+  }
+ ]
+}

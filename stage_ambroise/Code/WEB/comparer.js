@@ -8,6 +8,7 @@ let comparerCouche = null;
 let comparerVue = 'commune';        // 'commune' : ma commune face aux autres ; 'largeur' : largeur de la fourchette de rang
 let comparerRef = null;             // commune (ou EPCI) de référence
 let comparerPoids = null;           // null : carte d'origine (3 catégories, indépendantes de la pondération) ; sinon [p_Opp, p_Cho, p_Vec] normalisés : devant / derrière / égalité
+let comparerOptimale = null;        // { ref, poids, rang, part } : la pondération affichée est la plus favorable à ref (bouton « Comparaison optimale »)
 let comparerEtat = null;            // { cmp, rangs, ref, cat } du dernier dessin, lu par les bulles de survol
 
 const COMPARER_COULEURS = { mieux: '#2c7bb6', moins: '#e08214', depend: '#d9d9d9', identique: '#b2abd2', ref: '#f2c744', manquant: '#ffffff' };
@@ -69,16 +70,20 @@ const COMPARER_LIBELLES_POIDS = {
 
 // Avec une pondération choisie : l'indice de chaque unité (même formule que l'appli, scores 0-1 retrouvés avec les bornes figées)
 // est comparé à celui de `ref`. Renvoie { cat, effectifs, rang } ; 'mieux' = l'unité passe devant ref.
-function comparerCategoriesPoids(cmp, ref, p) {
+function comparerScoresBruts(noms) {
     const raw = {};
-    for (const nom of cmp.noms) {
+    for (const nom of noms) {
         raw[nom] = {};
         for (const d of ['Score_Opp', 'Score_Cho', 'Score_Vec']) {
             const mn = bornesScoresRef.min[d], mx = bornesScoresRef.max[d];
             raw[nom][d] = mn + scoresParCommune[nom][d] / 10 * (mx - mn);
         }
     }
-    const indice = calculerIndiceBienEtre(raw, p);
+    return raw;
+}
+
+function comparerCategoriesPoids(cmp, ref, p) {
+    const indice = calculerIndiceBienEtre(comparerScoresBruts(cmp.noms), p);
     const cat = {}, ef = { mieux: 0, moins: 0, identiques: 0, depend: 0 };
     for (const nom of cmp.noms) {
         if (nom === ref) continue;
@@ -174,7 +179,7 @@ function comparerRemplir() {
             const pastille = (c) => `<span class="comparer-pastille" style="background:${c}"></span>`;
             const ligneRang = `<p class="comparer-ligne-rang"><strong>${comparerEch(ref)}</strong> : ${comparerLigneRang(calcul, ref)}</p>`;
             if (poids) {
-                html = ligneRang +
+                html = ligneRang + (comparerOptimale && comparerOptimale.ref === ref ? comparerTexteOptimale(ref) : '') +
                     `<p class="comparer-ligne-rang">Avec la pondération Opp ${comparerPct(comparerPoids[0])} · Cho ${comparerPct(comparerPoids[1])} · Vec ${comparerPct(comparerPoids[2])} : <strong>${comparerEch(ref)} est ${ordinalFr(poids.rang)}</strong>.</p>` +
                     `<p class="comparer-effectifs">${pastille(COMPARER_COULEURS.mieux)}${ef.mieux} ${u(ef.mieux)} ${ef.mieux > 1 ? 'passent' : 'passe'} devant · ${pastille(COMPARER_COULEURS.moins)}${ef.moins} ${ef.moins > 1 ? 'sont derrière' : 'est derrière'}${idTxt}</p>` +
                     `<p class="comparer-phrase">Plus de gris : avec une pondération donnée, chaque commune est devant, derrière ou à égalité. Celles qui faisaient mieux (ou moins bien) sur les trois dimensions restent du même côté, quelle que soit la pondération.</p>`;
@@ -210,6 +215,7 @@ function comparerRemplir() {
 
 // Appelée à chaque (re)sélection ou recalcul : redessine si l'onglet a déjà été ouvert
 function rafraichirComparer(nom) {
+    if (nom === undefined || (nom || null) !== comparerRef) comparerOptimale = null;          // scores modifiés ou autre commune : ce n'est plus sa pondération optimale
     if (nom !== undefined) comparerRef = nom || null;
     if (!comparerInitialise) return;
     if (!geoUnites() || !scoresParCommune || Object.keys(scoresParCommune).length === 0) return;
@@ -270,8 +276,29 @@ function comparerInitialiserPoids() {
     const poidsRetenus = () => comparerPositionnerCurseurs(referencePk(modeCalculPk).pk);
     poidsRetenus();
     COMPARER_CURSEURS.forEach(id => document.getElementById(id).addEventListener('input', comparerAfficherPoids));
-    document.getElementById('comparer-recalculer').addEventListener('click', () => { comparerPoids = comparerLirePoids(); comparerRemplir(); });
+    document.getElementById('comparer-recalculer').addEventListener('click', () => { comparerOptimale = null; comparerPoids = comparerLirePoids(); comparerRemplir(); });
+    document.getElementById('comparer-poids-optimale').addEventListener('click', comparerAppliquerOptimale);
     document.getElementById('comparer-poids-betti').addEventListener('click', () => comparerPositionnerCurseurs(referencePk('betti').pk));
     document.getElementById('comparer-poids-egaux').addEventListener('click', () => comparerPositionnerCurseurs([1 / 3, 1 / 3, 1 / 3]));
-    document.getElementById('comparer-poids-retour').addEventListener('click', () => { comparerPoids = null; poidsRetenus(); comparerRemplir(); });
+    document.getElementById('comparer-poids-retour').addEventListener('click', () => { comparerOptimale = null; comparerPoids = null; poidsRetenus(); comparerRemplir(); });
+}
+
+// Bouton « Comparaison optimale » : place les curseurs sur la pondération la plus favorable à la commune choisie et recalcule toute la carte
+function comparerAppliquerOptimale() {
+    const cmp = comparerUnites(scoresParCommune);
+    if (!comparerRef || !cmp.dominants[comparerRef]) return;
+    const o = meilleurePonderation(comparerScoresBruts(cmp.noms), comparerRef);
+    if (!o) return;
+    comparerOptimale = { ref: comparerRef, ...o };
+    comparerPoids = o.poids;
+    comparerPositionnerCurseurs(o.poids);
+    comparerRemplir();
+}
+
+// Explication affichée avec la pondération optimale
+function comparerTexteOptimale(ref) {
+    const o = comparerOptimale, part = o.part >= 0.0995 ? `${Math.round(100 * o.part)} %` : o.part >= 0.00995 ? `${comparerEch((100 * o.part).toFixed(1).replace('.', ','))} %` : 'moins de 1 %';
+    const faibles = COMPARER_DIMENSIONS.filter((d, i) => o.poids[i] < 0.05).map(d => d[1]);
+    const alerte = faibles.length ? ` Elle donne presque aucun poids à ${faibles.join(' et à ')} : elle revient à ${faibles.length > 1 ? 'ignorer ces dimensions' : 'ignorer cette dimension'}.` : '';
+    return `<p class="comparer-phrase"><strong>Comparaison optimale</strong> : c'est le meilleur rang que ${comparerEch(ref)} peut atteindre en choisissant les poids. ${part} des pondérations possibles donnent ce rang ; voici la plus proche des poids égaux.${alerte} Elle montre ce que ${comparerEstEPCI() ? 'cet EPCI' : 'cette commune'} peut obtenir au mieux, pas les poids à retenir.</p>`;
 }
