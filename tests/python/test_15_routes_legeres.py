@@ -67,5 +67,25 @@ class LibellesDecides(unittest.TestCase):
             self.assertIn(citation, f.read_text(encoding="utf-8"), f.name)
 
 
+class ChiffresAffichesDeLEvolution(unittest.TestCase):
+    """Écart-type de la variation de l'indice et corrélation 2016-2021 selon la taille (population 2021), affichés dans l'onglet Évolution."""
+    def test_valeurs_affichees_egales_a_la_serie(self):
+        import math
+        d = json.loads((WEB / "serie_temporelle.json").read_text(encoding="utf-8"))["communes"]
+        def stats(f):
+            cs = [c for c in d if f(d[c]["2021"]["composantes"]["Cho2"]["population"])]
+            v = [d[c]["2021"]["scores_0_10"]["OppChoVec"] - d[c]["2016"]["scores_0_10"]["OppChoVec"] for c in cs]
+            m = sum(v) / len(v)
+            a = [d[c]["2016"]["scores_0_10"]["OppChoVec"] for c in cs]; b = [d[c]["2021"]["scores_0_10"]["OppChoVec"] for c in cs]
+            ma, mb = sum(a) / len(a), sum(b) / len(b)
+            r = sum((x - ma) * (y - mb) for x, y in zip(a, b)) / math.sqrt(sum((x - ma) ** 2 for x in a) * sum((y - mb) ** 2 for y in b))
+            return math.sqrt(sum((x - m) ** 2 for x in v) / len(v)), r
+        fr = lambda x: f"{x:.2f}".replace(".", ",")
+        (sp, rp), (sg, rg) = stats(lambda p: p < 100), stats(lambda p: p >= 1000)
+        attendu = f"écart-type de la variation de l'indice : {fr(sp)} point sous 100 habitants, contre {fr(sg)} à partir de 1 000 ; corrélation de l'indice entre les deux dates : {fr(rp)} contre {fr(rg)}"
+        for f in (RACINE / "index.html", WEB / "evolution.js"):
+            self.assertIn(attendu, f.read_text(encoding="utf-8"), f.name)
+
+
 if __name__ == "__main__":
     unittest.main()

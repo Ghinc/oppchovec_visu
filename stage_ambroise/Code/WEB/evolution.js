@@ -523,7 +523,7 @@ function evolutionResumeHtml() {
         `<div>${r.progressions} ${epci ? 'EPCI' : 'communes'} en progression, ${r.stables} stables, ${r.reculs} en recul (seuil ±0,5 point).</div>` +
         `<div class="evolution-petit">Plus fortes progressions : ${r.meilleures.map(ligne).join(' ; ')}<br>Plus forts reculs : ${r.pires.map(ligne).join(' ; ')}</div>` +
         (epci ? `<div class="evolution-petit">Échelle EPCI (${d.prorata ? 'pro rata de la population de chaque année' : 'moyenne simple, chaque commune compte pour 1'}) : indicateurs agrégés par EPCI puis mêmes bornes, mêmes p<sub>k</sub> et mêmes classes que les communes.</div>`
-              : `<div class="evolution-petit">Classements limités aux communes d'au moins ${EVOLUTION_SEUIL_FIABLE} habitants : les ${r.nbExclues} communes plus petites ont des évolutions qui dépendent de quelques personnes (écart-type de la variation de l'indice 1,4 à 1,8 point, contre 0,6 au-delà de 1 000 habitants) et dominaient auparavant ces listes.</div>`);
+              : `<div class="evolution-petit">Classements limités aux communes d'au moins ${EVOLUTION_SEUIL_FIABLE} habitants : les ${r.nbExclues} communes plus petites ont des évolutions qui dépendent de quelques personnes (écart-type de la variation de l'indice : 1,03 point sous 100 habitants, contre 0,81 à partir de 1 000 ; corrélation de l'indice entre les deux dates : 0,45 contre 0,94) et dominaient auparavant ces listes.</div>`);
 }
 
 // ---------- Fenêtre « Toute la Corse » : ce qui monte ou baisse, échelle de chaque variable, variables discriminantes et explicatives, courbes ----------
