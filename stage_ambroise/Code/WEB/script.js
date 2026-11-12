@@ -2434,11 +2434,20 @@ function libelleSousComposante(indicateur, comp, valeur) {
   return `${pct.toFixed(0)} % · ${formaterValeur(def, valeur)}`;
 }
 
-// Libellé de l'indicateur recalculé depuis ses sous-composantes (peut sortir de l'échelle corse)
-function libelleIndicateurDecompose(indicateur, valeur) {
-  const pct = pctDepuisValeur(indicateur, valeur);
-  const hors = pct > 100.0001 ? ' ↑ au-delà du max corse' : pct < -0.0001 ? ' ↓ en deçà du min corse' : '';
-  return `${pct.toFixed(0)} % · ${formaterBrut(indicateur, valeur)}${hors}`;
+// Simulation limitée au domaine observé : un indicateur recalculé depuis ses sous-composantes est ramené entre le minimum et le maximum corses
+// (la normalisation min-max n'est définie que sur ce domaine ; les curseurs directs y sont déjà limités par construction).
+function bornerIndicateur(indicateur, valeur) {
+  const b = bornesIndicateur(indicateur);
+  return b ? Math.min(b.max, Math.max(b.min, valeur)) : valeur;
+}
+
+// Libellé de l'indicateur recalculé depuis ses sous-composantes (valeur brute de la formule) : valeur retenue, bornée, et mention du plafond ou du plancher
+function libelleIndicateurDecompose(indicateur, valeurBrute) {
+  const valeur = bornerIndicateur(indicateur, valeurBrute);
+  const b = bornesIndicateur(indicateur);
+  const tol = 1e-9 * Math.max(1, Math.abs(b.max - b.min));
+  const borne = valeurBrute > b.max + tol ? ' · plafonné au maximum corse' : valeurBrute < b.min - tol ? ' · plancher : minimum corse' : '';
+  return `${pctDepuisValeur(indicateur, valeur).toFixed(0)} % · ${formaterBrut(indicateur, valeur)}${borne}`;
 }
 
 // --- Détail du calcul : menu déroulant « Voir le calcul » de chaque indicateur et de l'indice (valeurs d'origine de la commune) ---
@@ -2658,8 +2667,12 @@ function htmlSousComposantes(indicateur, communeNom) {
 }
 
 // Parts qui somment à un total fixe : la part modifiée prend sa nouvelle valeur, les autres
-// se partagent le reste au prorata de leurs valeurs actuelles
-function redistribuerParts(valeurs, comp, nouvelle) {
+// se partagent le reste au prorata de leurs valeurs actuelles.
+// bornes ({ part: {min, max} }, facultatif) : chaque part reste entre son minimum et son maximum corses. La part modifiée est d'abord ramenée
+// dans l'intervalle compatible avec les bornes des autres ; les autres reçoivent clamp(t × poids) avec t tel que le total soit conservé
+// (au prorata tant qu'aucune n'atteint sa borne, puis celles qui l'atteignent y restent et le reste se partage entre les autres).
+function redistribuerParts(valeurs, comp, nouvelle, bornes) {
+  if (bornes) return redistribuerPartsBornees(valeurs, comp, nouvelle, bornes);
   const total = Object.values(valeurs).reduce((a, b) => a + b, 0);
   nouvelle = Math.min(Math.max(nouvelle, 0), total);
   const autres = Object.keys(valeurs).filter(k => k !== comp);
@@ -2668,6 +2681,33 @@ function redistribuerParts(valeurs, comp, nouvelle) {
   for (const k of autres) {
     valeurs[k] = resteAvant > 0 ? valeurs[k] * resteApres / resteAvant : resteApres / autres.length;
   }
+  valeurs[comp] = nouvelle;
+}
+
+function redistribuerPartsBornees(valeurs, comp, nouvelle, bornes) {
+  const total = Object.values(valeurs).reduce((a, b) => a + b, 0);
+  const autres = Object.keys(valeurs).filter(k => k !== comp);
+  const mini = k => Math.max(0, bornes[k].min), maxi = k => Math.min(total, bornes[k].max);
+  const bas = Math.max(mini(comp), total - autres.reduce((s, k) => s + maxi(k), 0));
+  const haut = Math.min(maxi(comp), total - autres.reduce((s, k) => s + mini(k), 0));
+  nouvelle = Math.min(Math.max(nouvelle, bas), haut);
+  const reste = total - nouvelle;
+  const eps = 1e-9 * Math.max(1, total);                                  // une part nulle reçoit sa part quand les autres sont à leur maximum
+  const poids = Object.fromEntries(autres.map(k => [k, valeurs[k] + eps]));
+  const parts = t => Object.fromEntries(autres.map(k => [k, Math.min(maxi(k), Math.max(mini(k), t * poids[k]))]));
+  const somme = t => Object.values(parts(t)).reduce((a, b) => a + b, 0);
+  let tBas = 0, tHaut = 1;
+  while (somme(tHaut) < reste && tHaut < 1e15) tHaut *= 2;
+  for (let i = 0; i < 200 && tHaut - tBas > 1e-15 * tHaut; i++) {
+    const t = (tBas + tHaut) / 2;
+    if (somme(t) < reste) tBas = t; else tHaut = t;
+  }
+  const res = parts(tHaut);
+  // écart d'arrondi résiduel porté par une part qui n'est pas à sa borne (le total reste exact)
+  const ecart = reste - Object.values(res).reduce((a, b) => a + b, 0);
+  const libre = autres.find(k => res[k] + ecart >= mini(k) && res[k] + ecart <= maxi(k));
+  if (libre !== undefined) res[libre] += ecart;
+  for (const k of autres) valeurs[k] = res[k];
   valeurs[comp] = nouvelle;
 }
 
@@ -2682,7 +2722,7 @@ function majSousComposante(indicateur, comp) {
   } else {
     let v = valeurEntre(bornesSousComp[indicateur][comp], parseFloat(input.value));
     if (meta.entier) v = Math.round(v);
-    if (def.parts) redistribuerParts(valeurs, comp, v);
+    if (def.parts) redistribuerParts(valeurs, comp, v, bornesSousComp[indicateur]);
     else valeurs[comp] = v;
   }
 
@@ -2690,13 +2730,14 @@ function majSousComposante(indicateur, comp) {
   for (const [c, m] of Object.entries(def.composantes)) {
     if (m.binaire !== undefined) continue;
     document.getElementById(`${indicateur}__${c}_val`).innerText = libelleSousComposante(indicateur, c, valeurs[c]);
-    if (c !== comp) {
+    // parts liées : la part modifiée elle-même a pu être ramenée dans l'intervalle permis par les bornes des autres, son curseur suit aussi
+    if (c !== comp || def.parts) {
       document.getElementById(`${indicateur}__${c}`).value = Math.min(100, Math.max(0, pctEntre(bornesSousComp[indicateur][c], valeurs[c])));
     }
   }
-  const valeurIndicateur = def.calcul(valeurs);
-  document.getElementById(indicateur + '_val').innerText = libelleIndicateurDecompose(indicateur, valeurIndicateur);
-  document.getElementById(indicateur + '_jauge').style.width = `${Math.min(100, Math.max(0, pctDepuisValeur(indicateur, valeurIndicateur)))}%`;
+  const valeurBrute = def.calcul(valeurs);
+  document.getElementById(indicateur + '_val').innerText = libelleIndicateurDecompose(indicateur, valeurBrute);
+  document.getElementById(indicateur + '_jauge').style.width = `${pctDepuisValeur(indicateur, bornerIndicateur(indicateur, valeurBrute))}%`;
 }
 
 function estDecompose(indicateur, communeNom) {
@@ -2785,7 +2826,7 @@ function afficherCommune(communeNom) {
           <button class="info-button" data-indicator="${nomIndicateur}" onclick="toggleIndicatorInfo(event, '${nomIndicateur}')" aria-label="Information">
             🛈
           </button>
-          <span id="${nomIndicateur}_val">${decompose ? libelleIndicateurDecompose(nomIndicateur, valeur) : libelleSlider(nomIndicateur, valeur)}</span>
+          <span id="${nomIndicateur}_val">${decompose ? libelleIndicateurDecompose(nomIndicateur, SOUS_COMPOSANTES[nomIndicateur].calcul(brouillonSousComp.valeurs[nomIndicateur])) : libelleSlider(nomIndicateur, valeur)}</span>
         </div>
         <div id="info-${nomIndicateur}" class="indicator-info-box" style="display: none;">
           <button class="info-close-button" onclick="closeIndicatorInfo('${nomIndicateur}')" aria-label="Close">✕</button>
@@ -2975,7 +3016,7 @@ html += `
       const avant = sousComposantesCommune[selectedCommune][indicateur];
       if (Object.keys(apres).some(k => apres[k] !== avant[k])) {
         sousComposantesCommune[selectedCommune][indicateur] = { ...apres };
-        communeData[indicateur] = SOUS_COMPOSANTES[indicateur].calcul(apres);
+        communeData[indicateur] = bornerIndicateur(indicateur, SOUS_COMPOSANTES[indicateur].calcul(apres));   // domaine observé en Corse
       }
     }
   }

@@ -99,6 +99,10 @@ Chaque fichier contient `metadata` (I de Moran global, poids p_k, seuil…), `st
 - **details_calcul.json** : éléments bruts du calcul des 10 indicateurs de chaque commune (effectifs par niveau de diplôme, revenus et foyers fiscaux, parts de couverture…), affichés par le menu déroulant « Voir le calcul » du panneau commune. Produit par `exporter_details_calcul.py` à partir de `sources_indice_v2.json`.
 - **sous_composantes.json** : valeurs brutes des sous-composantes de 5 indicateurs (Opp3, Opp4, Cho1, Vec2 et Vec3 ; curseurs du panneau
   commune). Il est vérifié à la génération : chaque recomposition doit redonner exactement l'indicateur de `data_scores_0_10.json`.
+  Simulation limitée au domaine observé (novembre 2026) : chaque sous-composante reste entre son minimum et son maximum corses (les parts d'emploi de Vec3
+  aussi quand elles se redistribuent), et l'indicateur recalculé est ramené entre le minimum et le maximum corses de l'indicateur (« plafonné au maximum corse »),
+  comme les curseurs directs. L'indice d'une commune simulée peut encore dépasser 10 : chaque indicateur reste dans l'échelle, mais leur combinaison peut faire
+  mieux que la meilleure commune réelle.
 - **`../../Données/indice_v2/sources_indice_v2.json`** : **source de l'indice courant v2**. Pour chaque commune, les composantes brutes de chacun des 10 indicateurs (effectifs par niveau de
   diplôme, catégories socioprofessionnelles, ménages avec voiture, couverture 4G, débit, fibre, population en QPV, population par âge et nationalité, revenu fiscal et foyers, personnes par pièce,
   statuts d'emploi, services à 20 minutes) avec leur provenance et leur millésime (clés `sources` et `millesimes`). Produit par `construire_indice_v2.py` ; `regenerer_data_scores.py`

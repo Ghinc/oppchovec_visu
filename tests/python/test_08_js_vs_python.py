@@ -37,14 +37,29 @@ def formule(ind, s):
     return sum(s[k] * w for k, w in poids.items()) / sum(s.values())
 
 
-def redistribuer(parts, cle, nouvelle):
-    """Règle documentée : la part modifiée prend sa valeur (bornée à [0, total]), les autres se partagent le reste au prorata."""
+def redistribuer_borne(parts, cle, nouvelle, bornes):
+    """Règle de l'appli depuis novembre 2026 : chaque part reste entre son minimum et son maximum corses (bornes : {part: (min, max)}).
+    La part modifiée est ramenée dans l'intervalle compatible avec les bornes des autres ; les autres valent clamp(t x poids), t tel que le total
+    soit conservé (poids = valeur actuelle + 1e-9 x total). Résolution indépendante de l'appli : brentq de scipy au lieu d'une dichotomie."""
+    from scipy.optimize import brentq
     total = sum(parts.values())
-    nouvelle = min(max(nouvelle, 0), total)
-    reste_avant, reste_apres = total - parts[cle], total - nouvelle
     autres = [k for k in parts if k != cle]
-    for k in autres:
-        parts[k] = parts[k] * reste_apres / reste_avant if reste_avant > 0 else reste_apres / len(autres)
+    lo = {k: max(0.0, bornes[k][0]) for k in parts}
+    hi = {k: min(total, bornes[k][1]) for k in parts}
+    nouvelle = min(max(nouvelle, lo[cle], total - sum(hi[k] for k in autres)), hi[cle], total - sum(lo[k] for k in autres))
+    reste = total - nouvelle
+    poids = {k: parts[k] + 1e-9 * max(1.0, total) for k in autres}
+    val = lambda t: {k: min(hi[k], max(lo[k], t * poids[k])) for k in autres}
+    f = lambda t: sum(val(t).values()) - reste
+    if abs(f(0.0)) < 1e-12:
+        t = 0.0
+    else:
+        tmax = 1.0
+        while f(tmax) < 0:
+            tmax *= 2
+        t = brentq(f, 0.0, tmax, xtol=1e-14, rtol=1e-15, maxiter=500)
+    for k, v in val(t).items():
+        parts[k] = v
     parts[cle] = nouvelle
 
 
@@ -115,12 +130,13 @@ class AppliContrePython(unittest.TestCase):
             if (ind, comp) in ENTIERS:
                 v = round(v)
             if ind in PARTS:
-                redistribuer(parts, comp, v)
+                redistribuer_borne(parts, comp, v, self.bornes_sc[ind])
             else:
                 parts[comp] = v
         for ind, parts in edits.items():
             if parts != self.sc[c][ind]:                              # l'appli ne recalcule que si une sous-composante a bougé
-                valeurs[ind] = formule(ind, parts)
+                lo, hi = self.bornes[ind]
+                valeurs[ind] = min(hi, max(lo, formule(ind, parts)))  # simulation limitée au domaine observé en Corse
         ind_modif = {**self.ind, c: valeurs}
         s01 = scores_01(ind_modif, self.bornes)
         brut = indice_brut(s01, self.pk[mode])

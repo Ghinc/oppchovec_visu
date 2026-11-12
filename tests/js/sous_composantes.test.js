@@ -146,7 +146,7 @@ test('parts d\'emploi : toutes les parts restent liées (somme ≈ 100)', async 
   assert.ok(proche(app.ev('SOUS_COMPOSANTES.Indicateur_Vec3.calcul(brouillonSousComp.valeurs.Indicateur_Vec3)'), 1, 1e-12), "100 % d'emploi stable => Vec3 = 1");
 });
 
-test("hors échelle : une modification qui dépasse le maximum corse ne déplace aucune autre commune (bornes figées)", async () => {
+test("domaine observé : un indicateur recalculé qui dépasserait le maximum corse est plafonné, signalé, et ne déplace aucune autre commune", async () => {
   const app = await chargerApp();
   const max = app.ev("bornesRef.max['Indicateur_Opp3']");
   const sansBus = (c) => !app.ev(`sousComposantesOrigine[${JSON.stringify(c)}].Indicateur_Opp3.bus`);
@@ -157,11 +157,68 @@ test("hors échelle : une modification qui dépasse le maximum corse ne déplace
   const { inputs } = afficherCommune(app, candidate);
   inputs.Indicateur_Opp3__bus.checked = true;
   app.ev("majSousComposante('Indicateur_Opp3', 'bus')");
+  assert.match(normaliser(app.elements.get('Indicateur_Opp3_val').innerText), /^100 % · .* · plafonné au maximum corse$/);
+  assert.equal(app.elements.get('Indicateur_Opp3_jauge').style.width, '100%');
   app.ev(`recalculerIndice(${JSON.stringify(candidate)})`);
   const apres = photo(app);
-  assert.ok(apres.ind[candidate].Indicateur_Opp3 > max, 'la valeur dépasse bien le maximum corse');
-  assert.ok(app.ev(`pctDepuisValeur('Indicateur_Opp3', ${apres.ind[candidate].Indicateur_Opp3})`) > 100);
+  assert.equal(apres.ind[candidate].Indicateur_Opp3, max, 'la valeur est ramenée au maximum corse');
+  assert.ok(app.ev(`SOUS_COMPOSANTES.Indicateur_Opp3.calcul(sousComposantesCommune[${JSON.stringify(candidate)}].Indicateur_Opp3)`) > max,
+    'les sous-composantes saisies sont gardées telles quelles');
+  assert.match(app.elements.get('resultCommune').innerHTML, /plafonné au maximum corse/, 'la mention reste après « Recalculer »');
   const autres = Object.keys(depart.indice).filter((c) => c !== candidate && (depart.indice[c] !== apres.indice[c]
     || JSON.stringify(depart.sc[c]) !== JSON.stringify(apres.sc[c])));
-  assert.deepEqual(autres, [], 'dépasser le maximum ne doit rien changer aux autres communes');
+  assert.deepEqual(autres, [], 'la modification ne doit rien changer aux autres communes');
+});
+
+test('domaine observé : aucune combinaison extrême de sous-composantes ne sort l\'indicateur de l\'échelle corse (5 indicateurs, toutes les communes)', async () => {
+  const app = await chargerApp();
+  for (const nom of Object.values(DECOMPOSES)) {
+    const b = plat(app.ev(`bornesIndicateur('${nom}')`));
+    const comps = plat(app.ev(`bornesSousComp.${nom}`));
+    const cles = Object.keys(comps);
+    for (let masque = 0; masque < (1 << cles.length); masque++) {        // chaque composante à son minimum ou à son maximum
+      const v = Object.fromEntries(cles.map((k, i) => [k, (masque >> i) & 1 ? comps[k].max : comps[k].min]));
+      const brut = app.ev(`SOUS_COMPOSANTES.${nom}.calcul(${JSON.stringify(v)})`);
+      const borne = app.ev(`bornerIndicateur('${nom}', ${brut})`);
+      assert.ok(borne >= b.min && borne <= b.max, `${nom} ${JSON.stringify(v)}`);
+      if (brut >= b.min && brut <= b.max) assert.equal(borne, brut, 'une valeur dans l\'échelle n\'est pas modifiée');
+    }
+  }
+});
+
+test('parts d\'emploi bornées : chaque part reste entre son minimum et son maximum corses, total conservé, prorata tant qu\'aucune borne n\'est atteinte (500 tirages)', async () => {
+  const app = await chargerApp();
+  const alea = prng(7);
+  const b = plat(app.ev('bornesSousComp.Indicateur_Vec3'));
+  const cles = Object.keys(b);
+  for (let i = 0; i < 500; i++) {
+    const c = communes[Math.floor(alea() * communes.length)];
+    const parts = plat(app.ev(`sousComposantesOrigine[${JSON.stringify(c)}].Indicateur_Vec3`));
+    const comp = cles[Math.floor(alea() * cles.length)];
+    const cible = b[comp].min + alea() * (b[comp].max - b[comp].min);
+    app.ev(`globalThis.__p = ${JSON.stringify(parts)}`);
+    app.ev(`redistribuerParts(__p, ${JSON.stringify(comp)}, ${cible}, bornesSousComp.Indicateur_Vec3)`);
+    const apres = plat(app.ev('__p'));
+    assert.ok(proche(somme(apres), somme(parts), 1e-12), `total ${somme(apres)}`);
+    for (const k of cles) assert.ok(apres[k] >= b[k].min - 1e-9 && apres[k] <= b[k].max + 1e-9, `${c} ${k} = ${apres[k]} hors [${b[k].min}, ${b[k].max}]`);
+    const autres = cles.filter((k) => k !== comp);
+    const libres = autres.filter((k) => apres[k] > b[k].min + 1e-6 && apres[k] < b[k].max - 1e-6);
+    if (libres.length === 2 && parts[libres[0]] > 1e-6 && parts[libres[1]] > 1e-6) {
+      assert.ok(proche(apres[libres[0]] / apres[libres[1]], parts[libres[0]] / parts[libres[1]], 1e-6), 'proportions gardées');
+    }
+  }
+});
+
+test('parts d\'emploi bornées : Aiti, emploi stable ramené au minimum corse : les chômeurs ne dépassent pas leur maximum corse et Vec3 reste dans l\'échelle', async () => {
+  const app = await chargerApp();
+  const { inputs } = afficherCommune(app, 'Aiti');
+  inputs.Indicateur_Vec3__stable.value = '0';
+  app.ev("majSousComposante('Indicateur_Vec3', 'stable')");
+  const v = plat(app.ev('brouillonSousComp.valeurs.Indicateur_Vec3'));
+  const b = plat(app.ev('bornesSousComp.Indicateur_Vec3'));
+  assert.ok(v.chomeur <= b.chomeur.max + 1e-9, `chômeurs ${v.chomeur} > ${b.chomeur.max}`);
+  assert.ok(proche(somme(v), 100, 1e-9));
+  app.ev("recalculerIndice('Aiti')");
+  const vec3 = app.ev("indicateursCommune.Aiti.Indicateur_Vec3");
+  assert.ok(vec3 >= app.ev("bornesRef.min['Indicateur_Vec3']") && vec3 <= app.ev("bornesRef.max['Indicateur_Vec3']"));
 });
