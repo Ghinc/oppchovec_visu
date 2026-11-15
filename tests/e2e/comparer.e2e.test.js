@@ -58,8 +58,11 @@ test('Comparer ma commune : bulle de survol = trois scores de la commune survol�
       assert.ok(bulle.includes(autre) && bulle.includes('Corte'), bulle);
       assert.ok(bulle.includes({ mieux: 'Fait mieux sur les trois dimensions', moins: 'Fait moins bien sur les trois dimensions', depend: 'Ça dépend de ce qu\'on privilégie' }[type]), bulle);
       for (const dim of ['Score_Opp', 'Score_Cho', 'Score_Vec']) {
-        assert.ok(bulle.includes(scores10.Corte[dim].toFixed(2)), `${dim} de Corte dans la bulle`);
-        assert.ok(bulle.includes(scores10[autre][dim].toFixed(2)), `${dim} de ${autre} dans la bulle`);
+        // mêmes décimales que comparerFormats : 2, ou plus tant que les deux valeurs paraissent égales
+        let d = 2; const x = scores10.Corte[dim], y = scores10[autre][dim];
+        while (d < 6 && x !== y && x.toFixed(d) === y.toFixed(d)) d++;
+        assert.ok(bulle.includes(x.toFixed(d)), `${dim} de Corte dans la bulle`);
+        assert.ok(bulle.includes(y.toFixed(d)), `${dim} de ${autre} dans la bulle`);
       }
       const fleches = await page.$$eval('.comparer-tooltip .comparer-plus, .comparer-tooltip .comparer-moins', (e) => e.map((x) => x.className));
       if (type === 'mieux') assert.ok(fleches.every((c) => c === 'comparer-plus'), 'une commune qui fait mieux : trois ▲ (ou =)');

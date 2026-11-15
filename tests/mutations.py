@@ -111,7 +111,7 @@ MUTATIONS = [
     Mutation("parts_vec3_non_bornees", "parts d'emploi redistribuées sans leurs bornes corses (ancien comportement)", f"{WEB}/script.js",
              remplacer("if (bornes) return redistribuerPartsBornees", "if (false) return redistribuerPartsBornees")),
     Mutation("mode_par_defaut_egal", "mode p_k par défaut = égal au lieu de Betti", f"{WEB}/script.js", remplacer("let modeCalculPk = 'betti';", "let modeCalculPk = 'egal';")),
-    Mutation("description_cho1_exp", "description de Cho1 redevenue exp(-...)", f"{WEB}/script.js", remplacer("−log(nombre de personnes vivant", "exp(−nombre de personnes vivant")),
+    Mutation("description_cho1_log", "description de Cho1 redevenue −log(...)", f"{WEB}/script.js", remplacer("exp(− part de la population vivant", "−log(part de la population vivant")),
     Mutation("seuil_de_repli_perime", "seuil de repli codé en dur périmé", f"{WEB}/script.js", remplacer("oppchovec: [0, 3.30,", "oppchovec: [0, 3.40,")),
     Mutation("identifiant_dom_inexistant", "script.js lit un id absent de index.html", f"{WEB}/script.js", lambda t: t + "\r\ndocument.getElementById('id-qui-nexiste-pas');\r\n"),
     Mutation("syntaxe_cassee", "erreur de syntaxe JavaScript", f"{WEB}/script.js", lambda t: t + "\r\n}}}\r\n", suites=("python", "js", "e2e"), attendu=("python", "js", "e2e")),

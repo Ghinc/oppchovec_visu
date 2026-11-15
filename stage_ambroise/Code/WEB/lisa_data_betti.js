@@ -7,2547 +7,2547 @@ const LISA_DATA_BETTI = {
     "variable": "OppChoVec_Betti_0_10",
     "poids": {
       "type": "betti",
-      "Opp": 0.4414,
-      "Cho": 0.2041,
-      "Vec": 0.3544
+      "Opp": 0.4472,
+      "Cho": 0.1866,
+      "Vec": 0.3662
     },
     "methode": "Moran Local - KNN k=5 - row-standardized",
     "permutations": 9999,
     "seed": 42,
-    "moran_global_I": 0.47726211921280715,
+    "moran_global_I": 0.47517698502783434,
     "moran_global_p": 0.001,
     "seuil_significativite": 0.05,
     "nb_communes": 360,
-    "nb_significatives": 114,
-    "pourcent_significatives": 31.666666666666664
+    "nb_significatives": 115,
+    "pourcent_significatives": 31.944444444444443
   },
   "statistiques": {
-    "HH (High-High)": 39,
-    "LL (Low-Low)": 65,
+    "HH (High-High)": 43,
+    "LL (Low-Low)": 61,
     "HL (High-Low)": 9,
-    "LH (Low-High)": 1,
-    "Non significatif": 246
+    "LH (Low-High)": 2,
+    "Non significatif": 245
   },
   "clusters": {
     "Cristinacce": {
       "cluster": "Non significatif",
-      "lisa_I": 0.285327731487036,
-      "p_value": 0.1464,
+      "lisa_I": 0.014890986405762963,
+      "p_value": 0.1117,
       "significatif": false,
-      "oppchovec": 3.3280682645522157
+      "oppchovec": 4.344979142477385
     },
     "Bastelica": {
       "cluster": "Non significatif",
-      "lisa_I": -0.31943012859025166,
-      "p_value": 0.2294,
+      "lisa_I": -0.24008707173053026,
+      "p_value": 0.2861,
       "significatif": false,
-      "oppchovec": 2.7488684161174874
+      "oppchovec": 2.651401155644131
     },
     "Quenza": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.5019584142564064,
-      "p_value": 0.0441,
-      "significatif": true,
-      "oppchovec": 3.2046977975028885
+      "cluster": "Non significatif",
+      "lisa_I": 0.2835075348999535,
+      "p_value": 0.1573,
+      "significatif": false,
+      "oppchovec": 3.221736110358666
     },
     "Chiatra": {
       "cluster": "Non significatif",
-      "lisa_I": 0.144905193214005,
-      "p_value": 0.3696,
+      "lisa_I": -0.0119283472057894,
+      "p_value": 0.4836,
       "significatif": false,
-      "oppchovec": 6.121408647246352
+      "oppchovec": 5.269240840049157
     },
     "Ogliastro": {
       "cluster": "Non significatif",
-      "lisa_I": 0.1529569904865217,
-      "p_value": 0.2703,
+      "lisa_I": 0.22021815566842512,
+      "p_value": 0.1799,
       "significatif": false,
-      "oppchovec": 3.444181223937089
+      "oppchovec": 3.4031100779576207
     },
     "Frasseto": {
-      "cluster": "HL (High-Low)",
-      "lisa_I": -0.731865043721317,
-      "p_value": 0.0116,
-      "significatif": true,
-      "oppchovec": 5.697307866585656
+      "cluster": "Non significatif",
+      "lisa_I": -0.41392195012267724,
+      "p_value": 0.1541,
+      "significatif": false,
+      "oppchovec": 6.078745308170397
     },
     "Serriera": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.4817073918327985,
-      "p_value": 0.0066,
-      "significatif": true,
-      "oppchovec": 1.8721574588101089
+      "cluster": "Non significatif",
+      "lisa_I": 0.4055781211380679,
+      "p_value": 0.1874,
+      "significatif": false,
+      "oppchovec": 2.5120370319419543
     },
     "Valle-di-Mezzana": {
       "cluster": "HH (High-High)",
-      "lisa_I": 1.4708164353525863,
-      "p_value": 0.0032,
+      "lisa_I": 0.614562984573327,
+      "p_value": 0.0065,
       "significatif": true,
-      "oppchovec": 6.33092283491271
+      "oppchovec": 5.407759790392543
     },
     "Lozzi": {
       "cluster": "Non significatif",
-      "lisa_I": 0.00710764328323084,
-      "p_value": 0.4787,
+      "lisa_I": 0.2850212756676483,
+      "p_value": 0.1968,
       "significatif": false,
-      "oppchovec": 5.435354979774713
+      "oppchovec": 5.7709435555347035
     },
     "Sant'Andréa-di-Bozio": {
       "cluster": "Non significatif",
-      "lisa_I": -0.08404869677750339,
-      "p_value": 0.354,
+      "lisa_I": -0.03812851642148047,
+      "p_value": 0.4294,
       "significatif": false,
-      "oppchovec": 3.5037439735758182
+      "oppchovec": 3.4702587087990744
     },
     "Balogna": {
       "cluster": "Non significatif",
-      "lisa_I": 0.7044646335297561,
-      "p_value": 0.1171,
+      "lisa_I": 0.37420731691598735,
+      "p_value": 0.2804,
       "significatif": false,
-      "oppchovec": 2.0406328854609495
+      "oppchovec": 1.789658730436082
     },
     "Campo": {
       "cluster": "Non significatif",
-      "lisa_I": -0.18755100787002807,
-      "p_value": 0.1727,
+      "lisa_I": -0.2970510465131159,
+      "p_value": 0.3249,
       "significatif": false,
-      "oppchovec": 5.142732128493639
+      "oppchovec": 6.993957963403496
     },
     "Foce": {
       "cluster": "Non significatif",
-      "lisa_I": -0.28286651405075597,
-      "p_value": 0.3414,
+      "lisa_I": -0.09219948012519909,
+      "p_value": 0.4065,
       "significatif": false,
-      "oppchovec": 6.8830519630731954
+      "oppchovec": 5.9361701654874475
     },
     "Pietrosella": {
       "cluster": "HH (High-High)",
-      "lisa_I": 1.1875056615858353,
-      "p_value": 0.0471,
+      "lisa_I": 0.7990730764001805,
+      "p_value": 0.0285,
       "significatif": true,
-      "oppchovec": 7.028715770710335
+      "oppchovec": 6.097772141369232
     },
     "Propriano": {
       "cluster": "Non significatif",
-      "lisa_I": -0.22819247903563214,
-      "p_value": 0.0522,
+      "lisa_I": -0.09683831615567734,
+      "p_value": 0.1048,
       "significatif": false,
-      "oppchovec": 3.864541336060658
+      "oppchovec": 4.079025617819017
     },
     "Zérubia": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.8708694328661201,
-      "p_value": 0.0103,
+      "lisa_I": 0.8648722881112155,
+      "p_value": 0.0119,
       "significatif": true,
-      "oppchovec": 2.823006642635873
+      "oppchovec": 2.675932732874871
     },
     "Linguizzetta": {
       "cluster": "Non significatif",
-      "lisa_I": -0.13562626532793476,
-      "p_value": 0.3163,
+      "lisa_I": -0.03138104721485392,
+      "p_value": 0.4402,
       "significatif": false,
-      "oppchovec": 3.294831540814509
+      "oppchovec": 3.467541408842827
     },
     "Piedicorte-di-Gaggio": {
       "cluster": "Non significatif",
-      "lisa_I": 1.0412780326775426,
-      "p_value": 0.0595,
+      "lisa_I": 1.259743297593748,
+      "p_value": 0.073,
       "significatif": false,
-      "oppchovec": 1.6727895765364225
+      "oppchovec": 0.6082849830198394
     },
     "Brando": {
       "cluster": "Non significatif",
-      "lisa_I": 1.4160937282028123,
-      "p_value": 0.0682,
+      "lisa_I": 1.090374468899728,
+      "p_value": 0.1512,
       "significatif": false,
-      "oppchovec": 7.942443036417563
+      "oppchovec": 8.82107669450733
     },
     "Pancheraccia": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.966532601053867,
-      "p_value": 0.0252,
+      "lisa_I": 1.2377776190493985,
+      "p_value": 0.0362,
       "significatif": true,
-      "oppchovec": 2.3783493552838633
+      "oppchovec": 1.3674846028339362
     },
     "Aiti": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.26989368979754985,
-      "p_value": 0.0218,
+      "lisa_I": 0.15296035471156672,
+      "p_value": 0.0374,
       "significatif": true,
-      "oppchovec": 3.844334373861298
+      "oppchovec": 4.022134463099574
     },
     "Bustanico": {
       "cluster": "Non significatif",
-      "lisa_I": -0.05180673420230762,
-      "p_value": 0.4286,
+      "lisa_I": 0.007667778082450251,
+      "p_value": 0.4947,
       "significatif": false,
-      "oppchovec": 3.148188003571871
+      "oppchovec": 3.10105873716846
     },
     "Cagnano": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.07271901243823681,
-      "p_value": 0.1253,
-      "significatif": false,
-      "oppchovec": 4.619301814069522
+      "cluster": "HH (High-High)",
+      "lisa_I": 0.9575684255585085,
+      "p_value": 0.0222,
+      "significatif": true,
+      "oppchovec": 6.3323099151129405
     },
     "Corscia": {
       "cluster": "Non significatif",
-      "lisa_I": -0.18499598235867526,
-      "p_value": 0.1906,
+      "lisa_I": 0.12433337503938041,
+      "p_value": 0.1329,
       "significatif": false,
-      "oppchovec": 3.577205636359817
+      "oppchovec": 4.8539584681223005
     },
     "Monte": {
       "cluster": "Non significatif",
-      "lisa_I": 0.01113180454966167,
-      "p_value": 0.4386,
+      "lisa_I": 0.28340323425299935,
+      "p_value": 0.1867,
       "significatif": false,
-      "oppchovec": 4.135521294570585
+      "oppchovec": 3.083852387037738
     },
     "Porri": {
       "cluster": "Non significatif",
-      "lisa_I": 0.6096823193651025,
-      "p_value": 0.1346,
+      "lisa_I": 0.08773448898731856,
+      "p_value": 0.361,
       "significatif": false,
-      "oppchovec": 6.4722677190926685
+      "oppchovec": 5.493108144552053
     },
     "Porta": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.0197457424576009,
-      "p_value": 0.0204,
+      "lisa_I": 1.162066392004876,
+      "p_value": 0.0107,
       "significatif": true,
-      "oppchovec": 2.368733054051089
+      "oppchovec": 2.1364183112062975
     },
     "Speloncato": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.029601058054976735,
-      "p_value": 0.2058,
-      "significatif": false,
-      "oppchovec": 4.522702218665749
+      "cluster": "HH (High-High)",
+      "lisa_I": 0.8091574826240496,
+      "p_value": 0.0394,
+      "significatif": true,
+      "oppchovec": 6.258409934292292
     },
     "Cognocoli-Monticchi": {
       "cluster": "Non significatif",
-      "lisa_I": -0.19543841959659006,
-      "p_value": 0.3074,
+      "lisa_I": -0.05134487493377662,
+      "p_value": 0.3387,
       "significatif": false,
-      "oppchovec": 2.8894167096742036
+      "oppchovec": 3.8616821595010444
     },
     "Villanova": {
       "cluster": "HH (High-High)",
-      "lisa_I": 2.7569294741923924,
+      "lisa_I": 3.1197318808386822,
       "p_value": 0.0001,
       "significatif": true,
-      "oppchovec": 6.527228731468355
+      "oppchovec": 7.147128794809143
     },
     "Mausoléo": {
       "cluster": "Non significatif",
-      "lisa_I": 0.10313029623706065,
-      "p_value": 0.2732,
+      "lisa_I": 0.26293047904739053,
+      "p_value": 0.3159,
       "significatif": false,
-      "oppchovec": 5.039323805960953
+      "oppchovec": 6.818912222962931
     },
     "Osani": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.7514445202843668,
-      "p_value": 0.0181,
-      "significatif": true,
-      "oppchovec": 2.9353529718334443
+      "cluster": "Non significatif",
+      "lisa_I": 0.11304966857130848,
+      "p_value": 0.1017,
+      "significatif": false,
+      "oppchovec": 4.02293838834115
     },
     "Aghione": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.210474848772566,
-      "p_value": 0.0323,
-      "significatif": true,
-      "oppchovec": 1.7679326185425799
+      "cluster": "Non significatif",
+      "lisa_I": 1.3828279701433963,
+      "p_value": 0.0505,
+      "significatif": false,
+      "oppchovec": 0.7142724034582775
     },
     "Casabianca": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.43239163205994363,
-      "p_value": 0.0495,
-      "significatif": true,
-      "oppchovec": 3.336988502310056
+      "cluster": "Non significatif",
+      "lisa_I": 0.7941030015715326,
+      "p_value": 0.0568,
+      "significatif": false,
+      "oppchovec": 2.2345535678288257
     },
     "Focicchia": {
       "cluster": "Non significatif",
-      "lisa_I": 0.4884130955584454,
-      "p_value": 0.1836,
+      "lisa_I": 0.5501813147049791,
+      "p_value": 0.1655,
       "significatif": false,
-      "oppchovec": 2.2969412258924513
+      "oppchovec": 2.02845361091802
     },
     "Luri": {
       "cluster": "Non significatif",
-      "lisa_I": -0.48796413192793503,
-      "p_value": 0.0819,
+      "lisa_I": -0.05041381866066372,
+      "p_value": 0.4615,
       "significatif": false,
-      "oppchovec": 5.742402941950283
+      "oppchovec": 6.1843297012329295
     },
     "Nocario": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.1516817755916655,
-      "p_value": 0.0235,
+      "lisa_I": 1.2782443293719976,
+      "p_value": 0.0142,
       "significatif": true,
-      "oppchovec": 2.0341025084643136
+      "oppchovec": 1.7733478286477231
     },
     "San-Nicolao": {
       "cluster": "Non significatif",
-      "lisa_I": -0.06221758535973219,
-      "p_value": 0.1508,
+      "lisa_I": -0.0001101832919792754,
+      "p_value": 0.4834,
       "significatif": false,
-      "oppchovec": 4.157005995816891
+      "oppchovec": 4.376814198508665
     },
     "Serra-di-Ferro": {
       "cluster": "Non significatif",
-      "lisa_I": 0.12336980795234533,
-      "p_value": 0.3268,
+      "lisa_I": 0.10162919598491356,
+      "p_value": 0.3872,
       "significatif": false,
-      "oppchovec": 5.486287762542659
+      "oppchovec": 5.993091313880194
     },
     "Sorbollano": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.903947376302077,
-      "p_value": 0.0193,
+      "lisa_I": 0.5274525196073883,
+      "p_value": 0.0122,
       "significatif": true,
-      "oppchovec": 2.6171700253494996
+      "oppchovec": 3.34310528389903
     },
     "Felce": {
       "cluster": "HL (High-Low)",
-      "lisa_I": -0.28626776932081105,
-      "p_value": 0.011,
+      "lisa_I": -0.3929485923021328,
+      "p_value": 0.0108,
       "significatif": true,
-      "oppchovec": 4.896808782156736
+      "oppchovec": 5.166312050292499
     },
     "Pioggiola": {
       "cluster": "Non significatif",
-      "lisa_I": -0.03995313141310947,
-      "p_value": 0.4942,
+      "lisa_I": 0.25772474743917423,
+      "p_value": 0.3036,
       "significatif": false,
-      "oppchovec": 7.500695749601645
+      "oppchovec": 6.529252894222316
     },
     "Valle-d'Alesani": {
       "cluster": "Non significatif",
-      "lisa_I": 0.07719440744482232,
-      "p_value": 0.381,
+      "lisa_I": 0.14725850856020176,
+      "p_value": 0.2745,
       "significatif": false,
-      "oppchovec": 3.4372527006102294
+      "oppchovec": 3.414367089300925
     },
     "Palneca": {
       "cluster": "Non significatif",
-      "lisa_I": -0.0007803610835860247,
-      "p_value": 0.3751,
+      "lisa_I": -0.00783849121050777,
+      "p_value": 0.3835,
       "significatif": false,
-      "oppchovec": 4.392077667066028
+      "oppchovec": 4.502813949822164
     },
     "Peri": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 1.3510468861751936,
-      "p_value": 0.0195,
-      "significatif": true,
-      "oppchovec": 6.747048502198936
+      "cluster": "Non significatif",
+      "lisa_I": 0.4914367922925326,
+      "p_value": 0.0788,
+      "significatif": false,
+      "oppchovec": 5.824527914968068
     },
     "Rosazia": {
       "cluster": "Non significatif",
-      "lisa_I": 0.33521630893191373,
-      "p_value": 0.2605,
+      "lisa_I": 0.3974444482530232,
+      "p_value": 0.2319,
       "significatif": false,
-      "oppchovec": 2.395753155045857
+      "oppchovec": 2.175499302986523
     },
     "Sollacaro": {
       "cluster": "Non significatif",
-      "lisa_I": -0.000996055400732732,
-      "p_value": 0.4691,
+      "lisa_I": -0.10709991481085344,
+      "p_value": 0.3351,
       "significatif": false,
-      "oppchovec": 4.419994260717341
+      "oppchovec": 3.348957227320444
     },
     "Aregno": {
       "cluster": "Non significatif",
-      "lisa_I": 0.353215831953076,
-      "p_value": 0.1171,
+      "lisa_I": 0.0018863186309690922,
+      "p_value": 0.2257,
       "significatif": false,
-      "oppchovec": 3.239957208141325
+      "oppchovec": 4.3866601067792645
     },
     "Castellare-di-Casinca": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.7712816703750071,
-      "p_value": 0.0946,
-      "significatif": false,
-      "oppchovec": 6.5934985240580595
+      "cluster": "HH (High-High)",
+      "lisa_I": 0.5263293017343572,
+      "p_value": 0.0479,
+      "significatif": true,
+      "oppchovec": 5.677918520117679
     },
     "Castineta": {
       "cluster": "Non significatif",
-      "lisa_I": 0.7344838249564082,
-      "p_value": 0.1482,
+      "lisa_I": 0.9877104553986958,
+      "p_value": 0.127,
       "significatif": false,
-      "oppchovec": 1.671243551441822
+      "oppchovec": 0.7370901296860499
     },
     "Pietra-di-Verde": {
       "cluster": "Non significatif",
-      "lisa_I": -0.00946462082343469,
-      "p_value": 0.4403,
+      "lisa_I": 0.028179415831583978,
+      "p_value": 0.2911,
       "significatif": false,
-      "oppchovec": 4.118759411716239
+      "oppchovec": 4.194755050740483
     },
     "Calcatoggio": {
       "cluster": "HH (High-High)",
-      "lisa_I": 1.9039816229483137,
-      "p_value": 0.0005,
+      "lisa_I": 1.8331376291719006,
+      "p_value": 0.0036,
       "significatif": true,
-      "oppchovec": 6.493401428903215
+      "oppchovec": 7.147018448355517
     },
     "Moca-Croce": {
       "cluster": "Non significatif",
-      "lisa_I": -0.5783905289267189,
-      "p_value": 0.1231,
+      "lisa_I": -0.23669316649298355,
+      "p_value": 0.1225,
       "significatif": false,
-      "oppchovec": 6.282050792832853
+      "oppchovec": 5.241433851611896
     },
     "Albertacce": {
       "cluster": "Non significatif",
-      "lisa_I": -0.14608189333905505,
-      "p_value": 0.2472,
+      "lisa_I": -0.01864467570527617,
+      "p_value": 0.4789,
       "significatif": false,
-      "oppchovec": 5.180477518381749
+      "oppchovec": 5.505953214802543
     },
     "Pie-d'Orezza": {
       "cluster": "Non significatif",
-      "lisa_I": 0.37445697498922065,
-      "p_value": 0.1303,
+      "lisa_I": 0.35289057592066914,
+      "p_value": 0.1076,
       "significatif": false,
-      "oppchovec": 3.10502383906114
+      "oppchovec": 3.211360610611454
     },
     "Poggio-Mezzana": {
       "cluster": "Non significatif",
-      "lisa_I": 0.027499503607437716,
-      "p_value": 0.4502,
+      "lisa_I": 0.00018112204005693764,
+      "p_value": 0.4799,
       "significatif": false,
-      "oppchovec": 5.4242968011351325
+      "oppchovec": 4.418139029836933
     },
     "Quercitello": {
-      "cluster": "HL (High-Low)",
-      "lisa_I": -0.2887347850842998,
-      "p_value": 0.0022,
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.2405293567566413,
+      "p_value": 0.0019,
       "significatif": true,
-      "oppchovec": 4.81066223024907
+      "oppchovec": 4.009923021060757
     },
     "Vallecalle": {
       "cluster": "Non significatif",
-      "lisa_I": 0.07907880192920985,
-      "p_value": 0.1969,
+      "lisa_I": 0.05695090443052635,
+      "p_value": 0.3513,
       "significatif": false,
-      "oppchovec": 4.735802689675533
+      "oppchovec": 3.794303176784421
     },
     "Olivese": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.6330410693868492,
-      "p_value": 0.0598,
-      "significatif": false,
-      "oppchovec": 2.7815132403301184
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.7390148209080395,
+      "p_value": 0.0314,
+      "significatif": true,
+      "oppchovec": 2.6545526596159426
     },
     "Sampolo": {
       "cluster": "Non significatif",
-      "lisa_I": -0.016168081010037517,
-      "p_value": 0.3486,
+      "lisa_I": -0.00632695669956654,
+      "p_value": 0.4705,
       "significatif": false,
-      "oppchovec": 4.534505395760887
+      "oppchovec": 4.705395811964042
     },
     "Pietraserena": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.028425401747238,
-      "p_value": 0.0421,
+      "lisa_I": 1.1105553615962613,
+      "p_value": 0.0316,
       "significatif": true,
-      "oppchovec": 2.0105328507623006
+      "oppchovec": 1.7710633492817072
     },
     "Poggio-di-Nazza": {
       "cluster": "Non significatif",
-      "lisa_I": 0.8225962552770397,
-      "p_value": 0.136,
+      "lisa_I": 0.9377731132110296,
+      "p_value": 0.1125,
       "significatif": false,
-      "oppchovec": 1.454764503317232
+      "oppchovec": 1.1107681475784026
     },
     "Sant'Antonino": {
       "cluster": "Non significatif",
-      "lisa_I": 0.22131469168013168,
-      "p_value": 0.1245,
+      "lisa_I": 0.10933072666623547,
+      "p_value": 0.2633,
       "significatif": false,
-      "oppchovec": 3.646343797068275
+      "oppchovec": 3.701891998493507
     },
     "Santa-Reparata-di-Moriani": {
       "cluster": "Non significatif",
-      "lisa_I": 0.07605263679894415,
-      "p_value": 0.2898,
+      "lisa_I": 0.08409087358118628,
+      "p_value": 0.2326,
       "significatif": false,
-      "oppchovec": 3.873241539132013
+      "oppchovec": 3.925204794722537
     },
     "Coti-Chiavari": {
       "cluster": "Non significatif",
-      "lisa_I": 0.19903616307311692,
-      "p_value": 0.3715,
+      "lisa_I": 0.05335444850411414,
+      "p_value": 0.4393,
       "significatif": false,
-      "oppchovec": 6.934933675862172
+      "oppchovec": 6.021627755673955
     },
     "Figari": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.31468249355225325,
-      "p_value": 0.125,
-      "significatif": false,
-      "oppchovec": 5.396472250920664
+      "cluster": "HH (High-High)",
+      "lisa_I": 0.6674858893513839,
+      "p_value": 0.0341,
+      "significatif": true,
+      "oppchovec": 5.885715897253045
     },
     "Altiani": {
       "cluster": "HL (High-Low)",
-      "lisa_I": -0.617875042460524,
-      "p_value": 0.0051,
+      "lisa_I": -0.8014557505463937,
+      "p_value": 0.003,
       "significatif": true,
-      "oppchovec": 5.390329705351363
+      "oppchovec": 5.730762532164379
     },
     "San-Gavino-di-Tenda": {
       "cluster": "Non significatif",
-      "lisa_I": -0.03957333466471953,
-      "p_value": 0.3767,
+      "lisa_I": -0.07509499806549054,
+      "p_value": 0.2245,
       "significatif": false,
-      "oppchovec": 3.8767650206731123
+      "oppchovec": 3.9873005982435865
     },
     "Santo-Pietro-di-Tenda": {
       "cluster": "Non significatif",
-      "lisa_I": -0.16243860894730416,
-      "p_value": 0.3299,
+      "lisa_I": -0.04907052985618711,
+      "p_value": 0.3509,
       "significatif": false,
-      "oppchovec": 2.922195196203796
+      "oppchovec": 3.847523841802883
     },
     "Santo-Pietro-di-Venaco": {
       "cluster": "Non significatif",
-      "lisa_I": 0.052507032961492346,
-      "p_value": 0.4434,
+      "lisa_I": 0.06824832670059332,
+      "p_value": 0.3298,
       "significatif": false,
-      "oppchovec": 6.042357788231675
+      "oppchovec": 5.055582351281963
     },
     "Santa-Maria-Poggio": {
       "cluster": "Non significatif",
-      "lisa_I": 0.1247088465795359,
-      "p_value": 0.2797,
+      "lisa_I": -0.010410447157632135,
+      "p_value": 0.4253,
       "significatif": false,
-      "oppchovec": 5.20157486929354
+      "oppchovec": 4.160998599626737
     },
     "Granace": {
       "cluster": "Non significatif",
-      "lisa_I": 0.3069958757813192,
-      "p_value": 0.2546,
+      "lisa_I": 0.030717343264260687,
+      "p_value": 0.4341,
       "significatif": false,
-      "oppchovec": 6.169132124289717
+      "oppchovec": 5.236201156579353
     },
     "Parata": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.272711683194492,
-      "p_value": 0.0214,
+      "lisa_I": 1.2887645809080848,
+      "p_value": 0.0251,
       "significatif": true,
-      "oppchovec": 1.832620004242607
+      "oppchovec": 1.496357225299069
     },
     "Silvareccio": {
       "cluster": "Non significatif",
-      "lisa_I": 0.2998605543914103,
-      "p_value": 0.1834,
+      "lisa_I": 0.018323454652093202,
+      "p_value": 0.3243,
       "significatif": false,
-      "oppchovec": 5.65680699271245
+      "oppchovec": 4.567924933120881
     },
     "Bastelicaccia": {
       "cluster": "HH (High-High)",
-      "lisa_I": 7.023411411630075,
+      "lisa_I": 4.617700965348208,
       "p_value": 0.0001,
       "significatif": true,
-      "oppchovec": 9.695289099221023
+      "oppchovec": 9.110110038810701
     },
     "Porto-Vecchio": {
       "cluster": "Non significatif",
-      "lisa_I": 0.24569664994538654,
-      "p_value": 0.1762,
+      "lisa_I": 0.7137106997617211,
+      "p_value": 0.108,
       "significatif": false,
-      "oppchovec": 5.39916376779175
+      "oppchovec": 6.800830206222327
     },
     "Favalello": {
       "cluster": "Non significatif",
-      "lisa_I": 0.04101605287346065,
-      "p_value": 0.4143,
+      "lisa_I": -0.06332616435308626,
+      "p_value": 0.4117,
       "significatif": false,
-      "oppchovec": 5.206330901217573
+      "oppchovec": 5.474179600834908
     },
     "Prunelli-di-Fiumorbo": {
       "cluster": "Non significatif",
-      "lisa_I": -0.11328669625970468,
-      "p_value": 0.2772,
+      "lisa_I": -0.10570272161494904,
+      "p_value": 0.3577,
       "significatif": false,
-      "oppchovec": 5.085151419089194
+      "oppchovec": 5.508021895267884
     },
     "Ambiegna": {
       "cluster": "Non significatif",
-      "lisa_I": 0.016350678582159273,
-      "p_value": 0.2801,
+      "lisa_I": 0.043662165376289135,
+      "p_value": 0.2607,
       "significatif": false,
-      "oppchovec": 4.49223569463657
+      "oppchovec": 4.6823052795517235
     },
     "Cauro": {
       "cluster": "HH (High-High)",
-      "lisa_I": 5.767448682995871,
-      "p_value": 0.0001,
-      "significatif": true,
-      "oppchovec": 8.889744788315427
-    },
-    "Letia": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.10123162208609518,
-      "p_value": 0.1216,
-      "significatif": false,
-      "oppchovec": 4.715217820116451
-    },
-    "Santa-Lucia-di-Moriani": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.047580701094220065,
-      "p_value": 0.2188,
-      "significatif": false,
-      "oppchovec": 4.617712546718762
-    },
-    "Eccica-Suarella": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 5.844700697312407,
-      "p_value": 0.0001,
-      "significatif": true,
-      "oppchovec": 9.102918966690982
-    },
-    "Soveria": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.36163919323179317,
-      "p_value": 0.2261,
-      "significatif": false,
-      "oppchovec": 6.2524149652015995
-    },
-    "San-Damiano": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.019564556509725797,
-      "p_value": 0.471,
-      "significatif": false,
-      "oppchovec": 5.176652589020767
-    },
-    "Crocicchia": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.35595002696888817,
-      "p_value": 0.0312,
-      "significatif": true,
-      "oppchovec": 3.6264293469369404
-    },
-    "Cargiaca": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.010540461540373,
-      "p_value": 0.0076,
-      "significatif": true,
-      "oppchovec": 2.661097183915266
-    },
-    "Grossa": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.17204978497790893,
-      "p_value": 0.2287,
-      "significatif": false,
-      "oppchovec": 3.4971606226407737
-    },
-    "Guargualé": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.108611214258051,
-      "p_value": 0.4161,
-      "significatif": false,
-      "oppchovec": 2.534084543010457
-    },
-    "Olmiccia": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.20337038726514053,
-      "p_value": 0.19,
-      "significatif": false,
-      "oppchovec": 3.50936188934921
-    },
-    "Salice": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.19046709828405806,
-      "p_value": 0.0326,
-      "significatif": true,
-      "oppchovec": 3.9726157315028097
-    },
-    "Ersa": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.27163992377550605,
-      "p_value": 0.2784,
-      "significatif": false,
-      "oppchovec": 2.659893297736984
-    },
-    "Muracciole": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.7458449965897036,
-      "p_value": 0.0479,
-      "significatif": true,
-      "oppchovec": 2.5935886775270154
-    },
-    "Piano": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.05216388648525624,
-      "p_value": 0.3409,
-      "significatif": false,
-      "oppchovec": 4.840150737272725
-    },
-    "Pino": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.38401665111692,
-      "p_value": 0.2177,
-      "significatif": false,
-      "oppchovec": 2.518242690314068
-    },
-    "Santa-Reparata-di-Balagna": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.5601524463734594,
-      "p_value": 0.1701,
-      "significatif": false,
-      "oppchovec": 6.662452849908127
-    },
-    "Aullène": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.2970036128619096,
-      "p_value": 0.0106,
-      "significatif": true,
-      "oppchovec": 2.0584027932336193
-    },
-    "Azilone-Ampaza": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.08988255274436878,
-      "p_value": 0.2866,
-      "significatif": false,
-      "oppchovec": 3.7908374131504163
-    },
-    "Santa-Maria-di-Lota": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 2.3363857600721456,
-      "p_value": 0.004,
-      "significatif": true,
-      "oppchovec": 7.570281429719401
-    },
-    "Petreto-Bicchisano": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.08908832835935733,
-      "p_value": 0.3289,
-      "significatif": false,
-      "oppchovec": 5.122077659175296
-    },
-    "Vero": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.0012550975711919808,
-      "p_value": 0.3233,
-      "significatif": false,
-      "oppchovec": 4.372213100740234
-    },
-    "Bastia": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 0.21067076481337793,
-      "p_value": 0.0003,
-      "significatif": true,
-      "oppchovec": 4.593840382164374
-    },
-    "Érone": {
-      "cluster": "Non significatif",
-      "lisa_I": 1.7548114713473313,
-      "p_value": 0.0511,
-      "significatif": false,
-      "oppchovec": 0.0
-    },
-    "Ville-di-Paraso": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.08420230012480218,
-      "p_value": 0.0859,
-      "significatif": false,
-      "oppchovec": 4.615544888390304
-    },
-    "Sartène": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.001264345912392842,
-      "p_value": 0.4783,
-      "significatif": false,
-      "oppchovec": 4.538964093221455
-    },
-    "Sant'Andréa-d'Orcino": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 0.29228683119525195,
-      "p_value": 0.0344,
-      "significatif": true,
-      "oppchovec": 4.975039777587847
-    },
-    "Algajola": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.08083047967719242,
-      "p_value": 0.398,
-      "significatif": false,
-      "oppchovec": 5.721274761993481
-    },
-    "Azzana": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.734734077245233,
-      "p_value": 0.0509,
-      "significatif": false,
-      "oppchovec": 2.577900633966881
-    },
-    "Cargèse": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.10495960357795746,
-      "p_value": 0.3205,
-      "significatif": false,
-      "oppchovec": 5.207017035901521
-    },
-    "Serra-di-Scopamène": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.9843422974537848,
-      "p_value": 0.0031,
-      "significatif": true,
-      "oppchovec": 2.890011977939376
-    },
-    "Borgo": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 1.6856309468353294,
-      "p_value": 0.0108,
-      "significatif": true,
-      "oppchovec": 7.019907588057789
-    },
-    "Pero-Casevecchie": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.13738067459717546,
-      "p_value": 0.1461,
-      "significatif": false,
-      "oppchovec": 3.8859472852319725
-    },
-    "Venzolasca": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 0.5056833791202016,
-      "p_value": 0.0322,
-      "significatif": true,
-      "oppchovec": 5.378344877295991
-    },
-    "Vico": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.2292796693726429,
-      "p_value": 0.2624,
-      "significatif": false,
-      "oppchovec": 5.702721709652648
-    },
-    "Casamaccioli": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.06831136745516107,
-      "p_value": 0.3695,
-      "significatif": false,
-      "oppchovec": 3.5579805212304527
-    },
-    "Corte": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.14974630596033683,
-      "p_value": 0.1552,
-      "significatif": false,
-      "oppchovec": 4.952915215569108
-    },
-    "Lumio": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.350376804386358,
-      "p_value": 0.2279,
-      "significatif": false,
-      "oppchovec": 6.135946729625889
-    },
-    "Urtaca": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.1707520393169344,
-      "p_value": 0.3753,
-      "significatif": false,
-      "oppchovec": 6.296037555995908
-    },
-    "Giuncheto": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.1342626154260282,
-      "p_value": 0.1045,
-      "significatif": false,
-      "oppchovec": 4.788308086439697
-    },
-    "Olmo": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.19761768203308433,
-      "p_value": 0.3283,
-      "significatif": false,
-      "oppchovec": 2.6248237878697402
-    },
-    "Palasca": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 0.05855846246144443,
-      "p_value": 0.032,
-      "significatif": true,
-      "oppchovec": 4.497751024622399
-    },
-    "Piedigriggio": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.35873030689491264,
-      "p_value": 0.1808,
-      "significatif": false,
-      "oppchovec": 5.92241073701926
-    },
-    "Coggia": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.1545844481575915,
-      "p_value": 0.3479,
-      "significatif": false,
-      "oppchovec": 6.016299396296294
-    },
-    "Forciolo": {
-      "cluster": "HL (High-Low)",
-      "lisa_I": -0.45500423550009916,
-      "p_value": 0.0399,
-      "significatif": true,
-      "oppchovec": 5.426807716535265
-    },
-    "Loreto-di-Tallano": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.9413926779706239,
-      "p_value": 0.0522,
-      "significatif": false,
-      "oppchovec": 2.0416522862496005
-    },
-    "Cambia": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.1470029951055838,
-      "p_value": 0.0009,
-      "significatif": true,
-      "oppchovec": 2.8217808152806234
-    },
-    "Arbellara": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.031750130594608274,
-      "p_value": 0.4432,
-      "significatif": false,
-      "oppchovec": 3.459184594514789
-    },
-    "Bocognano": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.2897243735448862,
-      "p_value": 0.0438,
-      "significatif": true,
-      "oppchovec": 3.697493997192134
-    },
-    "Renno": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.21452660175876312,
-      "p_value": 0.1042,
-      "significatif": false,
-      "oppchovec": 3.72072864448383
-    },
-    "Campile": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.05242979765373905,
-      "p_value": 0.3181,
-      "significatif": false,
-      "oppchovec": 3.9804271332029377
-    },
-    "Gavignano": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.5542594914742133,
-      "p_value": 0.145,
-      "significatif": false,
-      "oppchovec": 2.3196797806727703
-    },
-    "Casaglione": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.25089542062757103,
-      "p_value": 0.2136,
-      "significatif": false,
-      "oppchovec": 5.6082275935278725
-    },
-    "Bigorno": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.07946733759982624,
-      "p_value": 0.4411,
-      "significatif": false,
-      "oppchovec": 2.239088782443653
-    },
-    "Carcheto-Brustico": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.22012885282739936,
-      "p_value": 0.0223,
-      "significatif": true,
-      "oppchovec": 3.9370744177668864
-    },
-    "Castirla": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.05483224858000388,
-      "p_value": 0.2879,
-      "significatif": false,
-      "oppchovec": 4.759914464893956
-    },
-    "Scolca": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.0528789759758256,
-      "p_value": 0.4106,
-      "significatif": false,
-      "oppchovec": 5.373233640990346
-    },
-    "Tallone": {
-      "cluster": "HL (High-Low)",
-      "lisa_I": -0.11724288073769579,
-      "p_value": 0.0119,
-      "significatif": true,
-      "oppchovec": 4.597464462691377
-    },
-    "Bilia": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.16636946350880902,
-      "p_value": 0.2993,
-      "significatif": false,
-      "oppchovec": 5.614403446119189
-    },
-    "Marignana": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.7474120677645716,
-      "p_value": 0.0811,
-      "significatif": false,
-      "oppchovec": 2.2732218765770407
-    },
-    "Piana": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.2215085309781343,
-      "p_value": 0.0035,
-      "significatif": true,
-      "oppchovec": 4.041695812241312
-    },
-    "Rospigliani": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.7657681006572103,
-      "p_value": 0.1145,
-      "significatif": false,
-      "oppchovec": 1.8903780550524154
-    },
-    "Talasani": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.12026521119277661,
-      "p_value": 0.3072,
-      "significatif": false,
-      "oppchovec": 5.312760705045423
-    },
-    "Valle-di-Campoloro": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.1814730218812026,
-      "p_value": 0.3184,
-      "significatif": false,
-      "oppchovec": 5.899216652611737
-    },
-    "Rezza": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.2389833413150007,
-      "p_value": 0.0125,
-      "significatif": true,
-      "oppchovec": 2.091904359321287
-    },
-    "Poggio-Marinaccio": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.5185893657841211,
-      "p_value": 0.0315,
-      "significatif": true,
-      "oppchovec": 3.2540817836721674
-    },
-    "Lecci": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.42676250103783536,
-      "p_value": 0.229,
-      "significatif": false,
-      "oppchovec": 6.627212389327278
-    },
-    "Viggianello": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.11701035619052372,
-      "p_value": 0.4274,
-      "significatif": false,
-      "oppchovec": 7.178691963582676
-    },
-    "San-Gavino-d'Ampugnani": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.1179954104043468,
-      "p_value": 0.1663,
-      "significatif": false,
-      "oppchovec": 4.849212622365328
-    },
-    "San-Lorenzo": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.7355075549327401,
-      "p_value": 0.006,
-      "significatif": true,
-      "oppchovec": 3.163697725364514
-    },
-    "Valle-d'Orezza": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.6137533563775293,
-      "p_value": 0.0038,
-      "significatif": true,
-      "oppchovec": 1.8532823048527278
-    },
-    "Zoza": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.276181221339544,
-      "p_value": 0.0085,
-      "significatif": true,
-      "oppchovec": 2.148592071990781
-    },
-    "Lano": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.533516883178817,
-      "p_value": 0.047,
-      "significatif": true,
-      "oppchovec": 3.1026689840139703
-    },
-    "Mazzola": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.01911751567736018,
-      "p_value": 0.3465,
-      "significatif": false,
-      "oppchovec": 4.208346634592507
-    },
-    "Scata": {
-      "cluster": "Non significatif",
-      "lisa_I": -9.626844676852312e-05,
-      "p_value": 0.4918,
-      "significatif": false,
-      "oppchovec": 4.2148914581853845
-    },
-    "Grosseto-Prugna": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 4.082557863495658,
-      "p_value": 0.0002,
-      "significatif": true,
-      "oppchovec": 8.196707967985894
-    },
-    "Ucciani": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.20957377268254535,
-      "p_value": 0.0968,
-      "significatif": false,
-      "oppchovec": 4.998772178701524
-    },
-    "Campi": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.022578886451329532,
-      "p_value": 0.4709,
-      "significatif": false,
-      "oppchovec": 6.434112029594741
-    },
-    "Monacia-d'Orezza": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.9152423787138224,
-      "p_value": 0.0489,
-      "significatif": true,
-      "oppchovec": 2.149926016424955
-    },
-    "Pianello": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.05389093629609786,
-      "p_value": 0.3966,
-      "significatif": false,
-      "oppchovec": 3.629883310997025
-    },
-    "Argiusta-Moriccio": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.13632783811594243,
-      "p_value": 0.3774,
-      "significatif": false,
-      "oppchovec": 2.741392717859762
-    },
-    "Bonifacio": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.008707565427194572,
-      "p_value": 0.1469,
-      "significatif": false,
-      "oppchovec": 4.414632606929457
-    },
-    "San-Gavino-di-Carbini": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.21509506608656098,
-      "p_value": 0.2132,
-      "significatif": false,
-      "oppchovec": 5.4233195280171484
-    },
-    "Tolla": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.12293331912295273,
-      "p_value": 0.2547,
-      "significatif": false,
-      "oppchovec": 5.107884653653966
-    },
-    "Centuri": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.24489440365475315,
-      "p_value": 0.0864,
-      "significatif": false,
-      "oppchovec": 3.676341718484602
-    },
-    "Piazzole": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.35123156349394846,
-      "p_value": 0.0569,
-      "significatif": false,
-      "oppchovec": 5.269190406095388
-    },
-    "Tasso": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.07032379676945179,
-      "p_value": 0.4368,
-      "significatif": false,
-      "oppchovec": 2.641738521545529
-    },
-    "Moïta": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.21738816259172278,
-      "p_value": 0.2145,
-      "significatif": false,
-      "oppchovec": 3.3342022857043863
-    },
-    "Stazzona": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.1454915307364844,
-      "p_value": 0.0178,
-      "significatif": true,
-      "oppchovec": 4.100583689045438
-    },
-    "Cannelle": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 0.17432858366284648,
-      "p_value": 0.021,
-      "significatif": true,
-      "oppchovec": 4.691824406368642
-    },
-    "Olmeto": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.10780820444311393,
-      "p_value": 0.394,
-      "significatif": false,
-      "oppchovec": 6.068915917195686
-    },
-    "Cervione": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.31325609095319806,
-      "p_value": 0.1568,
-      "significatif": false,
-      "oppchovec": 5.56971814465021
-    },
-    "Giuncaggio": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.9055015172745897,
-      "p_value": 0.0001,
-      "significatif": true,
-      "oppchovec": 1.9348294697755724
-    },
-    "Nessa": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.08417745473373005,
-      "p_value": 0.2471,
-      "significatif": false,
-      "oppchovec": 4.864029181664195
-    },
-    "Novella": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.16276833355299655,
-      "p_value": 0.2287,
-      "significatif": false,
-      "oppchovec": 5.23486546012573
-    },
-    "Levie": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.22574796332554442,
-      "p_value": 0.0714,
-      "significatif": false,
-      "oppchovec": 3.7739053943712966
-    },
-    "Castiglione": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.03544938794038411,
-      "p_value": 0.2786,
-      "significatif": false,
-      "oppchovec": 4.148114335645433
-    },
-    "Rogliano": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.26083463582498456,
-      "p_value": 0.0988,
-      "significatif": false,
-      "oppchovec": 5.170212742720642
-    },
-    "Vignale": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.19828003849696785,
-      "p_value": 0.2475,
-      "significatif": false,
-      "oppchovec": 5.526431249045299
-    },
-    "Partinello": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.1564811373260389,
-      "p_value": 0.0378,
-      "significatif": true,
-      "oppchovec": 1.7272541769377547
-    },
-    "Ghisonaccia": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.3946752031714763,
-      "p_value": 0.0337,
-      "significatif": true,
-      "oppchovec": 3.504601321763018
-    },
-    "Tox": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.0010381490365709576,
-      "p_value": 0.4339,
-      "significatif": false,
-      "oppchovec": 4.40931507465214
-    },
-    "Volpajola": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.05193628110232681,
-      "p_value": 0.4396,
-      "significatif": false,
-      "oppchovec": 5.896075596950443
-    },
-    "Zicavo": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.6536800360242867,
-      "p_value": 0.0686,
-      "significatif": false,
-      "oppchovec": 2.6369037858713
-    },
-    "Alando": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.03724922925263112,
-      "p_value": 0.4188,
-      "significatif": false,
-      "oppchovec": 5.168250275858454
-    },
-    "Croce": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.6173407881385315,
-      "p_value": 0.0002,
-      "significatif": true,
-      "oppchovec": 2.4184304912681043
-    },
-    "Feliceto": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.04128575039252376,
-      "p_value": 0.4061,
-      "significatif": false,
-      "oppchovec": 3.6487062912490997
-    },
-    "Vezzani": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 1.1767182585721112,
-      "p_value": 0.0188,
-      "significatif": true,
-      "oppchovec": 2.0646266890143887
-    },
-    "Afa": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 7.5344775199054,
+      "lisa_I": 5.763198008354141,
       "p_value": 0.0001,
       "significatif": true,
       "oppchovec": 10.0
     },
+    "Letia": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.2130989943482337,
+      "p_value": 0.0989,
+      "significatif": false,
+      "oppchovec": 3.6947941417415917
+    },
+    "Santa-Lucia-di-Moriani": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.0854789501454078,
+      "p_value": 0.3357,
+      "significatif": false,
+      "oppchovec": 3.5498242076970046
+    },
+    "Eccica-Suarella": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 4.0915817281460996,
+      "p_value": 0.0002,
+      "significatif": true,
+      "oppchovec": 8.50410951759118
+    },
+    "Soveria": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.3874227851663813,
+      "p_value": 0.2536,
+      "significatif": false,
+      "oppchovec": 6.878078138984636
+    },
+    "San-Damiano": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.014525151739112643,
+      "p_value": 0.4123,
+      "significatif": false,
+      "oppchovec": 4.138953184601998
+    },
+    "Crocicchia": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.8156007060315782,
+      "p_value": 0.0189,
+      "significatif": true,
+      "oppchovec": 2.6701349138092585
+    },
+    "Cargiaca": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 1.4530724396473769,
+      "p_value": 0.0081,
+      "significatif": true,
+      "oppchovec": 1.658374596008447
+    },
+    "Grossa": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.1519250863069541,
+      "p_value": 0.2454,
+      "significatif": false,
+      "oppchovec": 3.4863428319301275
+    },
+    "Guargualé": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.15309723312193468,
+      "p_value": 0.3821,
+      "significatif": false,
+      "oppchovec": 2.352294649978995
+    },
+    "Olmiccia": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.218670356756042,
+      "p_value": 0.1408,
+      "significatif": false,
+      "oppchovec": 3.5455097881914304
+    },
+    "Salice": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.17825272395583563,
+      "p_value": 0.0161,
+      "significatif": true,
+      "oppchovec": 4.026293157519686
+    },
+    "Ersa": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.16171645269547957,
+      "p_value": 0.3664,
+      "significatif": false,
+      "oppchovec": 2.4852943597491572
+    },
+    "Muracciole": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.6938032762861447,
+      "p_value": 0.0656,
+      "significatif": false,
+      "oppchovec": 2.4353342640340037
+    },
+    "Piano": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.19355244652671785,
+      "p_value": 0.1102,
+      "significatif": false,
+      "oppchovec": 5.059766824871388
+    },
+    "Pino": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.25994189098669396,
+      "p_value": 0.1764,
+      "significatif": false,
+      "oppchovec": 3.2400298776459113
+    },
+    "Santa-Reparata-di-Balagna": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.40991793641506985,
+      "p_value": 0.0962,
+      "significatif": false,
+      "oppchovec": 5.709111111922459
+    },
+    "Aullène": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 1.1167087268321614,
+      "p_value": 0.0241,
+      "significatif": true,
+      "oppchovec": 1.8884715047195677
+    },
+    "Azilone-Ampaza": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.08657398074425819,
+      "p_value": 0.4103,
+      "significatif": false,
+      "oppchovec": 2.767265557198388
+    },
+    "Santa-Maria-di-Lota": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 1.1356227013048437,
+      "p_value": 0.0225,
+      "significatif": true,
+      "oppchovec": 6.701150456320014
+    },
+    "Petreto-Bicchisano": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.4000308215441761,
+      "p_value": 0.2672,
+      "significatif": false,
+      "oppchovec": 6.994387852904707
+    },
+    "Vero": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.14758858097974956,
+      "p_value": 0.261,
+      "significatif": false,
+      "oppchovec": 3.44087874437851
+    },
+    "Bastia": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 0.7447350117091178,
+      "p_value": 0.0002,
+      "significatif": true,
+      "oppchovec": 5.184901088018786
+    },
+    "Érone": {
+      "cluster": "Non significatif",
+      "lisa_I": 1.5281472563646432,
+      "p_value": 0.0649,
+      "significatif": false,
+      "oppchovec": 0.0
+    },
+    "Ville-di-Paraso": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 1.1204643249116386,
+      "p_value": 0.0094,
+      "significatif": true,
+      "oppchovec": 6.298132425508745
+    },
+    "Sartène": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.024361107966519573,
+      "p_value": 0.4004,
+      "significatif": false,
+      "oppchovec": 4.825276695143974
+    },
+    "Sant'Andréa-d'Orcino": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.33776953184801684,
+      "p_value": 0.0638,
+      "significatif": false,
+      "oppchovec": 5.310955916266994
+    },
+    "Algajola": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.3535950228558357,
+      "p_value": 0.2105,
+      "significatif": false,
+      "oppchovec": 6.242735729186388
+    },
+    "Azzana": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.9594201712765404,
+      "p_value": 0.0166,
+      "significatif": true,
+      "oppchovec": 2.379229193034665
+    },
+    "Cargèse": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.014375143516174159,
+      "p_value": 0.487,
+      "significatif": false,
+      "oppchovec": 5.591193957417559
+    },
+    "Serra-di-Scopamène": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.7889248938695909,
+      "p_value": 0.0067,
+      "significatif": true,
+      "oppchovec": 2.9691906483951596
+    },
+    "Borgo": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 1.8715947476475325,
+      "p_value": 0.014,
+      "significatif": true,
+      "oppchovec": 7.830953664316141
+    },
+    "Pero-Casevecchie": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.07350552035339225,
+      "p_value": 0.258,
+      "significatif": false,
+      "oppchovec": 3.926464130999512
+    },
+    "Venzolasca": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 0.8467730802561958,
+      "p_value": 0.0108,
+      "significatif": true,
+      "oppchovec": 5.8675617340425195
+    },
+    "Vico": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.11806141234450354,
+      "p_value": 0.3964,
+      "significatif": false,
+      "oppchovec": 6.165498922509727
+    },
+    "Casamaccioli": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.10792294901061911,
+      "p_value": 0.296,
+      "significatif": false,
+      "oppchovec": 3.5498893943877414
+    },
+    "Corte": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.19441675660414223,
+      "p_value": 0.1737,
+      "significatif": false,
+      "oppchovec": 5.268149009104669
+    },
+    "Lumio": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.1847804121558836,
+      "p_value": 0.3636,
+      "significatif": false,
+      "oppchovec": 6.748257079739467
+    },
+    "Urtaca": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.09765014481083098,
+      "p_value": 0.3213,
+      "significatif": false,
+      "oppchovec": 5.301919496446686
+    },
+    "Giuncheto": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.07468436432437736,
+      "p_value": 0.3143,
+      "significatif": false,
+      "oppchovec": 5.051851027897127
+    },
+    "Olmo": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.1861897798677137,
+      "p_value": 0.3883,
+      "significatif": false,
+      "oppchovec": 1.63222642524831
+    },
+    "Palasca": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 0.2236447960229514,
+      "p_value": 0.013,
+      "significatif": true,
+      "oppchovec": 4.796810170613581
+    },
+    "Piedigriggio": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.3640516026785694,
+      "p_value": 0.217,
+      "significatif": false,
+      "oppchovec": 6.3670647304873835
+    },
+    "Coggia": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.2042135432089142,
+      "p_value": 0.3384,
+      "significatif": false,
+      "oppchovec": 6.546094698228806
+    },
+    "Forciolo": {
+      "cluster": "HL (High-Low)",
+      "lisa_I": -0.03791206090405704,
+      "p_value": 0.0112,
+      "significatif": true,
+      "oppchovec": 4.470698370902629
+    },
+    "Loreto-di-Tallano": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 1.007370146293213,
+      "p_value": 0.0432,
+      "significatif": true,
+      "oppchovec": 1.8369594055487086
+    },
+    "Cambia": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 1.0318298518989293,
+      "p_value": 0.0018,
+      "significatif": true,
+      "oppchovec": 2.77174198754563
+    },
+    "Arbellara": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.07427786168609252,
+      "p_value": 0.3601,
+      "significatif": false,
+      "oppchovec": 3.5564971576086797
+    },
+    "Bocognano": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.18249734539893983,
+      "p_value": 0.1169,
+      "significatif": false,
+      "oppchovec": 3.7491314911255724
+    },
+    "Renno": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.22943319527160788,
+      "p_value": 0.074,
+      "significatif": false,
+      "oppchovec": 3.7166105188215806
+    },
+    "Campile": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.07608037727666071,
+      "p_value": 0.1339,
+      "significatif": false,
+      "oppchovec": 4.107185210106596
+    },
+    "Gavignano": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.6763229646228511,
+      "p_value": 0.0992,
+      "significatif": false,
+      "oppchovec": 2.1485062533686836
+    },
+    "Casaglione": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.3527527391800417,
+      "p_value": 0.1903,
+      "significatif": false,
+      "oppchovec": 6.090648949568368
+    },
+    "Bigorno": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.32171481920935446,
+      "p_value": 0.2883,
+      "significatif": false,
+      "oppchovec": 1.9813315006352514
+    },
+    "Carcheto-Brustico": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.17986110046457374,
+      "p_value": 0.0156,
+      "significatif": true,
+      "oppchovec": 4.025063664867868
+    },
+    "Castirla": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.16114633986446222,
+      "p_value": 0.1294,
+      "significatif": false,
+      "oppchovec": 4.995761354179601
+    },
+    "Scolca": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.005433678123903035,
+      "p_value": 0.317,
+      "significatif": false,
+      "oppchovec": 4.350049718327535
+    },
+    "Tallone": {
+      "cluster": "HL (High-Low)",
+      "lisa_I": -0.2759241173540559,
+      "p_value": 0.011,
+      "significatif": true,
+      "oppchovec": 4.931770644239491
+    },
+    "Bilia": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.0088583422227672,
+      "p_value": 0.335,
+      "significatif": false,
+      "oppchovec": 4.486414093746879
+    },
+    "Marignana": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.3354155252917747,
+      "p_value": 0.1519,
+      "significatif": false,
+      "oppchovec": 3.028121084847096
+    },
+    "Piana": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.06494470779832193,
+      "p_value": 0.031,
+      "significatif": true,
+      "oppchovec": 4.245204542370647
+    },
+    "Rospigliani": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.4703737887783981,
+      "p_value": 0.2293,
+      "significatif": false,
+      "oppchovec": 1.6722508304305548
+    },
+    "Talasani": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.03450141081984905,
+      "p_value": 0.4505,
+      "significatif": false,
+      "oppchovec": 5.745890711326519
+    },
+    "Valle-di-Campoloro": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.006798873640465745,
+      "p_value": 0.4736,
+      "significatif": false,
+      "oppchovec": 4.910787923734191
+    },
+    "Rezza": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 1.398650827174998,
+      "p_value": 0.0076,
+      "significatif": true,
+      "oppchovec": 1.822748551321344
+    },
+    "Poggio-Marinaccio": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.6284686276398321,
+      "p_value": 0.009,
+      "significatif": true,
+      "oppchovec": 3.2158063699512027
+    },
+    "Lecci": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.41734269119951883,
+      "p_value": 0.0933,
+      "significatif": false,
+      "oppchovec": 5.709523617622219
+    },
+    "Viggianello": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.032735978702116246,
+      "p_value": 0.4613,
+      "significatif": false,
+      "oppchovec": 6.264542362630495
+    },
+    "San-Gavino-d'Ampugnani": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.034254049468760164,
+      "p_value": 0.4111,
+      "significatif": false,
+      "oppchovec": 5.088531340830114
+    },
+    "San-Lorenzo": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.6832789344958466,
+      "p_value": 0.0074,
+      "significatif": true,
+      "oppchovec": 3.149420558062308
+    },
+    "Valle-d'Orezza": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 1.6724503205086887,
+      "p_value": 0.0044,
+      "significatif": true,
+      "oppchovec": 1.5323803205232458
+    },
+    "Zoza": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 1.426964858511913,
+      "p_value": 0.0058,
+      "significatif": true,
+      "oppchovec": 1.8642783347922136
+    },
+    "Lano": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.4488098892093974,
+      "p_value": 0.0836,
+      "significatif": false,
+      "oppchovec": 3.002719865371175
+    },
+    "Mazzola": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.0004525525753196624,
+      "p_value": 0.3887,
+      "significatif": false,
+      "oppchovec": 4.403440391651151
+    },
+    "Scata": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.008041450552748927,
+      "p_value": 0.3225,
+      "significatif": false,
+      "oppchovec": 4.324088612519638
+    },
+    "Grosseto-Prugna": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 4.313898553958994,
+      "p_value": 0.0003,
+      "significatif": true,
+      "oppchovec": 9.12766396665898
+    },
+    "Ucciani": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.3465824225444158,
+      "p_value": 0.2688,
+      "significatif": false,
+      "oppchovec": 6.794533954057186
+    },
+    "Campi": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.048411113647387406,
+      "p_value": 0.4308,
+      "significatif": false,
+      "oppchovec": 5.4772102527724975
+    },
+    "Monacia-d'Orezza": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.8757969360349684,
+      "p_value": 0.0596,
+      "significatif": false,
+      "oppchovec": 1.9555542639213106
+    },
+    "Pianello": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.09306376077690554,
+      "p_value": 0.3135,
+      "significatif": false,
+      "oppchovec": 3.5935521488935334
+    },
+    "Argiusta-Moriccio": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.4720088236076797,
+      "p_value": 0.1346,
+      "significatif": false,
+      "oppchovec": 2.5865306436130844
+    },
+    "Bonifacio": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 0.179343400205551,
+      "p_value": 0.0117,
+      "significatif": true,
+      "oppchovec": 4.71414988043601
+    },
+    "San-Gavino-di-Carbini": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.49787233161710254,
+      "p_value": 0.0972,
+      "significatif": false,
+      "oppchovec": 5.997671501044247
+    },
+    "Tolla": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.0500146078587637,
+      "p_value": 0.4223,
+      "significatif": false,
+      "oppchovec": 5.407585792253919
+    },
+    "Centuri": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.41239430220053325,
+      "p_value": 0.1567,
+      "significatif": false,
+      "oppchovec": 2.6742108940818703
+    },
+    "Piazzole": {
+      "cluster": "HL (High-Low)",
+      "lisa_I": -0.4857971181180249,
+      "p_value": 0.037,
+      "significatif": true,
+      "oppchovec": 5.572166349012473
+    },
+    "Tasso": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.09152950243697672,
+      "p_value": 0.4182,
+      "significatif": false,
+      "oppchovec": 2.446715851661689
+    },
+    "Moïta": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.018984274333919738,
+      "p_value": 0.4679,
+      "significatif": false,
+      "oppchovec": 3.2421634937020993
+    },
+    "Stazzona": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.06040838520360637,
+      "p_value": 0.0229,
+      "significatif": true,
+      "oppchovec": 4.264430935391992
+    },
+    "Cannelle": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 0.2191676784405165,
+      "p_value": 0.0345,
+      "significatif": true,
+      "oppchovec": 4.889347674448001
+    },
+    "Olmeto": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.08644908699761587,
+      "p_value": 0.442,
+      "significatif": false,
+      "oppchovec": 6.606268022548688
+    },
+    "Cervione": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.0016446671245201854,
+      "p_value": 0.4938,
+      "significatif": false,
+      "oppchovec": 5.990498706702073
+    },
+    "Giuncaggio": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 2.1516275526564557,
+      "p_value": 0.0002,
+      "significatif": true,
+      "oppchovec": 1.6902348500185136
+    },
+    "Nessa": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.21873622631239314,
+      "p_value": 0.109,
+      "significatif": false,
+      "oppchovec": 5.138906035349271
+    },
+    "Novella": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.2853970879525189,
+      "p_value": 0.1517,
+      "significatif": false,
+      "oppchovec": 5.570107234324131
+    },
+    "Levie": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.28501481428884995,
+      "p_value": 0.0836,
+      "significatif": false,
+      "oppchovec": 5.283680609095467
+    },
+    "Castiglione": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.0449988656698542,
+      "p_value": 0.1366,
+      "significatif": false,
+      "oppchovec": 4.2240665869121266
+    },
+    "Rogliano": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.3057104438520233,
+      "p_value": 0.1352,
+      "significatif": false,
+      "oppchovec": 5.566088047182193
+    },
+    "Vignale": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.011944537854531862,
+      "p_value": 0.3931,
+      "significatif": false,
+      "oppchovec": 4.573262453254357
+    },
+    "Partinello": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.42518942414204286,
+      "p_value": 0.1932,
+      "significatif": false,
+      "oppchovec": 2.3164762843770275
+    },
+    "Ghisonaccia": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.2838785134252738,
+      "p_value": 0.0329,
+      "significatif": true,
+      "oppchovec": 3.721223981593715
+    },
+    "Tox": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.015058994310867132,
+      "p_value": 0.3654,
+      "significatif": false,
+      "oppchovec": 4.571795278100675
+    },
+    "Volpajola": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.30117738478961587,
+      "p_value": 0.2602,
+      "significatif": false,
+      "oppchovec": 6.339862098109146
+    },
+    "Zicavo": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.1157263201031125,
+      "p_value": 0.2945,
+      "significatif": false,
+      "oppchovec": 3.4963986238842004
+    },
+    "Alando": {
+      "cluster": "Non significatif",
+      "lisa_I": 0.0018514850666036123,
+      "p_value": 0.4925,
+      "significatif": false,
+      "oppchovec": 5.482743056559507
+    },
+    "Croce": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 1.6779782325919559,
+      "p_value": 0.0002,
+      "significatif": true,
+      "oppchovec": 2.199408583454934
+    },
+    "Feliceto": {
+      "cluster": "Non significatif",
+      "lisa_I": -0.0924511488108173,
+      "p_value": 0.2775,
+      "significatif": false,
+      "oppchovec": 3.7398933702750585
+    },
+    "Vezzani": {
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 1.2352978164662518,
+      "p_value": 0.0148,
+      "significatif": true,
+      "oppchovec": 1.8675387467322577
+    },
+    "Afa": {
+      "cluster": "HH (High-High)",
+      "lisa_I": 5.032960841735725,
+      "p_value": 0.0002,
+      "significatif": true,
+      "oppchovec": 9.446989622664987
+    },
     "Cardo-Torgia": {
       "cluster": "Non significatif",
-      "lisa_I": -0.1450727812270981,
-      "p_value": 0.3943,
+      "lisa_I": 0.01751688607299905,
+      "p_value": 0.4902,
       "significatif": false,
-      "oppchovec": 2.135744381050164
+      "oppchovec": 1.8462575319225152
     },
     "Tavaco": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 1.2839090693119177,
-      "p_value": 0.0208,
-      "significatif": true,
-      "oppchovec": 6.660273235254934
+      "cluster": "Non significatif",
+      "lisa_I": 0.4850468785363152,
+      "p_value": 0.0598,
+      "significatif": false,
+      "oppchovec": 5.695143682772593
     },
     "Biguglia": {
       "cluster": "HH (High-High)",
-      "lisa_I": 2.3121682196872673,
-      "p_value": 0.0189,
+      "lisa_I": 2.5466682751367964,
+      "p_value": 0.0197,
       "significatif": true,
-      "oppchovec": 8.401920870954177
+      "oppchovec": 9.46973346779812
     },
     "Carticasi": {
       "cluster": "Non significatif",
-      "lisa_I": 0.8644449765761619,
-      "p_value": 0.0659,
+      "lisa_I": 0.8623865252464064,
+      "p_value": 0.0753,
       "significatif": false,
-      "oppchovec": 2.0974556408137386
+      "oppchovec": 1.7965038298885048
     },
     "Cateri": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.7677008524770841,
-      "p_value": 0.0227,
-      "significatif": true,
-      "oppchovec": 2.819390211362427
+      "cluster": "Non significatif",
+      "lisa_I": 0.20377053546047677,
+      "p_value": 0.0869,
+      "significatif": false,
+      "oppchovec": 3.752034622987421
     },
     "Giocatojo": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.8585149684513252,
-      "p_value": 0.0631,
-      "significatif": false,
-      "oppchovec": 2.135084024505485
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 1.1415977614749826,
+      "p_value": 0.0219,
+      "significatif": true,
+      "oppchovec": 1.895038464043147
     },
     "Morosaglia": {
       "cluster": "HL (High-Low)",
-      "lisa_I": -0.14982359629031297,
-      "p_value": 0.049,
+      "lisa_I": -0.2807591250952014,
+      "p_value": 0.0249,
       "significatif": true,
-      "oppchovec": 4.74350500521933
+      "oppchovec": 5.022470811771335
     },
     "Quasquara": {
       "cluster": "Non significatif",
-      "lisa_I": 0.04703070771941622,
-      "p_value": 0.478,
+      "lisa_I": -0.5651429663870613,
+      "p_value": 0.201,
       "significatif": false,
-      "oppchovec": 1.8427746557480986
+      "oppchovec": 1.5471034187148587
     },
     "Barbaggio": {
       "cluster": "HH (High-High)",
-      "lisa_I": 1.0314200875404373,
-      "p_value": 0.004,
+      "lisa_I": 2.2266117209549416,
+      "p_value": 0.0055,
       "significatif": true,
-      "oppchovec": 5.775206519356768
+      "oppchovec": 7.927315645926091
     },
     "Popolasca": {
       "cluster": "Non significatif",
-      "lisa_I": 0.10264005888517695,
-      "p_value": 0.0978,
+      "lisa_I": 0.13350684069932936,
+      "p_value": 0.1187,
       "significatif": false,
-      "oppchovec": 4.6841518267472555
+      "oppchovec": 4.872585211469023
     },
     "Orto": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.6477651095239177,
-      "p_value": 0.0395,
+      "lisa_I": 0.8971400770025375,
+      "p_value": 0.0056,
       "significatif": true,
-      "oppchovec": 2.9061856431435444
+      "oppchovec": 2.8054310740758845
     },
     "Pianottoli-Caldarello": {
       "cluster": "Non significatif",
-      "lisa_I": 0.08928978652140669,
-      "p_value": 0.1968,
+      "lisa_I": 0.8067524165772229,
+      "p_value": 0.0657,
       "significatif": false,
-      "oppchovec": 4.797139401311382
+      "oppchovec": 6.6305643555905664
     },
     "Urbalacone": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.00029563935253104184,
-      "p_value": 0.1182,
-      "significatif": false,
-      "oppchovec": 4.3840209555755285
+      "cluster": "HL (High-Low)",
+      "lisa_I": -0.03663161474571858,
+      "p_value": 0.0448,
+      "significatif": true,
+      "oppchovec": 4.489689145783553
     },
     "Canari": {
       "cluster": "Non significatif",
-      "lisa_I": 0.040090062011096286,
-      "p_value": 0.246,
+      "lisa_I": 0.15959581339072018,
+      "p_value": 0.312,
       "significatif": false,
-      "oppchovec": 4.161466749287618
+      "oppchovec": 3.0384786330889964
     },
     "Tralonca": {
       "cluster": "Non significatif",
-      "lisa_I": 0.10811708463900863,
-      "p_value": 0.2504,
+      "lisa_I": 0.12947028873135563,
+      "p_value": 0.2793,
       "significatif": false,
-      "oppchovec": 5.032052878082091
+      "oppchovec": 5.366897781699441
     },
     "Vescovato": {
       "cluster": "Non significatif",
-      "lisa_I": 0.37725734052539556,
-      "p_value": 0.1366,
+      "lisa_I": 0.5662082338602743,
+      "p_value": 0.0986,
       "significatif": false,
-      "oppchovec": 5.713058253058289
+      "oppchovec": 6.274574412957535
     },
     "Lopigna": {
       "cluster": "Non significatif",
-      "lisa_I": 0.0859467196870793,
-      "p_value": 0.3021,
+      "lisa_I": 0.14302209935092977,
+      "p_value": 0.163,
       "significatif": false,
-      "oppchovec": 3.771897748849949
+      "oppchovec": 3.786444156333017
     },
     "Matra": {
       "cluster": "Non significatif",
-      "lisa_I": -0.308234584498783,
-      "p_value": 0.3025,
+      "lisa_I": -0.27271220160513854,
+      "p_value": 0.1567,
       "significatif": false,
-      "oppchovec": 6.536253507414845
+      "oppchovec": 5.523875688290703
     },
     "Penta-Acquatella": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.4799625551745136,
-      "p_value": 0.0729,
-      "significatif": false,
-      "oppchovec": 3.08679686526882
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.6262801586855358,
+      "p_value": 0.0275,
+      "significatif": true,
+      "oppchovec": 2.977427495685827
     },
     "Pietralba": {
       "cluster": "Non significatif",
-      "lisa_I": -0.2536742615870318,
-      "p_value": 0.2257,
+      "lisa_I": -0.01662647958618788,
+      "p_value": 0.4035,
       "significatif": false,
-      "oppchovec": 5.653786011615203
+      "oppchovec": 4.658468772411301
     },
     "Prunelli-di-Casacconi": {
       "cluster": "Non significatif",
-      "lisa_I": 0.05434164186056391,
-      "p_value": 0.3803,
+      "lisa_I": 0.02158510828086078,
+      "p_value": 0.3721,
       "significatif": false,
-      "oppchovec": 5.18310748627091
+      "oppchovec": 4.136615330473175
     },
     "Ventiseri": {
       "cluster": "Non significatif",
-      "lisa_I": -0.1581900512294541,
-      "p_value": 0.4133,
+      "lisa_I": -0.14501216349771662,
+      "p_value": 0.4324,
       "significatif": false,
-      "oppchovec": 6.800276034587816
+      "oppchovec": 7.458243173350503
     },
     "Arro": {
       "cluster": "Non significatif",
-      "lisa_I": -0.25341711429285174,
-      "p_value": 0.2477,
+      "lisa_I": -0.31727956698574905,
+      "p_value": 0.2914,
       "significatif": false,
-      "oppchovec": 2.8974602788588033
+      "oppchovec": 1.9256179744605304
     },
     "Carbuccia": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 0.5260922348107705,
-      "p_value": 0.0274,
-      "significatif": true,
-      "oppchovec": 5.378130301802155
+      "cluster": "Non significatif",
+      "lisa_I": 0.4451384996974368,
+      "p_value": 0.087,
+      "significatif": false,
+      "oppchovec": 5.778337292715215
     },
     "Sari-Solenzara": {
       "cluster": "Non significatif",
-      "lisa_I": 0.04310817888632451,
-      "p_value": 0.4214,
+      "lisa_I": 0.04120927093009861,
+      "p_value": 0.4423,
       "significatif": false,
-      "oppchovec": 5.409147124543962
+      "oppchovec": 5.825856124913066
     },
     "Ajaccio": {
       "cluster": "HH (High-High)",
-      "lisa_I": 2.093551543021087,
+      "lisa_I": 4.222688924379929,
       "p_value": 0.0001,
       "significatif": true,
-      "oppchovec": 5.963332143333179
+      "oppchovec": 8.363710223739663
     },
     "Mela": {
       "cluster": "Non significatif",
-      "lisa_I": 0.7942935109077249,
-      "p_value": 0.0836,
+      "lisa_I": 0.5551620600002725,
+      "p_value": 0.1743,
       "significatif": false,
-      "oppchovec": 2.1409167903104347
+      "oppchovec": 1.9009457754201684
     },
     "Calenzana": {
       "cluster": "Non significatif",
-      "lisa_I": 0.12676174601537413,
-      "p_value": 0.3282,
+      "lisa_I": 0.29727309153620435,
+      "p_value": 0.2239,
       "significatif": false,
-      "oppchovec": 5.5929720803871525
+      "oppchovec": 6.104086362563274
     },
     "Manso": {
       "cluster": "Non significatif",
-      "lisa_I": -0.07581144178987358,
-      "p_value": 0.3565,
+      "lisa_I": 0.16773364328761656,
+      "p_value": 0.3795,
       "significatif": false,
-      "oppchovec": 5.124999701167844
+      "oppchovec": 6.925747098905937
     },
     "Montegrosso": {
       "cluster": "Non significatif",
-      "lisa_I": -0.26771252717992644,
-      "p_value": 0.0889,
+      "lisa_I": -0.46651797447589316,
+      "p_value": 0.2367,
       "significatif": false,
-      "oppchovec": 5.152013512552367
+      "oppchovec": 7.089764875221202
     },
     "Nonza": {
       "cluster": "Non significatif",
-      "lisa_I": -0.6324202866660551,
-      "p_value": 0.1867,
+      "lisa_I": -0.5820239760353524,
+      "p_value": 0.0734,
       "significatif": false,
-      "oppchovec": 7.082132738264271
+      "oppchovec": 6.102947378480014
     },
     "Vallica": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.2570640093679138,
-      "p_value": 0.0719,
-      "significatif": false,
-      "oppchovec": 3.72172345846947
+      "cluster": "LH (Low-High)",
+      "lisa_I": -0.26226685296854285,
+      "p_value": 0.0491,
+      "significatif": true,
+      "oppchovec": 3.7445211120187922
     },
     "Velone-Orneto": {
       "cluster": "Non significatif",
-      "lisa_I": 0.21514427102060588,
-      "p_value": 0.238,
+      "lisa_I": 0.010609504273205233,
+      "p_value": 0.4008,
       "significatif": false,
-      "oppchovec": 5.586826212631333
+      "oppchovec": 4.589582506137873
     },
     "San-Gavino-di-Fiumorbo": {
       "cluster": "Non significatif",
-      "lisa_I": 0.2631464842286965,
-      "p_value": 0.3443,
+      "lisa_I": 0.08797856266354406,
+      "p_value": 0.4298,
       "significatif": false,
-      "oppchovec": 1.969392663081075
+      "oppchovec": 2.413734846138373
     },
     "Conca": {
       "cluster": "Non significatif",
-      "lisa_I": 0.1057419821207567,
-      "p_value": 0.1269,
+      "lisa_I": 0.20047341838313437,
+      "p_value": 0.1193,
       "significatif": false,
-      "oppchovec": 4.737871251629193
+      "oppchovec": 5.11612072143579
     },
     "Verdèse": {
       "cluster": "Non significatif",
-      "lisa_I": 1.0274460531513134,
-      "p_value": 0.0558,
+      "lisa_I": 0.9934380033390522,
+      "p_value": 0.0655,
       "significatif": false,
-      "oppchovec": 1.8233390755358412
+      "oppchovec": 1.5554946022208382
     },
     "Monacia-d'Aullène": {
       "cluster": "Non significatif",
-      "lisa_I": -0.035722090072883406,
-      "p_value": 0.1169,
+      "lisa_I": 0.5370233217648951,
+      "p_value": 0.0645,
       "significatif": false,
-      "oppchovec": 4.268059137796478
+      "oppchovec": 5.871087844300478
     },
     "Pruno": {
       "cluster": "Non significatif",
-      "lisa_I": 0.35650643722029407,
-      "p_value": 0.1702,
+      "lisa_I": 0.014664149478675254,
+      "p_value": 0.4205,
       "significatif": false,
-      "oppchovec": 5.836400372950972
+      "oppchovec": 4.748873563420707
     },
     "Solaro": {
       "cluster": "Non significatif",
-      "lisa_I": 0.05522628150263116,
-      "p_value": 0.4018,
+      "lisa_I": -0.004956150033930022,
+      "p_value": 0.2606,
       "significatif": false,
-      "oppchovec": 5.370176336211171
+      "oppchovec": 4.363481739242032
     },
     "Taglio-Isolaccio": {
       "cluster": "Non significatif",
-      "lisa_I": -0.01992736637887717,
-      "p_value": 0.1007,
+      "lisa_I": 0.029684541897599226,
+      "p_value": 0.1719,
       "significatif": false,
-      "oppchovec": 4.323493107598586
+      "oppchovec": 4.533423017537918
     },
     "Zuani": {
       "cluster": "Non significatif",
-      "lisa_I": 0.06874818586406008,
-      "p_value": 0.3706,
+      "lisa_I": 0.10155822784235044,
+      "p_value": 0.2782,
       "significatif": false,
-      "oppchovec": 3.6371480109860235
+      "oppchovec": 3.6756778672406796
     },
     "Casanova": {
       "cluster": "Non significatif",
-      "lisa_I": 0.2672092113159683,
-      "p_value": 0.2156,
+      "lisa_I": 0.3286416112838679,
+      "p_value": 0.213,
       "significatif": false,
-      "oppchovec": 5.736487653869324
+      "oppchovec": 6.203791425065036
     },
     "Poggio-d'Oletta": {
       "cluster": "HH (High-High)",
-      "lisa_I": 2.6253959232732815,
-      "p_value": 0.0089,
+      "lisa_I": 2.027816387557615,
+      "p_value": 0.0048,
       "significatif": true,
-      "oppchovec": 8.365984823566441
+      "oppchovec": 7.53861265303235
     },
     "Zonza": {
       "cluster": "Non significatif",
-      "lisa_I": 0.1319191496713618,
-      "p_value": 0.3203,
+      "lisa_I": 0.15347312761835938,
+      "p_value": 0.3435,
       "significatif": false,
-      "oppchovec": 5.557341915637838
+      "oppchovec": 6.084490993561712
     },
     "Erbajolo": {
       "cluster": "Non significatif",
-      "lisa_I": 0.0036236918017693892,
-      "p_value": 0.4095,
+      "lisa_I": 0.0029072314610703548,
+      "p_value": 0.4066,
       "significatif": false,
-      "oppchovec": 4.32814199354917
+      "oppchovec": 4.452727467580085
     },
     "Rapaggio": {
       "cluster": "Non significatif",
-      "lisa_I": 0.515327112172349,
-      "p_value": 0.0796,
+      "lisa_I": 0.4656568066284198,
+      "p_value": 0.0954,
       "significatif": false,
-      "oppchovec": 2.9372855479039512
+      "oppchovec": 2.8698548324994633
     },
     "Rapale": {
       "cluster": "Non significatif",
-      "lisa_I": -0.004631525665284237,
-      "p_value": 0.4182,
+      "lisa_I": 0.21730490411071013,
+      "p_value": 0.2019,
       "significatif": false,
-      "oppchovec": 4.282230550546018
+      "oppchovec": 3.3011794189760413
     },
     "Serra-di-Fiumorbo": {
       "cluster": "Non significatif",
-      "lisa_I": -0.02912623876724402,
-      "p_value": 0.4233,
+      "lisa_I": -0.0169343950203004,
+      "p_value": 0.4703,
       "significatif": false,
-      "oppchovec": 4.892631198871614
+      "oppchovec": 5.173143449707929
     },
     "Arbori": {
       "cluster": "Non significatif",
-      "lisa_I": -0.029839808447423455,
-      "p_value": 0.2907,
+      "lisa_I": -0.05671837683187184,
+      "p_value": 0.2643,
       "significatif": false,
-      "oppchovec": 4.582326351341374
+      "oppchovec": 4.775280862785254
     },
     "Piedicroce": {
       "cluster": "HL (High-Low)",
-      "lisa_I": -0.8713409239470936,
-      "p_value": 0.0033,
+      "lisa_I": -1.006622347683937,
+      "p_value": 0.0054,
       "significatif": true,
-      "oppchovec": 5.7504010833797405
+      "oppchovec": 6.148109789699399
     },
     "Pila-Canale": {
       "cluster": "Non significatif",
-      "lisa_I": 0.30839168531542666,
-      "p_value": 0.1552,
+      "lisa_I": 0.2545784063255786,
+      "p_value": 0.174,
       "significatif": false,
-      "oppchovec": 3.217922311847569
+      "oppchovec": 3.2547467877340712
     },
     "Noceta": {
       "cluster": "Non significatif",
-      "lisa_I": 0.150854474971109,
-      "p_value": 0.357,
+      "lisa_I": 0.08507809333339413,
+      "p_value": 0.4173,
       "significatif": false,
-      "oppchovec": 2.8631483510219837
+      "oppchovec": 2.756499688848331
     },
     "Cozzano": {
       "cluster": "Non significatif",
-      "lisa_I": 0.06320889695787099,
-      "p_value": 0.3418,
+      "lisa_I": -0.059006218005152905,
+      "p_value": 0.4021,
       "significatif": false,
-      "oppchovec": 3.8206492670305527
+      "oppchovec": 5.3112458373544955
     },
     "Cuttoli-Corticchiato": {
       "cluster": "HH (High-High)",
-      "lisa_I": 2.8350313279305306,
-      "p_value": 0.0001,
+      "lisa_I": 1.2238428339528642,
+      "p_value": 0.0005,
       "significatif": true,
-      "oppchovec": 6.776701901453973
+      "oppchovec": 5.84192710959587
     },
     "Barrettali": {
       "cluster": "Non significatif",
-      "lisa_I": 0.1185084976160325,
-      "p_value": 0.3577,
+      "lisa_I": -0.002113002717884173,
+      "p_value": 0.4724,
       "significatif": false,
-      "oppchovec": 3.185276573223832
+      "oppchovec": 4.224869609379007
     },
     "Monticello": {
       "cluster": "HH (High-High)",
-      "lisa_I": 1.148170030444807,
-      "p_value": 0.009,
+      "lisa_I": 1.4410883509764014,
+      "p_value": 0.0056,
       "significatif": true,
-      "oppchovec": 6.112984205677273
+      "oppchovec": 6.680804505059297
     },
     "Ota": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 2.502250035144655,
-      "p_value": 0.0002,
+      "lisa_I": 1.3671810979184984,
+      "p_value": 0.0103,
       "significatif": true,
-      "oppchovec": 1.2905461271819796
+      "oppchovec": 1.7985517309957202
     },
     "Pastricciola": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.4816986518578454,
-      "p_value": 0.0112,
+      "lisa_I": 1.5126707426316721,
+      "p_value": 0.0134,
       "significatif": true,
-      "oppchovec": 1.7063410486547979
+      "oppchovec": 1.377495903967797
     },
     "Sari-d'Orcino": {
       "cluster": "Non significatif",
-      "lisa_I": 0.08025713913844182,
-      "p_value": 0.4024,
+      "lisa_I": -0.018649256114014353,
+      "p_value": 0.4431,
       "significatif": false,
-      "oppchovec": 5.925534397857445
+      "oppchovec": 4.88600760555509
     },
     "Aléria": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.10254536782617159,
-      "p_value": 0.0182,
+      "cluster": "HL (High-Low)",
+      "lisa_I": -0.0337243377223046,
+      "p_value": 0.0192,
       "significatif": true,
-      "oppchovec": 4.183850650004418
+      "oppchovec": 4.468252291409958
     },
     "Antisanti": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.424803364475044,
-      "p_value": 0.0056,
+      "lisa_I": 1.5457623138507663,
+      "p_value": 0.0019,
       "significatif": true,
-      "oppchovec": 1.9963061753915021
+      "oppchovec": 1.901968359333155
     },
     "Isolaccio-di-Fiumorbo": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.34775392466040717,
-      "p_value": 0.0413,
-      "significatif": true,
-      "oppchovec": 3.582249831819701
+      "cluster": "Non significatif",
+      "lisa_I": 0.6366564322457984,
+      "p_value": 0.0713,
+      "significatif": false,
+      "oppchovec": 2.5235080706440978
     },
     "Canale-di-Verde": {
       "cluster": "Non significatif",
-      "lisa_I": -0.0114731253719525,
-      "p_value": 0.4833,
+      "lisa_I": 0.016580875420328423,
+      "p_value": 0.4492,
       "significatif": false,
-      "oppchovec": 4.923699341559018
+      "oppchovec": 3.899620671426937
     },
     "Furiani": {
       "cluster": "HH (High-High)",
-      "lisa_I": 2.68517748424163,
-      "p_value": 0.0046,
+      "lisa_I": 3.358587287614321,
+      "p_value": 0.002,
       "significatif": true,
-      "oppchovec": 8.125791791008034
+      "oppchovec": 9.122032236361221
     },
     "Oletta": {
       "cluster": "Non significatif",
-      "lisa_I": 1.002332749085492,
-      "p_value": 0.05,
+      "lisa_I": 0.3470881156637259,
+      "p_value": 0.12,
       "significatif": false,
-      "oppchovec": 6.649938854202043
+      "oppchovec": 5.650637157095334
     },
     "Sorio": {
       "cluster": "Non significatif",
-      "lisa_I": -0.10301745270616541,
-      "p_value": 0.407,
+      "lisa_I": 0.21100654140476238,
+      "p_value": 0.3406,
       "significatif": false,
-      "oppchovec": 2.480407855678501
+      "oppchovec": 2.256236477522634
     },
     "Carpineto": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.7564910971944709,
-      "p_value": 0.018,
+      "lisa_I": 0.8302509672646511,
+      "p_value": 0.011,
       "significatif": true,
-      "oppchovec": 2.9105439954268237
+      "oppchovec": 2.7717456185727225
     },
     "Castellare-di-Mercurio": {
       "cluster": "Non significatif",
-      "lisa_I": -0.042730588756058244,
-      "p_value": 0.186,
+      "lisa_I": -0.008069994181850134,
+      "p_value": 0.3363,
       "significatif": false,
-      "oppchovec": 4.196796789387394
+      "oppchovec": 4.3109664714824945
     },
     "Lucciana": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 0.8526714791886707,
-      "p_value": 0.0397,
-      "significatif": true,
-      "oppchovec": 6.167297176670525
+      "cluster": "Non significatif",
+      "lisa_I": 0.9295874809716436,
+      "p_value": 0.0542,
+      "significatif": false,
+      "oppchovec": 6.814132776392658
     },
     "Poggio-di-Venaco": {
       "cluster": "Non significatif",
-      "lisa_I": -0.2504901980608911,
-      "p_value": 0.147,
+      "lisa_I": -0.6074093593387934,
+      "p_value": 0.098,
       "significatif": false,
-      "oppchovec": 3.469583227112037
+      "oppchovec": 2.433428789611818
     },
     "Corbara": {
       "cluster": "Non significatif",
-      "lisa_I": -0.21070307437687935,
-      "p_value": 0.4326,
+      "lisa_I": -0.07265033445674911,
+      "p_value": 0.4866,
       "significatif": false,
-      "oppchovec": 8.148962938065207
+      "oppchovec": 9.12401953728687
     },
     "Muro": {
       "cluster": "Non significatif",
-      "lisa_I": 0.07440540864686754,
-      "p_value": 0.1,
+      "lisa_I": 0.016473241137068315,
+      "p_value": 0.2559,
       "significatif": false,
-      "oppchovec": 4.15662653053719
+      "oppchovec": 4.293218971428228
     },
     "Olmeta-di-Tuda": {
-      "cluster": "HH (High-High)",
-      "lisa_I": 0.39368746081857275,
-      "p_value": 0.0303,
-      "significatif": true,
-      "oppchovec": 5.1453677855228275
+      "cluster": "Non significatif",
+      "lisa_I": -0.02306682607676857,
+      "p_value": 0.2497,
+      "significatif": false,
+      "oppchovec": 4.245025376542756
     },
     "Belvédère-Campomoro": {
       "cluster": "Non significatif",
-      "lisa_I": 0.041155023531781194,
-      "p_value": 0.4432,
+      "lisa_I": -0.006515430635180772,
+      "p_value": 0.4955,
       "significatif": false,
-      "oppchovec": 5.915417975523779
+      "oppchovec": 6.448218022625978
     },
     "Murzo": {
       "cluster": "Non significatif",
-      "lisa_I": 0.09896717446380002,
-      "p_value": 0.1922,
+      "lisa_I": 0.10911691764349675,
+      "p_value": 0.0947,
       "significatif": false,
-      "oppchovec": 3.9496891674820276
+      "oppchovec": 4.0439747124731715
     },
     "Murato": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.16420434798326966,
-      "p_value": 0.1656,
-      "significatif": false,
-      "oppchovec": 3.7332542221239278
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.6583050192942423,
+      "p_value": 0.0378,
+      "significatif": true,
+      "oppchovec": 2.7948929472989263
     },
     "Saint-Florent": {
       "cluster": "HH (High-High)",
-      "lisa_I": 0.30796879437547064,
-      "p_value": 0.0288,
+      "lisa_I": 0.47383551838441623,
+      "p_value": 0.0181,
       "significatif": true,
-      "oppchovec": 4.973112011020332
+      "oppchovec": 5.287987069388736
     },
     "San-Giuliano": {
       "cluster": "Non significatif",
-      "lisa_I": -0.27068367995788395,
-      "p_value": 0.0801,
+      "lisa_I": -0.0526807202679742,
+      "p_value": 0.317,
       "significatif": false,
-      "oppchovec": 3.6643232470331597
+      "oppchovec": 3.900027772002437
     },
     "Olcani": {
       "cluster": "Non significatif",
-      "lisa_I": -0.15308039573476073,
-      "p_value": 0.3201,
+      "lisa_I": 0.009976622003269776,
+      "p_value": 0.4942,
       "significatif": false,
-      "oppchovec": 3.0711538977062687
+      "oppchovec": 2.9666739894718757
     },
     "Carbini": {
       "cluster": "Non significatif",
-      "lisa_I": 0.18621605088489662,
-      "p_value": 0.1979,
+      "lisa_I": 0.06949359838090129,
+      "p_value": 0.3727,
       "significatif": false,
-      "oppchovec": 3.545509977941701
+      "oppchovec": 3.523281468407051
     },
     "Calacuccia": {
       "cluster": "Non significatif",
-      "lisa_I": 0.006461826770803652,
-      "p_value": 0.4461,
+      "lisa_I": 0.06433031128994292,
+      "p_value": 0.2651,
       "significatif": false,
-      "oppchovec": 4.636733779751251
+      "oppchovec": 4.853397898020894
     },
     "Ficaja": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.0405368913145996,
-      "p_value": 0.0399,
+      "lisa_I": 1.0424880913023407,
+      "p_value": 0.0457,
       "significatif": true,
-      "oppchovec": 1.9817157046665592
+      "oppchovec": 1.7089621400561743
     },
     "Ortale": {
       "cluster": "Non significatif",
-      "lisa_I": -0.11965102477230236,
-      "p_value": 0.2516,
+      "lisa_I": -0.2881131671471581,
+      "p_value": 0.0834,
       "significatif": false,
-      "oppchovec": 5.04842196959885
+      "oppchovec": 5.289587988545828
     },
     "Patrimonio": {
       "cluster": "HH (High-High)",
-      "lisa_I": 1.0561961558672643,
-      "p_value": 0.0025,
+      "lisa_I": 1.2265802451103038,
+      "p_value": 0.005,
       "significatif": true,
-      "oppchovec": 5.743936842284202
+      "oppchovec": 6.28230118159509
     },
     "Casalta": {
       "cluster": "Non significatif",
-      "lisa_I": 0.19742844335272922,
-      "p_value": 0.1392,
+      "lisa_I": -0.04888476100551417,
+      "p_value": 0.2602,
       "significatif": false,
-      "oppchovec": 5.075828094952764
+      "oppchovec": 4.062804058855777
     },
     "Farinole": {
       "cluster": "HH (High-High)",
-      "lisa_I": 0.7640833874936226,
-      "p_value": 0.0257,
+      "lisa_I": 0.21848276990570104,
+      "p_value": 0.0246,
       "significatif": true,
-      "oppchovec": 5.791563596953314
+      "oppchovec": 4.842460268477613
     },
     "Ghisoni": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.659345125673061,
-      "p_value": 0.0077,
+      "lisa_I": 0.7266483866024128,
+      "p_value": 0.0047,
       "significatif": true,
-      "oppchovec": 3.2401327173298196
+      "oppchovec": 3.1402856024428383
     },
     "Sermano": {
       "cluster": "Non significatif",
-      "lisa_I": 0.207530215351534,
-      "p_value": 0.3217,
+      "lisa_I": 0.057373894908775175,
+      "p_value": 0.377,
       "significatif": false,
-      "oppchovec": 6.296826783461642
+      "oppchovec": 5.262924649281072
     },
     "Altagène": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.25614115568107565,
-      "p_value": 0.0029,
+      "lisa_I": 0.1961800124124263,
+      "p_value": 0.001,
       "significatif": true,
-      "oppchovec": 3.995665561909923
+      "oppchovec": 4.09720574590018
     },
     "Sainte-Lucie-de-Tallano": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.4530288356440825,
-      "p_value": 0.0368,
-      "significatif": true,
-      "oppchovec": 3.368721689961574
+      "cluster": "Non significatif",
+      "lisa_I": 0.3291798770435716,
+      "p_value": 0.0986,
+      "significatif": false,
+      "oppchovec": 3.319000038458107
     },
     "Tavera": {
       "cluster": "Non significatif",
-      "lisa_I": 0.06736041436010407,
-      "p_value": 0.3681,
+      "lisa_I": 0.014497888280122048,
+      "p_value": 0.4697,
       "significatif": false,
-      "oppchovec": 3.6760685343051493
+      "oppchovec": 3.763282630954807
     },
     "Belgodère": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.5460964079495898,
-      "p_value": 0.0882,
-      "significatif": false,
-      "oppchovec": 5.912038996945715
+      "cluster": "HH (High-High)",
+      "lisa_I": 1.2125119214954938,
+      "p_value": 0.0099,
+      "significatif": true,
+      "oppchovec": 6.473572703851893
     },
     "Chisa": {
       "cluster": "Non significatif",
-      "lisa_I": -0.047428911873256575,
-      "p_value": 0.3906,
+      "lisa_I": -0.10932054339124223,
+      "p_value": 0.2465,
       "significatif": false,
-      "oppchovec": 3.65227885029233
+      "oppchovec": 3.700738006509517
     },
     "Fozzano": {
       "cluster": "Non significatif",
-      "lisa_I": 0.19869420061440538,
-      "p_value": 0.1917,
+      "lisa_I": 0.21649958105001635,
+      "p_value": 0.1391,
       "significatif": false,
-      "oppchovec": 3.5130459750168592
+      "oppchovec": 3.561347386739832
     },
     "Zévaco": {
       "cluster": "Non significatif",
-      "lisa_I": 0.5510740802061436,
-      "p_value": 0.1924,
+      "lisa_I": 0.17202160391435323,
+      "p_value": 0.344,
       "significatif": false,
-      "oppchovec": 1.9369938180995865
+      "oppchovec": 2.6490992132989115
     },
     "Piobetta": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.7977477754727981,
-      "p_value": 0.0144,
+      "lisa_I": 1.1952995217634024,
+      "p_value": 0.0156,
       "significatif": true,
-      "oppchovec": 2.896892180058825
+      "oppchovec": 1.9372843321928077
     },
     "San-Giovanni-di-Moriani": {
       "cluster": "Non significatif",
-      "lisa_I": -0.046883168747652464,
-      "p_value": 0.3265,
+      "lisa_I": -0.14947095191666035,
+      "p_value": 0.1676,
       "significatif": false,
-      "oppchovec": 4.749675155741723
+      "oppchovec": 5.040293851321206
     },
     "Sarrola-Carcopino": {
       "cluster": "HH (High-High)",
-      "lisa_I": 2.4749879489314623,
-      "p_value": 0.0009,
+      "lisa_I": 1.9447365771187357,
+      "p_value": 0.0166,
       "significatif": true,
-      "oppchovec": 7.234026287638887
+      "oppchovec": 8.040620902392051
     },
     "Castello-di-Rostino": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.0680255683627574,
-      "p_value": 0.1357,
-      "significatif": false,
-      "oppchovec": 4.1433835695169
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.031036960569968967,
+      "p_value": 0.0429,
+      "significatif": true,
+      "oppchovec": 4.318792852654123
     },
     "Lugo-di-Nazza": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.9526225041158781,
-      "p_value": 0.0026,
+      "lisa_I": 1.0710746158055475,
+      "p_value": 0.0002,
       "significatif": true,
-      "oppchovec": 2.9314138472954614
+      "oppchovec": 2.8638133086542883
     },
     "Saliceto": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.10380333629932166,
-      "p_value": 0.0004,
+      "lisa_I": 0.01550779575849786,
+      "p_value": 0.0005,
       "significatif": true,
-      "oppchovec": 4.245651738283473
+      "oppchovec": 4.374198409308468
     },
     "Sorbo-Ocagnano": {
       "cluster": "Non significatif",
-      "lisa_I": 0.3375933325364798,
-      "p_value": 0.0745,
+      "lisa_I": 1.0417119499934235,
+      "p_value": 0.0629,
       "significatif": false,
-      "oppchovec": 5.25011912285597
+      "oppchovec": 7.24499206221833
     },
     "Soccia": {
       "cluster": "Non significatif",
-      "lisa_I": 0.3797729820056304,
-      "p_value": 0.0839,
+      "lisa_I": 0.7502497862085783,
+      "p_value": 0.0523,
       "significatif": false,
-      "oppchovec": 3.3115524659159687
+      "oppchovec": 2.355699215527027
     },
     "Rusio": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.8342181137579712,
-      "p_value": 0.0157,
+      "lisa_I": 0.9270776807257837,
+      "p_value": 0.0099,
       "significatif": true,
-      "oppchovec": 2.7962166815216616
+      "oppchovec": 2.6319929492059653
     },
     "Sisco": {
       "cluster": "HH (High-High)",
-      "lisa_I": 1.3055903609770374,
-      "p_value": 0.0256,
+      "lisa_I": 1.7530836023414629,
+      "p_value": 0.0127,
       "significatif": true,
-      "oppchovec": 6.852503093658237
+      "oppchovec": 7.527137846214064
     },
     "Valle-di-Rostino": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.3423992801392678,
-      "p_value": 0.0528,
-      "significatif": false,
-      "oppchovec": 3.5290058568842064
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.6797141496287341,
+      "p_value": 0.0493,
+      "significatif": true,
+      "oppchovec": 2.588452088943076
     },
     "Albitreccia": {
       "cluster": "HH (High-High)",
-      "lisa_I": 1.466203242442069,
-      "p_value": 0.0255,
+      "lisa_I": 1.902526956904748,
+      "p_value": 0.0151,
       "significatif": true,
-      "oppchovec": 7.162239292857601
+      "oppchovec": 7.901874645689699
     },
     "Ciamannacce": {
       "cluster": "Non significatif",
-      "lisa_I": -0.6191393719245082,
-      "p_value": 0.1588,
+      "lisa_I": -0.10760433026809214,
+      "p_value": 0.3794,
       "significatif": false,
-      "oppchovec": 6.758367142796095
+      "oppchovec": 5.741825299524221
     },
     "Corrano": {
       "cluster": "Non significatif",
-      "lisa_I": 0.7523826718735579,
-      "p_value": 0.0884,
+      "lisa_I": 0.36596556499351934,
+      "p_value": 0.1567,
       "significatif": false,
-      "oppchovec": 2.186173162071563
+      "oppchovec": 2.8826761500852998
     },
     "Île-Rousse": {
       "cluster": "Non significatif",
-      "lisa_I": 0.00244008835756911,
-      "p_value": 0.0669,
+      "lisa_I": 0.12581430003888217,
+      "p_value": 0.0623,
       "significatif": false,
-      "oppchovec": 4.389111289917601
+      "oppchovec": 4.7386537772517885
     },
     "Olmi-Cappella": {
-      "cluster": "Non significatif",
-      "lisa_I": -0.11680267275880077,
-      "p_value": 0.1107,
-      "significatif": false,
-      "oppchovec": 4.0214211969756395
+      "cluster": "LH (Low-High)",
+      "lisa_I": -0.13176822455637865,
+      "p_value": 0.0352,
+      "significatif": true,
+      "oppchovec": 4.098618040871658
     },
     "Penta-di-Casinca": {
       "cluster": "Non significatif",
-      "lisa_I": 0.48044907040366247,
-      "p_value": 0.0611,
+      "lisa_I": 0.6183678302453919,
+      "p_value": 0.0545,
       "significatif": false,
-      "oppchovec": 5.533082652124845
+      "oppchovec": 6.001879153734659
     },
     "Novale": {
       "cluster": "Non significatif",
-      "lisa_I": 0.3923005329229492,
-      "p_value": 0.1709,
+      "lisa_I": 0.693127090853339,
+      "p_value": 0.1305,
       "significatif": false,
-      "oppchovec": 2.7726991935846392
+      "oppchovec": 1.7851994803164861
     },
     "Olmeta-di-Capocorso": {
-      "cluster": "LH (Low-High)",
-      "lisa_I": -1.560107061727903,
-      "p_value": 0.008,
-      "significatif": true,
-      "oppchovec": 2.061122395252065
+      "cluster": "Non significatif",
+      "lisa_I": -0.8856331969672886,
+      "p_value": 0.0797,
+      "significatif": false,
+      "oppchovec": 1.79104866069631
     },
     "Ortiporio": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.7873279738688952,
-      "p_value": 0.0348,
+      "lisa_I": 1.0105983634813769,
+      "p_value": 0.0105,
       "significatif": true,
-      "oppchovec": 2.6262445265074765
+      "oppchovec": 2.4389606547930756
     },
     "Piève": {
       "cluster": "Non significatif",
-      "lisa_I": 0.08936056891027548,
-      "p_value": 0.3523,
+      "lisa_I": 0.6012868800461277,
+      "p_value": 0.0758,
       "significatif": false,
-      "oppchovec": 3.5675407180399787
+      "oppchovec": 2.583250376166055
     },
     "Prato-di-Giovellina": {
       "cluster": "Non significatif",
-      "lisa_I": 0.0900102307511845,
-      "p_value": 0.3169,
+      "lisa_I": 0.16927192848591238,
+      "p_value": 0.2405,
       "significatif": false,
-      "oppchovec": 5.1519054085627936
+      "oppchovec": 5.431531075245367
     },
     "Tarrano": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.692300985549476,
-      "p_value": 0.0331,
+      "lisa_I": 0.7769037655767002,
+      "p_value": 0.0188,
       "significatif": true,
-      "oppchovec": 2.8671458516377815
+      "oppchovec": 2.7202862783394863
     },
     "Tomino": {
       "cluster": "Non significatif",
-      "lisa_I": -0.0003273583643518073,
-      "p_value": 0.3178,
+      "lisa_I": -0.0005384738370400262,
+      "p_value": 0.4928,
       "significatif": false,
-      "oppchovec": 4.385499054900228
+      "oppchovec": 4.57453776786367
     },
     "Zalana": {
       "cluster": "Non significatif",
-      "lisa_I": -0.07017056041729211,
-      "p_value": 0.3402,
+      "lisa_I": 0.02353238049322576,
+      "p_value": 0.4562,
       "significatif": false,
-      "oppchovec": 3.6758301119384758
+      "oppchovec": 3.67108796275366
     },
     "Guitera-les-Bains": {
       "cluster": "Non significatif",
-      "lisa_I": 0.5525261354718964,
-      "p_value": 0.0903,
+      "lisa_I": 0.14285199541550633,
+      "p_value": 0.2226,
       "significatif": false,
-      "oppchovec": 2.7598108077306547
+      "oppchovec": 3.6244434353841424
     },
     "Poggiolo": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.406050420658231,
-      "p_value": 0.0886,
-      "significatif": false,
-      "oppchovec": 3.201333889494751
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.9100829398729432,
+      "p_value": 0.0327,
+      "significatif": true,
+      "oppchovec": 2.235578620378608
     },
     "Canavaggia": {
       "cluster": "Non significatif",
-      "lisa_I": -0.09887408637893318,
-      "p_value": 0.3578,
+      "lisa_I": 0.09086460776963302,
+      "p_value": 0.3842,
       "significatif": false,
-      "oppchovec": 3.2442672006601345
+      "oppchovec": 3.210061462264733
     },
     "Riventosa": {
       "cluster": "Non significatif",
-      "lisa_I": 0.006582447509642031,
-      "p_value": 0.4282,
+      "lisa_I": -0.1112067360459254,
+      "p_value": 0.4125,
       "significatif": false,
-      "oppchovec": 4.564429096720334
+      "oppchovec": 6.1868396511522405
     },
     "Santa-Lucia-di-Mercurio": {
       "cluster": "Non significatif",
-      "lisa_I": 0.15399707299340917,
-      "p_value": 0.3219,
+      "lisa_I": 0.0227191880486673,
+      "p_value": 0.3883,
       "significatif": false,
-      "oppchovec": 5.762697256912315
+      "oppchovec": 4.769240736983104
     },
     "Alata": {
       "cluster": "HH (High-High)",
-      "lisa_I": 5.446974160399985,
+      "lisa_I": 4.565994268254688,
       "p_value": 0.0001,
       "significatif": true,
-      "oppchovec": 9.391487514707123
+      "oppchovec": 8.78623664075372
     },
     "Campana": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.6378955118045067,
-      "p_value": 0.0289,
+      "lisa_I": 0.9478559331109603,
+      "p_value": 0.0369,
       "significatif": true,
-      "oppchovec": 3.026660492654809
+      "oppchovec": 2.0855101928821487
     },
     "Sant'Andréa-di-Cotone": {
       "cluster": "Non significatif",
-      "lisa_I": 0.07581544752682368,
-      "p_value": 0.2555,
+      "lisa_I": -0.079344490535437,
+      "p_value": 0.2939,
       "significatif": false,
-      "oppchovec": 4.843315539742611
+      "oppchovec": 3.7611580274269603
     },
     "Appietto": {
       "cluster": "HH (High-High)",
-      "lisa_I": 4.5651077509230875,
+      "lisa_I": 3.2789653201168667,
       "p_value": 0.0001,
       "significatif": true,
-      "oppchovec": 8.646679547782682
+      "oppchovec": 7.999527036028584
     },
     "Santa-Maria-Siché": {
       "cluster": "Non significatif",
-      "lisa_I": -0.172465292929273,
-      "p_value": 0.1708,
+      "lisa_I": -0.638806061477415,
+      "p_value": 0.1529,
       "significatif": false,
-      "oppchovec": 5.079888011823721
+      "oppchovec": 6.949648748259597
     },
     "Zigliara": {
       "cluster": "Non significatif",
-      "lisa_I": 0.07032174638854621,
-      "p_value": 0.1031,
+      "lisa_I": 0.4332018763959682,
+      "p_value": 0.0594,
       "significatif": false,
-      "oppchovec": 4.166542724025174
+      "oppchovec": 3.1873026613631463
     },
     "Meria": {
       "cluster": "Non significatif",
-      "lisa_I": -0.0018524351111839123,
-      "p_value": 0.4644,
+      "lisa_I": 0.2032528443039831,
+      "p_value": 0.256,
       "significatif": false,
-      "oppchovec": 4.231190362555543
+      "oppchovec": 5.747577608123885
     },
     "Pietracorbara": {
       "cluster": "Non significatif",
-      "lisa_I": 0.21191162122275706,
-      "p_value": 0.326,
+      "lisa_I": 0.7601570250899692,
+      "p_value": 0.101,
       "significatif": false,
-      "oppchovec": 6.3518362975233185
+      "oppchovec": 6.918495622107632
     },
     "Pietroso": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.0263512817464973,
-      "p_value": 0.0003,
+      "lisa_I": 0.9575621242517832,
+      "p_value": 0.0007,
       "significatif": true,
-      "oppchovec": 3.0171191599042273
+      "oppchovec": 2.9775358970262245
     },
     "Pigna": {
       "cluster": "Non significatif",
-      "lisa_I": -0.2186091198015572,
-      "p_value": 0.2434,
+      "lisa_I": -0.3275339506091984,
+      "p_value": 0.131,
       "significatif": false,
-      "oppchovec": 3.168937564268518
+      "oppchovec": 3.180208130670077
     },
     "Guagno": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.0474293661043272,
-      "p_value": 0.0049,
+      "lisa_I": 1.2394943498847995,
+      "p_value": 0.0007,
       "significatif": true,
-      "oppchovec": 2.6429451574898675
+      "oppchovec": 2.5007758551144024
     },
     "Sotta": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.21389364295382615,
-      "p_value": 0.3004,
-      "significatif": false,
-      "oppchovec": 6.0394021594947445
+      "cluster": "HH (High-High)",
+      "lisa_I": 0.9446923522640976,
+      "p_value": 0.0414,
+      "significatif": true,
+      "oppchovec": 6.641633121407764
     },
     "Ampriani": {
       "cluster": "Non significatif",
-      "lisa_I": -0.058401375515310446,
-      "p_value": 0.2702,
+      "lisa_I": -0.12369782417111377,
+      "p_value": 0.1846,
       "significatif": false,
-      "oppchovec": 4.730967777890079
+      "oppchovec": 4.971597635441315
     },
     "Asco": {
       "cluster": "Non significatif",
-      "lisa_I": 0.17152412422885727,
-      "p_value": 0.1659,
+      "lisa_I": 0.8517804584160678,
+      "p_value": 0.0752,
       "significatif": false,
-      "oppchovec": 5.060491929675423
+      "oppchovec": 6.834223569501017
     },
     "Lento": {
-      "cluster": "HL (High-Low)",
-      "lisa_I": -0.3988223120150098,
-      "p_value": 0.0103,
+      "cluster": "LL (Low-Low)",
+      "lisa_I": 0.18887325936806532,
+      "p_value": 0.0048,
       "significatif": true,
-      "oppchovec": 5.1002184559862895
+      "oppchovec": 4.06236858335889
     },
     "Omessa": {
       "cluster": "Non significatif",
-      "lisa_I": 0.06348946361801097,
-      "p_value": 0.3368,
+      "lisa_I": 0.1483862646205623,
+      "p_value": 0.249,
       "significatif": false,
-      "oppchovec": 5.007970801867075
+      "oppchovec": 5.348140289949393
     },
     "Pietricaggio": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.4604125321079553,
-      "p_value": 0.0184,
+      "lisa_I": 1.8007770313232434,
+      "p_value": 0.004,
       "significatif": true,
-      "oppchovec": 1.5107157187916986
+      "oppchovec": 1.2348023648520936
     },
     "Ville-di-Pietrabugno": {
       "cluster": "HH (High-High)",
-      "lisa_I": 2.889661183796748,
-      "p_value": 0.0061,
+      "lisa_I": 1.6360418370289187,
+      "p_value": 0.026,
       "significatif": true,
-      "oppchovec": 8.60359310923249
+      "oppchovec": 7.823043668732028
     },
     "Loreto-di-Casinca": {
       "cluster": "Non significatif",
-      "lisa_I": 0.0493950735736872,
-      "p_value": 0.2774,
+      "lisa_I": -0.09048536193582818,
+      "p_value": 0.2319,
       "significatif": false,
-      "oppchovec": 4.71392624847964
+      "oppchovec": 4.910179080176801
     },
     "Venaco": {
       "cluster": "Non significatif",
-      "lisa_I": -0.01081627317905107,
-      "p_value": 0.4939,
+      "lisa_I": 0.06799451243841269,
+      "p_value": 0.4204,
       "significatif": false,
-      "oppchovec": 5.738899052063924
+      "oppchovec": 6.208403423435408
     },
     "Casalabriva": {
       "cluster": "Non significatif",
-      "lisa_I": 0.007087563937439806,
-      "p_value": 0.4945,
+      "lisa_I": -0.04159676183496656,
+      "p_value": 0.2998,
       "significatif": false,
-      "oppchovec": 3.8630762702271464
+      "oppchovec": 4.048790905812164
     },
     "Calvi": {
       "cluster": "Non significatif",
-      "lisa_I": -0.2787940169539544,
-      "p_value": 0.2288,
+      "lisa_I": -0.35469103426387866,
+      "p_value": 0.1398,
       "significatif": false,
-      "oppchovec": 2.9300796833213556
+      "oppchovec": 3.0307613218900107
     },
     "Campitello": {
       "cluster": "Non significatif",
-      "lisa_I": 0.16021268115896334,
-      "p_value": 0.3931,
+      "lisa_I": 0.375366465587685,
+      "p_value": 0.2427,
       "significatif": false,
-      "oppchovec": 2.3481058633736627
+      "oppchovec": 2.1170444659887075
     },
     "Castifao": {
       "cluster": "Non significatif",
-      "lisa_I": -0.06846763040575136,
-      "p_value": 0.1674,
+      "lisa_I": 0.2595229625593683,
+      "p_value": 0.1948,
       "significatif": false,
-      "oppchovec": 4.111837247752467
+      "oppchovec": 5.686648315320087
     },
     "Costa": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.3263447408711727,
-      "p_value": 0.1235,
-      "significatif": false,
-      "oppchovec": 5.456659348039553
+      "cluster": "HH (High-High)",
+      "lisa_I": 1.5970761163073568,
+      "p_value": 0.0179,
+      "significatif": true,
+      "oppchovec": 7.449099450290254
     },
     "Lama": {
       "cluster": "Non significatif",
-      "lisa_I": -0.03725295143257087,
-      "p_value": 0.3054,
+      "lisa_I": 0.10814692362733293,
+      "p_value": 0.3505,
       "significatif": false,
-      "oppchovec": 4.093900377765497
+      "oppchovec": 5.661897301462808
     },
     "Ocana": {
       "cluster": "HH (High-High)",
-      "lisa_I": 1.9010890624075478,
-      "p_value": 0.0001,
+      "lisa_I": 0.6715038905204783,
+      "p_value": 0.0004,
       "significatif": true,
-      "oppchovec": 6.250681551313406
+      "oppchovec": 5.25731432812492
     },
     "Bisinchi": {
       "cluster": "Non significatif",
-      "lisa_I": 0.39307423928851215,
-      "p_value": 0.0774,
+      "lisa_I": 0.7485078967924638,
+      "p_value": 0.0539,
       "significatif": false,
-      "oppchovec": 3.2888004785050273
+      "oppchovec": 2.3377463857233733
     },
     "Morsiglia": {
       "cluster": "Non significatif",
-      "lisa_I": 0.4719306962942431,
-      "p_value": 0.2033,
+      "lisa_I": 0.23233889204615568,
+      "p_value": 0.3518,
       "significatif": false,
-      "oppchovec": 2.174129391062191
+      "oppchovec": 1.9481591017055306
     },
     "Santa-Maria-Figaniella": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.1819051808488161,
-      "p_value": 0.0043,
+      "lisa_I": 1.2700901432268872,
+      "p_value": 0.0023,
       "significatif": true,
-      "oppchovec": 2.426270030443568
+      "oppchovec": 2.266941999156554
     },
     "Perelli": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.2687934101255993,
-      "p_value": 0.0228,
+      "lisa_I": 1.743140749276938,
+      "p_value": 0.0028,
       "significatif": true,
-      "oppchovec": 1.748974635789076
+      "oppchovec": 1.4276282338534465
     },
     "Polveroso": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.2211648553301855,
-      "p_value": 0.0252,
+      "lisa_I": 1.363358807411937,
+      "p_value": 0.0161,
       "significatif": true,
-      "oppchovec": 1.811645649847605
+      "oppchovec": 1.5085382901515678
     },
     "Zilia": {
       "cluster": "Non significatif",
-      "lisa_I": 0.038670067573718554,
-      "p_value": 0.2676,
+      "lisa_I": -0.0008017570015016935,
+      "p_value": 0.44,
       "significatif": false,
-      "oppchovec": 4.151223497479152
+      "oppchovec": 4.368539183837747
     },
     "Casevecchie": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 1.3658101807706988,
-      "p_value": 0.0003,
+      "lisa_I": 1.4062825166543143,
+      "p_value": 0.0001,
       "significatif": true,
-      "oppchovec": 2.610537608960186
+      "oppchovec": 2.487938122781403
     },
     "Galéria": {
       "cluster": "Non significatif",
-      "lisa_I": -0.3549726837851207,
-      "p_value": 0.1055,
+      "lisa_I": -0.008560763762808453,
+      "p_value": 0.4968,
       "significatif": false,
-      "oppchovec": 5.483181888269142
+      "oppchovec": 5.845324905991331
     },
     "Lavatoggio": {
       "cluster": "Non significatif",
-      "lisa_I": 0.45685576711815024,
-      "p_value": 0.219,
+      "lisa_I": -0.3188274044204522,
+      "p_value": 0.2919,
       "significatif": false,
-      "oppchovec": 2.094291776577741
+      "oppchovec": 1.8818971877539883
     },
     "Moltifao": {
       "cluster": "Non significatif",
-      "lisa_I": 0.11529852315822162,
-      "p_value": 0.41,
+      "lisa_I": 0.24351487846525363,
+      "p_value": 0.2344,
       "significatif": false,
-      "oppchovec": 6.858834033578976
+      "oppchovec": 5.854203763837958
     },
     "Piazzali": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.12200181672993651,
-      "p_value": 0.0179,
+      "lisa_I": 0.6032994830410902,
+      "p_value": 0.0105,
       "significatif": true,
-      "oppchovec": 4.144733392407721
+      "oppchovec": 3.207052297916805
     },
     "Rutali": {
       "cluster": "Non significatif",
-      "lisa_I": 0.17281034575486218,
-      "p_value": 0.2421,
+      "lisa_I": 0.006490078744217734,
+      "p_value": 0.3037,
       "significatif": false,
-      "oppchovec": 5.34393281192311
+      "oppchovec": 4.346075985075573
     },
     "San-Martino-di-Lota": {
       "cluster": "HH (High-High)",
-      "lisa_I": 3.2455425055650764,
-      "p_value": 0.001,
+      "lisa_I": 1.8923372042291147,
+      "p_value": 0.0041,
       "significatif": true,
-      "oppchovec": 8.109162344909619
+      "oppchovec": 7.291298346492102
     },
     "Piedipartino": {
       "cluster": "LL (Low-Low)",
-      "lisa_I": 0.6991431385286678,
-      "p_value": 0.024,
+      "lisa_I": 0.7712381695143532,
+      "p_value": 0.017,
       "significatif": true,
-      "oppchovec": 2.933251579154625
+      "oppchovec": 2.7669077270560734
     },
     "Alzi": {
       "cluster": "Non significatif",
-      "lisa_I": 0.013639929025225943,
-      "p_value": 0.4267,
+      "lisa_I": -0.004345560186168257,
+      "p_value": 0.4993,
       "significatif": false,
-      "oppchovec": 4.750635774727636
+      "oppchovec": 4.935546409031686
     },
     "Avapessa": {
       "cluster": "Non significatif",
-      "lisa_I": 0.7559518243247145,
-      "p_value": 0.1369,
+      "lisa_I": 0.15844193867367,
+      "p_value": 0.3891,
       "significatif": false,
-      "oppchovec": 1.6836281690055555
+      "oppchovec": 2.215811692276515
     },
     "Occhiatana": {
-      "cluster": "Non significatif",
-      "lisa_I": 0.6545223501361938,
-      "p_value": 0.1081,
-      "significatif": false,
-      "oppchovec": 6.393392207422116
+      "cluster": "HH (High-High)",
+      "lisa_I": 1.6250607006949587,
+      "p_value": 0.005,
+      "significatif": true,
+      "oppchovec": 6.929769634230167
     },
     "Évisa": {
-      "cluster": "LL (Low-Low)",
-      "lisa_I": 0.9358588989516349,
-      "p_value": 0.0326,
-      "significatif": true,
-      "oppchovec": 2.3099928716329456
+      "cluster": "Non significatif",
+      "lisa_I": 0.28867638447199323,
+      "p_value": 0.16,
+      "significatif": false,
+      "oppchovec": 3.1721986471515007
     },
     "Moncale": {
       "cluster": "Non significatif",
-      "lisa_I": -0.1835471740429357,
-      "p_value": 0.3118,
+      "lisa_I": 0.008062169867873708,
+      "p_value": 0.4393,
       "significatif": false,
-      "oppchovec": 5.712712728983461
+      "oppchovec": 4.68297924584479
     },
     "Vivario": {
       "cluster": "Non significatif",
-      "lisa_I": 0.38537523140534147,
-      "p_value": 0.0735,
+      "lisa_I": 0.3379345388550739,
+      "p_value": 0.0906,
       "significatif": false,
-      "oppchovec": 3.3354845625890333
+      "oppchovec": 3.318200328221236
     }
   }
 };

@@ -169,7 +169,7 @@ test('Évolution : 3 cartes de 360 communes aux bonnes couleurs, fiche au clic, 
   });
 });
 
-test('Évolution : grisage des communes de moins de 100 habitants, avertissement dans la fiche, variante Opp3 robuste', { skip: sauter }, async () => {
+test('Évolution : grisage des communes de moins de 100 habitants, avertissement dans la fiche, détail d’Opp3', { skip: sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     await page.click('.tab-button[data-tab="evolutiontab"]');
     await page.waitForFunction(() => typeof evolutionCouches !== 'undefined' && evolutionCouches.variation && document.querySelector('#evolution-legende-annees strong'));
@@ -197,23 +197,12 @@ test('Évolution : grisage des communes de moins de 100 habitants, avertissement
     assert.ok((await page.locator('#evolution-resume').innerText()).includes('au moins 100 habitants'));
     await page.mouse.click(400, 500);
 
-    // Opp3 : le détail montre le drapeau et l'effectif brut ; la variante robuste change la série
-    const fragile = await page.evaluate(() => Object.keys(evolutionDonnees.communes).find((c) => { const o = evolutionDonnees.communes[c]['2021'].composantes.Opp3; return o.actifs_transports > 0 && o.actifs_transports < 5; }));
-    await page.evaluate((c) => evolutionFiche(c), fragile);
+    // Opp3 : le détail montre v, g et h (g et h fixes faute de données d'arrêts datées) ; la variante « Opp3 robuste » a été retirée
+    await page.evaluate(() => evolutionFiche('Bastia'));
     await page.click('.evolution-ligne-score[data-variable="Opp3"]');
     const t = (await page.locator('#evolution-fiche').textContent()).replace(/\s+/g, ' ');
-    for (const mot of ['effectif estimé', 'au moins une personne', 'très fragile']) assert.ok(t.includes(mot), mot);
-    const std = await page.evaluate((c) => ({ seuil: evolutionDonnees.opp3_seuil_transports, opp: evolutionDonnees.communes[c]['2021'].scores_0_10.Opp }), fragile);
-    assert.equal(std.seuil, 0);
-    await page.check('#evolution-robuste');
-    await page.waitForFunction(() => evolutionDonnees.opp3_seuil_transports === 5);
-    const rob = await page.evaluate((c) => ({ seuil: evolutionDonnees.opp3_seuil_transports, opp: evolutionDonnees.communes[c]['2021'].scores_0_10.Opp }), fragile);
-    assert.equal(rob.seuil, 5);
-    assert.notEqual(rob.opp, std.opp, 'le score d\'Opp de la commune change avec la variante');
-    assert.ok((await page.locator('#evolution-fiche').textContent()).includes('au moins 5 personnes'), 'fiche mise à jour avec la variante');
-    // retour à la série standard
-    await page.uncheck('#evolution-robuste');
-    await page.waitForFunction(() => evolutionDonnees.opp3_seuil_transports === 0);
+    for (const mot of ['Accès au train ou au car (g)', 'Réseau de bus urbain régulier (h)', "Aucune donnée d'arrêts datée"]) assert.ok(t.includes(mot), mot);
+    assert.equal(await page.locator('#evolution-robuste').count(), 0, 'case « Opp3 robuste » retirée');
     assert.deepEqual(nouvellesErreurs().filter((m) => !/404/.test(m)), []);
   });
 });

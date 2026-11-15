@@ -41,15 +41,18 @@ function epciAgreger(indicateurs, epcis, prorata) {
     for (const e of epcis) {
         const agg = {};
         for (const k of EPCI_INDICATEURS) {
-            let somme = 0, poids = 0;
+            // Cho1 au pro rata : valeur exacte de l'EPCI, exp(− habitants en QPV ÷ population), soit exp(− moyenne des parts sᵢ = −ln Cho1ᵢ pondérée par la population 2020)
+            const exact = prorata && k === 'Cho1';
+            let somme = 0, poids = 0, unique;                 // unique : valeur commune à toutes les communes renseignées (rendue telle quelle, sans erreur d'arrondi de exp(ln))
             for (const [nom, c] of Object.entries(e.communes)) {
                 const v = indicateurs[nom] && Number(indicateurs[nom]['Indicateur_' + k]);
                 if (v === undefined || v === null || !isFinite(v)) continue;
                 const w = prorata ? c.pop[k] : 1;
-                somme += w * v;
+                somme += w * (exact ? -Math.log(v) : v);
                 poids += w;
+                unique = unique === undefined || unique === v ? v : null;
             }
-            agg['Indicateur_' + k] = poids > 0 ? somme / poids : NaN;
+            agg['Indicateur_' + k] = poids === 0 ? NaN : exact ? (unique !== null ? unique : Math.exp(-somme / poids)) : somme / poids;
         }
         sortie[e.siren] = agg;
     }

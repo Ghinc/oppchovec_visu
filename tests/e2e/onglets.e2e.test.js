@@ -149,7 +149,7 @@ test('Entreprises et Chatbot : les onglets s\'initialisent (carte, zone de saisi
   });
 });
 
-test('langue : les descriptions des indicateurs sont décrites en français et en anglais, Cho1 en −log(nombre de personnes)', { skip: sauter }, async () => {
+test('langue : les descriptions des indicateurs sont décrites en français et en anglais, Cho1 en exp(− part de la population)', { skip: sauter }, async () => {
   await avecAppli(async ({ page }) => {
     await page.selectOption('#communeSelect', 'Bastia');
     await page.click('#validerCommune');
@@ -165,8 +165,8 @@ test('langue : les descriptions des indicateurs sont décrites en français et e
     const anglais = await lireDescription();
     assert.notEqual(anglais, francais);
     for (const t of [anglais, francais]) {
-      assert.match(t, /log\(/);
-      assert.doesNotMatch(t, /exp\(/);
+      assert.match(t, /exp\(/);
+      assert.doesNotMatch(t, /log\(/);
     }
   });
 });

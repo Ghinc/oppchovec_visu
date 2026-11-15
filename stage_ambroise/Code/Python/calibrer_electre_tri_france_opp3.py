@@ -26,7 +26,7 @@ def main():
     F = d["F"]
     g0 = F.to_numpy(float)
     j3 = ce.INDICATEURS.index("Opp3")
-    avec_qpv = (F["Cho1"] < 0).to_numpy()
+    avec_qpv = (F["Cho1"] < 1).to_numpy()
     profils_json = json.loads((ce.DONNEES / "profils_france.json").read_text(encoding="utf-8"))
     cal = json.loads((ce.DONNEES / "calibrage_france.json").read_text(encoding="utf-8"))
     assert cal["communes"] == len(F)

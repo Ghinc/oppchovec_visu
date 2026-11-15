@@ -1,0 +1,2283 @@
+{
+ "description": "Opp3, terme g (article EPS, tableau 1) : 1 si la commune a au moins un arrêt de car interurbain ou une gare desservie, 0 sinon. Arrêts comptés en lignes de l'export (un même arrêt peut figurer deux fois, une par sens) ; gares = noms des gares et haltes desservies des Chemins de fer de la Corse.",
+ "construit_le": "2026-11-14",
+ "script": "stage_ambroise/Code/Python/construire_opp3_acces.py",
+ "sources": {
+  "car_2A": "Réseau interurbain - Corse du Sud (2A), Via Strada, Collectivité de Corse ; export « Arrêts de transport en France » du Point d'accès national du 13 janvier 2026 (https://transport.data.gouv.fr/datasets/arrets-de-transport-en-france, ressource 81333)",
+  "car_2B": "Réseau interurbain - Haute Corse (2B), lignes privées, Collectivité de Corse ; même export du 13 janvier 2026 (flux retiré du Point d'accès national depuis)",
+  "train": "Chemins de fer de la Corse, fichier GTFS du Point d'accès national déposé le 3 mars 2026 (https://static.data.gouv.fr/resources/gtfs-transport-horaires-chemins-de-fer-corse-1/20260303-151209/chemin-de-fer-de-la-corse.zip), téléchargé le 31 octobre 2026 ; gares et haltes présentes dans stop_times.txt"
+ },
+ "regle_de_rattachement": "arrêt rattaché à la commune dont le contour (simplifié à 100 m) le contient ; à défaut à la commune la plus proche à moins de 150 m",
+ "non_comptes": "réseaux urbains (terme h), autocars longue distance (BlaBlaCar Bus), liaisons maritimes, arrêt d'aéroport, navette estivale de la Restonica",
+ "bilan": {
+  "communes": 360,
+  "communes_g_1": 133,
+  "communes_avec_car": 120,
+  "communes_avec_gare": 33,
+  "gares_declarees": 267,
+  "gares_desservies": 161,
+  "gares_hors_corse_ou_non_rattachees": 0
+ },
+ "communes": {
+  "2A001": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A004": {
+   "g": 1,
+   "arrets_car_2A": 2,
+   "arrets_car_2B": 2,
+   "gares": [
+    "Aiacciu",
+    "Cavone",
+    "Les Salines",
+    "Ricantu"
+   ]
+  },
+  "2A006": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A008": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A011": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A014": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A017": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A018": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A019": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A021": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A022": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A024": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A026": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A027": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A028": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A031": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A032": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A035": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A038": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A040": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Bucugnà"
+   ]
+  },
+  "2A041": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2A048": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A056": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A060": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A061": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A062": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Carbuccia"
+   ]
+  },
+  "2A064": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A065": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A066": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A070": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A071": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A085": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A089": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A090": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A091": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A092": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2A094": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A098": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A099": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A100": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A103": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A104": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A108": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2A114": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 2,
+   "gares": []
+  },
+  "2A115": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A117": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A118": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A119": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A127": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A128": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A129": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A130": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A131": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A132": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A133": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A139": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A141": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A142": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A144": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A146": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A154": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A158": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A160": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A163": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A174": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A181": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A186": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A189": {
+   "g": 1,
+   "arrets_car_2A": 9,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A191": {
+   "g": 1,
+   "arrets_car_2A": 1,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A196": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A197": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2A198": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2A200": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A203": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2A204": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A209": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A211": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A212": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A215": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A228": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A232": {
+   "g": 1,
+   "arrets_car_2A": 9,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A240": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A247": {
+   "g": 1,
+   "arrets_car_2A": 11,
+   "arrets_car_2B": 11,
+   "gares": []
+  },
+  "2A249": {
+   "g": 1,
+   "arrets_car_2A": 2,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A253": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A254": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A258": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A259": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A262": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A266": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A268": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A269": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 5,
+   "gares": []
+  },
+  "2A270": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A271": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Caldaniccia",
+    "Effrico",
+    "Mezana"
+   ]
+  },
+  "2A272": {
+   "g": 1,
+   "arrets_car_2A": 12,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A276": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A278": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A279": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2A282": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A284": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A285": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A288": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A295": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A300": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A308": {
+   "g": 1,
+   "arrets_car_2A": 5,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A310": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A312": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A322": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A323": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A324": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Tavera"
+   ]
+  },
+  "2A326": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A330": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Aucciani"
+   ]
+  },
+  "2A331": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A336": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A345": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A348": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A349": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A351": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A357": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A358": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A359": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A360": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2A362": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 4,
+   "gares": []
+  },
+  "2A363": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B002": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B003": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B005": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B007": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 2,
+   "gares": []
+  },
+  "2B009": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 4,
+   "gares": []
+  },
+  "2B010": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 1,
+   "gares": [
+    "L'Algaghjola"
+   ]
+  },
+  "2B012": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B013": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B015": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B016": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B020": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": [
+    "Aregno"
+   ]
+  },
+  "2B023": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 2,
+   "gares": []
+  },
+  "2B025": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B029": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2B030": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2B033": {
+   "g": 1,
+   "arrets_car_2A": 14,
+   "arrets_car_2B": 7,
+   "gares": [
+    "Bassanese",
+    "Bastia",
+    "Erbajolo",
+    "L'Arinella",
+    "Lupino",
+    "Montesoro"
+   ]
+  },
+  "2B034": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": [
+    "PK 79+800"
+   ]
+  },
+  "2B036": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B037": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 2,
+   "gares": [
+    "Biguglia",
+    "Casatorra",
+    "Ceppe",
+    "Tragone"
+   ]
+  },
+  "2B039": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B042": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 4,
+   "gares": [
+    "Borgo - Maison d'arrêt",
+    "Purettone",
+    "U Borgu"
+   ]
+  },
+  "2B043": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 18,
+   "gares": []
+  },
+  "2B045": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B046": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B047": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B049": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 8,
+   "gares": []
+  },
+  "2B050": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 5,
+   "gares": [
+    "Balagne-Orizontenovo",
+    "Calvi",
+    "Club Olympique",
+    "Lido",
+    "Tennis-Club",
+    "U Fiumeseccu Alzeta"
+   ]
+  },
+  "2B051": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B052": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B053": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B054": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B055": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B057": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B058": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B059": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B063": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B067": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B068": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B069": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B072": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B073": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B074": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B075": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B077": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B078": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B079": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Ponte Novu"
+   ]
+  },
+  "2B080": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Pietralba"
+   ]
+  },
+  "2B081": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B082": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B083": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B084": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B086": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B087": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2B088": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B093": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Bodri",
+    "Marine de Davia"
+   ]
+  },
+  "2B095": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B096": {
+   "g": 1,
+   "arrets_car_2A": 12,
+   "arrets_car_2B": 1,
+   "gares": [
+    "Corti"
+   ]
+  },
+  "2B097": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B101": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B102": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B105": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B106": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B107": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B109": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B110": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B111": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B112": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B113": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B116": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B120": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Furiani",
+    "Furiani Nord",
+    "Furiani Sud",
+    "Polyclinique",
+    "Saltatojo"
+   ]
+  },
+  "2B121": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B122": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B123": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 6,
+   "gares": []
+  },
+  "2B124": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B125": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B126": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B134": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 8,
+   "gares": [
+    "L'ISULA ROSSA"
+   ]
+  },
+  "2B135": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B136": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B137": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B138": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B140": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B143": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 7,
+   "gares": []
+  },
+  "2B145": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B147": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B148": {
+   "g": 1,
+   "arrets_car_2A": 6,
+   "arrets_car_2B": 6,
+   "gares": [
+    "Casamozza",
+    "Lucciana Pôle Sportif",
+    "Lucciana-Olivella"
+   ]
+  },
+  "2B149": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B150": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 1,
+   "gares": [
+    "Club-Med Cocody",
+    "Giorgio",
+    "Lumio-L'Arinella",
+    "Sainte-Restitude",
+    "Sant'Ambroggio "
+   ]
+  },
+  "2B152": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2B153": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B155": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B156": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B157": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B159": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B161": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B162": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B164": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B165": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B166": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B167": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B168": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Camping Monticello"
+   ]
+  },
+  "2B169": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 3,
+   "gares": [
+    "U Ponte à a Leccia"
+   ]
+  },
+  "2B170": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B171": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B172": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B173": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B175": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B176": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B177": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B178": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B179": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B180": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Novella (PL)"
+   ]
+  },
+  "2B182": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Belgodere"
+   ]
+  },
+  "2B183": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B184": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B185": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B187": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B188": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B190": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B192": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B193": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": [
+    "Francardo (PL)"
+   ]
+  },
+  "2B194": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B195": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B199": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 6,
+   "gares": [
+    "Palasca (PL)"
+   ]
+  },
+  "2B201": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B202": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B205": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2B206": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B207": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2B208": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B210": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B213": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B214": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B216": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B217": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B218": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B219": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B220": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B221": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B222": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B223": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B224": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 2,
+   "gares": []
+  },
+  "2B225": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B226": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B227": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B229": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B230": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B231": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B233": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B234": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B235": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B236": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B238": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B239": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B241": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B242": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B243": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B244": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B245": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B246": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B248": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B250": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B251": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 4,
+   "gares": []
+  },
+  "2B252": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B255": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B256": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B257": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B260": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Poggio-Riventosa"
+   ]
+  },
+  "2B261": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2B263": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B264": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B265": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B267": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B273": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B274": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B275": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B277": {
+   "g": 1,
+   "arrets_car_2A": 4,
+   "arrets_car_2B": 2,
+   "gares": []
+  },
+  "2B280": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B281": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B283": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B286": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B287": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B289": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Soveria"
+   ]
+  },
+  "2B290": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": [
+    "Le Regino (PL)"
+   ]
+  },
+  "2B291": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B292": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B293": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B296": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B297": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B298": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2B299": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B301": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B302": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B303": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 4,
+   "gares": []
+  },
+  "2B304": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B305": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B306": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B307": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B309": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B311": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B313": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2B314": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 6,
+   "gares": []
+  },
+  "2B315": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B316": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B317": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B318": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B319": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B320": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B321": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B327": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B328": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B329": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B332": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B333": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B334": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B335": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B337": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B338": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B339": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B340": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B341": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Venaco"
+   ]
+  },
+  "2B342": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 4,
+   "gares": []
+  },
+  "2B343": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B344": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B346": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 3,
+   "gares": []
+  },
+  "2B347": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B350": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B352": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B353": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B354": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Camping Savaggio",
+    "Tattone (PL)",
+    "Vivariu",
+    "Vizzavona"
+   ]
+  },
+  "2B355": {
+   "g": 1,
+   "arrets_car_2A": 3,
+   "arrets_car_2B": 0,
+   "gares": [
+    "Barchetta (PL)"
+   ]
+  },
+  "2B356": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B361": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B364": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  },
+  "2B365": {
+   "g": 1,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 1,
+   "gares": []
+  },
+  "2B366": {
+   "g": 0,
+   "arrets_car_2A": 0,
+   "arrets_car_2B": 0,
+   "gares": []
+  }
+ }
+}

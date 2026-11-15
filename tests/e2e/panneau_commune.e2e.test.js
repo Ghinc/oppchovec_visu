@@ -99,7 +99,7 @@ test('panneau commune : décocher le réseau de bus et pousser « emploi stable 
   await avecAppli(async ({ page }) => {
     await ouvrirCommune(page, 'Bastia');
     await page.uncheck('#Indicateur_Opp3__bus');
-    assert.match(normaliser(await page.locator('#Indicateur_Opp3_val').innerText()), /180,3 pts/);
+    assert.match(normaliser(await page.locator('#Indicateur_Opp3_val').innerText()), /0,601/);
     await deplacer(page, 'Indicateur_Vec3__stable', 100);
     const parts = await page.evaluate(() => JSON.parse(JSON.stringify(brouillonSousComp.valeurs.Indicateur_Vec3)));
     assert.ok(proche(Object.values(parts).reduce((a, b) => a + b, 0), 100, 1e-6));
@@ -128,10 +128,10 @@ test('panneau commune : chaque indicateur et chaque sous-composante a une infobu
   await avecAppli(async ({ page }) => {
     await ouvrirCommune(page, 'Bastia');
     const badges = await page.$$eval('#resultCommune .src-badge', (els) => els.map((e) => ({ txt: e.dataset.src, manque: e.classList.contains('src-manquante') })));
-    // 10 indicateurs + 12 sous-curseurs + 46 variables des tableaux « Voir le calcul » (Opp1 7, Opp2 15, Opp3 3, Opp4 3, Cho1 1, Cho2 8, Vec1 2, Vec2 3, Vec3 3, Vec4 1)
-    assert.equal(badges.length, 10 + 12 + 46);
-    assert.equal(await page.locator('#resultCommune .calcul-detail .src-badge').count(), 46);
-    assert.ok(await page.locator('#resultCommune .calcul-detail .sc-aide').count() >= 46, 'un petit texte explicatif par variable du tableau');
+    // 10 indicateurs + 12 sous-curseurs + 48 variables des tableaux « Voir le calcul » (Opp1 7, Opp2 15, Opp3 3, Opp4 3, Cho1 3, Cho2 8, Vec1 2, Vec2 3, Vec3 3, Vec4 1)
+    assert.equal(badges.length, 10 + 12 + 48);
+    assert.equal(await page.locator('#resultCommune .calcul-detail .src-badge').count(), 48);
+    assert.ok(await page.locator('#resultCommune .calcul-detail .sc-aide').count() >= 48, 'un petit texte explicatif par variable du tableau');
     for (const b of badges) assert.match(b.txt, /^Provenance : .+ Année : .+\.$/);
     assert.equal(badges.filter((b) => b.manque).length, 0, 'toutes les données ont une provenance et une année');
     // l'infobulle s'affiche au survol

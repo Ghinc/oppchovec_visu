@@ -54,17 +54,20 @@ class SerieTemporelle(unittest.TestCase):
                            if self.d["communes"][c]["code"].startswith(dep) and self.d["communes"][c][a]["vec1_departementale"]}
                 self.assertLessEqual(len(valeurs), 1, f"{a} {dep}")
 
-    def test_cho1_est_moins_log_des_personnes_en_quartier_prioritaire_geographie_2015(self):
-        """Cho1 = -log(personnes en QPV), 0 sans quartier ; trois communes (Ajaccio, Bastia, Porto-Vecchio) ; population 2013 pour 2016, 2018 pour 2021."""
+    def test_cho1_est_exp_moins_la_part_en_quartier_prioritaire_geographie_2015(self):
+        """Cho1 = exp(- part de la population en QPV), 1 sans quartier ; trois communes (Ajaccio, Bastia, Porto-Vecchio) ; population en QPV et population municipale
+        de 2013 pour 2016, de 2018 pour 2021 (INSEE, séries historiques de population)."""
         attendu = {"Ajaccio": (2833, 2877), "Bastia": (10432, 11488), "Porto-Vecchio": (1012, 797)}
+        population = {"Ajaccio": (67507, 70817), "Bastia": (42254, 48044), "Porto-Vecchio": (11354, 11748)}
         for c in self.noms:
             for a, i in (("2016", 0), ("2021", 1)):
                 x = self.d["communes"][c][a]
                 if c in attendu:
                     self.assertEqual(x["composantes"]["Cho1"]["personnes_qpv"], attendu[c][i], f"{c} {a}")
-                    self.assertAlmostEqual(x["indicateurs"]["Cho1"], -math.log(attendu[c][i]), 9, f"{c} {a}")
+                    self.assertEqual(x["composantes"]["Cho1"]["population"], population[c][i], f"{c} {a}")
+                    self.assertAlmostEqual(x["indicateurs"]["Cho1"], math.exp(-attendu[c][i] / population[c][i]), 9, f"{c} {a}")
                 else:
-                    self.assertEqual(x["indicateurs"]["Cho1"], 0.0, f"{c} {a}")
+                    self.assertEqual(x["indicateurs"]["Cho1"], 1.0, f"{c} {a}")
 
     def test_vec4_est_celui_du_fichier_2016_2021(self):
         """Vec4 de la série = nombre d'équipements à 20 minutes du fichier Données/vec4_serie_2016_2021.json (BPE 2016 et 2021, 147 types, pharmacies et gynécologues rapprochés)."""
@@ -207,72 +210,45 @@ class SerieTemporelle(unittest.TestCase):
                 self.assertAlmostEqual(refait["communes"][c][a]["scores_0_10"]["OppChoVec"], self.d["communes"][c][a]["scores_0_10"]["OppChoVec"], places=6)
 
 
-class SerieRobuste(SerieTemporelle):
-    """Variante « Opp3 robuste » (serie_temporelle_robuste.json) : mêmes indicateurs, drapeau « transports en commun » levé à partir de 5 personnes. Toutes les vérifications de la série
-    (structure, scores recalculés, p_k de Betti, seuils de Jenks, échelle commune) valent aussi pour elle ; le rejeu du script ne concerne que la série standard."""
-
-    @classmethod
-    def setUpClass(cls):
-        cls.d = charger_json(WEB / "serie_temporelle_robuste.json")
-        cls.noms = sorted(cls.d["communes"])
-
-    def test_le_script_reproduit_le_fichier_depuis_les_sources(self):
-        self.skipTest("rejeu couvert par la série standard (même script, seuil différent)")
-
-
-class FiabiliteEtDrapeauTransports(unittest.TestCase):
-    """Audit des écarts aberrants (RAPPORT_AUDIT_EVOLUTION) : le drapeau « transports en commun » d'Opp3 et la fiabilité des petites communes."""
+class Opp3EtFiabilite(unittest.TestCase):
+    """Opp3 de la série = (v + g + h) / 3 comme l'appli (novembre 2026) : g (arrêts de 2026) et h (3 villes) identiques aux deux dates ; la variante « robuste » (seuil du drapeau d'usage) est retirée.
+    Fiabilité des petites communes (RAPPORT_AUDIT_EVOLUTION)."""
 
     @classmethod
     def setUpClass(cls):
         cls.std = charger_json(WEB / "serie_temporelle.json")
-        cls.rob = charger_json(WEB / "serie_temporelle_robuste.json")
         cls.noms = sorted(cls.std["communes"])
+        cls.acces = charger_json(WEB.parent.parent / "Données" / "opp3_acces_corse.json")["communes"]
 
-    def test_seuils_declares(self):
-        self.assertEqual(self.std["opp3_seuil_transports"], 0)
-        self.assertEqual(self.rob["opp3_seuil_transports"], 5)
+    def test_variante_robuste_retiree(self):
+        self.assertFalse((WEB / "serie_temporelle_robuste.json").exists())
+        self.assertNotIn("opp3_seuil_transports", self.std)
 
-    def test_drapeau_conforme_a_l_effectif_brut(self):
+    def test_opp3_formule_de_l_article(self):
         for c in self.noms:
+            code = self.std["communes"][c]["code"]
             for a in ANNEES:
-                o_s = self.std["communes"][c][a]["composantes"]["Opp3"]; o_r = self.rob["communes"][c][a]["composantes"]["Opp3"]
-                self.assertEqual(o_s["actifs_transports"], o_r["actifs_transports"], c)             # même donnée brute
-                self.assertEqual(o_s["transport_commun"], 100.0 if o_s["actifs_transports"] > 0 else 0.0, f"{c} {a} standard")
-                self.assertEqual(o_r["transport_commun"], 100.0 if o_r["actifs_transports"] >= 5 else 0.0, f"{c} {a} robuste")
+                o = self.std["communes"][c][a]["composantes"]["Opp3"]
+                self.assertEqual(set(o), {"part_voiture", "acces_train_car", "reseau_bus"}, c)
+                self.assertEqual(o["acces_train_car"], self.acces[code]["g"], f"{c} {a}")
+                self.assertEqual(o["reseau_bus"], int(code in {"2A004", "2B033", "2A247"}), f"{c} {a}")
+                self.assertAlmostEqual(self.std["communes"][c][a]["indicateurs"]["Opp3"], (o["part_voiture"] / 100 + o["acces_train_car"] + o["reseau_bus"]) / 3, places=6, msg=f"{c} {a}")
 
-    def test_la_variante_ne_change_que_opp3_et_ce_qui_en_depend(self):
+    def test_opp3_n_evolue_que_par_la_motorisation(self):
         for c in self.noms:
-            for a in ANNEES:
-                s, r = self.std["communes"][c][a]["indicateurs"], self.rob["communes"][c][a]["indicateurs"]
-                for k in s:
-                    if k == "Opp3":
-                        self.assertIn(round(s[k] - r[k], 6), (0.0, 100.0), f"{c} {a}")           # le drapeau standard est levé quand le robuste l'est : écart 0 ou 100
-                    else:
-                        self.assertEqual(s[k], r[k], f"{c} {a} {k}")
-
-    def test_le_drapeau_robuste_change_moins_souvent(self):
-        def changements(d):
-            return sum(1 for c in self.noms if (d["communes"][c]["2016"]["composantes"]["Opp3"]["transport_commun"] > 0) != (d["communes"][c]["2021"]["composantes"]["Opp3"]["transport_commun"] > 0))
-        self.assertEqual(changements(self.std), 78)
-        self.assertEqual(changements(self.rob), 27)
-
-    def test_les_changements_du_drapeau_standard_reposent_sur_des_effectifs_minuscules(self):
-        eff = sorted(max(self.std["communes"][c]["2016"]["composantes"]["Opp3"]["actifs_transports"], self.std["communes"][c]["2021"]["composantes"]["Opp3"]["actifs_transports"])
-                     for c in self.noms if (self.std["communes"][c]["2016"]["composantes"]["Opp3"]["transport_commun"] > 0) != (self.std["communes"][c]["2021"]["composantes"]["Opp3"]["transport_commun"] > 0))
-        self.assertEqual(len(eff), 78)
-        self.assertLess(eff[len(eff) // 2], 2)                  # médiane de l'effectif du côté « levé » : environ une personne
-        self.assertLess(max(eff), 7)
+            o0, o1 = (self.std["communes"][c][a]["composantes"]["Opp3"] for a in ANNEES)
+            self.assertEqual((o0["acces_train_car"], o0["reseau_bus"]), (o1["acces_train_car"], o1["reseau_bus"]), c)
 
     def test_le_bruit_diminue_avec_la_taille_de_la_commune(self):
-        """Écart-type de la variation de l'indice par classe de population : décroissant (1,00 sous 50 habitants ; 0,98 de 50 à 99 ; 0,91 de 100 à 999 ; 0,80 à partir de 1 000, Opp2 dans le sens « plus diversifié = mieux »). Opp4 (progression réelle de la connectivité, commune à toutes les tailles) atténue l'écart : avant Opp4, 1,8 contre 0,6."""
+        """Écart-type de la variation de l'indice par classe de population : décroissant (1,05 sous 50 habitants ; 0,97 de 50 à 99 ; 0,88 de 100 à 999 ; 0,86 à partir de 1 000, depuis Opp3 = (v + g + h) / 3 en novembre 2026 :
+        le drapeau d'usage, très bruité dans les petites communes, a disparu, si bien que les communes moyennes et grandes ont maintenant le même bruit). Opp4 (progression réelle de la connectivité) atténue l'écart : avant Opp4, 1,8 contre 0,6."""
         import statistics
         var = {c: self.std["communes"][c]["2021"]["scores_0_10"]["OppChoVec"] - self.std["communes"][c]["2016"]["scores_0_10"]["OppChoVec"] for c in self.noms}
         hab = {c: self.std["communes"][c]["2021"]["composantes"]["Cho2"]["population"] for c in self.noms}
         sd = lambda lo, hi: statistics.pstdev([var[c] for c in self.noms if lo <= hab[c] < hi])
         petites, moyennes, grandes = sd(0, 100), sd(100, 1000), sd(1000, 10 ** 9)
-        self.assertGreater(petites, 1.05 * moyennes)
-        self.assertGreater(moyennes, 1.05 * grandes)
+        self.assertGreater(petites, 1.10 * moyennes)
+        self.assertGreater(moyennes, grandes)
         self.assertGreater(sum(1 for c in self.noms if hab[c] < 100), 100)                       # 121 communes de moins de 100 habitants
 
     def test_populations_de_la_serie_egales_aux_populations_municipales(self):

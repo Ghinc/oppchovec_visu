@@ -49,7 +49,7 @@ def main():
     I = cf.indicateurs_france(dossier)
     F = I.dropna()
     g = F.to_numpy(float)
-    avec_qpv = (F["Cho1"] < 0).to_numpy()
+    avec_qpv = (F["Cho1"] < 1).to_numpy()
     profils_json = json.loads((ce.DONNEES / "profils_france.json").read_text(encoding="utf-8"))
     pq = profils_json["profils"]
     cal = json.loads((ce.DONNEES / "calibrage_france.json").read_text(encoding="utf-8"))

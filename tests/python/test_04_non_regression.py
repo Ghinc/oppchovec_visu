@@ -50,20 +50,21 @@ class PassageALaV2(unittest.TestCase):
         for c in self.v1:
             self.assertEqual(self.v1[c]["Vec4"], self.v2[c]["Vec4"], c)
 
-    def test_cho1_memes_communes_concernees_et_valeurs_plus_basses(self):
-        """Mêmes trois communes en quartier prioritaire ; la population officielle est plus élevée que celle de la v1 (62 à 69 % de l'officielle), donc −log plus bas."""
+    def test_cho1_memes_communes_concernees(self):
+        """Mêmes trois communes en quartier prioritaire. La v1 donne −log(nombre de personnes), 0 sans quartier ; la v2 exp(− part de la population), 1 sans quartier
+        (novembre 2026) : les valeurs ne sont plus comparables, seule la liste des communes concernées l'est."""
         avec1 = {c for c, d in self.v1.items() if d["Cho1"] != 0}
-        avec2 = {c for c, d in self.v2.items() if d["Cho1"] != 0}
+        avec2 = {c for c, d in self.v2.items() if d["Cho1"] != 1}
         self.assertEqual(avec1, avec2)
         self.assertEqual(avec2, {"Ajaccio", "Bastia", "Porto-Vecchio"})
-        for c in avec2:
-            self.assertLess(self.v2[c]["Cho1"], self.v1[c]["Cho1"], c)
 
     def test_correlations_de_rang_entre_la_v1_et_la_v2(self):
         """Corrélations de rang mesurées le 2026-10-19 (bornes basses avec marge) : même méthode et millésime plus récent pour Opp1, Opp2, Opp3, Vec2, Vec3 ;
         sources changées pour Opp4 (4G et fibre recalculées) et Vec1 (médiane remplacée par le revenu fiscal moyen) ; définition changée pour Cho2 en novembre 2026
-        (Français 18+ / 16 ans et plus au lieu de 100 - étrangers 18+ / population totale, sans le facteur 0,7) : 0,768 mesuré le 2026-11-04."""
-        bornes = {"Opp1": 0.7, "Opp2": 0.55, "Opp3": 0.7, "Cho1": 0.999, "Cho2": 0.72, "Vec2": 0.9, "Vec3": 0.55, "Vec4": 0.999, "Opp4": 0.25, "Vec1": 0.25}
+        (Français 18+ / 16 ans et plus au lieu de 100 - étrangers 18+ / population totale, sans le facteur 0,7) : 0,768 mesuré le 2026-11-04 ; définition changée pour Cho1
+        en novembre 2026 (exp(− part) au lieu de −log du nombre de personnes) : Porto-Vecchio et Ajaccio échangent leur rang, 0,995 mesuré le 2026-11-14 ; définition changée
+        pour Opp3 en novembre 2026 ((v + g + h) / 3, g = accès au train ou au car au lieu de l'usage des transports en commun) : 0,441 mesuré le 2026-11-14."""
+        bornes = {"Opp1": 0.7, "Opp2": 0.55, "Opp3": 0.4, "Cho1": 0.99, "Cho2": 0.72, "Vec2": 0.9, "Vec3": 0.55, "Vec4": 0.999, "Opp4": 0.25, "Vec1": 0.25}
         for k, mini in bornes.items():
             with self.subTest(indicateur=k):
                 signe = -1 if k == "Opp2" else 1                      # la v1 donne le Theil brut ; la v2 le retourne (ln 8 - Theil, plus haut = plus diversifié)
@@ -72,7 +73,7 @@ class PassageALaV2(unittest.TestCase):
 
     def test_l_indice_global_reste_correle_mais_change(self):
         r = spearman([self.v1[c]["OppChoVec_0_10"] for c in self.v1], [self.v2[c]["OppChoVec_0_10"] for c in self.v1])
-        self.assertGreater(r, 0.5, f"corrélation de rang de l'indice : {r:.3f}")      # 0,59 depuis le retournement d'Opp2 (le v1 garde le Theil brut)
+        self.assertGreater(r, 0.45, f"corrélation de rang de l'indice : {r:.3f}")     # 0,59 depuis le retournement d'Opp2 (le v1 garde le Theil brut) ; 0,497 depuis Opp3 = (v + g + h) / 3
         self.assertLess(r, 0.95, "l'indice aurait dû changer avec le remplacement des sources")
 
     def test_les_dimensions_cho_et_vec_gardent_leur_classement(self):

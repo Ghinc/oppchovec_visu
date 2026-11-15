@@ -7,11 +7,15 @@ Remplace l'indice « v1 » (millésimes 2020-2024, dont plusieurs sources inconn
 Indicateurs (mêmes définitions que la v1 sauf mention) :
   Opp1  niveau de diplôme moyen (7 niveaux) des 18 ans et plus non scolarisés ; recensement 2023, base communale « Diplômes - Formation » ; 15-17 ans non scolarisés retirés du niveau 1.
   Opp2  diversité sociale = (nuit + jour) / 2, chacune = 1 - Theil / ln n (plus haut = plus diversifié) ; nuit : 8 catégories socioprofessionnelles des habitants de 15 ans et plus ; jour : 6 groupes d'actifs occupés à leur commune de travail (fichier Mobilités professionnelles) + retraités à leur commune de résidence ; recensement 2023, base « Évolution et structure de la population ».
-  Opp3  % de ménages avec au moins une voiture (base « Logement 2023 ») + 100 si des actifs occupés vont travailler en transports en commun (base « Caractéristiques de l'emploi 2023 »,
-        au moins une personne) + 100 pour Ajaccio, Bastia, Porto-Vecchio et L'Île-Rousse (réseaux de bus urbains réguliers, transport.data.gouv.fr).
+  Opp3  (v + g + h) / 3 (article European Planning Studies, tableau 1 ; opp3_acces.py) : v = part des ménages avec au moins une voiture (base « Logement 2023 ») ;
+        g = 1 si la commune a au moins un arrêt de car interurbain ou une gare desservie (Données/opp3_acces_corse.json, construire_opp3_acces.py) ; h = 1 pour Ajaccio, Bastia,
+        Porto-Vecchio et L'Île-Rousse (réseaux de bus urbains réguliers). Entre 0 et 1.
+        Jusqu'en novembre 2026 : % voiture + 100 si au moins un actif occupé va travailler en transports en commun + 100 pour les 4 villes (étiquette Git these-v1).
   Opp4  (4G + débit >= 30 Mbit/s + fibre) / 3, en % : 4G = population couverte par au moins un opérateur (ARCEP T4 2024 x grille INSEE de 200 m) ; débit et fibre = locaux éligibles
         (ARCEP « Ma connexion internet » T4 2024, offres filaires).
-  Cho1  -log(nombre de personnes vivant en quartier prioritaire), 0 sans quartier ; INSEE, population communale en QPV 2024 (référence 1er janvier 2020, publiée en 2025).
+  Cho1  exp(- part de la population municipale vivant en quartier prioritaire), part entre 0 et 1, 1 sans quartier (article European Planning Studies, tableau 1 ; cho1_part.py) ;
+        INSEE, population municipale en QPV 2024 au 1er janvier 2020 (publiée en 2025) / population municipale 2020 (séries historiques de population).
+        Jusqu'en novembre 2026 : -log(nombre de personnes en QPV), 0 sans quartier (étiquette Git these-v1).
   Cho2  % de Français de 18 ans et plus (proxy des personnes ayant le droit de vote) parmi la population de 16 ans et plus (personnes en âge de travailler), définition du guide
         BRRISE (Bourdeau-Lepage, 2020) ; étrangers de 18-24 ans estimés selon la structure d'âge de la commune (cho2_droit_de_vote.py) ; recensement 2023, tables NAT1 et POP1.
         Jusqu'en novembre 2026 : 100 - étrangers de 18 ans et plus (facteur 0,7) / population totale (étiquette Git indice-courant-v2-cho2-pop-totale).
@@ -38,13 +42,14 @@ import numpy as np
 import pandas as pd
 
 from calculer_diversite_jour import effectifs_jour
+from cho1_part import table_cho1_2020
+from opp3_acces import H_CORSE, detail_corse, opp3
 from cho2_droit_de_vote import cho2, effectifs_nat1_large, effectifs_pop1_large
 from construire_serie_temporelle import indicateur_revenu_fiscal, opp2_nuit_jour
 
 RACINE = Path(__file__).resolve().parents[2]
 GEOJSON = RACINE / "Données" / "Commune_Corse.geojson"
 SORTIE = RACINE / "Données" / "indice_v2" / "sources_indice_v2.json"
-VILLES_RESEAU_BUS = {"2A004", "2B033", "2A247", "2B134"}
 NIVEAUX = {"DIPLMIN": 1, "BEPC": 2, "CAPBEP": 3, "BAC": 4, "SUP2": 5, "SUP34": 6, "SUP5": 7}
 
 
@@ -91,14 +96,14 @@ def indicateurs(dossier):
     for c in codes:
         sortie[c]["Opp2"] = {"valeur": float(valeur[c]), **{k: float(v) for k, v in comp.loc[c].items()}}
 
-    # --- Opp3 (voiture, transports en commun) et Vec2 (logement) : base Logement 2023 et base emploi 2023
+    # --- Opp3 (voiture, accès au train ou au car, bus régulier) et Vec2 (logement) : base Logement 2023, arrêts de transport (opp3_acces_corse.json)
     lg = lire(rp / "base_cc_logement_2023.csv").reindex(codes)
-    ce = lire(rp / "base_cc_caract_emp_2023.csv").reindex(codes)
     voiture = 100 * lg["P23_RP_VOIT1P"] / lg["P23_RP"]
-    tc = ce["P23_ACTOCC15P_COMMUN"]
+    acces = detail_corse()["communes"]
     for c in codes:
-        sortie[c]["Opp3"] = {"valeur": float(voiture[c] + 100 * (tc[c] > 0) + 100 * (c in VILLES_RESEAU_BUS)), "voiture": float(voiture[c]), "tc_actifs": float(tc[c]),
-                             "tc": 100.0 * float(tc[c] > 0), "bus": 100.0 * float(c in VILLES_RESEAU_BUS)}
+        a, h = acces[c], int(c in H_CORSE)
+        sortie[c]["Opp3"] = {"valeur": float(opp3(voiture[c], a["g"], h)), "voiture": float(voiture[c]), "g": a["g"], "bus": h,
+                             "arrets_car": a["arrets_car_2A"] + a["arrets_car_2B"], "gares": a["gares"]}
     ppp = lg["P23_PMEN"] / lg["P23_NBPI_RP"]
     maisons = lg["P23_RPMAISON"] / lg["P23_RP"]
     for c in codes:
@@ -106,6 +111,7 @@ def indicateurs(dossier):
                              "residences_principales": float(lg.loc[c, "P23_RP"])}
 
     # --- Vec3 : stabilité de l'emploi (3 catégories en 2023)
+    ce = lire(rp / "base_cc_caract_emp_2023.csv").reindex(codes)
     ac = lire(rp / "base_cc_emploi_pop_active_2023.csv").reindex(codes)
     autre_h = next(k for k in ce.columns if k.startswith("(P23_HSAL15P_CDD)"))
     autre_f = next(k for k in ce.columns if k.startswith("(P23_FSAL15P_CDD)"))
@@ -139,11 +145,10 @@ def indicateurs(dossier):
         sortie[c]["Opp4"] = {"valeur": (a + b + f) / 3, "g4": a, "debit": b, "fibre": f}
 
     # --- Cho1 : quartiers prioritaires
-    q = pd.read_excel(dossier / "qpv_2024" / "pop_reference_communales_QPV24.xlsx", sheet_name=0, header=None)
-    q = q[q[0].astype(str).isin(["2A", "2B"])].set_index(1)[3]
+    t = table_cho1_2020(dossier)
     for c in codes:
-        p = float(q.get(c, 0))
-        sortie[c]["Cho1"] = {"valeur": -math.log(p) if p > 0 else 0.0, "personnes_qpv": p}
+        r = t.loc[c]
+        sortie[c]["Cho1"] = {"valeur": float(r.Cho1), "part_qpv": float(r.part_qpv), "personnes_qpv": float(r.personnes_qpv), "population_2020": float(r.population)}
 
     # --- Vec1 : revenu fiscal moyen par foyer fiscal (IRCOM)
     moy, moy_dep, comp = indicateur_revenu_fiscal(dossier / "ircom_2024")
@@ -162,16 +167,16 @@ def indicateurs(dossier):
 SOURCES = {
     "Opp1": "INSEE, recensement 2023, base communale Diplômes - Formation (base_cc_diplomes_formation_2023), mise en ligne le 25/06/2026",
     "Opp2": "INSEE, recensement 2023, base communale Évolution et structure de la population (base_cc_evol_struct_pop_2023) pour les résidents (nuit) et les retraités ; fichier détail Mobilités professionnelles (RP2023_mobpro) pour les actifs occupés à leur commune de travail (jour)",
-    "Opp3": "INSEE, recensement 2023, bases communales Logement (ménages avec voiture) et Caractéristiques de l'emploi (actifs occupés en transports en commun) ; réseaux de bus urbains réguliers : Muvistrada, Via Bastia, A Citadina, A Balanina (transport.data.gouv.fr), sélection faite par la doctorante",
+    "Opp3": "INSEE, recensement 2023, base communale Logement (ménages avec voiture) ; accès au train ou au car : arrêts des réseaux interurbains de Corse-du-Sud et de Haute-Corse (export « Arrêts de transport en France » du Point d'accès national, 13 janvier 2026) et gares desservies des chemins de fer de la Corse (fichier GTFS du 3 mars 2026) ; réseaux de bus urbains réguliers : Muvitarra, Via Bastia, A Citadina, A Balanina (transport.data.gouv.fr), sélection faite par la doctorante",
     "Opp4": "ARCEP, couvertures théoriques 4G T4 2024 (4 opérateurs) x grille de population INSEE Filosofi 200 m (2021) ; ARCEP « Ma connexion internet » T4 2024, offres filaires (commune_debit_filaire, commune_techno)",
-    "Cho1": "INSEE, population communale en QPV 2024 (pop_reference_communales_QPV24, référence 1er janvier 2020, publiée le 10/07/2025)",
+    "Cho1": "INSEE, population municipale en QPV 2024 (pop_reference_communales_QPV24, référence 1er janvier 2020, publiée le 10/07/2025) / population municipale 2020 (séries historiques de population, base-pop-historiques-1876-2023)",
     "Cho2": "INSEE, recensement 2023, tables détaillées NAT1 (nationalité) et POP1 (population par sexe et âge)",
     "Vec1": "DGFiP, IRCOM revenus 2024 (ircom-2025-revenus-2024) : revenu fiscal de référence total / nombre de foyers fiscaux, ligne « Total » de la commune",
     "Vec2": "INSEE, recensement 2023, base communale Logement (base_cc_logement_2023)",
     "Vec3": "INSEE, recensement 2023, bases communales Caractéristiques de l'emploi et Emploi - population active",
     "Vec4": "INSEE, base permanente des équipements 2024 ; temps de trajet OSRM sur OpenStreetMap (Geofabrik, 06/11/2025)",
 }
-MILLESIMES = {"Opp1": "2023", "Opp2": "2023", "Opp3": "2023", "Opp4": "T4 2024", "Cho1": "QPV 2024 (population au 1er janvier 2020)", "Cho2": "2023", "Vec1": "revenus 2024",
+MILLESIMES = {"Opp1": "2023", "Opp2": "2023", "Opp3": "voiture 2023 ; arrêts janvier-mars 2026", "Opp4": "T4 2024", "Cho1": "QPV 2024 (population au 1er janvier 2020)", "Cho2": "2023", "Vec1": "revenus 2024",
               "Vec2": "2023", "Vec3": "2023", "Vec4": "2024"}
 
 

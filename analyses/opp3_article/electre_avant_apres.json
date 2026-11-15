@@ -1,0 +1,2353 @@
+{
+ "avant": {
+  "configuration": "p20_50_80_usage_betti_france_p1p99",
+  "lambda": 0.65,
+  "lambda_provisoire": false,
+  "poids_dimensions": {
+   "Opp": 0.3999316840493411,
+   "Cho": 0.2611931373399292,
+   "Vec": 0.33887517861072963
+  },
+  "opp3": {
+   "profils": [
+    100.0,
+    193.7211920750692,
+    196.64354320964128
+   ],
+   "q": [
+    1.1361809492136927,
+    1.1361809492136927,
+    1.1361809492136927
+   ],
+   "p": [
+    3.4085428476410784,
+    3.4085428476410784,
+    3.4085428476410784
+   ],
+   "iqr": 11.361809492136928
+  },
+  "violations_separation": [
+   {
+    "cle": "Opp1",
+    "profil": 1,
+    "marge": -0.003512872570658354
+   },
+   {
+    "cle": "Opp2",
+    "profil": 2,
+    "marge": -0.014809970904891223
+   },
+   {
+    "cle": "Opp3",
+    "profil": 2,
+    "marge": -3.894734560710097
+   },
+   {
+    "cle": "Opp4",
+    "profil": 2,
+    "marge": -1.4349799439951822
+   },
+   {
+    "cle": "Cho2",
+    "profil": 2,
+    "marge": -0.37547186000444843
+   },
+   {
+    "cle": "Vec1",
+    "profil": 1,
+    "marge": -577.5810893885741
+   },
+   {
+    "cle": "Vec2",
+    "profil": 2,
+    "marge": -0.010764692537464149
+   },
+   {
+    "cle": "Vec3",
+    "profil": 2,
+    "marge": -0.0035328546373716296
+   },
+   {
+    "cle": "Vec4",
+    "profil": 1,
+    "marge": -414.0
+   }
+  ],
+  "france": {
+   "pessimiste_pct": [
+    7.0,
+    39.4,
+    44.4,
+    9.2
+   ],
+   "incomparables_pct": 23.2
+  },
+  "corse": {
+   "pessimiste": [
+    133,
+    188,
+    36,
+    3
+   ],
+   "optimiste": [
+    29,
+    179,
+    148,
+    4
+   ],
+   "contrastes": 175
+  },
+  "villes": {
+   "Ajaccio": [
+    1,
+    2
+   ],
+   "Bastia": [
+    1,
+    1
+   ],
+   "Porto-Vecchio": [
+    2,
+    2
+   ],
+   "Île-Rousse": [
+    1,
+    1
+   ],
+   "Corte": [
+    1,
+    1
+   ],
+   "Calvi": [
+    0,
+    1
+   ],
+   "Alata": [
+    2,
+    2
+   ],
+   "Afa": [
+    3,
+    3
+   ],
+   "Bastelicaccia": [
+    3,
+    3
+   ]
+  }
+ },
+ "cho1_seul": {
+  "configuration": "p20_50_80_usage_betti_france_p1p99",
+  "lambda": 0.65,
+  "lambda_provisoire": false,
+  "poids_dimensions": {
+   "Opp": 0.4064527462313538,
+   "Cho": 0.2512676980332179,
+   "Vec": 0.34227955573542823
+  },
+  "opp3": {
+   "profils": [
+    100.0,
+    193.7211920750692,
+    196.64354320964128
+   ],
+   "q": [
+    1.1361809492136927,
+    1.1361809492136927,
+    1.1361809492136927
+   ],
+   "p": [
+    3.4085428476410784,
+    3.4085428476410784,
+    3.4085428476410784
+   ],
+   "iqr": 11.361809492136928
+  },
+  "violations_separation": [
+   {
+    "cle": "Opp1",
+    "profil": 1,
+    "marge": -0.003512872570658354
+   },
+   {
+    "cle": "Opp2",
+    "profil": 2,
+    "marge": -0.014809970904891223
+   },
+   {
+    "cle": "Opp3",
+    "profil": 2,
+    "marge": -3.894734560710097
+   },
+   {
+    "cle": "Opp4",
+    "profil": 2,
+    "marge": -1.4349799439951822
+   },
+   {
+    "cle": "Cho2",
+    "profil": 2,
+    "marge": -0.37547186000444843
+   },
+   {
+    "cle": "Vec1",
+    "profil": 1,
+    "marge": -577.5810893885741
+   },
+   {
+    "cle": "Vec2",
+    "profil": 2,
+    "marge": -0.010764692537464149
+   },
+   {
+    "cle": "Vec3",
+    "profil": 2,
+    "marge": -0.0035328546373716296
+   },
+   {
+    "cle": "Vec4",
+    "profil": 1,
+    "marge": -414.0
+   }
+  ],
+  "france": {
+   "pessimiste_pct": [
+    6.9,
+    39.7,
+    44.2,
+    9.1
+   ],
+   "incomparables_pct": 23.0
+  },
+  "corse": {
+   "pessimiste": [
+    140,
+    180,
+    37,
+    3
+   ],
+   "optimiste": [
+    29,
+    183,
+    144,
+    4
+   ],
+   "contrastes": 177
+  },
+  "villes": {
+   "Ajaccio": [
+    2,
+    2
+   ],
+   "Bastia": [
+    1,
+    1
+   ],
+   "Porto-Vecchio": [
+    2,
+    2
+   ],
+   "Île-Rousse": [
+    1,
+    1
+   ],
+   "Corte": [
+    1,
+    1
+   ],
+   "Calvi": [
+    0,
+    1
+   ],
+   "Alata": [
+    2,
+    2
+   ],
+   "Afa": [
+    3,
+    3
+   ],
+   "Bastelicaccia": [
+    3,
+    3
+   ]
+  }
+ },
+ "les_deux": {
+  "configuration": "p20_50_80_betti_france_p1p99",
+  "lambda": 0.65,
+  "lambda_provisoire": true,
+  "poids_dimensions": {
+   "Opp": 0.44579339248489624,
+   "Cho": 0.22606943649820818,
+   "Vec": 0.32813717101689555
+  },
+  "opp3": {
+   "profils": [
+    0.31578950879924367,
+    0.6062398214696705,
+    0.6510810131665177
+   ],
+   "q": [
+    0.03300113525046835,
+    0.03300113525046835,
+    0.03300113525046835
+   ],
+   "p": [
+    0.09900340575140502,
+    0.09900340575140502,
+    0.09900340575140502
+   ],
+   "iqr": 0.33001135250468344
+  },
+  "violations_separation": [
+   {
+    "cle": "Opp1",
+    "profil": 1,
+    "marge": -0.003512872570658354
+   },
+   {
+    "cle": "Opp2",
+    "profil": 2,
+    "marge": -0.014809970904891223
+   },
+   {
+    "cle": "Opp3",
+    "profil": 2,
+    "marge": -0.15316561980596283
+   },
+   {
+    "cle": "Opp4",
+    "profil": 2,
+    "marge": -1.4349799439951822
+   },
+   {
+    "cle": "Cho2",
+    "profil": 2,
+    "marge": -0.37547186000444843
+   },
+   {
+    "cle": "Vec1",
+    "profil": 1,
+    "marge": -577.5810893885741
+   },
+   {
+    "cle": "Vec2",
+    "profil": 2,
+    "marge": -0.010764692537464149
+   },
+   {
+    "cle": "Vec3",
+    "profil": 2,
+    "marge": -0.0035328546373716296
+   },
+   {
+    "cle": "Vec4",
+    "profil": 1,
+    "marge": -414.0
+   }
+  ],
+  "france": {
+   "pessimiste_pct": [
+    4.8,
+    45.1,
+    42.0,
+    8.1
+   ],
+   "incomparables_pct": 20.4
+  },
+  "corse": {
+   "pessimiste": [
+    100,
+    224,
+    34,
+    2
+   ],
+   "optimiste": [
+    33,
+    195,
+    130,
+    2
+   ],
+   "contrastes": 141
+  },
+  "villes": {
+   "Ajaccio": [
+    2,
+    2
+   ],
+   "Bastia": [
+    1,
+    1
+   ],
+   "Porto-Vecchio": [
+    2,
+    2
+   ],
+   "Île-Rousse": [
+    1,
+    1
+   ],
+   "Corte": [
+    1,
+    1
+   ],
+   "Calvi": [
+    0,
+    1
+   ],
+   "Alata": [
+    2,
+    2
+   ],
+   "Afa": [
+    2,
+    2
+   ],
+   "Bastelicaccia": [
+    2,
+    2
+   ]
+  }
+ },
+ "changements_avant_vers_les_deux": [
+  {
+   "commune": "Afa",
+   "avant": [
+    3,
+    3
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Ajaccio",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Alando",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Alzi",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Arbori",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Aregno",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Arro",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Asco",
+   "avant": [
+    0,
+    3
+   ],
+   "les_deux": [
+    3,
+    3
+   ]
+  },
+  {
+   "commune": "Balogna",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Bastelicaccia",
+   "avant": [
+    3,
+    3
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Bilia",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Campana",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Campi",
+   "avant": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Carcheto-Brustico",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Carpineto",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Casevecchie",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Castiglione",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Castineta",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Castirla",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Chisa",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Ciamannacce",
+   "avant": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Corrano",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Corscia",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Costa",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Crocicchia",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    0,
+    2
+   ]
+  },
+  {
+   "commune": "Cuttoli-Corticchiato",
+   "avant": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Eccica-Suarella",
+   "avant": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Farinole",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Foce",
+   "avant": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Focicchia",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Galéria",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Ghisoni",
+   "avant": [
+    0,
+    0
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Giuncaggio",
+   "avant": [
+    0,
+    0
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Grossa",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Guargualé",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Isolaccio-di-Fiumorbo",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Lecci",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Levie",
+   "avant": [
+    0,
+    0
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Lopigna",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Matra",
+   "avant": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Moltifao",
+   "avant": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Monacia-d'Aullène",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Montegrosso",
+   "avant": [
+    1,
+    1
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Morsiglia",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Moïta",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Noceta",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Occhiatana",
+   "avant": [
+    1,
+    1
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Ogliastro",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Olmi-Cappella",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Ortale",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Ortiporio",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Orto",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    0,
+    2
+   ]
+  },
+  {
+   "commune": "Osani",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Palneca",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Pancheraccia",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Patrimonio",
+   "avant": [
+    1,
+    1
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Pero-Casevecchie",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Piedicorte-di-Gaggio",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Piedipartino",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Pietra-di-Verde",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Poggio-di-Venaco",
+   "avant": [
+    1,
+    1
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Poggiolo",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Porta",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Pruno",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Quenza",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Rapale",
+   "avant": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Rezza",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Rosazia",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Rutali",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "San-Gavino-di-Fiumorbo",
+   "avant": [
+    0,
+    0
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "San-Gavino-di-Tenda",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Santa-Lucia-di-Moriani",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Santo-Pietro-di-Tenda",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Serriera",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Silvareccio",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Soccia",
+   "avant": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Sorbo-Ocagnano",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Sorbollano",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Tasso",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Ucciani",
+   "avant": [
+    1,
+    1
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Vallecalle",
+   "avant": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Zicavo",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Zoza",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Zérubia",
+   "avant": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Zévaco",
+   "avant": [
+    0,
+    0
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Érone",
+   "avant": [
+    0,
+    0
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Évisa",
+   "avant": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  }
+ ],
+ "changements_cho1_seul_vers_les_deux": [
+  {
+   "commune": "Afa",
+   "cho1_seul": [
+    3,
+    3
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Alando",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Alzi",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Arbori",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Arro",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Asco",
+   "cho1_seul": [
+    0,
+    3
+   ],
+   "les_deux": [
+    3,
+    3
+   ]
+  },
+  {
+   "commune": "Balogna",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Bastelicaccia",
+   "cho1_seul": [
+    3,
+    3
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Bilia",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Campana",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Campi",
+   "cho1_seul": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Carcheto-Brustico",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Casamaccioli",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Casevecchie",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Castiglione",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Castineta",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Castirla",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Chisa",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Ciamannacce",
+   "cho1_seul": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Corrano",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Corscia",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Costa",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Cozzano",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Croce",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Crocicchia",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    0,
+    2
+   ]
+  },
+  {
+   "commune": "Cuttoli-Corticchiato",
+   "cho1_seul": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Eccica-Suarella",
+   "cho1_seul": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Farinole",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Foce",
+   "cho1_seul": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Focicchia",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Galéria",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Ghisoni",
+   "cho1_seul": [
+    0,
+    0
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Giuncaggio",
+   "cho1_seul": [
+    0,
+    0
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Grossa",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Guargualé",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Isolaccio-di-Fiumorbo",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Lecci",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Levie",
+   "cho1_seul": [
+    0,
+    0
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Lopigna",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Matra",
+   "cho1_seul": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Moltifao",
+   "cho1_seul": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Monacia-d'Aullène",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Montegrosso",
+   "cho1_seul": [
+    1,
+    1
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Morsiglia",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Moïta",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Noceta",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Occhiatana",
+   "cho1_seul": [
+    1,
+    1
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Ogliastro",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Olmi-Cappella",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Ortale",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Ortiporio",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Orto",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    0,
+    2
+   ]
+  },
+  {
+   "commune": "Osani",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Palneca",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Pancheraccia",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Patrimonio",
+   "cho1_seul": [
+    1,
+    1
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Pero-Casevecchie",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Piedicorte-di-Gaggio",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Piedipartino",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Pietra-di-Verde",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Poggio-di-Venaco",
+   "cho1_seul": [
+    1,
+    1
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Poggiolo",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Porta",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Pruno",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Quenza",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Rapale",
+   "cho1_seul": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Rezza",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Rosazia",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Rutali",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Sampolo",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "San-Gavino-di-Fiumorbo",
+   "cho1_seul": [
+    0,
+    0
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "San-Gavino-di-Tenda",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Santa-Lucia-di-Moriani",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Serriera",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Silvareccio",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Soccia",
+   "cho1_seul": [
+    1,
+    2
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Sorbo-Ocagnano",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Sorbollano",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Stazzona",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Tasso",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    0,
+    0
+   ]
+  },
+  {
+   "commune": "Tox",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Ucciani",
+   "cho1_seul": [
+    1,
+    1
+   ],
+   "les_deux": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Vallecalle",
+   "cho1_seul": [
+    2,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Zicavo",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Zoza",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Zérubia",
+   "cho1_seul": [
+    0,
+    2
+   ],
+   "les_deux": [
+    1,
+    2
+   ]
+  },
+  {
+   "commune": "Zévaco",
+   "cho1_seul": [
+    0,
+    0
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Érone",
+   "cho1_seul": [
+    0,
+    0
+   ],
+   "les_deux": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Évisa",
+   "cho1_seul": [
+    0,
+    1
+   ],
+   "les_deux": [
+    1,
+    1
+   ]
+  }
+ ]
+}

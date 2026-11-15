@@ -21,9 +21,6 @@ TOLERANCE = 1e-9
 
 SOURCES_V2 = WEB_DIR.parent.parent / "Données" / "indice_v2" / "sources_indice_v2.json"
 
-# Communes avec un vrai réseau de bus urbain (+100 sur Opp3) : liste fournie par la doctorante
-VILLES_RESEAU_BUS = {"2A004", "2B033", "2A247", "2B134"}  # Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse
-
 # Catégories d'emploi de Vec3 et leur poids de stabilité. Le recensement 2023 ne distingue plus CDD, intérim, emplois aidés et apprentis (une seule catégorie « autre contrat ») :
 # elles sont regroupées au poids moyen 0,5 (v1 : 0,25 ; 0,5 ; 0,75).
 VEC3_CATEGORIES = {
@@ -35,7 +32,7 @@ VEC3_CATEGORIES = {
 
 # Formules des indicateurs à partir de leurs sous-composantes (miroir de script.js)
 def calc_opp3(c):
-    return c["voiture"] + (100 if c["tc"] > 0 else 0) + (100 if c["bus"] else 0)
+    return (c["voiture"] / 100 + (1 if c["g"] else 0) + (1 if c["bus"] else 0)) / 3      # article EPS : (v + g + h) / 3, voiture en % dans le fichier (curseur)
 
 
 def calc_opp4(c):
@@ -43,7 +40,7 @@ def calc_opp4(c):
 
 
 def calc_cho1(c):
-    return -math.log(c["personnes_qpv"]) if c["personnes_qpv"] > 0 else 0
+    return math.exp(-c["part_qpv"] / 100)          # part en % dans le fichier (curseur), entre 0 et 1 dans la formule
 
 
 def calc_vec2(c):
@@ -69,9 +66,9 @@ def sous_composantes_par_commune(noms_attendus):
     for nom, c in communes.items():
         total3 = c["Vec3"]["chomeur"] + c["Vec3"]["autres"] + c["Vec3"]["stable"]
         sortie[nom] = {
-            "Opp3": {"voiture": c["Opp3"]["voiture"], "tc": c["Opp3"]["tc"], "bus": 1 if c["code"] in VILLES_RESEAU_BUS else 0},
+            "Opp3": {"voiture": c["Opp3"]["voiture"], "g": c["Opp3"]["g"], "bus": c["Opp3"]["bus"]},
             "Opp4": {"g4": c["Opp4"]["g4"], "debit": c["Opp4"]["debit"], "fibre": c["Opp4"]["fibre"]},
-            "Cho1": {"personnes_qpv": c["Cho1"]["personnes_qpv"]},
+            "Cho1": {"part_qpv": 100 * c["Cho1"]["part_qpv"]},
             "Vec2": {"pers_piece": c["Vec2"]["pers_piece"], "maisons": c["Vec2"]["maisons"]},
             "Vec3": {k: 100 * c["Vec3"][k] / total3 for k in VEC3_CATEGORIES},
         }

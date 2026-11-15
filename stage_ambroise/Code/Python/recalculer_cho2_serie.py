@@ -1,5 +1,5 @@
 """
-Recalcule Cho2 seul dans la série 2016-2021 (WEB/serie_temporelle.json et serie_temporelle_robuste.json), sans relancer les neuf autres indicateurs
+Recalcule Cho2 seul dans la série 2016-2021 (WEB/serie_temporelle.json ; la variante robuste a été retirée en novembre 2026), sans relancer les neuf autres indicateurs
 dont les sources (dossier 2016/ + 2021/ de construire_serie_temporelle.py) ne sont plus sur le disque.
 
 1. Contrôle : assembler() de construire_serie_temporelle.py, rejoué sur les indicateurs et composantes du fichier, doit redonner le fichier à l'identique.
@@ -36,12 +36,10 @@ def main():
         sys.exit(__doc__)
     source = Path(sys.argv[1])
     cho2 = {an: S.indicateur_nationalite(source / str(an)) for an in S.ANNEES}
-    for chemin, seuil in ((S.SORTIE, 0), (S.SORTIE_ROBUSTE, S.SEUIL_TRANSPORTS_ROBUSTE)):
+    for chemin in (S.SORTIE,):
         actuel = json.loads(chemin.read_text(encoding="utf-8"))
-        if actuel["opp3_seuil_transports"] != seuil:
-            sys.exit(f"{chemin.name} : seuil transports {actuel['opp3_seuil_transports']} au lieu de {seuil}")
         noms, brut, estimees, comp = relire(actuel)
-        if json.dumps(S.assembler(noms, brut, estimees, comp, seuil), sort_keys=True) != json.dumps(actuel, sort_keys=True):
+        if json.dumps(S.assembler(noms, brut, estimees, comp), sort_keys=True) != json.dumps(actuel, sort_keys=True):
             sys.exit(f"{chemin.name} : assembler() ne redonne pas le fichier actuel : arrêt.")
         for an in S.ANNEES:
             valeur, composantes = cho2[an]
@@ -49,7 +47,7 @@ def main():
                 sys.exit(f"{an} : communes différentes de la série")
             brut[an]["Cho2"] = valeur.reindex(brut[an].index)
             comp[an]["Cho2"] = composantes.reindex(brut[an].index)
-        nouveau = S.assembler(noms, brut, estimees, comp, seuil)
+        nouveau = S.assembler(noms, brut, estimees, comp)
         chemin.write_text(json.dumps(nouveau, indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"{chemin.name} : contrôle OK, Cho2 remplacé ; p_k {({k: round(v, 3) for k, v in nouveau['p_k_betti'].items()})}")
 

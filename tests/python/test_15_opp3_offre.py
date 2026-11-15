@@ -39,9 +39,10 @@ class Indicateurs(unittest.TestCase):
         for nom, c in self.corse.items():
             p = self.v["corse"][nom]
             self.assertAlmostEqual(c["V"], p["V"], places=9, msg=nom)
-            self.assertAlmostEqual(c["opp3_usage"], p["opp3_usage"], places=9, msg=nom)
-            self.assertAlmostEqual(c["opp3_arret"], p["opp3_arret"], places=9, msg=nom)
-            self.assertAlmostEqual(c["opp3_actuel"], p["opp3_actuel"], places=9, msg=nom)
+            # opp3_offre_indicateurs.json est resté sur l'ancienne échelle (V + 100 x drapeau) ; opp3_variantes.json est passé à (v + drapeau + h) / 3 en novembre 2026
+            h = 1 if p["bus"] else 0
+            self.assertAlmostEqual((c["opp3_usage"] / 100 + h) / 3, p["opp3_usage"], places=9, msg=nom)
+            self.assertAlmostEqual((c["opp3_arret"] / 100 + h) / 3, p["opp3_arret"], places=9, msg=nom)
             self.assertEqual(c["arret_dans_commune"], c["nb_lieux"] > 0, nom)
             self.assertEqual(c["arret_dans_commune"], p["arret"], nom)       # même lieux d'arrêt que opp3_arret (export + Via Bastia + chemins de fer)
 

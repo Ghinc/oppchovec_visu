@@ -35,29 +35,29 @@ seuil appartient à la classe **inférieure** (`valeur <= seuil`). C'est ce que 
 
 **OppChoVec :**
 ```
-Classe 1 : 0.00 - 3.30
-Classe 2 : 3.30 - 4.55
-Classe 3 : 4.55 - 5.75
-Classe 4 : 5.75 - 7.46
-Classe 5 : 7.46 - 10.00
+Classe 1 : 0.00 - 3.36
+Classe 2 : 3.36 - 4.76
+Classe 3 : 4.76 - 6.00
+Classe 4 : 6.00 - 7.42
+Classe 5 : 7.42 - 10.00
 ```
 
 **Score_Opp :**
 ```
-Classe 1 : 0.00 - 3.47
-Classe 2 : 3.47 - 4.87
-Classe 3 : 4.87 - 6.08
-Classe 4 : 6.08 - 7.31
+Classe 1 : 0.00 - 3.54
+Classe 2 : 3.54 - 4.87
+Classe 3 : 4.87 - 6.06
+Classe 4 : 6.06 - 7.31
 Classe 5 : 7.31 - 10.00
 ```
 
 **Score_Cho :**
 ```
-Classe 1 : 0.00 - 1.20
-Classe 2 : 1.20 - 5.66
-Classe 3 : 5.66 - 7.86
-Classe 4 : 7.86 - 9.04
-Classe 5 : 9.04 - 10.00
+Classe 1 : 0.00 - 5.23
+Classe 2 : 5.23 - 7.31
+Classe 3 : 7.31 - 8.43
+Classe 4 : 8.43 - 9.30
+Classe 5 : 9.30 - 10.00
 ```
 
 **Score_Vec :**
@@ -81,10 +81,10 @@ Voisinage = 5 plus proches voisins (KNN k = 5), 9999 permutations, graine 42.
 
 | Fichier | Constante JS | Indice | Seuil | Communes significatives |
 |---|---|---|---|---|
-| `lisa_data.js` | `LISA_DATA` | p_k égaux | 5 % | 84 communes (23,3 %) |
-| `lisa_data_1pct.js` | `LISA_DATA_1PCT` | p_k égaux | 1 % | 37 communes (10,3 %) |
-| `lisa_data_betti.js` | `LISA_DATA_BETTI` | p_k de Betti et al. | 5 % | 114 communes (31,7 %) |
-| `lisa_data_betti_1pct.js` | `LISA_DATA_BETTI_1PCT` | p_k de Betti et al. | 1 % | 47 communes (13,1 %) |
+| `lisa_data.js` | `LISA_DATA` | p_k égaux | 5 % | 86 communes (23,9 %) |
+| `lisa_data_1pct.js` | `LISA_DATA_1PCT` | p_k égaux | 1 % | 35 communes (9,7 %) |
+| `lisa_data_betti.js` | `LISA_DATA_BETTI` | p_k de Betti et al. | 5 % | 115 communes (31,9 %) |
+| `lisa_data_betti_1pct.js` | `LISA_DATA_BETTI_1PCT` | p_k de Betti et al. | 1 % | 50 communes (13,9 %) |
 
 Chaque fichier contient `metadata` (I de Moran global, poids p_k, seuil…), `statistiques` (effectif par type de cluster) et
 `clusters` : pour chaque commune `cluster` (`HH (High-High)`, `LL (Low-Low)`, `HL (High-Low)`, `LH (Low-High)` ou
@@ -109,7 +109,7 @@ Chaque fichier contient `metadata` (I de Moran global, poids p_k, seuil…), `st
   l'injecte dans `data_scores_0_10.json` et `exporter_sous_composantes.py` en tire `sous_composantes.json`.
 - **`../../Données/archive_indice_v1_2020_2024/`** : archive de l'ancien indice v1 (sources brutes consignées en JSON, programme de restauration `archive_indice_v1.py`, mode d'emploi `LISEZ_MOI.md`) ;
   l'étiquette Git `indice-courant-v1-2020-2024` conserve le code et les résultats de l'époque.
-- **serie_temporelle_robuste.json** : variante de la série où le drapeau « transports en commun » d'Opp3 n'est levé qu'à partir de 5 personnes (case « Opp3 robuste » de l'onglet Évolution) ; même script, `seuil_transports=5`. Audit des écarts aberrants : `Code/RAPPORT_AUDIT_EVOLUTION.md` (drapeau d'Opp3 fondé sur ~1 personne, bruit des communes de moins de 100 habitants).
+- La variante « Opp3 robuste » (drapeau d'usage des transports en commun levé à partir de 5 personnes) a été retirée en novembre 2026 avec le drapeau lui-même (Opp3 = (v + g + h) / 3).
 - **epci_agregation.json**, **epci_corse.geojson** et **epci.js** : onglet « EPCI » (indice OppChoVec agrégé par intercommunalité, 19 EPCI de Corse). `epci_agregation.json` donne, pour chaque EPCI, ses
   communes (noms de l'appli) et la population de chaque commune **au millésime de chaque indicateur** (2023 pour tous, dernière population publiée, sauf Cho1 : 2020) ;
   `epci_corse.geojson` contient les contours. Produits par `Code/Python/construire_epci_agregation.py` (qui lit `Données/epci_corse_2026.json`, produit par `construire_epci_corse.py`, et les séries historiques de population de l'INSEE).
@@ -118,9 +118,9 @@ Chaque fichier contient `metadata` (I de Moran global, poids p_k, seuil…), `st
   **Case « EPCI » de la barre du haut** (ligne « Échelle d'analyse ») : quand elle est cochée, les unités affichées par l'appli deviennent les EPCI. Deux variantes au choix : **EPCI population** (pro rata du nombre d'habitants) et **EPCI commune** (moyenne simple, chaque commune compte pour 1) ; la case « pro rata » de l'onglet EPCI reste synchronisée. Concerne les cartes OppChoVec / Opp / Cho / Vec, le top 10 et l'histogramme, le panneau de sélection (fiche de l'EPCI) et l'export ;
   le mode p_k (Betti / égal) est suivi. Les **parangons restent communaux**. **L'Évolution existe à l'échelle de l'EPCI** : la série communale est agrégée (`evolutionSerieEPCI` dans `evolution.js`) pour chaque année, avec la population de l'année (pro rata) ou en moyenne simple, puis passe par les mêmes bornes, p_k et échelle 0-10 que les communes (cartes 2016 et 2021 : classes de Jenks des communes ; carte d'évolution : classes de Jenks des variations des 19 EPCI, car les EPCI bougent peu) ; la fiche liste les communes membres, les indicateurs bruts de l'EPCI ne sont pas détaillés par composante. LISA, CAH, Entreprises et Corrélation reposent sur des données communales : ils affichent un bandeau « non disponible à l'échelle de l'EPCI » (elles reviennent en décochant la case). Mécanisme : `epci.js` (`changerEchelle`, `epciVue`, `geoUnites`) et quelques crochets dans `script.js` (`recalculerCarteOppChoVec` remplace `indiceFinale`, `scoresParCommune` et le fond de carte par ceux des EPCI ; les communes restent la base du calcul, avec les mêmes bornes figées, d'où des scores comparables à ceux des communes).
   Un clic sur une commune (carte ou liste de la fiche) ouvre son détail dans l'agrégation : ses scores et indicateurs, la valeur de son EPCI selon les deux méthodes (▲ ▼ : au-dessus ou en dessous), et son poids dans chaque moyenne (part de la population de l'EPCI au millésime de l'indicateur, ou 1 / nombre de communes).
-  Limite : la moyenne de valeurs communales n'est exacte que pour les indicateurs additifs ; Opp2 (Theil), Vec1 (revenu fiscal moyen par foyer), Opp3 et Cho1 (−log du nombre de personnes en quartier prioritaire) sont approchés.
+  Limite : la moyenne de valeurs communales n'est exacte que pour les indicateurs additifs ; Opp2 (Theil), Vec1 (revenu fiscal moyen par foyer), Opp3 et Cho1 en moyenne simple sont approchés. Opp3 au pro rata = (v + g + h) / 3 avec g et h devenus la part de la population qui vit dans une commune desservie ; seul v est approché (pondéré par les habitants et non par les ménages : écart de 0,005 au plus). Cho1 au pro rata est exact (novembre 2026) : exp(− habitants en quartier prioritaire de l'EPCI ÷ population 2020 de l'EPCI), calculé dans `epciAgreger` comme exp(− moyenne pondérée par la population 2020 de −ln Cho1 des communes) ; les poids de Cho1 de `epci_agregation.json` sont exactement la population 2020 du dénominateur.
 - **site.js** : version de la thèse, masque les boutons des onglets autres que OppChoVec, Opp, Cho, Vec, Comparer ma commune et ELECTRE TRI (`window.SITE_TOUS_ONGLETS = true` les réaffiche).
-- **electre_tri.js** et **electre_tri_parametres.json** : onglet « ELECTRE TRI » (lecture complémentaire de l'indice, qui ne le remplace pas). Chaque commune est rangée dans l'une de 4 classes (« bien en deçà du niveau national » à « parmi les communes les mieux placées de France ») en la comparant à 3 profils. **Configuration par défaut** : `p20_50_80_usage_betti_france_p1p99` (rapport « ELECTRE TRI : justification de la configuration par défaut », recalculée avec le Cho2 corrigé) : percentiles 20, 50 et 80 de la France métropolitaine, calculés sur les communes qui ont l'indicateur (Cho1 : terciles des 768 communes avec quartier prioritaire, puis 0) ; Opp3 sans le bonus « réseau de bus urbain » (l'indice garde ce bonus) ; poids de Betti calculés sur 34 689 communes entre les percentiles 1 et 99 ; q = 0,10 et p = 0,30 écart interquartile national (écart fixé à 1 pour Cho1) ; lambda = 0,65, le plus élevé sans classe nationale sous 5 % et avec au plus 25 % de communes incomparables ; veto optionnel à 3 écarts interquartiles. Les 25 autres configurations restent sélectionnables (analyses de sensibilité) ; `lambda_provisoire` signale celles qui n'ont aucun lambda conforme à leur règle. Règles pessimiste et optimiste présentées comme « vue prudente » et « vue favorable », écart entre les deux = « profil contrasté » ; fiabilité par 400 tirages (graine 42). Les indicateurs sont ceux de l'appli (curseurs compris) : l'onglet se recalcule quand on modifie une commune. Chaîne de régénération, depuis `Code/Python/` et avec les données nationales hors dépôt : `calibrer_electre_tri_france.py`, `calibrer_electre_tri_france_v3.py`, `poids_betti.py`, `calibrer_electre_tri_france_v4.py`, `opp3_variantes.py`, `calibrer_electre_tri_france_opp3.py`, `construire_electre_tri.py` ; contrôle : `valider_electre_tri_pymcda.py`.
+- **electre_tri.js** et **electre_tri_parametres.json** : onglet « ELECTRE TRI » (lecture complémentaire de l'indice, qui ne le remplace pas). Chaque commune est rangée dans l'une de 4 classes (« bien en deçà du niveau national » à « parmi les communes les mieux placées de France ») en la comparant à 3 profils. **Configuration par défaut** : `p20_50_80_betti_france_p1p99` depuis novembre 2026 (avant : `p20_50_80_usage_betti_france_p1p99`, rapport « ELECTRE TRI : justification de la configuration par défaut ») : percentiles 20, 50 et 80 de la France métropolitaine, calculés sur les communes qui ont l'indicateur (Cho1 : terciles des 772 communes avec quartier prioritaire, puis 1 ; Paris, Lyon et Marseille comptés depuis novembre 2026, leurs quartiers étant listés par arrondissement) ; Opp3 de l'indice, (v + g + h) / 3 (en France, g = au moins un arrêt d'un réseau local non urbain, h = 0 hors Corse ; opp3_acces.py) ; poids de Betti calculés sur 34 689 communes entre les percentiles 1 et 99 ; q = 0,10 et p = 0,30 écart interquartile national (pour Cho1, dont l'écart national est nul, écart interquartile des communes qui ont un quartier prioritaire : 0,132) ; lambda = 0,65, provisoire : aucun lambda de la grille ne respecte à la fois « aucune classe nationale sous 5 % » et « au plus 25 % de communes incomparables » (à 0,65 : classe du bas à 4,8 %, 20,4 % d'incomparables) ; veto optionnel à 3 écarts interquartiles. Les 25 autres configurations restent sélectionnables (analyses de sensibilité) ; `lambda_provisoire` signale celles qui n'ont aucun lambda conforme à leur règle. Règles pessimiste et optimiste présentées comme « vue prudente » et « vue favorable », écart entre les deux = « profil contrasté » ; fiabilité par 400 tirages (graine 42). Les indicateurs sont ceux de l'appli (curseurs compris) : l'onglet se recalcule quand on modifie une commune. Chaîne de régénération, depuis `Code/Python/` et avec les données nationales hors dépôt : `calibrer_electre_tri_france.py`, `calibrer_electre_tri_france_v3.py`, `poids_betti.py`, `calibrer_electre_tri_france_v4.py`, `opp3_variantes.py`, `calibrer_electre_tri_france_opp3.py`, `construire_electre_tri.py` ; contrôle : `valider_electre_tri_pymcda.py`.
   `electre_tri_parametres.json` est produit par `Code/Python/construire_electre_tri.py`, qui contient l'implémentation numpy de référence (validée à 360 communes sur 360 contre py-mcda) et écrit `tests/fixtures/electre_tri_reference.json`.
   À l'échelle EPCI, l'onglet affiche un bandeau : la règle d'agrégation des classes à l'EPCI reste à décider.
 - **serie_temporelle.json** et **evolution.js** : indice OppChoVec comparable pour 2016 et 2021 (les 10 indicateurs ; Vec1 = revenu fiscal moyen par foyer fiscal (DGFiP, IRCOM, par commune), Cho2 = Français de 18 ans et plus parmi les 16 ans et plus, comme l'indice courant ; Cho2 seul se recalcule avec `recalculer_cho2_serie.py "C:/These/Données2/serie_cho2_sources"`) et onglet « Évolution » (deux cartes + carte d'évolution) ; voir Chaque ligne des tableaux de la fiche porte un ⓘ de source (`EVOLUTION_SOURCES`, repris de `demo_outil_evolution` le 8 novembre 2026, Opp2 avec le fichier « Mobilités professionnelles » pour la diversité de jour, Cho2 = Français de 18 ans et plus ÷ population de 16 ans et plus, tables POP1B et NAT1).
@@ -167,7 +167,7 @@ comparent `oppchovec.py` aux données et le signalent comme « échec attendu »
 ## ✅ Vérification rapide
 
 1. **Console navigateur (F12)** : la page doit se charger sans aucune erreur.
-2. **Test rapide** : `console.log(data_indicateursOriginaux['Afa'].OppChoVec_0_10)` devrait afficher `10`.
+2. **Test rapide** : `console.log(data_indicateursOriginaux['Cauro'].OppChoVec_0_10)` devrait afficher `10`.
 3. **Seuils** : `console.log(seuilsJenks.oppchovec)` devrait afficher 6 valeurs.
 
 ## ⚠️ Important

@@ -77,9 +77,9 @@ const traductions = {
         descriptions: {
             Indicateur_Opp1: "Avoir une bonne éducation. Niveau de diplôme moyen des personnes de 18 ans ou plus non scolarisées, sur une échelle de 1 à 7 : 1 aucun diplôme ou CEP, 2 brevet, 3 CAP-BEP, 4 baccalauréat, 5 bac + 2, 6 bac + 3 ou 4, 7 bac + 5 ou plus. Source : INSEE, recensement 2023. Les petites communes ont peu d'habitants concernés : leur valeur est plus incertaine.",
             Indicateur_Opp2: "Mesure la diversité sociale : moyenne de la diversité de nuit (résidents, 8 catégories socioprofessionnelles) et de jour (actifs à leur commune de travail et retraités, 7 catégories), chacune égale à 1 moins l'indice de Theil rapporté à son maximum. Plus la valeur est élevée (maximum 1), plus la population est diversifiée. Source : INSEE, recensement 2023.",
-            Indicateur_Opp3: "Avoir les moyens de mobilité. Part des ménages avec au moins une voiture, +100 points si des actifs vont travailler en transports en commun, +100 points pour les quatre communes qui ont un réseau de bus urbain régulier (Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse). Source : INSEE, recensement 2023.",
+            Indicateur_Opp3: "Avoir les moyens de mobilité. Moyenne de trois termes, entre 0 et 1 : la part des ménages avec au moins une voiture ; 1 si la commune a au moins un arrêt de car interurbain ou une gare (0 sinon) ; 1 si elle a un réseau de bus urbain régulier (Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse ; 0 sinon). Sources : INSEE, recensement 2023 ; arrêts de transport (transport.data.gouv.fr, 2026).",
             Indicateur_Opp4: "Avoir accès aux TIC. Moyenne de la part de la population couverte en 4G (au moins un opérateur), de la part des locaux éligibles à un débit d'au moins 30 Mbit/s et de la part des locaux raccordables à la fibre. Source : ARCEP, T4 2024.",
-            Indicateur_Cho1: "Ne pas être discriminé. −log(nombre de personnes vivant en quartier prioritaire de la politique de la ville), 0 si aucune. Source : INSEE, population communale en QPV 2024 (référence 1er janvier 2020).",
+            Indicateur_Cho1: "Ne pas être discriminé. exp(− part de la population vivant en quartier prioritaire de la politique de la ville), part entre 0 et 1 ; 1 si aucune. Source : INSEE, population municipale en QPV 2024 (au 1er janvier 2020) rapportée à la population municipale 2020.",
             Indicateur_Cho2: "Avoir les moyens d'influencer les décisions politiques. Part des Français de 18 ans et plus (proxy des personnes ayant le droit de vote) parmi la population de 16 ans et plus (personnes en âge de travailler), définition du guide BRRISE (Bourdeau-Lepage, 2020). Source : INSEE, recensement 2023.",
             Indicateur_Vec1: "Avoir un revenu décent. Revenu fiscal moyen par foyer fiscal de la commune (revenu fiscal de référence total divisé par le nombre de foyers fiscaux). Source : DGFiP, revenus 2024 ; pour les communes sous secret statistique, moyenne du département.",
             Indicateur_Vec2: "Avoir un logement décent. Moyenne de la densité d'occupation (personnes par pièce) et de la part de maisons dans les résidences principales. Source : INSEE, recensement 2023.",
@@ -120,9 +120,9 @@ const traductions = {
         descriptions: {
             Indicateur_Opp1: "Having a good education. Average diploma level of non-student people aged 18 or over, on a scale of 1 to 7: 1 no diploma or primary certificate, 2 lower secondary, 3 vocational (CAP-BEP), 4 baccalaureate, 5 two years of higher education, 6 three to four years, 7 five years or more. Source: INSEE, 2023 census. Small municipalities have few people concerned: their value is less certain.",
             Indicateur_Opp2: "Measures social diversity: average of night diversity (residents, 8 socio-professional categories) and day diversity (workers at their workplace commune plus retirees, 7 categories), each equal to 1 minus the Theil index divided by its maximum. The higher the value (maximum 1), the more diverse the population. Source: INSEE, 2023 census.",
-            Indicateur_Opp3: "Having the means of mobility. Share of households with at least one car, +100 points if workers commute by public transport, +100 points for the four municipalities with a regular urban bus network (Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse). Source: INSEE, 2023 census.",
+            Indicateur_Opp3: "Having the means of mobility. Average of three terms, between 0 and 1: the share of households with at least one car; 1 if the municipality has at least one intercity coach stop or railway station (0 otherwise); 1 if it has a regular urban bus network (Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse; 0 otherwise). Sources: INSEE, 2023 census; public transport stops (transport.data.gouv.fr, 2026).",
             Indicateur_Opp4: "Having access to ICT. Average of the share of the population covered by 4G (at least one operator), the share of premises eligible for at least 30 Mbit/s and the share of premises connectable to fibre. Source: ARCEP, Q4 2024.",
-            Indicateur_Cho1: "Not being discriminated against. −log(number of people living in a priority neighbourhood), 0 if none. Source: INSEE, municipal population in priority neighbourhoods (QPV 2024, reference 1 January 2020).",
+            Indicateur_Cho1: "Not being discriminated against. exp(− share of the population living in a priority neighbourhood), share between 0 and 1; 1 if none. Source: INSEE, municipal population in priority neighbourhoods (QPV 2024, 1 January 2020) divided by the 2020 municipal population.",
             Indicateur_Cho2: "Having the means to influence political decisions. French nationals aged 18 and over (a proxy for people with voting rights) as a share of the population aged 16 and over (working-age population), as defined in the BRRISE guide (Bourdeau-Lepage, 2020). Source: INSEE, 2023 census.",
             Indicateur_Vec1: "Having a decent income. Mean tax income per tax household of the municipality (total reference tax income divided by the number of tax households). Source: DGFiP, 2024 incomes; municipalities under statistical secrecy take the département average.",
             Indicateur_Vec2: "Having decent housing. Average of occupancy density (people per room) and the share of houses among main residences. Source: INSEE, 2023 census.",
@@ -173,9 +173,9 @@ const traductions = {
 
 // Seuils de Jenks - seront chargés dynamiquement depuis seuils_jenks.json
 let seuilsJenks = {
-    oppchovec: [0, 3.30, 4.55, 5.75, 7.46, 10],  // 5 classes - valeurs par défaut basées sur Jenks
-    opp: [0, 3.47, 4.87, 6.08, 7.31, 10],
-    cho: [0, 1.20, 5.66, 7.86, 9.04, 10],
+    oppchovec: [0, 3.36, 4.76, 6.00, 7.42, 10],  // 5 classes - valeurs par défaut basées sur Jenks
+    opp: [0, 3.54, 4.87, 6.06, 7.31, 10],
+    cho: [0, 5.23, 7.31, 8.43, 9.30, 10],
     vec: [0, 2.61, 3.96, 5.24, 7.30, 10]
 };
 
@@ -2229,9 +2229,9 @@ if (validateBtn) {
 const META_INDICATEURS = {
   Indicateur_Opp1: { unite: '/ 7', decimales: 2 },
   Indicateur_Opp2: { unite: '', decimales: 3 },
-  Indicateur_Opp3: { unite: 'pts', decimales: 1 },
+  Indicateur_Opp3: { unite: '', decimales: 3 },
   Indicateur_Opp4: { unite: '%', decimales: 1 },
-  Indicateur_Cho1: { unite: '', decimales: 2 },
+  Indicateur_Cho1: { unite: '', decimales: 3 },
   Indicateur_Cho2: { unite: '%', decimales: 1 },
   Indicateur_Vec1: { unite: '€', decimales: 0 },
   Indicateur_Vec2: { unite: '', decimales: 3 },
@@ -2250,10 +2250,10 @@ const SOURCES_DONNEES = {
     Object.fromEntries([1, 2, 3, 4, 5, 6].map(k => ['j' + k, { provenance: `${RP23}, fichier détail Mobilités professionnelles (actifs occupés comptés à leur commune de travail, groupe socioprofessionnel, poids de l'individu ; échantillon du recensement)`, annee: '2023' }])),
     { j7: { provenance: `${RP23}, base communale Évolution et structure de la population (retraités de 15 ans et plus, comptés à leur commune de résidence)`, annee: '2023' } }),
   Opp3: {
-    indicateur: { provenance: `${RP23} ; réseaux de bus : Muvistrada, Via Bastia, A Citadina, A Balanina (transport.data.gouv.fr)`, annee: '2023' },
+    indicateur: { provenance: `${RP23} ; arrêts de car interurbain et gares (Point d'accès national transport.data.gouv.fr) ; réseaux de bus : Muvitarra, Via Bastia, A Citadina, A Balanina (transport.data.gouv.fr)`, annee: 'voiture 2023 ; arrêts janvier-mars 2026' },
     voiture: { provenance: `${RP23}, base communale Logement (ménages avec voiture)`, annee: '2023' },
-    tc: { provenance: `${RP23}, base communale Caractéristiques de l'emploi (actifs occupés allant travailler en transports en commun)`, annee: '2023' },
-    bus: { provenance: "Réseaux urbains Muvistrada (Ajaccio, CA du Pays Ajaccien), Via Bastia (CA de Bastia), A Citadina (Porto-Vecchio, CC du Sud Corse) et A Balanina (L'Île-Rousse, CC de l'Île-Rousse - Balagne, en service depuis mai 2022), référencés sur transport.data.gouv.fr (point d'accès national aux données de transport) ; réseaux saisonniers exclus ; sélection faite par la doctorante", annee: 'jeux référencés en 2026 (créés de 2019 à 2023)' }
+    g: { provenance: "Arrêts des réseaux interurbains de Corse-du-Sud (Via Strada) et de Haute-Corse (lignes privées) : export « Arrêts de transport en France » du Point d'accès national (transport.data.gouv.fr), 13 janvier 2026 ; gares et haltes desservies des chemins de fer de la Corse : fichier horaire GTFS du Point d'accès national déposé le 3 mars 2026. Un arrêt compte pour la commune dont le territoire le contient (à défaut, la commune la plus proche à moins de 150 m). Réseaux urbains, cars longue distance, liaisons maritimes et navette estivale non comptés.", annee: 'janvier 2026 (cars) ; mars 2026 (train)' },
+    bus: { provenance: "Réseaux urbains Muvitarra (Ajaccio, CA du Pays Ajaccien), Via Bastia (CA de Bastia), A Citadina (Porto-Vecchio, CC du Sud Corse) et A Balanina (L'Île-Rousse, CC de l'Île-Rousse - Balagne, en service depuis mai 2022), référencés sur transport.data.gouv.fr (point d'accès national aux données de transport) ; réseaux saisonniers exclus ; sélection faite par la doctorante", annee: 'jeux référencés en 2026 (créés de 2019 à 2023)' }
   },
   Opp4: {
     indicateur: { provenance: 'ARCEP (couverture mobile et « Ma connexion internet »)', annee: 'T4 2024' },
@@ -2262,8 +2262,10 @@ const SOURCES_DONNEES = {
     fibre: { provenance: "ARCEP, « Ma connexion internet », technologies par commune (commune_techno)", annee: 'T4 2024' }
   },
   Cho1: {
-    indicateur: { provenance: 'INSEE, population communale en quartier prioritaire (QPV 2024), publiée le 10/07/2025', annee: '2024 (population au 1er janvier 2020)' },
-    personnes_qpv: { provenance: 'INSEE, population communale en quartier prioritaire (QPV 2024), publiée le 10/07/2025', annee: '2024 (population au 1er janvier 2020)' }
+    indicateur: { provenance: 'INSEE, population municipale en quartier prioritaire (QPV 2024, publiée le 10/07/2025) ÷ population municipale (séries historiques de population)', annee: '2020 (QPV 2024, population au 1er janvier 2020)' },
+    part_qpv: { provenance: 'INSEE, population municipale en quartier prioritaire (QPV 2024, publiée le 10/07/2025) ÷ population municipale (séries historiques de population)', annee: '2020' },
+    personnes_qpv: { provenance: 'INSEE, population municipale en quartier prioritaire (QPV 2024), publiée le 10/07/2025', annee: '2024 (population au 1er janvier 2020)' },
+    population_2020: { provenance: 'INSEE, séries historiques de population (base-pop-historiques-1876-2023), population municipale', annee: '2020' }
   },
   Cho2: { indicateur: { provenance: `${RP23}, tables détaillées NAT1 (nationalité) et POP1 (population par sexe et âge)`, annee: '2023' },
     francais: { provenance: `${RP23}, tables détaillées NAT1 (nationalité) et POP1 (population par sexe et âge) ; part des Français de 18 ans et plus parmi les 16 ans et plus, estimée à partir de ces tables`, annee: '2023' } },
@@ -2302,10 +2304,10 @@ const SOUS_COMPOSANTES = {
     cle: 'Opp3',
     composantes: {
       voiture: { label: 'Ménages avec au moins une voiture', aide: 'Part des ménages de la commune qui possèdent au moins une voiture.', unite: '%', decimales: 1 },
-      tc:      { label: 'Réseau de transports en commun (+100 pts)', aide: 'Coché si au moins un actif occupé de la commune va travailler en transports en commun.', binaire: 100 },
-      bus:     { label: 'Réseau de bus urbain régulier (+100 pts)', aide: 'Coché si la commune a un réseau de bus urbain régulier (Ajaccio, Bastia, Porto-Vecchio, L\'Île-Rousse).', binaire: 1 }
+      g:       { label: 'Accès au train ou au car (g)', aide: 'Coché si la commune a au moins un arrêt de car interurbain ou une gare des chemins de fer de la Corse : le terme g vaut 1, sinon 0.', binaire: 1 },
+      bus:     { label: 'Réseau de bus urbain régulier (h)', aide: 'Coché si la commune a un réseau de bus urbain régulier (Ajaccio, Bastia, Porto-Vecchio, L\'Île-Rousse) : le terme h vaut 1, sinon 0.', binaire: 1 }
     },
-    calcul: c => c.voiture + (c.tc > 0 ? 100 : 0) + (c.bus ? 100 : 0)
+    calcul: c => (c.voiture / 100 + (c.g ? 1 : 0) + (c.bus ? 1 : 0)) / 3
   },
   Indicateur_Opp4: {
     cle: 'Opp4',
@@ -2319,9 +2321,9 @@ const SOUS_COMPOSANTES = {
   Indicateur_Cho1: {
     cle: 'Cho1',
     composantes: {
-      personnes_qpv: { label: 'Personnes en quartier prioritaire', aide: 'Nombre d\'habitants vivant dans un quartier prioritaire de la politique de la ville (0 s\'il n\'y en a pas). L\'indicateur est moins le logarithme de ce nombre : plus il est grand, plus l\'indicateur baisse.', unite: 'pers.', decimales: 0, entier: true, inverse: true }
+      part_qpv: { label: 'Part de la population en quartier prioritaire', aide: 'Part des habitants de la commune qui vivent dans un quartier prioritaire de la politique de la ville (0 % s\'il n\'y en a pas). L\'indicateur vaut exp(− part), la part étant prise entre 0 et 1 : plus elle est grande, plus l\'indicateur baisse.', unite: '%', decimales: 1, inverse: true }
     },
-    calcul: c => c.personnes_qpv > 0 ? -Math.log(c.personnes_qpv) : 0
+    calcul: c => Math.exp(-c.part_qpv / 100)
   },
   Indicateur_Vec2: {
     cle: 'Vec2',
@@ -2348,7 +2350,7 @@ const SOUS_COMPOSANTES = {
 
 function pctEntre(bornes, valeur) {
   if (!bornes || typeof valeur !== 'number') return null;
-  return bornes.max === bornes.min ? 0 : 100 * (valeur - bornes.min) / (bornes.max - bornes.min);
+  return bornes.max === bornes.min ? 0 : 100 * ((valeur - bornes.min) / (bornes.max - bornes.min));      // division d'abord : la valeur maximale donne exactement 100
 }
 
 function valeurEntre(bornes, pct) {
@@ -2484,15 +2486,19 @@ const VARIABLES_CALCUL = {
   ].map((n, i) => ['j' + (i + 1), [(i < 6 ? 'Présents de jour · ' : 'Présents de jour · ') + n, i < 6 ? 'Actifs occupés qui travaillent dans la commune, dans ce groupe socioprofessionnel (« jour »).' : 'Retraités de la commune : sans déplacement domicile-travail, ils sont présents dans la commune toute la journée (« jour »).']]))),
   Opp3: {
     voiture: ['Ménages avec au moins une voiture', 'Part des ménages de la commune qui possèdent au moins une voiture.'],
-    tc: ['Actifs occupés allant travailler en transports en commun', 'Au moins un actif occupé de la commune va travailler en transports en commun : + 100 points.'],
-    bus: ['Réseau de bus urbain régulier', "La commune a un réseau de bus urbain régulier (Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse) : + 100 points."]
+    g: ['Accès au train ou au car (g)', 'La commune a au moins un arrêt de car interurbain ou une gare desservie des chemins de fer de la Corse : g = 1, sinon 0.'],
+    bus: ['Réseau de bus urbain régulier (h)', "La commune a un réseau de bus urbain régulier (Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse) : h = 1, sinon 0."]
   },
   Opp4: {
     g4: ['Population couverte en 4G (au moins un opérateur)', 'Part des habitants couverts en 4G par au moins un des quatre opérateurs.'],
     debit: ['Locaux éligibles à 30 Mbit/s ou plus', 'Part des locaux (logements et entreprises) qui peuvent avoir au moins 30 Mbit/s sur un réseau filaire.'],
     fibre: ['Locaux raccordables à la fibre', "Part des locaux raccordables à la fibre optique jusqu'au domicile."]
   },
-  Cho1: { personnes_qpv: ['Personnes en quartier prioritaire', "Habitants vivant dans un quartier prioritaire de la politique de la ville (0 s'il n'y en a pas). L'indicateur est moins le logarithme de ce nombre : plus il est grand, plus l'indicateur baisse."] },
+  Cho1: {
+    personnes_qpv: ['Personnes en quartier prioritaire', "Habitants vivant dans un quartier prioritaire de la politique de la ville au 1er janvier 2020 (0 s'il n'y en a pas)."],
+    population_2020: ['Population municipale 2020', 'Habitants de la commune la même année (dénominateur de la part).'],
+    part_qpv: ['Part de la population en quartier prioritaire', "Personnes en quartier prioritaire ÷ population municipale 2020. L'indicateur vaut exp(− part) : plus la part est grande, plus il baisse."]
+  },
   Cho2: {
     pop_16_plus: ['Personnes de 16 ans et plus', 'Habitants de 16 ans et plus, en âge de travailler (dénominateur de l\'indicateur).'],
     pop_18_plus: ['Personnes de 18 ans et plus', 'Habitants de 18 ans et plus, toutes nationalités.'],
@@ -2544,15 +2550,18 @@ function explicationIndicateur(cle, d) {
       lignes: [1, 2, 3, 4, 5, 6, 7, 8].map(k => ['cs' + k, `${fmtDetail(d['cs' + k], 0)} personnes`]).concat([1, 2, 3, 4, 5, 6, 7].map(k => ['j' + k, `${fmtDetail(d['j' + k], 0)} personnes`])),
       note: `Diversité de nuit : ${fmtDetail(d.nuit, 3)} ; diversité de jour : ${fmtDetail(d.jour, 3)} ; Opp2 = ${fmtDetail(d.valeur, 3)}. Les effectifs « de jour » des actifs viennent d\'un échantillon du recensement : ils sont arrondis à l\'unité mais restent approximatifs dans les petites communes.` };
     case 'Opp3': return {
-      formule: 'Part des ménages avec au moins une voiture (%), + 100 points si au moins un actif occupé va travailler en transports en commun, + 100 points si la commune a un réseau de bus urbain régulier.',
-      lignes: [['voiture', `${fmtDetail(d.voiture, 1)} %`], ['tc', d.tc > 0 ? `+ 100 points (${fmtDetail(d.tc_actifs, 0)} actifs)` : `0 (${fmtDetail(d.tc_actifs, 0)} actif)`],
-        ['bus', d.bus > 0 ? '+ 100 points' : '0']] };
+      formule: 'Opp3 = (v + g + h) ÷ 3, entre 0 et 1 (article European Planning Studies, tableau 1). v : part des ménages avec au moins une voiture (entre 0 et 1) ; g = 1 si la commune a au moins un accès à un réseau de transport en commun par train ou par car (un arrêt de car interurbain ou une gare desservie sur son territoire), 0 sinon ; h = 1 si la commune a un réseau de transport en commun régulier par le bus, 0 sinon.',
+      lignes: [['voiture', `${fmtDetail(d.voiture, 1)} % (v = ${fmtDetail(d.voiture / 100, 3)})`],
+        ['g', d.g ? `1 (${[d.arrets_car ? `${fmtDetail(d.arrets_car, 0)} arrêt${d.arrets_car > 1 ? 's' : ''} de car` : '', (d.gares || []).length ? `gare${d.gares.length > 1 ? 's' : ''} : ${d.gares.join(', ')}` : ''].filter(Boolean).join(' ; ')})` : '0 (ni arrêt de car interurbain ni gare)'],
+        ['bus', d.bus ? '1' : '0']],
+      note: `Opp3 = (${fmtDetail(d.voiture / 100, 3)} + ${d.g ? 1 : 0} + ${d.bus ? 1 : 0}) ÷ 3 = ${fmtDetail(d.valeur, 3)}. Arrêts de car : lignes de l'export des arrêts (un même arrêt peut compter une fois par sens). Jusqu'en novembre 2026, le deuxième terme était l'usage (au moins un actif allant travailler en transports en commun).` };
     case 'Opp4': return {
       formule: 'Moyenne de trois parts de la population ou des locaux : (4G + débit ≥ 30 Mbit/s + fibre) ÷ 3.',
       lignes: [['g4', `${fmtDetail(d.g4, 1)} %`], ['debit', `${fmtDetail(d.debit, 1)} %`], ['fibre', `${fmtDetail(d.fibre, 1)} %`]] };
     case 'Cho1': return {
-      formule: 'Moins le logarithme népérien du nombre de personnes vivant en quartier prioritaire de la politique de la ville ; 0 s\'il n\'y en a pas.',
-      lignes: [['personnes_qpv', fmtDetail(d.personnes_qpv, 0)]] };
+      formule: 'Cho1 = exp(− s), où s est la part de la population de la commune qui vit dans un quartier prioritaire de la politique de la ville (entre 0 et 1) : s = personnes en quartier prioritaire ÷ population municipale de la même année (2020). Une commune sans quartier prioritaire vaut exp(0) = 1.',
+      lignes: [['personnes_qpv', fmtDetail(d.personnes_qpv, 0)], ['population_2020', fmtDetail(d.population_2020, 0)], ['part_qpv', `${fmtDetail(100 * d.part_qpv, 2)} %`]],
+      note: `Cho1 = exp(− ${fmtDetail(d.part_qpv, 4)}) = ${fmtDetail(d.valeur, 4)}.` };
     case 'Cho2': return {
       formule: 'Part des Français de 18 ans et plus parmi les 16 ans et plus = 100 × Français de 18 ans et plus ÷ personnes de 16 ans et plus.',
       lignes: [['pop_16_plus', fmtDetail(d.pop_16_plus, 0)], ['pop_18_plus', fmtDetail(d.pop_18_plus, 0)], ['pop_15_24', fmtDetail(d.pop_15_24, 0)], ['pop_18_24', fmtDetail(d.pop_18_24, 0)],

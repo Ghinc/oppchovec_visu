@@ -45,8 +45,8 @@ def _classes_pymcda_bloc(g, noms, prof, q, p, v, lam, w=None):
         m = ElectreTri(perf, poids, PerformanceTable(pd.DataFrame(prof[h:h + 1], columns=cols, index=["b"])),
                        dict(zip(cols, q[h])), dict(zip(cols, p[h])), dict(zip(cols, v_lib)), lam, categories=["bas", "haut"])
         cred = m.construct().data
-        ab.append(cred.loc[noms, "b"].to_numpy(float) >= lam)
-        ba.append(cred.loc["b", noms].to_numpy(float) >= lam)
+        ab.append(cred.loc[noms, "b"].to_numpy(float) >= lam - ce.TOLERANCE)   # même tolérance aux égalités crédibilité = lambda que les trois implémentations
+        ba.append(cred.loc["b", noms].to_numpy(float) >= lam - ce.TOLERANCE)
     pess = np.zeros(len(noms), dtype=int)
     for h in range(H - 1, -1, -1):
         pess = np.where((pess == 0) & ab[h], h + 1, pess)

@@ -83,7 +83,7 @@ def main():
     # 2. calibrage des nouvelles configurations
     F = I.dropna()
     g = F.to_numpy(float)
-    avec_qpv = (F["Cho1"] < 0).to_numpy()
+    avec_qpv = (F["Cho1"] < 1).to_numpy()
     cal = json.loads((ce.DONNEES / "calibrage_france.json").read_text(encoding="utf-8"))
     assert cal["communes"] == len(F), (cal["communes"], len(F))
     resultats = {"calcule_le": str(datetime.date.today()), "communes": int(len(F)), "communes_avec_qpv": int(avec_qpv.sum()), "configurations": {}}

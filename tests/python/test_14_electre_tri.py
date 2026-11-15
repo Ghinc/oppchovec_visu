@@ -16,7 +16,9 @@ import unittest
 
 from common import FIXTURES, INDICATEURS, DIMENSIONS, PYDIR, STAGE, WEB, charger_json, exige_libs
 
-Q_FRAC, P_FRAC, V_FRAC, IQR_CHO1 = 0.10, 0.30, 3.0, 1.0
+Q_FRAC, P_FRAC, V_FRAC = 0.10, 0.30, 3.0
+# Cho1 = exp(- part en QPV) depuis novembre 2026 : écart de référence = écart interquartile des communes avec QPV (bloc cho1_v2 de profils_france.json) ; avant : 1
+IQR_CHO1 = charger_json(STAGE / "Données" / "electre_tri" / "profils_france.json")["cho1_v2"]["ecart_reference"]
 ANCIENNES = ("v2", "quartiles_bruts", "cho1_haut_seul")
 NOUVELLES = ("cho1_seul", "p20_50_80", "p10_50_90", "p20_50_80_hybride", "p10_50_90_hybride")
 PRECEDENTES = ANCIENNES + NOUVELLES                  # les huit configurations des versions 2 et 3 (poids égaux entre dimensions), inchangées
@@ -138,7 +140,7 @@ class ParametresElectreTri(unittest.TestCase):
             self.assertGreater(f["n"], 30000, f"{c['cle']} : quartiles calculés sur toutes les communes métropolitaines")
         self.assertAlmostEqual(sum(c["poids"] for c in crit), 1, places=12)
         self.assertEqual(list(self.params["configurations"]), list(CONFIGS))
-        self.assertEqual(self.params["configuration_defaut"], "p20_50_80_usage_betti_france_p1p99")
+        self.assertEqual(self.params["configuration_defaut"], "p20_50_80_betti_france_p1p99")          # avant novembre 2026 (Opp3 = usage) : p20_50_80_usage_betti_france_p1p99
         for cle, cfg in self.params["configurations"].items():
             for c in crit:
                 f = self.profils["profils"][c["cle"]]
@@ -147,28 +149,32 @@ class ParametresElectreTri(unittest.TestCase):
                     self.assertEqual(b, self.attendus(cle, c["cle"]), f"{cle} {c['cle']} : profils = quartiles (ou percentiles) de profils_france.json")
                 self.assertLessEqual(b[0], b[1], f"{cle} {c['cle']}")
                 self.assertLessEqual(b[1], b[2], f"{cle} {c['cle']}")
-                # l'écart interquartile de référence est celui des quartiles, sauf Cho1 (Q1 = Q3 = 0)
+                # l'écart interquartile de référence est celui des quartiles, sauf Cho1 (Q1 = Q3 = 1 : écart des communes avec quartier prioritaire)
                 attendu = IQR_CHO1 if c["cle"] == "Cho1" else self.opp3["variantes"][OPP3_DE[cle]]["france"]["iqr"] if (cle in OPP3 and c["cle"] == "Opp3") else f["q3"] - f["q1"]
                 self.assertAlmostEqual(cfg["iqr"][c["cle"]], attendu, places=9, msg=f"{cle} {c['cle']}")
                 self.assertGreater(cfg["iqr"][c["cle"]], 0)
 
     def test_profils_de_cho1(self):
-        """Cho1 : quartiles nuls (version précédente), terciles des communes avec quartier prioritaire puis 0 (v2), pire valeur de France puis 0 (variante)."""
+        """Cho1 = exp(- part) : quartiles nationaux à 1 (version précédente), terciles des communes avec quartier prioritaire puis 1 (v2), pire valeur de France puis 1 (variante) ;
+        écart de référence = écart interquartile des communes avec quartier prioritaire."""
         c = self.profils["cho1_v2"]
         self.assertGreater(c["communes_avec_qpv"], 700)
         self.assertLess(c["communes_avec_qpv"], c["communes_total"] / 10)
         self.assertLess(c["pire_valeur_france"], c["tercile_bas"])
         self.assertLess(c["tercile_bas"], c["tercile_haut"])
-        self.assertLess(c["tercile_haut"], 0)
+        self.assertLess(c["tercile_haut"], 1)
+        self.assertGreater(c["pire_valeur_france"], 0)
+        self.assertAlmostEqual(c["ecart_reference"], c["q3_avec_qpv"] - c["q1_avec_qpv"], places=12)
+        self.assertTrue(0 < c["ecart_reference"] < 1)
         self.assertTrue(c["provenance"] and "quartier prioritaire" in c["provenance"] and c["methode_terciles"])
         cfgs = self.params["configurations"]
-        self.assertEqual(cfgs["quartiles_bruts"]["profils"]["Cho1"], [0.0, 0.0, 0.0])
+        self.assertEqual(cfgs["quartiles_bruts"]["profils"]["Cho1"], [1.0, 1.0, 1.0])
         for cle in ("v2",) + NOUVELLES + BETTI + OPP3:           # toutes les configurations de la version 3 gardent les profils de Cho1 de la v2
-            self.assertEqual(cfgs[cle]["profils"]["Cho1"], [c["tercile_bas"], c["tercile_haut"], 0.0], cle)
-        self.assertEqual(cfgs["cho1_haut_seul"]["profils"]["Cho1"], [c["pire_valeur_france"], c["pire_valeur_france"], 0.0])
+            self.assertEqual(cfgs[cle]["profils"]["Cho1"], [c["tercile_bas"], c["tercile_haut"], 1.0], cle)
+        self.assertEqual(cfgs["cho1_haut_seul"]["profils"]["Cho1"], [c["pire_valeur_france"], c["pire_valeur_france"], 1.0])
         # les trois communes corses avec quartier prioritaire retrouvent la valeur de l'appli (même formule que la France)
         for nom, val in c["verification_corse"].items():
-            self.assertLess(val, 0, nom)
+            self.assertTrue(0 < val < 1, nom)
 
     def test_ordre_separation_et_veto(self):
         """Conditions du guide (section 2.2.4) pour toutes les configurations à seuils par profil ; la version précédente les viole (c'est pourquoi elle est remplacée)."""
@@ -256,7 +262,7 @@ class ParametresElectreTri(unittest.TestCase):
     def test_lambda_par_defaut_selon_la_regle(self):
         """Anciennes configurations : lambda par défaut inchangé (0,70, 0,55, 0,55), règle d'origine (aucune classe sous 5 % et moins de 5 % d'incomparables) conservée dans le calibrage.
         Nouvelles : règle v3, le lambda le plus élevé pour lequel aucune classe pessimiste n'est sous 5 % (sans veto) ; si aucun ne la satisfait, lambda provisoire = celui qui maximise la plus petite classe."""
-        attendu_anciennes = {"quartiles_bruts": 0.70, "v2": 0.55, "cho1_haut_seul": 0.50}          # cho1_haut_seul : provisoire depuis le Cho2 corrigé
+        attendu_anciennes = {"quartiles_bruts": 0.70, "v2": 0.50, "cho1_haut_seul": 0.50}          # cho1_haut_seul : provisoire depuis le Cho2 corrigé ; v2 : provisoire (0,55 -> 0,50) depuis Opp3 = (v + g + h) / 3
         for cle, cfg in self.params["configurations"].items():
             lignes = cfg["calibrage_france"]["resultats"]
             n = cfg["calibrage_france"]["communes"]
@@ -291,10 +297,7 @@ class ParametresElectreTri(unittest.TestCase):
             # un plafond plus large ne peut pas donner un lambda plus bas
             v = [r4["lambda"][cle][k] for k in ("20", "25", "30")]
             self.assertEqual(v, sorted(v, key=lambda x: -1 if x is None else x), cle)
-            if cle in BETTI:
-                self.assertEqual(cfg["lambda"]["defaut"], r4["lambda"][cle]["25"], cle)
-                self.assertFalse(self.calibrage["configurations"][cle]["lambda_provisoire"], cle)
-            if cle in OPP3:                                # aucun lambda de la grille ne satisfait la règle pour deux configurations « arrêt » : lambda provisoire, signalé
+            if cle in BETTI or cle in OPP3:                # aucun lambda ne satisfait la règle pour certaines configurations (dont le défaut depuis Opp3 = (v + g + h) / 3) : provisoire, signalé                                # aucun lambda de la grille ne satisfait la règle pour deux configurations « arrêt » : lambda provisoire, signalé
                 self.assertEqual(self.calibrage["configurations"][cle]["lambda_provisoire"], r4["lambda"][cle]["25"] is None, cle)
                 if r4["lambda"][cle]["25"] is not None:
                     self.assertEqual(cfg["lambda"]["defaut"], r4["lambda"][cle]["25"], cle)
@@ -374,33 +377,32 @@ class ParametresElectreTri(unittest.TestCase):
                 self.assertEqual(cfgs[trio[0]][champ], cfgs[trio[2]][champ], f"{v} {champ}")
 
     def test_configuration_par_defaut_du_rapport(self):
-        """Défaut de l'onglet : percentiles 20-50-80, Cho1 en terciles puis 0, Opp3 sans le bonus bus, poids de Betti France P1-P99, q et p constants, pas de veto par défaut, règle v4, 400 tirages."""
+        """Défaut de l'onglet (novembre 2026) : percentiles 20-50-80, Cho1 en terciles puis 1, Opp3 de l'appli ((v + g + h) / 3), poids de Betti France P1-P99, q et p constants, pas de veto par défaut,
+        règle v4 (lambda provisoire : aucun lambda de la grille ne la satisfait), 400 tirages."""
         p = self.params
         cle = p["configuration_defaut"]
         cfg = p["configurations"][cle]
-        self.assertEqual(cle, "p20_50_80_usage_betti_france_p1p99")
+        self.assertEqual(cle, "p20_50_80_betti_france_p1p99")
+        self.assertNotIn("opp3", cfg, "Opp3 de l'appli, sans décalage")
         pc, cho1 = self.profils["percentiles"], self.profils["cho1_v2"]
-        usage = charger_json(STAGE / "Données" / "electre_tri" / "opp3_variantes.json")["variantes"]["usage"]
         for k in INDICATEURS:
-            if k == "Opp3":
-                attendu = [usage["france"]["p20"], usage["france"]["mediane"], usage["france"]["p80"]]
-            elif k == "Cho1":
-                attendu = [cho1["tercile_bas"], cho1["tercile_haut"], 0.0]
+            if k == "Cho1":
+                attendu = [cho1["tercile_bas"], cho1["tercile_haut"], 1.0]
             else:
                 attendu = [pc["p20"][k], self.profils["profils"][k]["mediane"], pc["p80"][k]]
             self.assertEqual(cfg["profils"][k], attendu, k)
-        self.assertEqual(cfg["opp3"]["delta"], {n: -100.0 for n in ("Ajaccio", "Bastia", "Porto-Vecchio", "Île-Rousse")})
         self.assertEqual((cfg["seuils"]["q_frac"], cfg["seuils"]["p_frac"], cfg["seuils"]["v_frac"]), (0.10, 0.30, 3.0))
-        pk = usage["poids"]["betti_france_p1p99"]["pk"]
+        pk = charger_json(STAGE / "Données" / "electre_tri" / "poids_betti.json")["betti_france_p1p99"]["pk"]
         for k in INDICATEURS:
             d = next(i for i, (_, ks) in enumerate(DIMENSIONS.items()) if k in ks)
             self.assertAlmostEqual(cfg["poids"][k], pk[d] / len(list(DIMENSIONS.values())[d]), places=12, msg=k)
-        self.assertEqual([round(100 * x, 1) for x in pk], [40.0, 26.1, 33.9])         # 41,6 / 26,2 / 32,2 avant le Cho2 corrigé
+        self.assertEqual([round(100 * x, 1) for x in pk], [44.6, 22.6, 32.8])         # 40,6 / 25,1 / 34,2 avec l'Opp3 « usage » (ancien défaut)
         lignes = cfg["calibrage_france"]["resultats"]
         n = cfg["calibrage_france"]["communes"]
         self.assertEqual(n, 34689)
         admis = [l["lambda"] for l in lignes if min(l["effectifs_pessimiste"]) / n >= 0.05 and l["n_incomparables"] <= 0.25 * n]
-        self.assertEqual(cfg["lambda"]["defaut"], max(admis))
+        self.assertEqual(admis, [], "à 0,65 la classe du bas a 4,8 % des communes ; à 0,70, 44,9 % d'incomparables")
+        self.assertTrue(cfg["lambda_provisoire"])
         self.assertEqual(cfg["lambda"]["defaut"], 0.65)
         self.assertEqual((cfg["robustesse"]["tirages"], cfg["robustesse"]["graine"]), (400, 42))
         self.assertEqual(sum(1 for c in p["configurations"].values() if c is not cfg), 25, "les 25 autres configurations restent sélectionnables")
@@ -443,7 +445,7 @@ class ClassesElectreTri(unittest.TestCase):
     def test_implementation_independante_en_boucles_simples(self):
         crit = self.params["criteres"]
         self.assertGreaterEqual(len(self.ref["grille"]), 319, "les 103 jeux des versions précédentes (17 d'origine, 24 de la v2, 62 de la v3), ceux des six configurations « betti » et ceux des six configurations « Opp3 »")
-        self.assertEqual(sum(1 for g in self.ref["grille"].values() if g.get("config") not in BETTI + OPP3), 105, "les jeux des versions précédentes (cho1_haut_seul a son lambda provisoire en plus)")
+        self.assertEqual(sum(1 for g in self.ref["grille"].values() if g.get("config") not in BETTI + OPP3), 107, "les jeux des versions précédentes (cho1_haut_seul et v2 ont leur lambda provisoire en plus)")
         self.assertEqual(sum(1 for g in self.ref["grille"].values() if g.get("config") in BETTI), 72, "les 72 jeux des six configurations « betti » sont conservés")
         for cle, g in self.ref["grille"].items():
             cfg = self.params["configurations"][g.get("config", "quartiles_bruts")]
@@ -463,7 +465,7 @@ class ClassesElectreTri(unittest.TestCase):
         self.assertIn("lambda=0.70;veto=aucun;opp2=normal;q=0.05;p=0.15", anciens)
         for cle in ANCIENNES[:1] + ANCIENNES[2:] + NOUVELLES + BETTI + OPP3:
             self.assertTrue(any(g.get("config") == cle for g in self.ref["grille"].values()), cle)
-        self.assertEqual(len([k for k, g in self.ref["grille"].items() if g.get("config") in ("v2", "cho1_haut_seul")]), 26, "les jeux de la v2 (cho1_haut_seul a son lambda provisoire en plus)")
+        self.assertEqual(len([k for k, g in self.ref["grille"].items() if g.get("config") in ("v2", "cho1_haut_seul")]), 28, "les jeux de la v2 (cho1_haut_seul et v2 ont leur lambda provisoire en plus)")
 
     def test_proprietes_de_la_methode(self):
         for cle, g in self.ref["grille"].items():
@@ -491,33 +493,29 @@ class ClassesElectreTri(unittest.TestCase):
         g = self.ref["grille"]["lambda=0.70;veto=aucun;opp2=normal"]
         effectifs = [g["pessimiste"].count(h) for h in range(4)]
         self.assertEqual(sum(effectifs), 360)
-        self.assertEqual(effectifs, [222, 108, 27, 3])
-        self.assertEqual(sum(1 for p, o in zip(g["pessimiste"], g["optimiste"]) if p != o), 144)
+        self.assertEqual(effectifs, [184, 152, 21, 3])             # [222, 108, 27, 3] et 144 contrastées avant Opp3 = (v + g + h) / 3 (2026-11-14)
+        self.assertEqual(sum(1 for p, o in zip(g["pessimiste"], g["optimiste"]) if p != o), 128)
         # v2 et sa variante, à leur lambda par défaut
-        for cle, (pru, fav, contr) in {"v2": ([89, 167, 81, 23], [71, 153, 113, 23], 47), "cho1_haut_seul": ([46, 144, 110, 60], [46, 144, 110, 60], 0)}.items():
+        for cle, (pru, fav, contr) in {"v2": ([31, 149, 115, 65], [31, 149, 115, 65], 0), "cho1_haut_seul": ([31, 148, 116, 65], [31, 148, 116, 65], 0)}.items():
             lam = self.params["configurations"][cle]["lambda"]["defaut"]
             g = self.ref["grille"][f"config={cle};lambda={lam:.2f};veto=aucun;opp2=normal"]
             self.assertEqual([g["pessimiste"].count(h) for h in range(4)], pru, cle)
             self.assertEqual([g["optimiste"].count(h) for h in range(4)], fav, cle)
             self.assertEqual(sum(1 for p, o in zip(g["pessimiste"], g["optimiste"]) if p != o), contr, cle)
-        # configurations de la version 3 : (prudente, favorable, contrastées) à leur lambda par défaut
-        attendu = {"cho1_seul": ([238, 98, 23, 1], [9, 70, 264, 17], 312), "p20_50_80": ([176, 154, 30, 0], [5, 91, 256, 8], 279), "p10_50_90": ([21, 288, 51, 0], [2, 157, 201, 0], 159),
-                   "p20_50_80_hybride": ([121, 194, 44, 1], [21, 128, 208, 3], 215), "p10_50_90_hybride": ([24, 288, 48, 0], [1, 152, 207, 0], 170)}
-        # configurations « betti » (à leur lambda par défaut, règle v4) : (prudente, favorable, contrastées)
-        attendu.update({
-            "cho1_seul_betti_corse": ([194, 126, 35, 5], [68, 163, 121, 8], 163), "cho1_seul_betti_france": ([185, 123, 46, 6], [61, 153, 138, 8], 169),
-            "cho1_seul_betti_france_p1p99": ([146, 151, 55, 8], [70, 162, 120, 8], 115), "p20_50_80_betti_corse": ([154, 166, 37, 3], [38, 193, 125, 4], 165),
-            "p20_50_80_betti_france": ([139, 169, 50, 2], [33, 181, 142, 4], 168), "p20_50_80_betti_france_p1p99": ([133, 187, 37, 3], [29, 179, 148, 4], 174)})
-        # configurations « Opp3 : usage / arrêt » (à leur lambda par défaut, règle v4) : (prudente, favorable, contrastées)
-        attendu.update({
-            "p20_50_80_usage": ([110, 199, 49, 2], [20, 139, 197, 4], 193), "p20_50_80_usage_betti_corse": ([153, 167, 38, 2], [38, 193, 126, 3], 164),
-            "p20_50_80_usage_betti_france_p1p99": ([133, 188, 36, 3], [29, 179, 148, 4], 175), "p20_50_80_arret": ([73, 231, 54, 2], [18, 137, 202, 3], 179),
-            "p20_50_80_arret_betti_corse": ([107, 219, 31, 3], [33, 205, 119, 3], 138), "p20_50_80_arret_betti_france_p1p99": ([96, 226, 35, 3], [31, 195, 131, 3], 141)})
-        # configurations « Opp3 : offre de transport » (500 m, puis 1 km), même présentation
-        attendu.update({
-            "p20_50_80_offre": ([75, 232, 51, 2], [18, 122, 217, 3], 193), "p20_50_80_offre_betti_corse": ([109, 220, 29, 2], [34, 189, 135, 2], 153),
-            "p20_50_80_offre_betti_france_p1p99": ([58, 235, 63, 4], [33, 197, 126, 4], 83), "p20_50_80_offre_1km": ([75, 233, 50, 2], [18, 123, 216, 3], 192),
-            "p20_50_80_offre_1km_betti_corse": ([108, 221, 29, 2], [33, 193, 132, 2], 151), "p20_50_80_offre_1km_betti_france_p1p99": ([97, 228, 33, 2], [27, 175, 156, 2], 169)})
+        # toutes les autres configurations, à leur lambda par défaut : (prudente, favorable, contrastées) ; recalculés le 2026-11-14 avec Opp3 = (v + g + h) / 3 (article EPS) et Cho1 = exp(- part)
+        # (profils d'Opp3, poids de Betti et lambda recalculés ; les variantes d'Opp3 ne remplacent plus que le terme g)
+        attendu = {
+            "cho1_seul": ([210, 130, 18, 2], [7, 64, 273, 16], 319), "p20_50_80": ([133, 202, 24, 1], [5, 92, 255, 8], 276), "p10_50_90": ([14, 289, 56, 1], [3, 150, 206, 1], 154),
+            "p20_50_80_hybride": ([84, 227, 48, 1], [19, 102, 237, 2], 213), "p10_50_90_hybride": ([14, 292, 54, 0], [3, 122, 235, 0], 184),
+            "cho1_seul_betti_corse": ([156, 170, 29, 5], [55, 184, 116, 5], 157), "cho1_seul_betti_france": ([141, 176, 38, 5], [51, 178, 125, 6], 157),
+            "cho1_seul_betti_france_p1p99": ([143, 181, 31, 5], [48, 180, 126, 6], 162), "p20_50_80_betti_corse": ([110, 216, 33, 1], [35, 204, 120, 1], 138),
+            "p20_50_80_betti_france": ([90, 227, 42, 1], [35, 194, 130, 1], 129), "p20_50_80_betti_france_p1p99": ([100, 224, 34, 2], [33, 195, 130, 2], 141),
+            "p20_50_80_usage": ([109, 199, 50, 2], [20, 139, 197, 4], 191), "p20_50_80_usage_betti_corse": ([155, 164, 39, 2], [38, 194, 125, 3], 165),
+            "p20_50_80_usage_betti_france_p1p99": ([140, 180, 37, 3], [29, 183, 144, 4], 177), "p20_50_80_arret": ([72, 231, 55, 2], [18, 137, 202, 3], 177),
+            "p20_50_80_arret_betti_corse": ([109, 217, 31, 3], [33, 206, 118, 3], 139), "p20_50_80_arret_betti_france_p1p99": ([99, 224, 34, 3], [32, 196, 129, 3], 141),
+            "p20_50_80_offre": ([74, 232, 52, 2], [18, 122, 217, 3], 191), "p20_50_80_offre_betti_corse": ([111, 219, 28, 2], [35, 190, 133, 2], 153),
+            "p20_50_80_offre_betti_france_p1p99": ([100, 227, 31, 2], [32, 182, 144, 2], 156), "p20_50_80_offre_1km": ([74, 233, 51, 2], [18, 123, 216, 3], 190),
+            "p20_50_80_offre_1km_betti_corse": ([110, 220, 28, 2], [34, 194, 130, 2], 151), "p20_50_80_offre_1km_betti_france_p1p99": ([100, 226, 32, 2], [31, 185, 142, 2], 153)}
         for cle, (pru, fav, contr) in attendu.items():
             lam = self.params["configurations"][cle]["lambda"]["defaut"]
             g = self.ref["grille"][f"config={cle};lambda={lam:.2f};veto=aucun;opp2=normal"]
@@ -563,7 +561,7 @@ class ClassesElectreTri(unittest.TestCase):
 
 
 class VariantesOpp3(unittest.TestCase):
-    """Variantes d'Opp3 (opp3_variantes.json) : usage = V + 100 x tc (sans le bonus bus), arrêt = V + 100 x arrêt. L'indice de l'appli et son Opp3 ne sont pas touchés."""
+    """Variantes d'Opp3 (opp3_variantes.json) : Opp3 de l'appli = (v + g + h) / 3 ; chaque variante remplace g : usage = (v + tc + h) / 3, arrêt = (v + arrêt + h) / 3. L'indice de l'appli n'est pas touché."""
 
     @classmethod
     def setUpClass(cls):
@@ -575,30 +573,33 @@ class VariantesOpp3(unittest.TestCase):
 
     def test_v_est_disponible_separement_et_opp3_actuel_se_recompose(self):
         self.assertGreater(self.o["verification_v"]["communes"], 34000)
-        self.assertLess(self.o["verification_v"]["ecart_max_opp3_moins_v_tc_bus"], 1e-9)
+        self.assertLess(self.o["verification_v"]["ecart_max_ancien_opp3_moins_v_tc_bus"], 1e-9)
         self.assertEqual(self.o["communes_avec_bonus_bus"], sorted(n for n, v in self.sc.items() if v["Opp3"]["bus"] > 0))
         self.assertEqual(len(self.o["communes_avec_bonus_bus"]), 4)
         self.assertEqual(len(self.o["corse"]), 360)
         for nom, c in self.o["corse"].items():
             s = self.sc[nom]["Opp3"]
+            h = 1 if c["bus"] else 0
             self.assertAlmostEqual(c["V"], s["voiture"], places=9, msg=nom)
-            self.assertEqual((c["tc"], c["bus"]), (s["tc"] > 0, s["bus"] > 0), nom)
-            self.assertAlmostEqual(c["opp3_actuel"], float(self.data[nom]["Opp3"]), places=9, msg=nom)
-            self.assertAlmostEqual(c["opp3_actuel"], c["V"] + 100 * c["tc"] + 100 * c["bus"], places=9, msg=nom)
-            self.assertAlmostEqual(c["opp3_usage"], c["V"] + 100 * c["tc"], places=9, msg=nom)
-            self.assertAlmostEqual(c["opp3_arret"], c["V"] + 100 * c["arret"], places=9, msg=nom)
-            self.assertAlmostEqual(c["opp3_arret_export"], c["V"] + 100 * c["arret_export"], places=9, msg=nom)
+            self.assertEqual((c["g"], c["bus"]), (s["g"] == 1, s["bus"] == 1), nom)
+            self.assertAlmostEqual(c["opp3_actuel"], float(self.data[nom]["Opp3"]), places=12, msg=nom)
+            self.assertAlmostEqual(c["opp3_actuel"], (c["V"] / 100 + c["g"] + h) / 3, places=12, msg=nom)
+            self.assertAlmostEqual(c["opp3_usage"], (c["V"] / 100 + c["tc"] + h) / 3, places=12, msg=nom)
+            self.assertAlmostEqual(c["opp3_arret"], (c["V"] / 100 + c["arret"] + h) / 3, places=12, msg=nom)
+            self.assertAlmostEqual(c["opp3_arret_export"], (c["V"] / 100 + c["arret_export"] + h) / 3, places=12, msg=nom)
             self.assertTrue((not c["arret_export"]) or c["arret"], f"{nom} : la variante complétée contient celle de l'export seul")
+            self.assertTrue((not c["g"]) or c["arret"], f"{nom} : un arrêt de car ou une gare est un arrêt")
 
     def test_decalages_appliques_aux_valeurs_de_l_appli(self):
-        """delta = Opp3 de la variante moins Opp3 de l'appli : -100 pour les quatre communes du bonus bus (usage), 100 x (arrêt - usager) - 100 x bus (arrêt)."""
+        """delta = Opp3 de la variante moins Opp3 de l'appli = (terme de la variante - g) / 3 : -1/3, 0 ou 1/3 pour les drapeaux (usage, arrêt)."""
         for v in ("usage", "arret", "arret_export", "offre", "offre_1km", "pop_desservie", "nb_arrets"):
             delta = self.o["variantes"][v]["delta"]
             for nom, c in self.o["corse"].items():
                 self.assertAlmostEqual(delta.get(nom, 0.0), c[f"opp3_{v}"] - c["opp3_actuel"], places=9, msg=f"{v} {nom}")
-        usage = self.o["variantes"]["usage"]["delta"]
-        self.assertEqual(sorted(n for n, d in usage.items() if d != 0), self.o["communes_avec_bonus_bus"])
-        self.assertEqual({d for d in usage.values()}, {-100.0}, "usage : seul le bonus bus disparaît (-100)")
+        for v, cle in (("usage", "tc"), ("arret", "arret")):
+            delta = self.o["variantes"][v]["delta"]
+            for nom, c in self.o["corse"].items():
+                self.assertAlmostEqual(delta.get(nom, 0.0), (int(c[cle]) - int(c["g"])) / 3, places=12, msg=f"{v} {nom}")
         for cle in OPP3:
             self.assertEqual(self.params["configurations"][cle]["opp3"]["delta"], self.o["variantes"][OPP3_DE[cle]]["delta"], cle)
         for cle in PRECEDENTES + BETTI:

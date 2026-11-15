@@ -138,19 +138,16 @@ test('fiabilité : habitants de la série, classements limités aux communes d\'
   assert.ok([...tous.meilleures, ...tous.pires].some((e) => evolutionHabitants(d, e.commune) < 100));
 });
 
-test('Opp3 : le détail montre le drapeau, son critère (seuil) et l\'effectif brut ; variante robuste = seuil de 5 personnes', () => {
-  const rob = lireJson('serie_temporelle_robuste.json');
-  const std = evolutionComposantes(d, 'Piazzali', 'Opp3'), r = evolutionComposantes(rob, 'Piazzali', 'Opp3');
-  assert.match(std.intro, /au moins une personne/);
-  assert.match(r.intro, /au moins 5 personnes/);
-  const eff = std.lignes.find((l) => l.libelle.includes('effectif estimé'));
-  assert.ok(eff && eff.contribution === null, 'ligne d\'information sans contribution');
-  assert.equal(eff.v0, d.communes.Piazzali['2016'].composantes.Opp3.actifs_transports);
-  assert.match(std.note, /99 % de la variance/);
-  // une commune au drapeau fragile : effectif entre 0 et 5 -> mention de la variante
-  const fragile = noms.find((c) => { const o = d.communes[c]['2021'].composantes.Opp3; return o.actifs_transports > 0 && o.actifs_transports < 5; });
-  assert.match(evolutionComposantes(d, fragile, 'Opp3').note, /très fragile/);
-  assert.doesNotMatch(evolutionComposantes(rob, fragile, 'Opp3').note, /très fragile/);
+test('Opp3 : le détail montre v, g et h ; seule la motorisation évolue ; contributions = écart ÷ 3', () => {
+  const det = evolutionComposantes(d, 'Bastia', 'Opp3');
+  assert.match(det.intro, /\(v \+ g \+ h\) ÷ 3/);
+  const [v, g, h] = det.lignes;
+  const o0 = d.communes.Bastia['2016'].composantes.Opp3, o1 = d.communes.Bastia['2021'].composantes.Opp3;
+  assert.ok(Math.abs(v.contribution - (o1.part_voiture - o0.part_voiture) / 300) < 1e-12);
+  assert.equal(g.v0, 1); assert.equal(h.v0, 1); assert.equal(g.contribution, 0); assert.equal(h.contribution, 0);
+  const somme = det.lignes.reduce((a, l) => a + l.contribution, 0);
+  assert.ok(Math.abs(somme - (d.communes.Bastia['2021'].indicateurs.Opp3 - d.communes.Bastia['2016'].indicateurs.Opp3)) < 1e-9);
+  assert.match(det.note, /Aucune donnée d'arrêts datée/);
 });
 
 test('série EPCI : un « EPCI » d\'une seule commune retrouve exactement les scores de la commune (mêmes bornes, mêmes p_k) ; moyenne simple et pro rata à la main', () => {

@@ -19,18 +19,18 @@ NODE = shutil.which("node")
 GRAINE = 20261011
 NB_SCENARIOS = 30
 DECOMPOSES = ("Opp3", "Opp4", "Cho1", "Vec2", "Vec3")
-BINAIRES = {("Opp3", "tc"): 100, ("Opp3", "bus"): 1}          # valeur de la composante quand la case est cochée
-ENTIERS = {("Cho1", "personnes_qpv")}
+BINAIRES = {("Opp3", "g"): 1, ("Opp3", "bus"): 1}          # valeur de la composante quand la case est cochée
+ENTIERS = set()
 PARTS = ("Vec3",)
 
 
 def formule(ind, s):
     if ind == "Opp3":
-        return s["voiture"] + (100 if s["tc"] > 0 else 0) + (100 if s["bus"] else 0)
+        return (s["voiture"] / 100 + (1 if s["g"] else 0) + (1 if s["bus"] else 0)) / 3
     if ind == "Opp4":
         return (s["g4"] + s["debit"] + s["fibre"]) / 3
     if ind == "Cho1":
-        return -math.log(s["personnes_qpv"]) if s["personnes_qpv"] > 0 else 0
+        return math.exp(-s["part_qpv"] / 100)            # part en % dans sous_composantes.json
     if ind == "Vec2":
         return (math.exp(-s["pers_piece"]) + s["maisons"]) / 2
     poids = {"stable": 1, "autres": 0.5, "chomeur": 0}

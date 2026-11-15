@@ -1,7 +1,7 @@
 // Onglet « ELECTRE TRI » : chaque commune est rangée dans l'une de 4 classes ordonnées en la comparant à 3 profils (limites de classes) qui sont les quartiles
 // (Q1, médiane, Q3) de la FRANCE métropolitaine (sauf Cho1, voir plus bas) : on mesure la distance au niveau national, pas à la distribution corse. Méthode non compensatoire : une commune passe un profil
 // si une majorité pondérée d'indicateurs (niveau de coupe lambda) le passe ; un veto optionnel empêche un indicateur très mauvais d'être compensé.
-// Configurations (electre_tri_parametres.json) : par défaut p20_50_80_usage_betti_france_p1p99 (percentiles 20-50-80, Cho1 par terciles, Opp3 sans le bonus bus, poids de Betti France P1-P99, seuils constants) ;
+// Configurations (electre_tri_parametres.json) : par défaut p20_50_80_betti_france_p1p99 (percentiles 20-50-80, Cho1 par terciles, Opp3 de l'appli = (v + g + h) / 3, poids de Betti France P1-P99, seuils constants ; avant novembre 2026 : Opp3 « usage ») ;
 // les autres sont des analyses de sensibilité, dont v2 et cho1_haut_seul à seuils propres à chaque profil : p = min(0,30 x écart interquartile ; moitié du plus petit écart avec les profils voisins), q = p / 3.
 // Paramètres : electre_tri_parametres.json (produit par Code/Python/construire_electre_tri.py, qui contient l'implémentation de référence utilisée par les tests).
 // Les indicateurs sont ceux de l'appli (indicateursCommune, curseurs compris) : l'onglet se recalcule quand on modifie une commune. Ne remplace pas l'indice : lecture complémentaire.
@@ -366,7 +366,7 @@ function electreProvenanceHtml() {
     const defaut = electreParams.configuration_defaut === electreEtat.configuration;
     return `<h5>Provenance de la configuration</h5><div class="electre-petit"><strong>${electreEch(cfg.libelle)}</strong>${defaut ? ' (par défaut)' : ' (analyse de sensibilité)'}. ` +
         `Poids des dimensions : ${Object.entries(poidsDim).map(([d, x]) => `${d} ${electrePct(x, 1)}`).join(', ')}. λ par défaut : ${electreFmt(cfg.lambda.defaut)}${cfg.lambda_provisoire ? ' (provisoire : aucune valeur ne respecte la règle de choix)' : ''}, calibré sur ${cfg.calibrage_france.communes.toLocaleString('fr-FR')} communes de France métropolitaine ; les profils sont calculés sur les communes qui ont l'indicateur. ` +
-        `Cho1 n'a pas d'écart interquartile : son écart de référence est fixé à 1 par convention.${cfg.opp3 ? ` ${electreEch(cfg.opp3.description)}` : ''}</div>` +
+        `Cho1 n'a pas d'écart interquartile national (plus de 97 % des communes n'ont pas de quartier prioritaire) : son écart de référence est l'écart interquartile des communes qui en ont un (${electreFmt(cfg.iqr.Cho1)}).${cfg.opp3 ? ` ${electreEch(cfg.opp3.description)}` : ''}</div>` +
         `<div class="electre-table-defile"><table class="electre-table electre-provenance"><tr><th>Critère</th>${noms.map(n => `<th>${electreEch(n)}</th>`).join('')}<th>Poids</th><th>q</th><th>p</th><th>Source</th></tr>${lignes}</table></div>`;
 }
 

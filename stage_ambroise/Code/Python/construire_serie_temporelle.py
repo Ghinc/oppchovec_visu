@@ -14,10 +14,15 @@ Indicateurs (identiques aux deux dates ; recensement INSEE, bases « principaux 
   Opp4  (4G + débit >= 30 Mbit/s + fibre) / 3, en % : 4G = population couverte par au moins un opérateur (cartes ARCEP de mars 2017 et de décembre 2021 x grille INSEE 200 m) ;
         débit = locaux éligibles à 30 Mbit/s (Observatoire THD T4 2016 ; ARCEP Ma connexion internet T4 2021, offres filaires) ; fibre = locaux raccordables FttH (mêmes fichiers) ;
         calculé par construire_opp4_serie.py -> Données/opp4_serie_2016_2021.json.
-  Opp3  part des ménages ayant au moins une voiture (%) + 100 si des actifs occupés vont travailler en transports en commun
-        + 100 pour les 3 villes ayant un réseau de bus (Ajaccio, Bastia, Porto-Vecchio ; inchangé)
-  Cho1  -log(nombre de personnes vivant en quartier prioritaire), 0 sans quartier, comme l'appli, mais sur la géographie QPV de 2015 aux deux dates (Ajaccio, Bastia,
-        Porto-Vecchio) : population 2013 pour 2016 et population 2018 pour 2021 (Données/qpv2015_population.json). La géographie 2024 de l'appli n'est pas utilisée.
+  Opp3  (v + g + h) / 3 comme l'appli (article European Planning Studies, tableau 1 ; opp3_acces.py) : v = part des ménages ayant au moins une voiture (recensement de l'année) ;
+        g = accès au train ou au car : AUCUNE donnée d'arrêts datée n'existe pour 2016 ni 2021 (les premières versions des flux corses sur le Point d'accès national datent de 2022),
+        g est donc celui de l'appli (arrêts de 2026, Données/opp3_acces_corse.json) aux deux dates ; h = 1 pour les 3 villes qui avaient un réseau de bus urbain aux deux dates
+        (Ajaccio, Bastia, Porto-Vecchio ; A Balanina, à L'Île-Rousse, roule depuis mai 2022). g et h étant fixes, Opp3 n'évolue que par v.
+        Jusqu'en novembre 2026 : % voiture + 100 si au moins un actif en transports en commun + 100 pour les 3 villes, avec une variante « robuste » du drapeau (retirée) ;
+        recalcul d'Opp3 seul : recalculer_opp3_serie.py.
+  Cho1  exp(- part de la population municipale vivant en quartier prioritaire), 1 sans quartier, comme l'appli (cho1_part.py), mais sur la géographie QPV de 2015 aux deux dates
+        (Ajaccio, Bastia, Porto-Vecchio) : population en QPV et population municipale de 2013 pour 2016, de 2018 pour 2021 (Données/qpv2015_population.json). La géographie 2024
+        de l'appli n'est pas utilisée. Jusqu'en novembre 2026 : -log(nombre de personnes en QPV), 0 sans quartier ; recalcul de Cho1 seul : recalculer_cho1_serie.py.
   Cho2  part des Français de 18 ans et plus (proxy du droit de vote) parmi la population de 16 ans et plus (%), guide BRRISE (Bourdeau-Lepage, 2020), comme l'indice courant :
         étrangers de 18-24 ans = étrangers de 15-24 ans (NAT1) x part des 18-24 ans parmi les 15-24 ans de la commune (POP1B) ; Français 18+ = population 18+ - étrangers 18+
         (cho2_droit_de_vote.py). Jusqu'en novembre 2026 : 100 - étrangers 18+ (facteur 0,7) / population totale (étiquette Git indice-courant-v2-cho2-pop-totale).
@@ -55,24 +60,22 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from cho1_part import cho1
+from opp3_acces import g_corse, opp3
+
 from calculer_diversite_jour import effectifs_jour
 from cho2_droit_de_vote import cho2, effectifs_nat1_long, effectifs_pop1b_long
 
 RACINE = Path(__file__).resolve().parents[2]
 GEOJSON = RACINE / "Données" / "Commune_Corse.geojson"
 SORTIE = Path(__file__).resolve().parent.parent / "WEB" / "serie_temporelle.json"
-SORTIE_ROBUSTE = Path(__file__).resolve().parent.parent / "WEB" / "serie_temporelle_robuste.json"
-# Drapeau « transports en commun » d'Opp3 : +100 si des actifs occupés vont travailler en transports en commun. Définition de l'appli : au moins une personne (seuil 0).
-# Or l'effectif est une estimation du recensement, de l'ordre d'UNE personne pour la plupart des petites communes (médiane 1,1 pour les 78 communes dont le drapeau change entre 2016 et 2021) :
-# ce drapeau change de statut pour 78 communes sur 360 et fait varier Opp de ± 4 points. Variante « robuste » : drapeau levé seulement à partir de SEUIL_TRANSPORTS_ROBUSTE personnes.
-SEUIL_TRANSPORTS_ROBUSTE = 5
 ANNEES = (2016, 2021)
 INDICATEURS = ["Opp1", "Opp2", "Opp3", "Opp4", "Cho1", "Cho2", "Vec1", "Vec2", "Vec3", "Vec4"]
 DIMENSIONS = {"Opp": ["Opp1", "Opp2", "Opp3", "Opp4"], "Cho": ["Cho1", "Cho2"], "Vec": ["Vec1", "Vec2", "Vec3", "Vec4"]}
 QPV = RACINE / "Données" / "qpv2015_population.json"
 VEC4 = RACINE / "Données" / "vec4_serie_2016_2021.json"
 OPP4 = RACINE / "Données" / "opp4_serie_2016_2021.json"
-VILLES_RESEAU_BUS = {"2A004", "2B033", "2A247"}
+VILLES_RESEAU_BUS = {"2A004", "2B033", "2A247"}            # h d'Opp3 aux deux dates (A Balanina, L'Île-Rousse : depuis mai 2022)
 ALPHA, BETA = 2.5, 1.5
 
 
@@ -115,7 +118,14 @@ def opp2_nuit_jour(nuit, jour):
     return ((dn + dj) / 2).rename("Opp2"), comp
 
 
-def indicateurs_recensement(dossier, an, seuil_transports=0):
+def indicateur_mobilite(part_voiture):
+    """Opp3 = (v + g + h) / 3 à partir de la part des ménages avec voiture (en %, Series indexée par code) ; g de l'appli (arrêts 2026), h = VILLES_RESEAU_BUS. Renvoie (valeur, composantes)."""
+    g = pd.Series(g_corse()).reindex(part_voiture.index).astype(int)
+    h = pd.Series(part_voiture.index.isin(VILLES_RESEAU_BUS).astype(int), index=part_voiture.index)
+    return opp3(part_voiture, g, h), pd.DataFrame({"part_voiture": part_voiture, "acces_train_car": g, "reseau_bus": h}, index=part_voiture.index)
+
+
+def indicateurs_recensement(dossier, an):
     """Renvoie (indicateurs, composantes) : DataFrame des indicateurs et dictionnaire {indicateur: DataFrame de ses composantes, une ligne par commune}."""
     a = str(an)[2:]
     P = lambda s: f"P{a}_{s}"
@@ -137,14 +147,10 @@ def indicateurs_recensement(dossier, an, seuil_transports=0):
     d = lire_base_cc(trouver(dossier, "evol-struct"), [f"C{a}_POP15P_CS{i}" for i in range(1, 9)])
     out["Opp2"] = diversite(d)
     comp["Opp2"] = pd.DataFrame(d.to_numpy(), index=d.index, columns=[f"cs{i}" for i in range(1, 9)])
-    # --- Opp3 : voiture + transports en commun + réseau de bus
+    # --- Opp3 : (voiture + accès au train ou au car + bus régulier) / 3
     d = lire_base_cc(trouver(dossier, "log"), [P("RP"), P("NPER_RP"), P("NBPI_RP"), P("RP_SDB"), P("RPMAISON"), P("RP_VOIT1P")])
-    ce = lire_base_cc(trouver(dossier, "carac"), [P("ACTOCC15P_COMMUN"), P("NSAL15P")] + [f"P{a}_{s}SAL15P_{k}" for s in "HF" for k in ("CDI", "CDD", "INTERIM", "EMPAID", "APPR")])
-    tc = ce[P("ACTOCC15P_COMMUN")]
-    drapeau_tc = (tc > 0) if seuil_transports == 0 else (tc >= seuil_transports)          # seuil 0 : au moins une personne (définition de l'appli)
-    out["Opp3"] = 100 * d[P("RP_VOIT1P")] / d[P("RP")] + 100 * drapeau_tc + 100 * out.index.isin(VILLES_RESEAU_BUS)
-    comp["Opp3"] = pd.DataFrame({"part_voiture": 100 * d[P("RP_VOIT1P")] / d[P("RP")], "transport_commun": 100.0 * drapeau_tc,
-                                 "reseau_bus": 100.0 * out.index.isin(VILLES_RESEAU_BUS), "actifs_transports": tc}, index=d.index)
+    ce = lire_base_cc(trouver(dossier, "carac"), [P("NSAL15P")] + [f"P{a}_{s}SAL15P_{k}" for s in "HF" for k in ("CDI", "CDD", "INTERIM", "EMPAID", "APPR")])
+    out["Opp3"], comp["Opp3"] = indicateur_mobilite(100 * d[P("RP_VOIT1P")] / d[P("RP")])
     # --- Vec2
     ppp = d[P("NPER_RP")] / d[P("NBPI_RP")]
     out["Vec2"] = (np.exp(-ppp) + d[P("RPMAISON")] / d[P("RP")]) / 2
@@ -215,10 +221,13 @@ def indicateur_revenu_fiscal(dossier):
 
 
 def indicateur_qpv(codes, an):
-    """Cho1 : -log(nombre de personnes vivant en quartier prioritaire de la commune), 0 sans quartier (comme l'appli) ; géographie QPV 2015 aux deux dates."""
-    pers = {c: v["personnes_qpv"].get(str(an), 0) for c, v in json.loads(QPV.read_text(encoding="utf-8"))["communes"].items()}
-    p = pd.Series([float(pers.get(c, 0)) for c in codes], index=codes)
-    return pd.Series([-math.log(x) if x > 0 else 0.0 for x in p], index=codes, name="Cho1"), pd.DataFrame({"personnes_qpv": p})
+    """Cho1 = exp(- part de la population municipale vivant en quartier prioritaire), 1 sans quartier (comme l'appli) ; géographie QPV 2015 aux deux dates,
+    population en QPV et population municipale de la même année (2013 pour 2016, 2018 pour 2021)."""
+    q = json.loads(QPV.read_text(encoding="utf-8"))["communes"]
+    pers = pd.Series([float(q[c]["personnes_qpv"][str(an)]) if c in q else 0.0 for c in codes], index=codes)
+    pop = pd.Series([float(q[c]["population_municipale"][str(an)]) if c in q else float("nan") for c in codes], index=codes)
+    part = (pers / pop).where(pers > 0, 0.0)
+    return part.map(cho1).rename("Cho1"), pd.DataFrame({"personnes_qpv": pers, "population": pop.fillna(0.0), "part_qpv": part})
 
 
 def indicateur_services(noms_par_code, codes, an):
@@ -248,13 +257,13 @@ def pk_betti(scores):
     return (brut / brut.sum()).tolist()
 
 
-def calculer(source, seuil_transports=0):
+def calculer(source):
     source = Path(source)
     noms = {f["properties"]["code"]: f["properties"]["nom"] for f in json.loads(GEOJSON.read_text(encoding="utf-8"))["features"]}
     brut, estimees, composantes = {}, {}, {}
     for an in ANNEES:
         dossier = source / str(an)
-        t, comp = indicateurs_recensement(dossier, an, seuil_transports)
+        t, comp = indicateurs_recensement(dossier, an)
         t["Cho2"], comp["Cho2"] = indicateur_nationalite(dossier)
         cs = comp["Opp2"][[f"cs{i}" for i in range(1, 9)]]
         t["Opp2"], comp["Opp2"] = opp2_nuit_jour(cs, effectifs_jour(source, list(t.index), cs["cs7"], an))     # nuit : habitants ; jour : actifs à leur commune de travail + retraités
@@ -272,10 +281,10 @@ def calculer(source, seuil_transports=0):
             sys.exit(f"{an} : communes ou valeurs manquantes (écart communes {sorted(set(noms) ^ set(t.index))[:5]}, NaN {t.isna().sum().to_dict()})")
         brut[an] = t.loc[list(noms)]
         composantes[an] = {k: v.loc[list(noms)] for k, v in comp.items()}
-    return assembler(noms, brut, estimees, composantes, seuil_transports)
+    return assembler(noms, brut, estimees, composantes)
 
 
-def assembler(noms, brut, estimees, composantes, seuil_transports=0):
+def assembler(noms, brut, estimees, composantes):
     """Normalisation, indice, Jenks et mise en forme à partir des indicateurs bruts de chaque année (brut[an] : DataFrame communes x indicateurs)."""
     # normalisation commune aux deux années
     tout = pd.concat(brut.values())
@@ -302,7 +311,7 @@ def assembler(noms, brut, estimees, composantes, seuil_transports=0):
                                       "scores_0_10": {v: float(resultat[an].loc[code, v]) for v in ("OppChoVec", "Opp", "Cho", "Vec")},
                                       "vec1_departementale": bool(estimees[an][code]),
                                       "composantes": {k: {col: round(float(v.loc[code, col]), 6) for col in v.columns} for k, v in composantes[an].items()}}
-    return {"annees": list(ANNEES), "opp3_seuil_transports": seuil_transports, "indicateurs": INDICATEURS, "dimensions": DIMENSIONS,
+    return {"annees": list(ANNEES), "indicateurs": INDICATEURS, "dimensions": DIMENSIONS,
             "p_k_betti": dict(zip(DIMENSIONS, pk)), "seuils_jenks": seuils, "seuils_jenks_variation": seuils_variation,
             "echelle": {k: [float(lo[k]), float(hi[k])] for k in INDICATEURS},
             "exclus": {},
@@ -314,9 +323,6 @@ def main():
         sys.exit(__doc__)
     donnees = calculer(sys.argv[1])
     SORTIE.write_text(json.dumps(donnees, indent=1, ensure_ascii=False), encoding="utf-8")
-    robuste = calculer(sys.argv[1], SEUIL_TRANSPORTS_ROBUSTE)
-    SORTIE_ROBUSTE.write_text(json.dumps(robuste, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"variante robuste (drapeau transports en commun à partir de {SEUIL_TRANSPORTS_ROBUSTE} personnes) : {SORTIE_ROBUSTE}")
     c = donnees["communes"]
     for an in ANNEES:
         v = [x[str(an)]["scores_0_10"]["OppChoVec"] for x in c.values()]

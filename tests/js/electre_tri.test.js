@@ -57,7 +57,7 @@ test('paramètres : poids qui somment à 1, 3 profils croissants par configurati
   assert.ok(Math.abs(params.criteres.reduce((s, c) => s + c.poids, 0) - 1) < 1e-12);
   assert.equal(params.classes.length, 4);
   assert.deepEqual(Object.keys(params.configurations), CONFIGS);
-  assert.equal(params.configuration_defaut, 'p20_50_80_usage_betti_france_p1p99');
+  assert.equal(params.configuration_defaut, 'p20_50_80_betti_france_p1p99');
   for (const c of params.criteres) assert.ok(c.provenance && c.provenance.length > 20, `${c.cle} : provenance`);
   const cho1 = profilsFrance.cho1_v2;
   for (const [cle, cfg] of Object.entries(params.configurations)) {
@@ -75,9 +75,9 @@ test('paramètres : poids qui somment à 1, 3 profils croissants par configurati
     for (const lignes of [cfg.calibrage_france.resultats, cfg.calibrage_france.resultats_veto]) for (const r of lignes) for (const k of ['pessimiste', 'optimiste']) assert.ok(Math.abs(r[k].reduce((s, x) => s + x, 0) - 100) < 0.5, `${cle} ${k} λ=${r.lambda}`);
     assert.ok(cfg.lambda.min <= cfg.lambda.defaut && cfg.lambda.defaut <= cfg.lambda.max, cle);
   }
-  assert.deepEqual(params.configurations.quartiles_bruts.profils.Cho1, [0, 0, 0]);
-  for (const cle of ['v2', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI, ...OPP3]) assert.deepEqual(params.configurations[cle].profils.Cho1, [cho1.tercile_bas, cho1.tercile_haut, 0], cle);
-  assert.deepEqual(params.configurations.cho1_haut_seul.profils.Cho1, [cho1.pire_valeur_france, cho1.pire_valeur_france, 0]);
+  assert.deepEqual(params.configurations.quartiles_bruts.profils.Cho1, [1, 1, 1]);
+  for (const cle of ['v2', 'cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI, ...OPP3]) assert.deepEqual(params.configurations[cle].profils.Cho1, [cho1.tercile_bas, cho1.tercile_haut, 1], cle);
+  assert.deepEqual(params.configurations.cho1_haut_seul.profils.Cho1, [cho1.pire_valeur_france, cho1.pire_valeur_france, 1]);
   // poids de l'indice : 1/12 par indicateur de Opp et de Vec, 1/6 par indicateur de Cho
   for (const c of params.criteres) assert.ok(Math.abs(c.poids - (c.dimension === 'Cho' ? 1 / 6 : 1 / 12)) < 1e-12, c.cle);
 });
@@ -139,9 +139,9 @@ test('poids : égaux entre dimensions pour les huit configurations précédentes
 test('les jeux de la référence : 17 d\'origine, 24 de la v2, ceux des cinq configurations de la v3 et des six configurations « betti »', () => {
   const g = Object.values(reference.grille);
   assert.equal(g.filter((x) => !x.config).length, 17);
-  assert.equal(g.filter((x) => x.config === 'v2' || x.config === 'cho1_haut_seul').length, 26);
+  assert.equal(g.filter((x) => x.config === 'v2' || x.config === 'cho1_haut_seul').length, 28);     // v2 : lambda provisoire en plus depuis Opp3 = (v + g + h) / 3
   for (const cle of ['cho1_seul', 'p20_50_80', 'p10_50_90', 'p20_50_80_hybride', 'p10_50_90_hybride', ...BETTI]) assert.ok(g.filter((x) => x.config === cle).length >= 12, cle);
-  assert.equal(g.filter((x) => !BETTI.includes(x.config) && !OPP3.includes(x.config)).length, 105, 'les jeux des versions précédentes (cho1_haut_seul a son lambda provisoire en plus)');
+  assert.equal(g.filter((x) => !BETTI.includes(x.config) && !OPP3.includes(x.config)).length, 107, 'les jeux des versions précédentes (cho1_haut_seul et v2 ont leur lambda provisoire en plus)');
   for (const cle of OPP3) assert.ok(g.filter((x) => x.config === cle).length >= 12, cle);
 });
 
@@ -237,11 +237,12 @@ test('configurations « Opp3 » : le décalage de la variante s\'ajoute à l\'Op
     a.forEach((x, m) => { if (m !== j) assert.equal(x, valeurs[i][m]); });
     assert.deepEqual(E.electreAjuster(valeurs[k], 'Cristinacce', params, { configuration: cle }), valeurs[k].map((x, m) => (m === j ? x + (d.Cristinacce || 0) : x)), cle);
   }
-  assert.equal(opp3Variantes.variantes.usage.delta.Ajaccio, -100, 'usage : Ajaccio perd le bonus bus');
+  assert.equal(opp3Variantes.variantes.usage.delta.Ajaccio, undefined, 'usage : Ajaccio a un usager et un accès, pas de décalage');
+  assert.ok(Math.abs(opp3Variantes.variantes.usage.delta.Alata - 1 / 3) < 1e-12, 'usage : Alata a un usager mais ni car ni train (+1/3)');
   for (const cle of [...PRECEDENTES, ...BETTI]) assert.equal(E.electreAjuster(valeurs[i], 'Ajaccio', params, { configuration: cle }), valeurs[i], cle);
   // valeur modifiée par un curseur : le décalage s'y ajoute
-  const v = valeurs[i].slice(); v[j] += 7;
-  assert.equal(E.electreAjuster(v, 'Ajaccio', params, { configuration: 'p20_50_80_usage' })[j], valeurs[i][j] + 7 - 100);
+  const k2 = communes.indexOf('Alata'), v = valeurs[k2].slice(); v[j] += 0.01;
+  assert.equal(E.electreAjuster(v, 'Alata', params, { configuration: 'p20_50_80_usage' })[j], valeurs[k2][j] + 0.01 + opp3Variantes.variantes.usage.delta.Alata);
 });
 
 test('tirages : Dirichlet de somme 1 et de moyenne alpha / somme(alpha) ; gamma de moyenne alpha', () => {

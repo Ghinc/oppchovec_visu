@@ -372,8 +372,7 @@
                 <option value="Vec">Vécu (Vec)</option>
               </select>
             </label>
-            <label class="evolution-option" title="Les évolutions des communes de moins de 100 habitants dépendent de quelques personnes (écart-type de la variation de l'indice : 1,03 point sous 100 habitants, contre 0,81 à partir de 1 000 ; corrélation de l'indice entre les deux dates : 0,45 contre 0,94)"><input type="checkbox" id="evolution-griser"> Griser les communes de moins de 100 habitants</label>
-            <label class="evolution-option" title="Le drapeau « transports en commun » d'Opp3 (+100 points) repose sur un effectif de l'ordre d'une personne dans la plupart des petites communes : il change de statut pour 78 communes sur 360. Variante : drapeau levé à partir de 5 personnes (27 communes changent)."><input type="checkbox" id="evolution-robuste"> Opp3 robuste (≥ 5 actifs en transports en commun)</label>
+            <label class="evolution-option" title="Les évolutions des communes de moins de 100 habitants dépendent de quelques personnes (écart-type de la variation de l'indice : 1,01 point sous 100 habitants, contre 0,86 à partir de 1 000 ; corrélation de l'indice entre les deux dates : 0,58 contre 0,93)"><input type="checkbox" id="evolution-griser"> Griser les communes de moins de 100 habitants</label>
             <span class="evolution-resume-zone">
               <button type="button" id="evolution-bouton-resume" class="evolution-bouton" aria-expanded="false" aria-controls="evolution-resume">Résumé chiffré ▾</button>
               <div id="evolution-resume" class="evolution-resume evolution-popover" hidden>Chargement…</div>
@@ -406,7 +405,8 @@
                 Chaque indicateur est agrégé par EPCI, puis passe par la même chaîne de calcul que les communes (mêmes bornes, mêmes pondérations p<sub>k</sub>, même échelle 0-10, mêmes classes de Jenks) : un EPCI est directement comparable à une commune.
                 <strong>Pro rata du nombre d'habitants</strong> : moyenne des communes pondérée par leur population <em>au millésime de chaque indicateur</em> (2023 pour tous les indicateurs issus du recensement, pour Opp4, Vec1 et Vec4 — dernière population publiée —, et 2020 pour Cho1).
                 <strong>Moyenne simple</strong> : chaque commune compte pour 1, quelle que soit sa taille.
-                Précaution : une moyenne de valeurs communales n'est exacte que pour les indicateurs additifs ; pour Opp2 (indice de Theil), Vec1 (revenu fiscal moyen par foyer), Opp3 (somme de composantes et d'indicatrices) et Cho1 (logarithme du nombre de personnes en quartier prioritaire) c'est une approximation ; l'écart entre les deux méthodes est surtout visible sur Cho1 dans les agglomérations.
+                Cho1 au pro rata est exact : exp(− habitants de l'EPCI en quartier prioritaire ÷ population de l'EPCI en 2020), ce qui revient à moyenner les parts des communes pondérées par leur population 2020.
+                Précaution : une moyenne de valeurs communales n'est exacte que pour les indicateurs additifs ; pour Opp2 (indice de Theil), Vec1 (revenu fiscal moyen par foyer), Opp3 (moyenne d'une part et de deux indicatrices 0/1 : en moyenne pondérée, g et h deviennent la part de la population qui vit dans une commune desservie), et pour Cho1 en moyenne simple, c'est une approximation.
               </span>
             </span>
             <label class="epci-choix"><input type="checkbox" id="epci-prorata" checked> Pro rata du nombre d'habitants <span class="epci-petit">(décoché : moyenne simple)</span></label>

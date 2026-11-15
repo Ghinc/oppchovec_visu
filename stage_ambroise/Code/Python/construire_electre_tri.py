@@ -10,17 +10,19 @@ Deux règles d'affectation : pessimiste (la classe est celle du plus haut profil
 Configuration par défaut de l'onglet : CONFIG_DEFAUT (rapport « ELECTRE TRI : justification de la configuration par défaut »), les autres restent sélectionnables comme analyses de sensibilité. Huit premières configurations (CONFIGURATIONS) : les trois premières décrites ci-dessous sont celles de la version 2, les cinq autres (version 3) testent des profils
 plus écartés avec des seuils inchangés : cho1_seul (quartiles nationaux, Cho1 corrigé seul, seuils constants), p20_50_80 et p10_50_90 (percentiles nationaux comme profils, seuils constants),
 p20_50_80_hybride et p10_50_90_hybride (idem, mais p réduit au demi-écart entre profils pour les seuls profils qui violent encore la condition de séparation) :
-  v2               profils = quartiles nationaux, sauf Cho1 (terciles des communes qui ont un quartier prioritaire, puis 0) ; seuils q et p propres à chaque profil
-  quartiles_bruts  la version précédente : 3 quartiles nationaux pour tous les indicateurs (Cho1 : 0, 0, 0), q et p constants (0,10 et 0,30 fois l'écart interquartile)
-  cho1_haut_seul   comme v2, mais Cho1 ne compte qu'au profil du haut (0) : aux deux autres, le profil de Cho1 est la pire valeur de France, que toutes les communes passent
+  v2               profils = quartiles nationaux, sauf Cho1 (terciles des communes qui ont un quartier prioritaire, puis 1) ; seuils q et p propres à chaque profil
+  quartiles_bruts  la version précédente : 3 quartiles nationaux pour tous les indicateurs (Cho1 : 1, 1, 1), q et p constants (0,10 et 0,30 fois l'écart interquartile)
+  cho1_haut_seul   comme v2, mais Cho1 ne compte qu'au profil du haut (1) : aux deux autres, le profil de Cho1 est la pire valeur de France, que toutes les communes passent
 
-Six configurations « Opp3 : usage / arrêt » (analyse de sensibilité, CONFIGS_OPP3) : p20_50_80 avec l'Opp3 sans le bonus bus (`usage`) ou avec la présence d'un arrêt (`arret`) et trois jeux de poids
-(égaux, Betti Corse, Betti France P1-P99, recalculés avec cet Opp3). Profils d'Opp3, écart interquartile, poids et décalage par commune corse : Données/electre_tri/opp3_variantes.json (opp3_variantes.py).
+Configurations « Opp3 » (analyse de sensibilité, CONFIGS_OPP3) : p20_50_80 où le terme g d'Opp3 = (v + g + h) / 3 est remplacé par l'usage des transports en commun (`usage`,
+l'ancienne définition), la présence d'un arrêt quelconque (`arret`) ou la part de la population proche d'un arrêt (`offre`, `offre_1km`), avec trois jeux de poids
+(égaux, Betti Corse, Betti France P1-P99, recalculés avec cet Opp3). Jusqu'en novembre 2026, la configuration par défaut était p20_50_80_usage_betti_france_p1p99 (Opp3 « usage » sans bonus bus). Profils d'Opp3, écart interquartile, poids et décalage par commune corse : Données/electre_tri/opp3_variantes.json (opp3_variantes.py).
 L'indice de l'application et son Opp3 ne changent pas : dans l'onglet, l'Opp3 d'une commune corse est celui de l'application plus le décalage de la variante.
 
 Seuils propres à chaque profil (guide de Mousseau et al., section 2.2.4 : la condition de séparation g(b_h+1) - p(b_h+1) >= g(b_h) + p(b_h) doit tenir) :
   p_j(b_h) = min(0,30 x écart interquartile_j ; la moitié du plus petit écart entre g_j(b_h) et les profils voisins), q_j(b_h) = p_j(b_h) / 3, veto v_j = 3 x écart interquartile_j.
-Cho1 n'a pas d'écart interquartile (Q1 = Q3 = 0) : son écart de référence est fixé à 1 par convention.
+Cho1 = exp(- part de la population en quartier prioritaire) n'a pas d'écart interquartile national (Q1 = Q3 = 1) : son écart de référence est l'écart interquartile des communes
+qui ont un quartier prioritaire (bloc cho1_v2 de profils_france.json) ; jusqu'en novembre 2026 (Cho1 = -ln du nombre de personnes), il était fixé à 1.
 
 Écrit :
   Code/WEB/electre_tri_parametres.json            paramètres lus par l'appli (Code/WEB/electre_tri.js)
@@ -62,7 +64,21 @@ NOMS = {
     "Vec1": ("Revenu", "Avoir un revenu décent"), "Vec2": ("Logement", "Avoir un logement décent"),
     "Vec3": ("Emploi stable", "Avoir un emploi stable"), "Vec4": ("Services", "Être proche des services de la vie courante (20 minutes en voiture)"),
 }
-IQR_CHO1 = 1.0                  # Cho1 : Q1 = médiane = Q3 = 0 ; on prend 1 point de log-population comme écart de référence
+# Cho1 = exp(- part en QPV) : Q1 = médiane = Q3 = 1 en France ; l'écart de référence est l'écart interquartile des communes qui ont un quartier prioritaire
+# (bloc cho1_v2 de profils_france.json, calibrer_electre_tri_france.py). Jusqu'en novembre 2026 (Cho1 = -ln du nombre de personnes) : 1 par convention.
+_ECART_CHO1 = {}
+
+
+def iqr_cho1():
+    """Écart de référence de Cho1 (relu si profils_france.json a changé)."""
+    chemin = DONNEES / "profils_france.json"
+    cle = chemin.stat().st_mtime_ns
+    if cle not in _ECART_CHO1:
+        _ECART_CHO1.clear()
+        _ECART_CHO1[cle] = float(json.loads(chemin.read_text(encoding="utf-8"))["cho1_v2"]["ecart_reference"])
+    return _ECART_CHO1[cle]
+
+
 LAMBDA_BORNES = {"min": 0.50, "max": 0.85, "pas": 0.01}
 LAMBDAS_CALIBRAGE = [round(0.50 + 0.05 * k, 2) for k in range(8)]          # 0,50 à 0,85 par pas de 0,05
 LAMBDA_QUARTILES_BRUTS = 0.70                                                 # valeur de la version précédente, conservée
@@ -73,33 +89,33 @@ TOLERANCE = 1e-12
 CONFIGURATIONS = {
     "v2": {
         "libelle": "Profils v2 (par défaut)", "seuils_par_profil": True, "mode": "par_profil", "cho1": "terciles", "pct": None,
-        "description": "Quartiles nationaux pour tous les indicateurs, sauf Cho1 : terciles des communes de France qui ont un quartier prioritaire, puis 0 (pas de quartier). "
+        "description": "Quartiles nationaux pour tous les indicateurs, sauf Cho1 : terciles des communes de France qui ont un quartier prioritaire, puis 1 (pas de quartier). "
                        "Seuils d'indifférence et de préférence propres à chaque profil, de sorte que les profils restent bien séparés.",
     },
     "quartiles_bruts": {
         "libelle": "Quartiers bruts (version précédente)", "seuils_par_profil": False, "mode": "constants", "cho1": "quartiles", "pct": None,
-        "description": "Les trois quartiles nationaux pour tous les indicateurs (Cho1 : 0, 0, 0) et des seuils constants (0,10 et 0,30 fois l'écart interquartile). "
+        "description": "Les trois quartiles nationaux pour tous les indicateurs (Cho1 : 1, 1, 1) et des seuils constants (0,10 et 0,30 fois l'écart interquartile). "
                        "Version précédente, gardée pour comparer : certains profils y sont trop rapprochés (Cho1 agit comme un veto caché).",
     },
     "cho1_haut_seul": {
         "libelle": "Cho1 seulement au profil du haut", "seuils_par_profil": True, "mode": "par_profil", "cho1": "haut_seul", "pct": None,
-        "description": "Comme v2, mais Cho1 ne compte qu'au profil du haut (0, pas de quartier prioritaire) : aux deux profils du bas, le profil de Cho1 est la pire valeur de France, "
+        "description": "Comme v2, mais Cho1 ne compte qu'au profil du haut (1, pas de quartier prioritaire) : aux deux profils du bas, le profil de Cho1 est la pire valeur de France, "
                        "que toutes les communes passent. Variante de sensibilité.",
     },
     # ---- version 3 : profils plus écartés, seuils inchangés (Cho1 garde les terciles de la v2)
     "cho1_seul": {
         "libelle": "Cho1 corrigé seul", "seuils_par_profil": False, "mode": "constants", "cho1": "terciles", "pct": None,
-        "description": "Quartiles nationaux pour tous les indicateurs sauf Cho1 (terciles des communes avec quartier prioritaire, puis 0) et seuils constants (0,10 et 0,30 écart interquartile) : "
+        "description": "Quartiles nationaux pour tous les indicateurs sauf Cho1 (terciles des communes avec quartier prioritaire, puis 1) et seuils constants (0,10 et 0,30 écart interquartile) : "
                        "isole l'effet de la seule correction de Cho1.",
     },
     "p20_50_80": {
         "libelle": "Percentiles 20-50-80", "seuils_par_profil": False, "mode": "constants", "cho1": "terciles", "pct": (20, 80),
-        "description": "Profils = percentiles 20, 50 et 80 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). "
+        "description": "Profils = percentiles 20, 50 et 80 des communes de France métropolitaine (Cho1 : terciles puis 1), seuils constants sans réduction (0,10 et 0,30 écart interquartile). "
                        "Certains profils violent encore la condition de séparation.",
     },
     "p10_50_90": {
         "libelle": "Percentiles 10-50-90", "seuils_par_profil": False, "mode": "constants", "cho1": "terciles", "pct": (10, 90),
-        "description": "Profils = percentiles 10, 50 et 90 des communes de France métropolitaine (Cho1 : terciles puis 0), seuils constants sans réduction (0,10 et 0,30 écart interquartile). "
+        "description": "Profils = percentiles 10, 50 et 90 des communes de France métropolitaine (Cho1 : terciles puis 1), seuils constants sans réduction (0,10 et 0,30 écart interquartile). "
                        "Certains profils violent encore la condition de séparation.",
     },
     "p20_50_80_hybride": {
@@ -113,7 +129,7 @@ CONFIGURATIONS = {
                        "les autres gardent q = 0,10 et p = 0,30 écart interquartile.",
     },
 }
-CONFIG_DEFAUT = "p20_50_80_usage_betti_france_p1p99"
+CONFIG_DEFAUT = "p20_50_80_betti_france_p1p99"              # Opp3 de l'appli (article EPS, novembre 2026) ; avant : p20_50_80_usage_betti_france_p1p99
 CONFIGS_V2 = ["v2", "quartiles_bruts", "cho1_haut_seul"]
 CONFIGS_AVANT_BETTI = list(CONFIGURATIONS)                     # les huit configurations des versions 2 et 3, à poids égaux entre dimensions
 
@@ -136,11 +152,11 @@ for _base in ("cho1_seul", "p20_50_80"):
 # l'Opp3 d'une commune corse est celui de l'appli (curseurs compris) plus le décalage de la variante (opp3.delta de electre_tri_parametres.json).
 LIBELLES_OPP3 = {"usage": "Opp3 : usage", "arret": "Opp3 : arrêt (analyse de sensibilité)", "offre": "Opp3 : offre de transport (500 m)", "offre_1km": "Opp3 : offre de transport (1 km, sensibilité)"}
 DESCRIPTIONS_OPP3 = {
-    "usage": " Opp3 = part des ménages avec voiture + 100 si des actifs vont travailler en transports en commun (indice d'origine, sans le bonus « réseau de bus urbain »).",
-    "arret": " Opp3 = part des ménages avec voiture + 100 si la commune a au moins un arrêt desservi (export des arrêts de transport en France, sans le bonus « réseau de bus urbain »). Analyse de sensibilité.",
-    "offre": " Opp3 = part des ménages avec voiture + 100 x part de la population qui habite à moins de 500 m d'un lieu d'arrêt (grille de population de 200 m, lieux d'arrêt de l'export des arrêts de transport en France ; "
-             "sans le bonus « réseau de bus urbain »). Variante principale de l'offre de transport.",
-    "offre_1km": " Opp3 = part des ménages avec voiture + 100 x part de la population qui habite à moins de 1 km d'un lieu d'arrêt (sans le bonus « réseau de bus urbain »). Sensibilité au rayon.",
+    "usage": " Opp3 = (v + u + h) / 3 : le terme g (accès au train ou au car) est remplacé par u = 1 si au moins un actif va travailler en transports en commun (ancienne définition).",
+    "arret": " Opp3 = (v + a + h) / 3 : le terme g est remplacé par a = 1 si la commune a au moins un arrêt desservi, réseaux urbains compris (export des arrêts de transport en France). Analyse de sensibilité.",
+    "offre": " Opp3 = (v + s + h) / 3 : le terme g est remplacé par s = part de la population qui habite à moins de 500 m d'un lieu d'arrêt (grille de population de 200 m, lieux d'arrêt de l'export des arrêts "
+             "de transport en France). Variante de l'offre de transport.",
+    "offre_1km": " Opp3 = (v + s + h) / 3, s = part de la population qui habite à moins de 1 km d'un lieu d'arrêt. Sensibilité au rayon.",
 }
 POIDS_OPP3 = ("egaux", "betti_corse", "betti_france_p1p99")
 CONFIGS_OPP3 = []
@@ -240,15 +256,15 @@ def violations_separation(prof, p, noms=INDICATEURS):
 
 
 def profils_cho1(profils_json, mode):
-    """Les trois profils de Cho1 selon la configuration : quartiles (0, 0, 0), terciles puis 0, ou pire valeur de France (deux fois) puis 0."""
+    """Les trois profils de Cho1 selon la configuration : quartiles (1, 1, 1), terciles puis 1, ou pire valeur de France (deux fois) puis 1."""
     if mode == "quartiles":
         f = profils_json["profils"]["Cho1"]
         return [f["q1"], f["mediane"], f["q3"]]
     c = profils_json["cho1_v2"]
     if mode == "terciles":
-        return [c["tercile_bas"], c["tercile_haut"], 0.0]
+        return [c["tercile_bas"], c["tercile_haut"], 1.0]
     if mode == "haut_seul":
-        return [c["pire_valeur_france"], c["pire_valeur_france"], 0.0]
+        return [c["pire_valeur_france"], c["pire_valeur_france"], 1.0]
     raise ValueError(mode)
 
 
@@ -279,7 +295,7 @@ def parametres_numeriques(profils_france, q_frac=Q_FRAC, p_frac=P_FRAC, v_frac=N
     mode = mode or ("par_profil" if par_profil else "constants")
     prof = np.array([[profils_france[k]["q1"], profils_france[k]["mediane"], profils_france[k]["q3"]] for k in INDICATEURS]).T
     iqr = np.array([profils_france[k]["q3"] - profils_france[k]["q1"] for k in INDICATEURS])
-    iqr[I_CHO1] = IQR_CHO1
+    iqr[I_CHO1] = iqr_cho1()
     for k, v_ in (iqr_surcharge or {}).items():          # écart interquartile propre à la configuration (variantes d'Opp3)
         iqr[INDICATEURS.index(k)] = v_
     for k, b in (autres or {}).items():
@@ -421,7 +437,7 @@ def configuration_json(cle, profils_json, calibrage):
         "noms_profils": [f"{'Q1' if bas == 25 else 'P' + str(bas)} national", "Médiane nationale", f"{'Q3' if haut == 75 else 'P' + str(haut)} national"],
         "noms_profils_courts": ["Q1" if bas == 25 else f"P{bas}", "médiane", "Q3" if haut == 75 else f"P{haut}"],
         "violations_separation": [{"cle": k, "profil": h, "marge": m} for k, h, m in violations_separation(prof, p)],
-        "seuils": {"q_frac": Q_FRAC, "p_frac": P_FRAC, "v_frac": V_FRAC, "iqr_cho1": IQR_CHO1},
+        "seuils": {"q_frac": Q_FRAC, "p_frac": P_FRAC, "v_frac": V_FRAC, "iqr_cho1": iqr_cho1()},
         "profils": {k: [float(x) for x in prof[:, i]] for i, k in enumerate(INDICATEURS)},
         "iqr": {k: float(iqr[i]) for i, k in enumerate(INDICATEURS)},
         "q": {k: [float(x) for x in q[:, i]] for i, k in enumerate(INDICATEURS)},
@@ -481,7 +497,7 @@ def main():
     configurations = {cle: configuration_json(cle, profils_json, calibrage) for cle in CONFIGURATIONS}
     parametres = {
         "version": 2,
-        "description": "Paramètres de l'onglet ELECTRE TRI : profils = quartiles de la France métropolitaine (Cho1 : terciles des communes avec quartier prioritaire, puis 0), poids de l'indice, "
+        "description": "Paramètres de l'onglet ELECTRE TRI : profils = quartiles de la France métropolitaine (Cho1 : terciles des communes avec quartier prioritaire, puis 1), poids de l'indice, "
                        "seuils propres à chaque profil. Trois configurations dont la configuration par défaut. Généré par Code/Python/construire_electre_tri.py.",
         "genere_a_partir_de": "Données/electre_tri/profils_france.json et calibrage_france.json",
         "configuration_defaut": CONFIG_DEFAUT, "configurations": configurations,

@@ -45,9 +45,9 @@ scores de dimension (mode « Betti », mode par défaut de l'appli).
 
 | Champ | Valeur dans `data_scores_0_10.json` | Recalcul indépendant (tests) | Différence |
 |------------|---------------|-------------|------------|
-| **OppChoVec** | 0.593487 | 0.593487 | **0.000000** |
+| **OppChoVec** | 0.813288 | 0.813288 | **0.000000** |
 | **Score_Opp** | 0.877489 | 0.877489 | **0.000000** |
-| **Score_Cho** | 0.361791 | 0.361791 | **0.000000** |
+| **Score_Cho** | 0.639807 | 0.639807 | **0.000000** |
 | **Score_Vec** | 0.519077 | 0.519077 | **0.000000** |
 
 ## Si vous observez des différences
@@ -99,7 +99,7 @@ L'indice courant a été **entièrement reconstruit** à partir de sources offic
 | Opp2 | diversité sociale = (diversité de nuit + diversité de jour) ÷ 2, chacune = 1 − indice de Theil ÷ ln n (plus haut = plus diversifié, maximum 1) ; nuit : 8 catégories socioprofessionnelles des habitants de 15 ans et plus ; jour : 6 groupes d'actifs occupés à leur commune de travail + retraités | INSEE, base Évolution et structure de la population ; fichier détail Mobilités professionnelles | recensement 2023 |
 | Opp3 | % de ménages avec au moins une voiture + 100 si des actifs occupés vont travailler en transports en commun (au moins une personne) + 100 pour Ajaccio, Bastia, Porto-Vecchio, L'Île-Rousse (réseaux de bus, transport.data.gouv.fr) | INSEE, bases Logement et Caractéristiques de l'emploi | recensement 2023 |
 | Opp4 | (4G + débit ≥ 30 Mbit/s + fibre) / 3, en % ; 4G = population couverte par au moins un opérateur (cartes ARCEP × grille de population de 200 m) ; débit et fibre = locaux éligibles, offres filaires | ARCEP, couvertures théoriques et « Ma connexion internet » | T4 2024 |
-| Cho1 | −log(personnes vivant en quartier prioritaire), 0 sans quartier | INSEE, population communale en QPV 2024 | référence 1er janvier 2020, publiée en 2025 |
+| Cho1 | exp(− part de la population municipale vivant en quartier prioritaire), part entre 0 et 1, 1 sans quartier (article European Planning Studies, tableau 1 ; `cho1_part.py`). Jusqu'en novembre 2026 : −log(personnes en quartier prioritaire), 0 sans quartier | INSEE, population municipale en QPV 2024 ÷ population municipale 2020 (séries historiques de population) | QPV : référence 1er janvier 2020, publiée en 2025 ; population : 2020 |
 | Cho2 | % de Français de 18 ans et plus (proxy du droit de vote) parmi les 16 ans et plus (âge de travailler), guide BRRISE 2020 ; étrangers 18-24 ans estimés selon la structure d'âge de la commune (`cho2_droit_de_vote.py`) | INSEE, tables NAT1 et POP1 | recensement 2023 |
 | Vec1 | **revenu fiscal moyen par foyer fiscal** (revenu fiscal de référence total ÷ nombre de foyers fiscaux) ; 8 communes sous secret statistique : moyenne du département | DGFiP, IRCOM | revenus 2024 |
 | Vec2 | (exp(−personnes par pièce) + part de maisons) / 2 | INSEE, base Logement | recensement 2023 |
@@ -136,7 +136,7 @@ recensement de l'INSEE (millésimes 2016 et 2021, qui ne se recouvrent pas : enq
 | Vec2 | (exp(-personnes par pièce) + part de maisons) / 2 : même définition que l'indice courant v2 (salle de bain et chauffage retirés) | 0,95 |
 | Vec3 | stabilité de l'emploi : chômeurs 0, autres contrats (CDD, intérim, emplois aidés, apprentis) 0,5, CDI et non-salariés 1 : même définition que l'indice courant v2 | 0,57 |
 | Opp4 | (4G + débit ≥ 30 Mbit/s + fibre) ÷ 3 : 4G = population couverte par au moins un opérateur (cartes ARCEP mars 2017 et décembre 2021 × grille de population INSEE de 200 m) ; débit et fibre = locaux éligibles (Observatoire France Très Haut Débit T4 2016 ; ARCEP « Ma connexion internet » T4 2021) | 0,40 |
-| Cho1 | −log(personnes en quartier prioritaire), géographie 2015 aux deux dates, populations 2013 et 2018 | 0,999 |
+| Cho1 | exp(− part de la population en quartier prioritaire), géographie 2015 aux deux dates : population en QPV et population municipale de 2013 (pour 2016) et de 2018 (pour 2021) ; recalcul seul : `recalculer_cho1_serie.py` | 0,979 (géographie 2015 contre 2024 : Ajaccio a 2 877 habitants en QPV en 2018, 5 778 en 2020 dans la géographie 2024) |
 | Vec4 | nombre d'équipements de la BPE accessibles en 20 minutes (OSRM, même réseau routier), 147 types présents et géolocalisés en 2016 et 2021 (pharmacies et gynécologues recodés rapprochés) | 0,996 |
 
 Pour Opp2, Opp3 (voiture), Vec3, les effectifs retrouvent ceux des fichiers actuels (arrondis à l'entier près) ; la correspondance exacte des définitions a été vérifiée commune par commune
@@ -165,7 +165,7 @@ les tables NAT1 et POP1B et le fichier IRCOM (revenus) de l'année. 2016 : `base
 - **Opp2** : 0 à 1 (moyenne des diversités de nuit et de jour, chacune = 1 − indice de Theil ÷ ln n ; plus haut = plus diversifié ; observé de 0,19 à 0,91)
 - **Opp3** : 0 à 300 (mobilité : % de ménages avec voiture, +100 si transports en commun, +100 si réseau de bus urbain)
 - **Opp4** : 0 à 100 (connectivité : moyenne de la 4G, du débit de 30 Mbit/s et de la fibre, en %)
-- **Cho1** : -10 à 0 (-log du nombre de personnes en quartier prioritaire ; 0 si aucune)
+- **Cho1** : 0 à 1 (exp(− part de la population en quartier prioritaire) ; 1 si aucune ; observé de 0,796 (Bastia) à 1)
 - **Cho2** : 0 à 100 (proxy du droit de vote : part des Français de 18 ans et plus parmi les 16 ans et plus, en %)
 - **Vec1** : 10000 à 60000 (revenu fiscal moyen par foyer fiscal, en € ; observé 12 746 à 56 621)
 - **Vec2** : 0 à 1 (qualité du logement)

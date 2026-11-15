@@ -143,8 +143,10 @@ class DescriptionsDeLInterface(unittest.TestCase):
 
     def test_descriptions_conformes_aux_formules(self):
         for bloc in (self.fr, self.en):
-            self.assertIn("log(", self.desc(bloc, "Cho1"))
-            self.assertNotIn("exp(", self.desc(bloc, "Cho1"), "Cho1 est −log(nombre de personnes), pas exp(−pourcentage)")
+            # Cho1 = exp(− part de la population en QPV), part entre 0 et 1 (article European Planning Studies) ; plus −log du nombre de personnes (avant novembre 2026)
+            self.assertIn("exp(", self.desc(bloc, "Cho1"))
+            self.assertNotIn("log(", self.desc(bloc, "Cho1"), "Cho1 est exp(− part), plus −log(nombre de personnes)")
+            self.assertTrue(any(m in self.desc(bloc, "Cho1") for m in ("entre 0 et 1", "between 0 and 1")), "la part est entre 0 et 1, pas en %")
             opp4 = self.desc(bloc, "Opp4").lower()
             self.assertIn("4g", opp4)
             self.assertTrue("fibre" in opp4 or "fiber" in opp4, "Opp4 = moyenne de 4G, haut débit ET fibre")

@@ -1,0 +1,368 @@
+{
+ "avant": {
+  "configuration": "p20_50_80_usage_betti_france_p1p99",
+  "lambda": 0.65,
+  "lambda_provisoire": false,
+  "poids_dimensions": {
+   "Opp": 0.3999316840493411,
+   "Cho": 0.2611931373399292,
+   "Vec": 0.33887517861072963
+  },
+  "cho1": {
+   "profils": [
+    -8.49125976726608,
+    -7.521678339749625,
+    0.0
+   ],
+   "q": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "p": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "ecart_reference": 1.0
+  },
+  "violations_separation": [
+   {
+    "cle": "Opp1",
+    "profil": 1,
+    "marge": -0.003512872570658354
+   },
+   {
+    "cle": "Opp2",
+    "profil": 2,
+    "marge": -0.014809970904891223
+   },
+   {
+    "cle": "Opp3",
+    "profil": 2,
+    "marge": -3.894734560710097
+   },
+   {
+    "cle": "Opp4",
+    "profil": 2,
+    "marge": -1.4349799439951822
+   },
+   {
+    "cle": "Cho2",
+    "profil": 2,
+    "marge": -0.37547186000444843
+   },
+   {
+    "cle": "Vec1",
+    "profil": 1,
+    "marge": -577.5810893885741
+   },
+   {
+    "cle": "Vec2",
+    "profil": 2,
+    "marge": -0.010764692537464149
+   },
+   {
+    "cle": "Vec3",
+    "profil": 2,
+    "marge": -0.0035328546373716296
+   },
+   {
+    "cle": "Vec4",
+    "profil": 1,
+    "marge": -414.0
+   }
+  ],
+  "france": {
+   "communes": 34689,
+   "pessimiste_pct": [
+    7.0,
+    39.4,
+    44.4,
+    9.2
+   ],
+   "incomparables_pct": 23.2
+  },
+  "corse": {
+   "pessimiste": [
+    133,
+    188,
+    36,
+    3
+   ],
+   "optimiste": [
+    29,
+    179,
+    148,
+    4
+   ],
+   "contrastes": 175,
+   "spearman_classe_indice": 0.7049939289706703,
+   "kendall_classe_indice": 0.5863228229825861
+  },
+  "villes": {
+   "Ajaccio": {
+    "pessimiste": 1,
+    "optimiste": 2
+   },
+   "Bastia": {
+    "pessimiste": 1,
+    "optimiste": 1
+   },
+   "Porto-Vecchio": {
+    "pessimiste": 2,
+    "optimiste": 2
+   }
+  }
+ },
+ "apres": {
+  "configuration": "p20_50_80_usage_betti_france_p1p99",
+  "lambda": 0.65,
+  "lambda_provisoire": false,
+  "poids_dimensions": {
+   "Opp": 0.4064527462313538,
+   "Cho": 0.2512676980332179,
+   "Vec": 0.34227955573542823
+  },
+  "cho1": {
+   "profils": [
+    0.784076077806641,
+    0.8742559749568221,
+    1.0
+   ],
+   "q": [
+    0.013208008830564966,
+    0.013208008830564966,
+    0.013208008830564966
+   ],
+   "p": [
+    0.03962402649169489,
+    0.03962402649169489,
+    0.03962402649169489
+   ],
+   "ecart_reference": 0.13208008830564966
+  },
+  "violations_separation": [
+   {
+    "cle": "Opp1",
+    "profil": 1,
+    "marge": -0.003512872570658354
+   },
+   {
+    "cle": "Opp2",
+    "profil": 2,
+    "marge": -0.014809970904891223
+   },
+   {
+    "cle": "Opp3",
+    "profil": 2,
+    "marge": -3.894734560710097
+   },
+   {
+    "cle": "Opp4",
+    "profil": 2,
+    "marge": -1.4349799439951822
+   },
+   {
+    "cle": "Cho2",
+    "profil": 2,
+    "marge": -0.37547186000444843
+   },
+   {
+    "cle": "Vec1",
+    "profil": 1,
+    "marge": -577.5810893885741
+   },
+   {
+    "cle": "Vec2",
+    "profil": 2,
+    "marge": -0.010764692537464149
+   },
+   {
+    "cle": "Vec3",
+    "profil": 2,
+    "marge": -0.0035328546373716296
+   },
+   {
+    "cle": "Vec4",
+    "profil": 1,
+    "marge": -414.0
+   }
+  ],
+  "france": {
+   "communes": 34689,
+   "pessimiste_pct": [
+    6.9,
+    39.7,
+    44.2,
+    9.1
+   ],
+   "incomparables_pct": 23.0
+  },
+  "corse": {
+   "pessimiste": [
+    140,
+    180,
+    37,
+    3
+   ],
+   "optimiste": [
+    29,
+    183,
+    144,
+    4
+   ],
+   "contrastes": 177,
+   "spearman_classe_indice": 0.713567633360436,
+   "kendall_classe_indice": 0.5921702756309407
+  },
+  "villes": {
+   "Ajaccio": {
+    "pessimiste": 2,
+    "optimiste": 2
+   },
+   "Bastia": {
+    "pessimiste": 1,
+    "optimiste": 1
+   },
+   "Porto-Vecchio": {
+    "pessimiste": 2,
+    "optimiste": 2
+   }
+  }
+ },
+ "communes_qui_changent": [
+  {
+   "commune": "Ajaccio",
+   "avant": [
+    1,
+    2
+   ],
+   "apres": [
+    2,
+    2
+   ]
+  },
+  {
+   "commune": "Aregno",
+   "avant": [
+    1,
+    2
+   ],
+   "apres": [
+    1,
+    1
+   ]
+  },
+  {
+   "commune": "Carpineto",
+   "avant": [
+    0,
+    2
+   ],
+   "apres": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Casamaccioli",
+   "avant": [
+    1,
+    1
+   ],
+   "apres": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Cozzano",
+   "avant": [
+    1,
+    1
+   ],
+   "apres": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Croce",
+   "avant": [
+    1,
+    1
+   ],
+   "apres": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Lopigna",
+   "avant": [
+    0,
+    2
+   ],
+   "apres": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Noceta",
+   "avant": [
+    1,
+    2
+   ],
+   "apres": [
+    0,
+    2
+   ]
+  },
+  {
+   "commune": "Sampolo",
+   "avant": [
+    1,
+    2
+   ],
+   "apres": [
+    0,
+    2
+   ]
+  },
+  {
+   "commune": "Santo-Pietro-di-Tenda",
+   "avant": [
+    0,
+    2
+   ],
+   "apres": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Stazzona",
+   "avant": [
+    1,
+    1
+   ],
+   "apres": [
+    0,
+    1
+   ]
+  },
+  {
+   "commune": "Tox",
+   "avant": [
+    1,
+    2
+   ],
+   "apres": [
+    0,
+    2
+   ]
+  }
+ ]
+}

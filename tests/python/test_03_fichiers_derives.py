@@ -245,9 +245,9 @@ class FichiersAnnexes(unittest.TestCase):
     def test_sous_composantes_recomposent_les_indicateurs(self):
         sc = charger_json(WEB / "sous_composantes.json")
         formules = {
-            "Opp3": lambda s: s["voiture"] + (100 if s["tc"] > 0 else 0) + (100 if s["bus"] else 0),
+            "Opp3": lambda s: (s["voiture"] / 100 + (1 if s["g"] else 0) + (1 if s["bus"] else 0)) / 3,
             "Opp4": lambda s: (s["g4"] + s["debit"] + s["fibre"]) / 3,
-            "Cho1": lambda s: -__import__("math").log(s["personnes_qpv"]) if s["personnes_qpv"] > 0 else 0,
+            "Cho1": lambda s: __import__("math").exp(-s["part_qpv"] / 100),                 # part en % dans le fichier, entre 0 et 1 dans la formule
             "Vec2": lambda s: (__import__("math").exp(-s["pers_piece"]) + s["maisons"]) / 2,
             "Vec3": lambda s: (s["stable"] * 1 + s["autres"] * 0.5 + s["chomeur"] * 0) / (s["stable"] + s["autres"] + s["chomeur"]),
         }
@@ -273,7 +273,7 @@ class FichiersAnnexes(unittest.TestCase):
             jour = diversite([x["Opp2"][f"j{i}"] for i in range(1, 8)])
             self.assertAlmostEqual((nuit + jour) / 2, d["Opp2"], delta=1e-3, msg=c)
             o3 = x["Opp3"]
-            self.assertAlmostEqual(o3["voiture"] + (100 if o3["tc_actifs"] > 0 else 0) + o3["bus"], d["Opp3"], delta=1e-3, msg=c)
+            self.assertAlmostEqual((o3["voiture"] / 100 + o3["g"] + o3["bus"]) / 3, d["Opp3"], delta=1e-6, msg=c)      # details_calcul arrondit à 6 décimales
             o4 = x["Opp4"]
             self.assertAlmostEqual((o4["g4"] + o4["debit"] + o4["fibre"]) / 3, d["Opp4"], delta=1e-3, msg=c)
             c2 = x["Cho2"]

@@ -78,13 +78,28 @@ test('EPCI réels : scores finis dans l\'échelle des communes, deux méthodes d
     for (const v of Object.values(r)) for (const k of ['oppchovec', 'opp', 'cho', 'vec']) assert.ok(Number.isFinite(v[k]) && v[k] > -1 && v[k] < 11, `${k} = ${v[k]}`);
   }
   const ajaccio = agreg.epci.find((e) => e.nom.includes('Pays Ajaccien')).siren;
-  assert.ok(Math.abs(p[ajaccio].oppchovec - s[ajaccio].oppchovec) > 0.1, 'les deux méthodes diffèrent pour l\'agglomération d\'Ajaccio');
+  // depuis Cho1 = exp(- part en QPV) (novembre 2026), l'indice de l'agglomération d'Ajaccio diffère peu entre les deux méthodes (les écarts de Cho et d'Opp se compensent) :
+  // on vérifie ses dimensions, et l'indice de l'agglomération de Bastia
+  assert.ok(['opp', 'cho', 'vec'].some((d) => Math.abs(p[ajaccio][d] - s[ajaccio][d]) > 1), 'les deux méthodes diffèrent pour l\'agglomération d\'Ajaccio');
+  const bastia = agreg.epci.find((x) => x.nom === 'CA de Bastia').siren;
+  assert.ok(Math.abs(p[bastia].oppchovec - s[bastia].oppchovec) > 0.1, 'les deux méthodes diffèrent pour l\'agglomération de Bastia');
   // moyenne simple recalculée à la main pour un EPCI
   const e = agreg.epci.find((x) => x.nom.includes('Cap Corse'));
   const moyenne = Object.keys(e.communes).reduce((t, c) => t + data[c].Opp2, 0) / e.nb_communes;
   assert.ok(proche(s[e.siren].agregats.Indicateur_Opp2, moyenne), 'Opp2 simple = moyenne arithmétique des 18 communes');
   const w = Object.entries(e.communes).reduce((t, [c, v]) => t + v.pop.Opp2 * data[c].Opp2, 0) / Object.values(e.communes).reduce((t, v) => t + v.pop.Opp2, 0);
   assert.ok(proche(p[e.siren].agregats.Indicateur_Opp2, w), 'Opp2 pro rata = moyenne pondérée par la population 2021');
+});
+
+test('Cho1 au pro rata : valeur exacte de l\'EPCI = exp(- habitants en QPV / population 2020), d\'après les composantes brutes', () => {
+  const src = JSON.parse(require('node:fs').readFileSync(path.join(WEB, '..', '..', 'Données', 'indice_v2', 'sources_indice_v2.json'), 'utf8')).communes;
+  for (const e of agreg.epci) {
+    const indic = Object.fromEntries(Object.keys(e.communes).map((c) => [c, { Indicateur_Cho1: data[c].Cho1 }]));
+    const agg = epciAgreger(indic, [e], true)[e.siren].Indicateur_Cho1;
+    const qpv = Object.keys(e.communes).reduce((t, c) => t + src[c].Cho1.personnes_qpv, 0);
+    const popu = Object.keys(e.communes).reduce((t, c) => t + src[c].Cho1.population_2020, 0);
+    assert.ok(proche(agg, Math.exp(-qpv / popu), 1e-12), `${e.nom} : ${agg} contre ${Math.exp(-qpv / popu)}`);
+  }
 });
 
 test('poids d\'une commune dans l\'agrégation : somme = 1 ; pro rata = part de la population du millésime ; simple = 1 / nombre de communes', () => {
@@ -107,7 +122,10 @@ test('poids d\'une commune dans l\'agrégation : somme = 1 ; pro rata = part de 
     const agg = epciAgreger(indic, [e], prorata)[e.siren];
     for (const k of EPCI_INDICATEURS) {
       const w = epciPoids(e, k, prorata);
-      assert.ok(proche(agg['Indicateur_' + k], Object.keys(e.communes).reduce((t, c) => t + w[c] * data[c][k], 0), 1e-9), k);
+      // Cho1 au pro rata : valeur exacte exp(- somme des poids x parts), la part d'une commune étant -ln Cho1 (novembre 2026)
+      const attendu = prorata && k === 'Cho1' ? Math.exp(-Object.keys(e.communes).reduce((t, c) => t + w[c] * -Math.log(data[c][k]), 0))
+        : Object.keys(e.communes).reduce((t, c) => t + w[c] * data[c][k], 0);
+      assert.ok(proche(agg['Indicateur_' + k], attendu, 1e-9), k);
     }
   }
   // Ajaccio pèse plus de 80 % de son agglomération en pro rata

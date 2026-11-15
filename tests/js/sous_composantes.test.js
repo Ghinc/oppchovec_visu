@@ -121,7 +121,7 @@ test('un brouillon non validé est abandonné quand on affiche une autre commune
   assert.deepEqual(photo(app), depart);
 });
 
-test('case à cocher du réseau de bus : -100 points sur Opp3 et seule la commune concernée change', async () => {
+test('case à cocher du réseau de bus : h passe de 1 à 0, -1/3 sur Opp3, et seule la commune concernée change', async () => {
   const app = await chargerApp();
   const depart = photo(app);
   const { inputs } = afficherCommune(app, 'Bastia');
@@ -130,7 +130,7 @@ test('case à cocher du réseau de bus : -100 points sur Opp3 et seule la commun
   app.ev("majSousComposante('Indicateur_Opp3', 'bus')");
   app.ev("recalculerIndice('Bastia')");
   const apres = photo(app);
-  assert.ok(proche(apres.ind.Bastia.Indicateur_Opp3, depart.ind.Bastia.Indicateur_Opp3 - 100));
+  assert.ok(proche(apres.ind.Bastia.Indicateur_Opp3, depart.ind.Bastia.Indicateur_Opp3 - 1 / 3, 1e-12));
   assert.ok(apres.indice.Bastia < depart.indice.Bastia);
   assert.deepEqual(Object.keys(depart.indice).filter((c) => c !== 'Bastia' && depart.indice[c] !== apres.indice[c]), []);
 });
@@ -150,8 +150,8 @@ test("domaine observé : un indicateur recalculé qui dépasserait le maximum co
   const app = await chargerApp();
   const max = app.ev("bornesRef.max['Indicateur_Opp3']");
   const sansBus = (c) => !app.ev(`sousComposantesOrigine[${JSON.stringify(c)}].Indicateur_Opp3.bus`);
-  // une commune sans bus dont l'Opp3 dépasserait le maximum corse une fois le bus coché (+100)
-  const candidate = communes.find((c) => sansBus(c) && data[c].Opp3 + 100 > max + 1);
+  // une commune sans bus dont l'Opp3 dépasserait le maximum corse une fois le bus coché (+1/3)
+  const candidate = communes.find((c) => sansBus(c) && data[c].Opp3 + 1 / 3 > max + 0.005);
   assert.ok(candidate, 'aucune commune ne permet ce scénario : revoir le test');
   const depart = photo(app);
   const { inputs } = afficherCommune(app, candidate);

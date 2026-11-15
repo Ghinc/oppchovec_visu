@@ -63,8 +63,11 @@ class IndicateursDepuisLesComposantes(unittest.TestCase):
             return (nuit + jour) / 2
         self.verifier("Opp2", f)
 
-    def test_opp3_voiture_transports_bus(self):
-        self.verifier("Opp3", lambda c: c["Opp3"]["voiture"] + (100 if c["Opp3"]["tc_actifs"] > 0 else 0) + c["Opp3"]["bus"])
+    def test_opp3_voiture_acces_bus(self):
+        """Opp3 = (v + g + h) / 3 (article EPS) ; g = au moins un arrêt de car ou une gare, conforme au détail des arrêts."""
+        self.verifier("Opp3", lambda c: (c["Opp3"]["voiture"] / 100 + c["Opp3"]["g"] + c["Opp3"]["bus"]) / 3)
+        for nom, c in self.v2.items():
+            self.assertEqual(c["Opp3"]["g"], int(c["Opp3"]["arrets_car"] > 0 or bool(c["Opp3"]["gares"])), nom)
 
     def test_opp3_les_quatre_communes_a_reseau_de_bus(self):
         villes = {nom for nom, c in self.v2.items() if c["Opp3"]["bus"] > 0}
@@ -77,9 +80,15 @@ class IndicateursDepuisLesComposantes(unittest.TestCase):
                 self.assertTrue(0 <= c["Opp4"][k] <= 100)
 
     def test_cho1_quartiers_prioritaires(self):
-        self.verifier("Cho1", lambda c: -math.log(c["Cho1"]["personnes_qpv"]) if c["Cho1"]["personnes_qpv"] > 0 else 0)
+        """Cho1 = exp(− part), part = personnes en QPV / population municipale 2020 (article European Planning Studies, tableau 1 ; part entre 0 et 1)."""
+        self.verifier("Cho1", lambda c: math.exp(-c["Cho1"]["personnes_qpv"] / c["Cho1"]["population_2020"]))
+        for nom, c in self.v2.items():
+            self.assertAlmostEqual(c["Cho1"]["part_qpv"], c["Cho1"]["personnes_qpv"] / c["Cho1"]["population_2020"], 12, nom)
+            self.assertTrue(0 <= c["Cho1"]["part_qpv"] < 1, nom)
         avec = {nom: c["Cho1"]["personnes_qpv"] for nom, c in self.v2.items() if c["Cho1"]["personnes_qpv"] > 0}
-        self.assertEqual(avec, {"Ajaccio": 5778, "Porto-Vecchio": 1127, "Bastia": 11027})          # INSEE, population communale en QPV 2024
+        self.assertEqual(avec, {"Ajaccio": 5778, "Porto-Vecchio": 1127, "Bastia": 11027})          # INSEE, population municipale en QPV 2024 (au 1er janvier 2020)
+        pop = {nom: self.v2[nom]["Cho1"]["population_2020"] for nom in avec}
+        self.assertEqual(pop, {"Ajaccio": 72647, "Porto-Vecchio": 11040, "Bastia": 48296})         # INSEE, séries historiques, population municipale 2020
 
     def test_cho2_francais_18_ans_et_plus_parmi_les_16_ans_et_plus(self):
         """Cho2 = 100 x Français 18+ / pop 16+ (guide BRRISE 2020) ; étrangers 18-24 = étrangers 15-24 x pop 18-24 / pop 15-24 (structure d'âge de la commune)."""

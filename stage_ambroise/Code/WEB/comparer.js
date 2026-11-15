@@ -255,8 +255,13 @@ function initialiserOngletComparer() {
 // ---------- Pondération jouable (Opp, Cho, Vec) ----------
 const COMPARER_CURSEURS = ['comparer-p-opp', 'comparer-p-cho', 'comparer-p-vec'];
 
+// Poids exacts du dernier positionnement par bouton (Betti, égaux, retour) : les curseurs sont au millième, et l'arrondi suffit à inverser deux communes presque à égalité
+// (Morosaglia et Bastia aux poids de Betti, novembre 2026). Tant que les curseurs n'ont pas bougé, on garde donc les poids exacts.
+let comparerPoidsPlaces = null;     // { valeurs: positions entières des curseurs, poids: poids exacts normalisés }
+
 function comparerLirePoids() {
     const v = COMPARER_CURSEURS.map(id => Number(document.getElementById(id).value));
+    if (comparerPoidsPlaces && comparerPoidsPlaces.valeurs.every((x, i) => x === v[i])) return comparerPoidsPlaces.poids.slice();
     const somme = v.reduce((a, b) => a + b, 0);
     return somme > 0 ? v.map(x => x / somme) : [1 / 3, 1 / 3, 1 / 3];
 }
@@ -268,6 +273,8 @@ function comparerAfficherPoids() {
 
 function comparerPositionnerCurseurs(p) {
     COMPARER_CURSEURS.forEach((id, i) => { document.getElementById(id).value = Math.round(p[i] * 1000); });
+    const somme = p.reduce((a, b) => a + b, 0);
+    comparerPoidsPlaces = { valeurs: COMPARER_CURSEURS.map(id => Number(document.getElementById(id).value)), poids: p.map(x => x / somme) };
     comparerAfficherPoids();
 }
 
