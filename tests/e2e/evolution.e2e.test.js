@@ -132,14 +132,18 @@ test('Évolution : 3 cartes de 360 communes aux bonnes couleurs, fiche au clic, 
     }
     const variation = (nom, v) => d.communes[nom]['2021'].scores_0_10[v] - d.communes[nom]['2016'].scores_0_10[v];
     // carte d'évolution : classes de Jenks des variations ; la classe qui contient 0 est blanche
-    const sv = d.seuils_jenks_variation.OppChoVec;
-    const zero = classeDe(0, [0, ...sv, 10]);
+    const { seuils: sv, ajoutes } = await page.evaluate(() => evolutionSeuilsVariationAffiches(evolutionDonnees, 'OppChoVec'));     // Jenks + seuil -0,5 (reculs en rouge)
+    assert.deepEqual(ajoutes, [-0.5], 'indice : seuil -0,5 ajouté, sinon les reculs seraient dans la classe neutre');
+    for (const x of d.seuils_jenks_variation.OppChoVec) assert.ok(sv.includes(x), `seuil de Jenks ${x} conservé`);
+    const zero = classeDe(0, [-99, ...sv, 99]);
     const couleursVar = await page.evaluate((s) => evolutionCouleursVariation(s), sv);
     assert.equal(couleursVar[zero], '#f0f0f0');
     for (const nom of communes) assert.equal(cv[nom], couleursVar[classeDe(variation(nom, 'OppChoVec'), [-99, ...sv, 99])], `variation ${nom}`);
     // la légende donne les 5 classes avec leurs bornes
     const leg = (await page.locator('#evolution-legende-variation').innerText()).replace(/\s+/g, ' ');
-    assert.ok(leg.includes('Jenks') && leg.includes('(contient 0)'), leg);
+    assert.ok(leg.includes('Jenks') && leg.includes('(contient 0)') && leg.includes('tout recul de plus de 0,5 point en rouge'), leg);
+    // toute commune en recul de plus de 0,5 point (résumé chiffré) est rouge
+    for (const nom of communes) if (variation(nom, 'OppChoVec') < -0.5) assert.match(cv[nom], /^#(b2182b|d6604d|ef8a62|f6b79a)$/, `recul ${nom}`);
     for (const x of sv) assert.ok(leg.includes(Math.abs(x).toFixed(2).replace('.', ',')), `${x} dans « ${leg} »`);
 
     // résumé affiché = moyennes du fichier

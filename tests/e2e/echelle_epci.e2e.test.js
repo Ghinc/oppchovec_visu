@@ -111,7 +111,7 @@ test('Échelle EPCI : l\'onglet Évolution passe aux EPCI (19 polygones, série 
     const verif = await page.evaluate(() => {
       const d = evolutionDonnees, palette = colorsJenks, ok = { niveaux: true, variation: true };
       evolutionCouches.a1.eachLayer((l) => { const v = d.communes[l._evolutionNom]['2021'].scores_0_10.OppChoVec; if (l.options.fillColor !== palette[evolutionClasse(v, d.seuils_jenks.OppChoVec)]) ok.niveaux = false; });
-      evolutionCouches.variation.eachLayer((l) => { const c = d.communes[l._evolutionNom]; const v = c['2021'].scores_0_10.OppChoVec - c['2016'].scores_0_10.OppChoVec; if (l.options.fillColor !== evolutionCouleursVariation(d.seuils_jenks_variation.OppChoVec)[evolutionClasse(v, d.seuils_jenks_variation.OppChoVec)]) ok.variation = false; });
+      evolutionCouches.variation.eachLayer((l) => { const c = d.communes[l._evolutionNom]; const v = c['2021'].scores_0_10.OppChoVec - c['2016'].scores_0_10.OppChoVec; const sv = evolutionSeuilsVariationAffiches(d, 'OppChoVec').seuils; if (l.options.fillColor !== evolutionCouleursVariation(sv)[evolutionClasse(v, sv)]) ok.variation = false; });
       return ok;
     });
     assert.deepEqual(verif, { niveaux: true, variation: true });

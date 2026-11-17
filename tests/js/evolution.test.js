@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { lireJson, WEB } = require('./helpers/outils');
-const { evolutionCalcul, evolutionDetails, evolutionComposantes, evolutionClasse, evolutionCouleursVariation, evolutionValeur, evolutionVariation, evolutionResume, EVOLUTION_SEUILS_VARIATION, EVOLUTION_NEUTRE } = require(path.join(WEB, 'evolution.js'));
+const { evolutionSeuilsVariationAffiches, evolutionCalcul, evolutionDetails, evolutionComposantes, evolutionClasse, evolutionCouleursVariation, evolutionValeur, evolutionVariation, evolutionResume, EVOLUTION_SEUILS_VARIATION, EVOLUTION_NEUTRE } = require(path.join(WEB, 'evolution.js'));
 
 const d = lireJson('serie_temporelle.json');
 const noms = Object.keys(d.communes);
@@ -71,6 +71,32 @@ test('carte d\'évolution : la classe de Jenks qui contient 0 est neutre, rouge 
   // cas général : zéro dans la 1re ou la dernière classe, ou dans la classe du milieu
   assert.deepEqual(evolutionCouleursVariation([1, 2, 3, 4]).slice(0, 1), [EVOLUTION_NEUTRE]);
   assert.equal(evolutionCouleursVariation([-4, -3, -2, -1]).at(-1), EVOLUTION_NEUTRE);
+});
+
+test("carte d'évolution affichée : seuil ±0,5 ajouté quand la classe de 0 le dépasse ; tout recul de plus de 0,5 point est rouge, toute progression de plus de 0,5 bleue", () => {
+  const ROUGE = /^#(b2182b|d6604d|ef8a62|f6b79a)$/, BLEU = /^#(9ecae1|a6cee3|6baed6|3182bd|08519c|4393c3|67a9cf|2166ac)$/;
+  for (const v of ['OppChoVec', 'Opp', 'Cho', 'Vec']) {
+    const { seuils, ajoutes } = evolutionSeuilsVariationAffiches(d, v);
+    for (const x of d.seuils_jenks_variation[v]) assert.ok(seuils.includes(x), `${v} : Jenks conservé`);
+    assert.equal(seuils.length, 4 + ajoutes.length);
+    for (let i = 1; i < seuils.length; i++) assert.ok(seuils[i] > seuils[i - 1], v);
+    const couleurs = evolutionCouleursVariation(seuils);
+    assert.equal(couleurs[evolutionClasse(0, seuils)], EVOLUTION_NEUTRE, v);
+    for (const c of noms) {
+      const x = evolutionVariation(d, c, v), col = couleurs[evolutionClasse(x, seuils)];
+      if (x < -0.5) assert.match(col, ROUGE, `${v} ${c} ${x}`);
+      if (x > 0.5) assert.match(col, BLEU, `${v} ${c} ${x}`);
+      if (x < 0) assert.ok(!BLEU.test(col)); if (x > 0) assert.ok(!ROUGE.test(col));
+    }
+  }
+  assert.deepEqual(evolutionSeuilsVariationAffiches(d, 'OppChoVec').ajoutes, [-0.5], 'indice : sans le seuil, les 11 reculs seraient gris');
+  assert.deepEqual(evolutionSeuilsVariationAffiches(d, 'Cho').ajoutes, [], 'Cho : la classe de 0 reste dans ±0,5');
+});
+
+test('Opp3 (entre 0 et 1) affiché avec 3 décimales dans la fiche et la vue « Toute la Corse »', () => {
+  const det = evolutionComposantes(d, 'Corbara', 'Opp3');
+  assert.equal(det.total.dec, 3);
+  assert.deepEqual(EVOLUTION_FORMAT_INDICATEURS.Opp3, [3, '']);
 });
 
 test('seuils de Jenks : 4 seuils croissants par variable', () => {

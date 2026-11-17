@@ -17,7 +17,9 @@ const EVOLUTION_NOMS_INDICATEURS = {
 const EVOLUTION_NEUTRE = '#f0f0f0';
 const EVOLUTION_ROUGES = { 1: ['#ef8a62'], 2: ['#b2182b', '#ef8a62'], 3: ['#b2182b', '#ef8a62', '#f6b79a'], 4: ['#b2182b', '#d6604d', '#ef8a62', '#f6b79a'] };     // du plus négatif au moins négatif
 const EVOLUTION_BLEUS = { 1: ['#67a9cf'], 2: ['#67a9cf', '#2166ac'], 3: ['#9ecae1', '#4393c3', '#2166ac'], 4: ['#a6cee3', '#6baed6', '#3182bd', '#08519c'] };   // du moins positif au plus positif
-// Seuils de ±0,5 point : uniquement pour compter les communes « en progression / stables / en recul » dans le résumé chiffré
+// Seuils de ±0,5 point : comptent les communes « en progression / stables / en recul » dans le résumé chiffré. Sur la carte, quand la classe de Jenks qui contient 0
+// déborde au-delà de -0,5 (ou de +0,5), le seuil est ajouté aux classes affichées : un recul de plus de 0,5 point est toujours rouge, une progression de plus de 0,5 toujours bleue
+// (sans cela, pour l'indice, toutes les baisses tombaient dans la classe neutre ≤ +0,18).
 const EVOLUTION_SEUILS_VARIATION = [-1.5, -0.5, 0.5, 1.5];
 
 let evolutionDonnees = null;
@@ -27,7 +29,7 @@ let evolutionCouches = {};         // couches GeoJSON
 let evolutionVariable = 'OppChoVec';
 let evolutionSelection = null;
 // Fiabilité : l'évolution d'une très petite commune est surtout du hasard du recensement (quelques personnes de plus ou de moins). Mesuré sur la série : écart-type de la variation de l'indice
-// de 1,8 point sous 50 habitants, 1,4 entre 50 et 99, 1,0 à 1,2 entre 100 et 999, 0,6 à partir de 1 000 (voir RAPPORT_AUDIT_EVOLUTION).
+// de 1,01 point sous 100 habitants, 0,88 entre 100 et 999, 0,86 à partir de 1 000 ; corrélation de l'indice entre les deux dates : 0,58, 0,74, 0,93 (série de novembre 2026).
 const EVOLUTION_SEUIL_FIABLE = 100;      // habitants
 let evolutionGriser = false;             // griser les communes sous le seuil sur les trois cartes
 const evolutionDonneesParVariante = {};  // { standard } : fichier chargé (la variante « Opp3 robuste » a été retirée en novembre 2026 avec le drapeau d'usage des transports en commun)
@@ -94,7 +96,7 @@ function evolutionResume(donnees, variable, minHab = 0) {
 // Pour chaque indicateur : moyenne sur la Corse aux deux dates (pondérée par la population de chaque année, ou chaque commune pour 1), variation, nombre de communes en hausse / en baisse,
 // contribution à la variation du score de sa dimension, dispersion entre communes (pouvoir discriminant) et corrélation avec la variation de l'indice (variable explicative de l'évolution).
 const EVOLUTION_SEUIL_STABLE = 0.5;          // en points de l'échelle de l'indicateur (0-100) : en dessous, une commune compte comme « stable »
-const EVOLUTION_FORMAT_INDICATEURS = { Opp1: [2, ''], Opp2: [3, ''], Opp3: [0, ''], Opp4: [1, ' %'], Cho1: [3, ''], Cho2: [1, ' %'], Vec1: [0, ' €'], Vec2: [3, ''], Vec3: [3, ''], Vec4: [0, ''] };
+const EVOLUTION_FORMAT_INDICATEURS = { Opp1: [2, ''], Opp2: [3, ''], Opp3: [3, ''], Opp4: [1, ' %'], Cho1: [3, ''], Cho2: [1, ' %'], Vec1: [0, ' €'], Vec2: [3, ''], Vec3: [3, ''], Vec4: [0, ''] };
 const EVOLUTION_NOMS_COURTS = { Opp1: 'Opp1 · diplôme', Opp2: 'Opp2 · diversité sociale', Opp3: 'Opp3 · mobilité', Opp4: 'Opp4 · connectivité', Cho1: 'Cho1 · quartiers prioritaires', Cho2: 'Cho2 · droit de vote', Vec1: 'Vec1 · revenu fiscal moyen', Vec2: 'Vec2 · logement', Vec3: 'Vec3 · stabilité de l’emploi', Vec4: 'Vec4 · services à 20 min' };
 const EVOLUTION_COURBES = [['OppChoVec', 'Indice', '#222222'], ['Opp', 'Opp', '#0072b2'], ['Cho', 'Cho', '#d55e00'], ['Vec', 'Vec', '#009e73']];
 
@@ -372,7 +374,7 @@ const EVOLUTION_SOURCES = {
 };
 
 const EVOLUTION_SOURCES_COURT = {
-    Opp1: 'INSEE, recensement (2016 → 2021)', Opp2: 'INSEE, recensement et Mobilités professionnelles (2016 → 2021)', Opp3: 'INSEE, recensement (2016 → 2021) ; bus : liste fixe de 3 communes',
+    Opp1: 'INSEE, recensement (2016 → 2021)', Opp2: 'INSEE, recensement et Mobilités professionnelles (2016 → 2021)', Opp3: 'INSEE, recensement (2016 → 2021) ; arrêts de car et gares de 2026 et 3 réseaux de bus, les mêmes aux deux dates',
     Opp4: 'ARCEP et Observatoire THD (2016-2017) → ARCEP (2021)', Cho1: 'INSEE, quartiers prioritaires (2013 → 2018)', Cho2: 'INSEE, recensement, POP1B et NAT1 (2016 → 2021)',
     Vec1: 'DGFiP, IRCOM (revenus 2016 → 2021)', Vec2: 'INSEE, recensement (2016 → 2021)', Vec3: 'INSEE, recensement (2016 → 2021)', Vec4: 'INSEE, BPE (2016 → 2021) et OSRM',
 };
@@ -467,8 +469,26 @@ const evolutionFmt = (x, d = 2) => x.toLocaleString('fr-FR', { minimumFractionDi
 function evolutionCouleurAnnee(valeur) {
     return colorsJenks[evolutionClasse(valeur, evolutionDonnees.seuils_jenks[evolutionVariable])];
 }
+// Seuils affichés sur la carte d'évolution : Jenks des variations, plus -0,5 et/ou +0,5 quand la classe qui contient 0 les dépasse et que des variations sont au-delà
+const evolutionCacheSeuilsAffiches = new WeakMap();
+function evolutionSeuilsVariationAffiches(donnees, variable) {
+    let parVariable = evolutionCacheSeuilsAffiches.get(donnees);
+    if (!parVariable) { parVariable = {}; evolutionCacheSeuilsAffiches.set(donnees, parVariable); }
+    if (parVariable[variable]) return parVariable[variable];
+    const s = [...donnees.seuils_jenks_variation[variable]];
+    const v = Object.keys(donnees.communes).map(c => evolutionVariation(donnees, c, variable));
+    const [bas, haut] = [EVOLUTION_SEUILS_VARIATION[1], EVOLUTION_SEUILS_VARIATION[2]];
+    const z = evolutionClasse(0, s);
+    const borneBasse = z === 0 ? -Infinity : s[z - 1], borneHaute = z === s.length ? Infinity : s[z];
+    const ajoutes = [];
+    if (borneBasse < bas && Math.min(...v) < bas) ajoutes.push(bas);
+    if (borneHaute > haut && Math.max(...v) > haut) ajoutes.push(haut);
+    const resultat = { seuils: [...s, ...ajoutes].sort((a, b) => a - b), ajoutes };
+    parVariable[variable] = resultat;
+    return resultat;
+}
 function evolutionCouleurVariation(v) {
-    const seuils = evolutionDonnees.seuils_jenks_variation[evolutionVariable];
+    const seuils = evolutionSeuilsVariationAffiches(evolutionDonnees, evolutionVariable).seuils;
     return evolutionCouleursVariation(seuils)[evolutionClasse(v, seuils)];
 }
 
@@ -499,13 +519,14 @@ function evolutionLegendes() {
     document.getElementById('evolution-legende-annees').innerHTML =
         `<strong>${EVOLUTION_VARIABLES[evolutionVariable]} (0-10), mêmes classes pour ${d.annees[0]} et ${d.annees[1]}</strong> ` +
         lib.map((l, i) => `<span class="evolution-classe">${pastille(colorsJenks[i])}${l}</span>`).join('');
-    const sv = d.seuils_jenks_variation[evolutionVariable];
+    const { seuils: sv, ajoutes } = evolutionSeuilsVariationAffiches(d, evolutionVariable);
     const signe = x => (x > 0 ? '+' : x < 0 ? '−' : '') + evolutionFmt(Math.abs(x));
     const zero = evolutionClasse(0, sv);
     const libVar = [`≤ ${signe(sv[0])}`, ...sv.slice(1).map((x, i) => `${signe(sv[i])} – ${signe(x)}`), `> ${signe(sv[sv.length - 1])}`];
     const couleursVar = evolutionCouleursVariation(sv);
     document.getElementById('evolution-legende-variation').innerHTML =
-        `<strong>Évolution ${d.annees[0]} → ${d.annees[1]} (points sur 10), classes de Jenks${d.unite === 'epci' ? ' des variations des EPCI' : ''}</strong> ` +
+        `<strong>Évolution ${d.annees[0]} → ${d.annees[1]} (points sur 10), classes de Jenks${d.unite === 'epci' ? ' des variations des EPCI' : ''}` +
+        `${ajoutes.length ? `, plus le seuil de ${ajoutes.map(x => signe(x)).join(' et ')} point du résumé chiffré (${ajoutes.length > 1 ? 'reculs en rouge, progressions en bleu' : ajoutes[0] < 0 ? 'tout recul de plus de 0,5 point en rouge' : 'toute progression de plus de 0,5 point en bleu'})` : ''}</strong> ` +
         libVar.map((l, i) => `<span class="evolution-classe">${pastille(couleursVar[i])}${l}${i === zero ? ' (contient 0)' : ''}</span>`).join('');
 }
 
@@ -615,7 +636,7 @@ function evolutionBasculerGlobal(ouvrir) {
 
 const evolutionDetailsOuverts = new Set();     // scores dont le détail est déplié (conservé quand on change de commune)
 
-const EVOLUTION_DECIMALES = { Opp3: 0, Vec1: 0 };
+const EVOLUTION_DECIMALES = { Opp3: 3, Vec1: 0 };            // Opp3 = (v + g + h) / 3, entre 0 et 1 depuis novembre 2026
 const evolutionSigne = (x, dec) => { const r = Number(x.toFixed(dec)); return (r > 0 ? '+' : '') + evolutionFmt(r === 0 ? 0 : x, dec); };   // jamais de « −0,00 »       // « + » seulement si l'écart arrondi est positif
 function evolutionFleche(x, dec) {
     const r = Number(x.toFixed(dec));
@@ -931,5 +952,5 @@ if (typeof document !== 'undefined') {
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { evolutionCourbesSvg, evolutionVueGlobale, evolutionCourbes, evolutionCorrelation, evolutionEcartType, EVOLUTION_SEUIL_STABLE, EVOLUTION_FORMAT_INDICATEURS, evolutionSerieEPCI, evolutionCalculDepuis, evolutionEchellesScores, evolutionHabitants, EVOLUTION_SEUIL_FIABLE, evolutionCalcul, evolutionDetails, evolutionComposantes, evolutionClasse, evolutionCouleursVariation, evolutionValeur, evolutionVariation, evolutionResume, EVOLUTION_SEUILS_VARIATION, EVOLUTION_NEUTRE };
+    module.exports = { evolutionSeuilsVariationAffiches, evolutionCourbesSvg, evolutionVueGlobale, evolutionCourbes, evolutionCorrelation, evolutionEcartType, EVOLUTION_SEUIL_STABLE, EVOLUTION_FORMAT_INDICATEURS, evolutionSerieEPCI, evolutionCalculDepuis, evolutionEchellesScores, evolutionHabitants, EVOLUTION_SEUIL_FIABLE, evolutionCalcul, evolutionDetails, evolutionComposantes, evolutionClasse, evolutionCouleursVariation, evolutionValeur, evolutionVariation, evolutionResume, EVOLUTION_SEUILS_VARIATION, EVOLUTION_NEUTRE };
 }
