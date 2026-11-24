@@ -132,10 +132,11 @@ test('Comparer ma commune : une commune modifiée avec les curseurs change de ca
     const couleurs = await couleursComparer(page);
     const cat = R.categoriesUnite(r, 'Bastia');
     for (const c of communes) if (c !== 'Bastia') assert.equal(couleurs[c], COULEURS[cat[c]], c);
-    // la ligne du panneau latéral dit la même chose
-    const panneau = (await page.$eval('#resultCommune', (e) => e.innerText)).replace(/\s+/g, ' ');
+    // la ligne de rang de l'onglet suit la nouvelle fourchette (elle n'est plus dans le panneau latéral)
+    const ligne = (await page.locator('.comparer-ligne-rang').first().innerText()).replace(/\s+/g, ' ');
     const rang = R.rangsIndice(await page.evaluate(() => indiceFinale), r.noms).Bastia;
-    assert.ok(panneau.includes(R.texteFourchette(rang, R.fourchetteRang(r, 'Bastia'))), panneau);
+    assert.ok(ligne.includes(R.texteFourchette(rang, R.fourchetteRang(r, 'Bastia'))), ligne);
+    assert.doesNotMatch(await page.$eval('#resultCommune', (e) => e.innerText), /quelle que soit la pondération/);
     assert.deepEqual(nouvellesErreurs(), []);
   });
 });
@@ -216,10 +217,18 @@ test('Comparer ma commune : avec les poids de Betti, le classement des cases sui
   });
 });
 
-test('Version thèse : sept onglets proposés, les autres masqués ; Comparer, ELECTRE TRI et Évolution ouverts, Bastia choisie par défaut', { skip: sauter }, async () => {
+test('Version thèse : sept onglets proposés, les autres masqués ; panneau de gauche réduit à Sélection et Téléchargements ; Comparer, ELECTRE TRI et Évolution ouverts, Bastia choisie par défaut', { skip: sauter }, async () => {
   await avecAppli(async ({ page, nouvellesErreurs }) => {
     const visibles = await page.$$eval('.tab-button[data-tab]', (b) => b.filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.dataset.tab));
     assert.deepEqual(visibles, ['oppchovectab', 'opptab', 'chotab', 'vectab', 'comparertab', 'evolutiontab', 'electretab']);
+    // panneau de gauche : Routes, Langue et Pondérations masquées, réglages par défaut gardés ; Téléchargements = section 2
+    for (const id of ['#checkbox-nationales', '#checkbox-english', '#btn-toggle-pk']) assert.equal(await page.locator(id).isVisible(), false, id);
+    const titres = await page.$$eval('aside .section', (s) => s.filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.querySelector('h2')?.innerText.trim()).filter(Boolean));
+    assert.deepEqual(titres, ['1. Sélection commune', '2. Téléchargements']);
+    assert.equal(await page.isChecked('#checkbox-nationales'), true);
+    assert.equal(await page.isChecked('#checkbox-english'), false);
+    assert.match(await page.locator('#btn-toggle-pk').innerText(), /Betti/);
+    assert.ok(await page.locator('.copyright-control').first().isVisible(), 'copyright affiché');
     await ouvrirOnglet(page);
     assert.equal(await page.$eval('#communeSelect', (e) => e.value), 'Bastia');
     await page.click('.tab-button[data-tab="electretab"]');

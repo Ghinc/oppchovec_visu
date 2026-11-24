@@ -61,17 +61,17 @@ const traductions = {
             vec: "Score Vec"
         },
         ui: {
-            "commune-title": "2. Sélection commune",
+            "commune-title": "1. Sélection commune",
             "commune-select": "-- Sélectionner une commune --",
             "commune-validate": "Valider",
             "commune-info": "Informations de la commune sélectionnée :",
-            "routes-title": "3. Affichage des routes",
+            "routes-title": "2. Affichage des routes",
             "routes-national": "Routes nationales (647)",
             "routes-departmental": "Routes départementales (2654)",
             "routes-municipal": "Routes communales (3686)",
             "routes-all": "Toutes les routes (7002)",
             "petites-communes": "Hachurer les communes de moins de 100 habitants",
-            "language-title": "4. Langue / Language",
+            "language-title": "3. Langue / Language",
             "language-english": "Libellés en anglais"
         },
         descriptions: {
@@ -104,17 +104,17 @@ const traductions = {
             vec: "Liv score"
         },
         ui: {
-            "commune-title": "2. Municipality selection",
+            "commune-title": "1. Municipality selection",
             "commune-select": "-- Select a municipality --",
             "commune-validate": "Validate",
             "commune-info": "Selected municipality information:",
-            "routes-title": "3. Roads display",
+            "routes-title": "2. Roads display",
             "routes-national": "National roads (647)",
             "routes-departmental": "Departmental roads (2654)",
             "routes-municipal": "Municipal roads (3686)",
             "routes-all": "All roads (7002)",
             "petites-communes": "Hatch municipalities under 100 inhabitants",
-            "language-title": "4. Language / Langue",
+            "language-title": "3. Language / Langue",
             "language-english": "English labels"
         },
         descriptions: {
@@ -2284,15 +2284,22 @@ const SOURCES_DONNEES = {
   Vec4: (() => { const f = { provenance: "INSEE, base permanente des équipements 2024 ; temps de trajet OSRM sur OpenStreetMap (Geofabrik, 06/11/2025)", annee: '2024' }; return { indicateur: f, services: f }; })()
 };
 
-function badgeSource(indicateur, comp) {
+const echapperHtml = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+// Texte de provenance et d'année d'une donnée ; manque = information à documenter
+function texteSource(indicateur, comp) {
   const src = SOURCES_DONNEES[indicateur.replace('Indicateur_', '')];
   const s = src?.[comp || 'indicateur'] || (comp ? src?.indicateur : undefined);
-  const echapper = t => String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const texte = s
     ? `Provenance : ${s.provenance}. Année : ${s.annee || 'non renseignée (à documenter)'}.`
     : 'Provenance et année non renseignées (à documenter).';
-  const manque = !s || !s.annee;
-  return `<span class="src-badge${manque ? ' src-manquante' : ''}" tabindex="0" role="note" aria-label="${echapper(texte)}" data-src="${echapper(texte)}">ⓘ</span>`;
+  return { texte, manque: !s || !s.annee };
+}
+
+// Infobulle ⓘ (au survol) d'une sous-composante ou d'une variable. Pour l'indicateur lui-même, la provenance est dans la boîte du bouton ⓘ (une seule infobulle par indicateur).
+function badgeSource(indicateur, comp) {
+  const { texte, manque } = texteSource(indicateur, comp);
+  return `<span class="src-badge${manque ? ' src-manquante' : ''}" tabindex="0" role="note" aria-label="${echapperHtml(texte)}" data-src="${echapperHtml(texte)}">ⓘ</span>`;
 }
 
 // Indicateurs décomposés : un slider par sous-composante, l'indicateur est recalculé par sa formule d'origine
@@ -2796,7 +2803,6 @@ function afficherCommune(communeNom) {
     <p><strong>Commune :</strong> ${communeNom}</p>
     ${typeof htmlMentionPetiteCommune === 'function' ? htmlMentionPetiteCommune(communeNom) : ''}
     <p><strong>OppChoVec :</strong> ${valeurIndice.toFixed(2)}/10${horsEchelle}</p>
-    ${typeof htmlFourchetteRang === 'function' ? htmlFourchetteRang(communeNom) : ''}
     <h4>Indicateurs :</h4>
     <p class="sliders-legende">0 % = valeur la plus basse observée en Corse, 100 % = la plus haute · ▾ = valeur d'origine</p>
     <ul>
@@ -2807,6 +2813,7 @@ function afficherCommune(communeNom) {
     const pctOrigine = pctDepuisValeur(nomIndicateur, indicateursOrigine[communeNom]?.[nomIndicateur]);
     const lang = langueFrancais ? 'fr' : 'en';
     const description = traductions[lang].descriptions[nomIndicateur] || descriptionsIndicateurs[nomIndicateur] || "No description available.";
+    const source = texteSource(nomIndicateur);
     const decompose = estDecompose(nomIndicateur, communeNom);
 
     // Indicateur décomposé : jauge en lecture seule + un slider par sous-composante
@@ -2831,15 +2838,14 @@ function afficherCommune(communeNom) {
     indicateursHTML += `
       <li class="indicateur-row${decompose ? ' indicateur-decompose' : ''}">
         <div class="indicateur-row-header">
-          <strong>${nomIndicateur}</strong>${badgeSource(nomIndicateur)}
-          <button class="info-button" data-indicator="${nomIndicateur}" onclick="toggleIndicatorInfo(event, '${nomIndicateur}')" aria-label="Information">
-            🛈
-          </button>
+          <strong>${nomIndicateur}</strong>
+          <button class="info-button${source.manque ? ' src-manquante' : ''}" data-indicator="${nomIndicateur}" onclick="toggleIndicatorInfo(event, '${nomIndicateur}')" aria-label="Information : définition, provenance et année" title="Définition, provenance et année">ⓘ</button>
           <span id="${nomIndicateur}_val">${decompose ? libelleIndicateurDecompose(nomIndicateur, SOUS_COMPOSANTES[nomIndicateur].calcul(brouillonSousComp.valeurs[nomIndicateur])) : libelleSlider(nomIndicateur, valeur)}</span>
         </div>
         <div id="info-${nomIndicateur}" class="indicator-info-box" style="display: none;">
           <button class="info-close-button" onclick="closeIndicatorInfo('${nomIndicateur}')" aria-label="Close">✕</button>
           <p data-indicator-desc="${nomIndicateur}">${description}</p>
+          <p class="info-source">${echapperHtml(source.texte)}</p>
         </div>${controle}
         ${htmlDetailCalcul(nomIndicateur, communeNom)}
       </li>`;
@@ -2858,7 +2864,7 @@ function afficherCommune(communeNom) {
   </div>
 
   <div id="comparaisonCommune" style="display: none; margin-top: 1em;">
-    <h2>3. Sélection commune à comparer</h2>
+    <h2>Sélection commune à comparer</h2>
     <select id="communeSelectComparaison" style="width:100%; padding:0.5em;">
       <option value="">-- Sélectionner une commune --</option>
     </select>
@@ -2869,12 +2875,6 @@ function afficherCommune(communeNom) {
   resultDiv.innerHTML = indicateursHTML;
   if (typeof petiteCommuneMentionCompleter === 'function') petiteCommuneMentionCompleter(communeNom);
 
-  // Debug: vérifier que les boutons sont bien dans le DOM
-  console.log('🔍 Nombre de boutons .info-button créés:', document.querySelectorAll('.info-button').length);
-  const buttons = document.querySelectorAll('.info-button');
-  buttons.forEach((btn, index) => {
-    console.log(`Bouton ${index}:`, btn, 'Visible?', btn.offsetWidth > 0 && btn.offsetHeight > 0);
-  });
 }
 
 
@@ -2964,15 +2964,13 @@ for (const indicateur in data1) {
       <tr>
         <td style="position: relative;">
           ${indicateur}
-          <button class="info-button" data-indicator="${indicateur}" onclick="toggleIndicatorInfo(event, '${indicateur}_comp')" aria-label="Information" style="float: right; margin-left: 8px;">
-            🛈
-          </button>
+          <button class="info-button" data-indicator="${indicateur}" onclick="toggleIndicatorInfo(event, '${indicateur}_comp')" aria-label="Information" style="float: right; margin-left: 8px;">ⓘ</button>
         </td>
         <td>${data1[indicateur].toFixed(2)}</td>
         <td>${data2[indicateur].toFixed(2)}</td>
       </tr>
       <tr id="info-row-${indicateur}_comp" style="display: none;">
-        <td colspan="3" style="background: #f0f8ff; padding: 10px; border-left: 3px solid #4a90e2;">
+        <td colspan="3" style="background: #f0f8ff; padding: 10px; border-left: 1px solid #4a90e2;">
           <button class="info-close-button" onclick="closeIndicatorInfo('${indicateur}_comp')" aria-label="Close">✕</button>
           <p data-indicator-desc="${indicateur}_comp">${description}</p>
         </td>

@@ -202,9 +202,9 @@ function epciComparaisonHtml(a, b, ra, rb, ctx, libelleMethode) {
     const indicateurs = EPCI_INDICATEURS.map(k => {
         const dec = (k === 'Opp3' || k === 'Vec1' || k === 'Vec4') ? 0 : 2, id = `epci${ctx}_${k}_comp`;
         const x = ra.agregats['Indicateur_' + k], y = rb.agregats['Indicateur_' + k];
-        return `<tr><td>${k} <button type="button" class="info-button" onclick="toggleIndicatorInfo(event, '${id}')" aria-label="Information" style="float: right; margin-left: 8px;">🛈</button></td>` +
+        return `<tr><td>${k} <button type="button" class="info-button" onclick="toggleIndicatorInfo(event, '${id}')" aria-label="Information" style="float: right; margin-left: 8px;">ⓘ</button></td>` +
             `<td>${epciFmt(x, dec)}</td><td>${epciFmt(y, dec)}</td><td class="epci-ecart">${epciEcartTexte(x, y, dec)}</td></tr>` +
-            `<tr id="info-row-${id}" style="display: none;"><td colspan="4" style="background: #f0f8ff; padding: 10px; border-left: 3px solid #4a90e2;"><button type="button" class="info-close-button" onclick="closeIndicatorInfo('${id}')" aria-label="Close">✕</button><p>${epciEch(decrire(k))}</p></td></tr>`;
+            `<tr id="info-row-${id}" style="display: none;"><td colspan="4" style="background: #f0f8ff; padding: 10px; border-left: 1px solid #4a90e2;"><button type="button" class="info-close-button" onclick="closeIndicatorInfo('${id}')" aria-label="Close">✕</button><p>${epciEch(decrire(k))}</p></td></tr>`;
     }).join('');
     return `<div class="epci-comparaison"><h4>Comparaison entre <strong>${epciEch(a.nom)}</strong> et <strong>${epciEch(b.nom)}</strong></h4>` +
         `<table class="epci-table epci-table-comparaison"><tr><th>Indicateur</th><th>${epciEch(a.nom)}</th><th>${epciEch(b.nom)}</th><th title="Premier EPCI moins second">Écart</th></tr>` +
@@ -378,7 +378,7 @@ function epciAfficherDansPanneau(nom) {         // panneau « sélection » de l
     const e = epciDonnees.epci.find(x => x.nom === nom);
     const autre = e && epciComparaisons[e.siren] ? epciDonnees.epci.find(x => x.siren === epciComparaisons[e.siren]) : null;
     if (autre) surlignerCommune(autre.nom, 'red');                    // comme pour deux communes comparées : les deux sont surlignés sur les cartes
-    document.getElementById('resultCommune').innerHTML = e ? (typeof htmlFourchetteRang === 'function' ? htmlFourchetteRang(nom) : '') + epciFicheHtml(e, null, 'P') : '<p style="color:red;">❌ Données introuvables pour cet EPCI.</p>';
+    document.getElementById('resultCommune').innerHTML = e ? epciFicheHtml(e, null, 'P') : '<p style="color:red;">❌ Données introuvables pour cet EPCI.</p>';
 }
 
 const EPCI_ONGLETS_NON_DISPONIBLES = {       // analyses qui reposent sur des données communales (l'Évolution a sa version EPCI : evolution.js)

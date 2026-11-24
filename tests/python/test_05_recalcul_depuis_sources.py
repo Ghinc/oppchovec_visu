@@ -191,7 +191,7 @@ class ReconstruireLIndiceV2DepuisLesSources(unittest.TestCase):
 SCRIPTS_PYTHON = ["regenerer_data_scores.py", "exporter_sous_composantes.py", "calculer_jenks_5_classes.py",
                   "graphique_ecarts_types_cah.py", "preparer_donnees_cah_web_complet.py", "generer_cah_data_js_complet.py",
                   "generer_donnees_communes_chatbot.py", "construire_indice_v2.py", "construire_serie_temporelle.py",
-                  "calculer_diversite_jour.py", "cho2_droit_de_vote.py"]                  # modules importés par construire_indice_v2.py
+                  "calculer_diversite_jour.py", "cho2_droit_de_vote.py", "cho1_part.py", "opp3_acces.py"]   # modules importés par construire_indice_v2.py
 
 
 def construire_miroir(racine_tmp):
@@ -208,6 +208,7 @@ def construire_miroir(racine_tmp):
     (donnees / "indice_v2").mkdir(parents=True)
     shutil.copy(GEOJSON, donnees)
     shutil.copy(SOURCES_V2, donnees / "indice_v2")
+    shutil.copy(GEOJSON.parent / "opp3_acces_corse.json", donnees)          # lu par opp3_acces.py (accès g des communes corses)
     return code
 
 

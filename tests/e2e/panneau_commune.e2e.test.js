@@ -124,20 +124,30 @@ test('panneau commune : changer de commune abandonne un brouillon non validé', 
   });
 });
 
-test('panneau commune : chaque indicateur et chaque sous-composante a une infobulle de provenance et d\'année ', { skip: sauter }, async () => {
+test('panneau commune : un seul ⓘ par indicateur (définition, provenance, année), une infobulle par sous-composante et par variable',{ skip: sauter }, async () => {
   await avecAppli(async ({ page }) => {
     await ouvrirCommune(page, 'Bastia');
     const badges = await page.$$eval('#resultCommune .src-badge', (els) => els.map((e) => ({ txt: e.dataset.src, manque: e.classList.contains('src-manquante') })));
-    // 10 indicateurs + 12 sous-curseurs + 48 variables des tableaux « Voir le calcul » (Opp1 7, Opp2 15, Opp3 3, Opp4 3, Cho1 3, Cho2 8, Vec1 2, Vec2 3, Vec3 3, Vec4 1)
-    assert.equal(badges.length, 10 + 12 + 48);
+    // 12 sous-curseurs + 48 variables des tableaux « Voir le calcul » (Opp1 7, Opp2 15, Opp3 3, Opp4 3, Cho1 3, Cho2 8, Vec1 2, Vec2 3, Vec3 3, Vec4 1)
+    assert.equal(badges.length, 12 + 48);
+    // un seul ⓘ par indicateur : sa boîte donne la définition, la provenance et l'année
+    assert.equal(await page.locator('#resultCommune .indicateur-row-header .src-badge').count(), 0);
+    assert.equal(await page.locator('#resultCommune .indicateur-row-header .info-button').count(), 10);
+    for (const ind of ['Opp1', 'Opp2', 'Opp3', 'Opp4', 'Cho1', 'Cho2', 'Vec1', 'Vec2', 'Vec3', 'Vec4']) {
+      const src = await page.locator(`#info-Indicateur_${ind} p.info-source`).textContent();
+      assert.match(src, /^Provenance : .+ Année : .+\.$/, ind);
+    }
+    assert.equal(await page.locator('#resultCommune .info-button.src-manquante').count(), 0);
     assert.equal(await page.locator('#resultCommune .calcul-detail .src-badge').count(), 48);
     assert.ok(await page.locator('#resultCommune .calcul-detail .sc-aide').count() >= 48, 'un petit texte explicatif par variable du tableau');
     for (const b of badges) assert.match(b.txt, /^Provenance : .+ Année : .+\.$/);
     assert.equal(badges.filter((b) => b.manque).length, 0, 'toutes les données ont une provenance et une année');
-    // l'infobulle s'affiche au survol
-    const premier = page.locator('#resultCommune .src-badge').first();
+    // l'infobulle d'une sous-composante s'affiche au survol ; le ⓘ d'un indicateur ouvre sa boîte (définition, provenance, année)
+    const premier = page.locator('#resultCommune .sc-row .src-badge').first();
     await premier.hover();
     assert.equal(await premier.evaluate((e) => getComputedStyle(e, '::after').display), 'block');
+    await page.click('.info-button[data-indicator="Indicateur_Vec1"]');
+    assert.match(await page.locator('#info-Indicateur_Vec1').innerText(), /Provenance : DGFiP/);
   });
 });
 

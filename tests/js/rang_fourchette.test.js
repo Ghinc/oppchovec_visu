@@ -116,11 +116,12 @@ for (const mode of ['betti', 'egal']) {
     }
   });
 
-  test(`[${mode}] panneau de la commune : ligne « Rang » avec la fourchette et l'infobulle demandée`, async () => {
+  test(`[${mode}] la ligne « Rang » (fourchette + infobulle) n'est plus dans le panneau de la commune, elle reste dans « Comparer ma commune »`, async () => {
     const app = await chargerApp();
     if (mode === 'egal') app.ev('toggleModePk()');
     app.ev('afficherCommune("Ajaccio")');
-    const html = String(app.elements.get('resultCommune').innerHTML);
+    assert.ok(!String(app.elements.get('resultCommune').innerHTML).includes('quelle que soit la pondération'), 'pas de rang dans le panneau');
+    const html = String(app.ev('htmlFourchetteRang("Ajaccio")'));
     const indice = json(app, 'indiceFinale'), r = R.comparerUnites(scores10), rangs = R.rangsIndice(indice, r.noms);
     const attendu = R.texteFourchette(rangs.Ajaccio, R.fourchetteRang(r, 'Ajaccio'));
     assert.ok(html.includes(attendu), `texte attendu : ${attendu}`);
@@ -128,7 +129,7 @@ for (const mode of ['betti', 'egal']) {
   });
 }
 
-test('simulation : la fourchette suivie dans le panneau est celle de la commune modifiée ; les bornes min-max restent figées', async () => {
+test('simulation : la fourchette suivie dans « Comparer ma commune » est celle de la commune modifiée ; les bornes min-max restent figées', async () => {
   const app = await chargerApp();
   const avant = R.comparerUnites(json(app, 'scoresParCommune'));
   const fAvant = R.fourchetteRang(avant, 'Bastia');
@@ -140,8 +141,8 @@ test('simulation : la fourchette suivie dans le panneau est celle de la commune 
   const fApres = R.fourchetteRang(apres, 'Bastia');
   assert.ok(fApres.meilleur <= fAvant.meilleur && fApres.pire <= fAvant.pire, 'améliorer tous les indicateurs ne peut aggraver aucune borne');
   assert.ok(fApres.meilleur < fAvant.meilleur || fApres.pire < fAvant.pire, 'au moins une borne a bougé');
-  const html = String(app.elements.get('resultCommune').innerHTML);
-  assert.ok(html.includes(R.texteFourchette(R.rangsIndice(json(app, 'indiceFinale'), apres.noms).Bastia, fApres)), 'le panneau affiche la nouvelle fourchette');
+  const html = String(app.ev('htmlFourchetteRang("Bastia")'));
+  assert.ok(html.includes(R.texteFourchette(R.rangsIndice(json(app, 'indiceFinale'), apres.noms).Bastia, fApres)), '« Comparer ma commune » suit la nouvelle fourchette');
 });
 
 test('échelle EPCI : 19 EPCI, bornes 1 et 19, rang actuel dans la fourchette, effectifs = 18', async () => {
@@ -157,7 +158,8 @@ test('échelle EPCI : 19 EPCI, bornes 1 et 19, rang actuel dans la fourchette, e
       assert.equal(e.mieux + e.moins + e.depend + e.identiques, 18, nom);
     }
     app.ev(`afficherCommune(${JSON.stringify(r.noms[0])})`);
-    assert.ok(String(app.elements.get('resultCommune').innerHTML).includes('quelle que soit la pondération'), `${mode} : ligne de rang dans la fiche EPCI`);
+    assert.ok(!String(app.elements.get('resultCommune').innerHTML).includes('quelle que soit la pondération'), `${mode} : plus de ligne de rang dans la fiche EPCI du panneau`);
+    assert.ok(String(app.ev(`htmlFourchetteRang(${JSON.stringify(r.noms[0])})`)).includes('quelle que soit la pondération'), `${mode} : la fourchette d'un EPCI reste calculable`);
   }
 });
 

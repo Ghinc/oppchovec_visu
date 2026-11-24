@@ -55,7 +55,7 @@ test('routes à la demande : si un fichier ne se charge pas, la case se décoche
   await avecContexte(async (contexte, url) => {
     await contexte.route(/routes_communales\.geojson/, (r) => r.fulfill({ status: 404, body: '' }));
     const { page } = await ouvrirAppli(contexte, url);
-    await page.check('#checkbox-communales');
+    await page.click('#checkbox-communales');   // pas page.check : le 404 simulé décoche la case avant que Playwright vérifie qu'elle est cochée
     await page.waitForFunction(() => !document.getElementById('checkbox-communales').checked, null, { timeout: 15000 });
     assert.match(await page.locator('#checkbox-communales').locator('..').innerText(), /non chargé/);
     assert.equal(await page.evaluate(() => Object.keys(indiceFinale).length), 360);
